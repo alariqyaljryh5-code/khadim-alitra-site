@@ -1,0 +1,21 @@
+name: Publish Android APK
+on:
+  push:
+    branches: [main]
+    paths: ['khadim-alitra.apk', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload APK to the "android" release (keeps download counts)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if gh release view android >/dev/null 2>&1; then
+            gh release upload android khadim-alitra.apk --clobber
+          else
+            gh release create android khadim-alitra.apk --title "خادم العترة لأندرويد 1.2" --notes "ملف تثبيت أندرويد (APK)." --latest=false
+          fi
