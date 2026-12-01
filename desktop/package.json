@@ -8,7 +8,7 @@
   "homepage": "https://alariqyaljryh5-code.github.io/khadim-alitra-site/",
   "private": true,
   "scripts": { "prepare-app": "node prepare.js" },
-  "devDependencies": { "electron": "45.5.0", "electron-builder": "26.0.12" },
+  "devDependencies": { "electron": "45.5.0", "electron-builder": "26.18.0" },
   "build": {
     "appId": "net.khadimalitra.desktop",
     "productName": "Khadim Alitra",
