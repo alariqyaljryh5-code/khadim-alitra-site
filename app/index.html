@@ -123,6 +123,14 @@ nav.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:10
 .sug{background:var(--soft);border-color:transparent}
 .reader{font-family:Amiri,serif;line-height:2.15;margin:14px 0}
 .reader p{margin:0 0 14px}
+.reader .wsh{font-size:.8em;color:var(--acc);margin:18px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.reader .wsv{white-space:pre-line;text-align:center;line-height:2.1;margin:0 0 14px}
+#brlog{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+.brm{max-width:88%}.brm.me{align-self:flex-start}.brm.him{align-self:flex-end}
+.brb{padding:10px 14px;border-radius:18px;line-height:1.9;font-size:16px;white-space:normal;word-wrap:break-word}
+.brm.me .brb{background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.brm.him .brb{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .reader .rnote{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:15px;color:var(--gold);font-weight:700;margin:6px 0 8px}
 .src p{font-size:15px}
 nav.tabs .in{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -735,6 +743,7 @@ function vDuas(){
   return`<div class="top"><h1>الأدعية والزيارات</h1></div>
   <label for="dq" class="sm mut" style="margin-top:0">ابحث</label><input id="dq" type="search" value="${esc(duaQ)}" placeholder="مثلاً: كميل، عاشوراء، زيارة" autocomplete="off">
   <div id="dlist">${list.map(d=>`<a class="card dcard" href="#dua-${d.id}"><div class="ch">${ic(d.k==='زيارة'?'star':'book')}<div class="grow"><h3>${esc(d.t)}</h3><div class="sm mut">${esc(d.k)} · ${esc(d.when)}</div></div><span class="go" aria-hidden="true">‹</span></div></a>`).join('')||'<p class="mut">لا نتيجة. جرّب كلمة أخرى.</p>'}</div>
+  <a class="card dcard" href="#x-duaon"><div class="ch">${ic('book')}<div class="grow"><h3>مكتبة الأدعية الكاملة</h3><div class="sm mut">مفاتيح الجنان، الصحيفة السجادية، أبو حمزة، الجوشن، عرفة، والبحث في كل الأدعية (إنترنت)</div></div><span class="go" aria-hidden="true">‹</span></div></a>
   <div class="card"><h3>عن هذا القسم</h3><p class="sm">كل نص منقول حرفياً من مصدر مفتوح مذكور تحته، مع بيان أصله في كتب الحديث والأدعية. صُحّحت فقط أخطاء رقمية ظاهرة (حرف ساقط أو مسافة)، ويُستحسن مقابلة النص بنسخة مطبوعة من «مفاتيح الجنان». المجموعة تُستكمل تباعاً.</p></div>`;
 }
 function vDua(id){
@@ -877,6 +886,8 @@ function vMore(){
   const q=adhan.Qibla(new adhan.Coordinates(S.lat,S.lng));
   return`<div class="top"><h1>المزيد</h1></div>
   <a class="card dcard allx" href="#x-hub"><div class="ch">${ic('star')}<div class="grow"><h3 style="margin:0">كل الأقسام</h3><span class="sm mut">أكثر من عشرين قسماً لكل أفراد الأسرة</span></div><span class="go" aria-hidden="true">‹</span></div></a>
+  <a class="card dcard" href="#x-brother"><div class="ch">${ic('heart')}<div class="grow"><h3 style="margin:0">الأخ الروحي</h3><span class="sm mut">حدّثه بما في قلبك فيجيبك بالذكاء الاصطناعي</span></div><span class="go" aria-hidden="true">‹</span></div></a>
+  <a class="card dcard" href="#x-poems"><div class="ch">${ic('book')}<div class="grow"><h3 style="margin:0">القصائد والمدائح</h3><span class="sm mut">نصوص القصائد الولائية وتسجيلاتها</span></div><span class="go" aria-hidden="true">‹</span></div></a>
   <a class="card dcard" href="#x-backup"><div class="ch">${ic('book')}<div class="grow"><h3 style="margin:0">النسخة الاحتياطية</h3><span class="sm mut">احفظ بياناتك وانقلها إلى جهاز جديد</span></div><span class="go" aria-hidden="true">‹</span></div></a>
   <a class="card dcard" href="#x-sug"><div class="ch">${ic('pen')}<div class="grow"><h3 style="margin:0">اقترح على المطوّر</h3><span class="sm mut">فكرتك أو ملاحظتك تصل إلى المطوّر عبر واتساب</span></div><span class="go" aria-hidden="true">‹</span></div></a>
   <a class="card dcard" href="#x-set"><div class="ch">${ic('sun')}<div class="grow"><h3 style="margin:0">المظهر والقراءة</h3><span class="sm mut">الوضع الليلي، الخط الكبير، ترجمة المعاني</span></div><span class="go" aria-hidden="true">‹</span></div></a>
@@ -884,7 +895,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٩</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٢٫٠</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -1249,7 +1260,7 @@ let sQ='',sK='';
 /* ---------- القائمة الرئيسية للأقسام ---------- */
 const GROUPS=[
 ['ابدأ من هنا',[['ask','اسأل المرشد','اكتب ما تمرّ به فيدلّك على ما ينفعك'],['search','البحث الشامل','في القرآن والأدعية والأحاديث والأدلة']]],
-['مع الإنترنت',[['lib','المكتبة الكبرى','الكافي ونهج البلاغة والفقيه وغيرها'],['live','العتبات مباشرة','البث المباشر والزيارة بالنيابة'],['marja','اسأل المرجع','استفتاءات مكتب السيد السيستاني'],['sug','اقترح على المطوّر','أرسل فكرتك أو ملاحظتك عبر واتساب'],['backup','النسخة الاحتياطية','انقل بياناتك إلى جهاز جديد'],['set','ترجمات القرآن','بلغة هاتفك: فارسي، أردو، إنجليزي…']]],
+['مع الإنترنت',[['lib','المكتبة الكبرى','الكافي ونهج البلاغة والفقيه وغيرها'],['live','العتبات مباشرة','البث المباشر والزيارة بالنيابة'],['marja','اسأل المرجع','استفتاءات مكتب السيد السيستاني'],['brother','الأخ الروحي','حدّثه بما في قلبك فيجيبك'],['duaon','مكتبة الأدعية الكاملة','مفاتيح الجنان والصحيفة والأدعية والزيارات'],['poems','القصائد والمدائح','نصوص وتسجيلات في أهل البيت'],['sug','اقترح على المطوّر','أرسل فكرتك أو ملاحظتك عبر واتساب'],['backup','النسخة الاحتياطية','انقل بياناتك إلى جهاز جديد'],['set','ترجمات القرآن','بلغة هاتفك: فارسي، أردو، إنجليزي…']]],
 ['للجميع',[['cal','التقويم والمناسبات','الأعياد والوفيات وأعمالها'],['akh','مدرسة الأخلاق','فضيلة كل أسبوع وتمرينها'],['jr','دفتر القلب','يومياتك الروحية بقفل خاص'],['set','المظهر والقراءة','الوضع الليلي والخط الكبير والترجمة']]],
 ['العبادات',[['guides','أدلة الصلوات','الليل، الآيات، جعفر، الميت، الوحشة'],['qadr','ليلة القدر','أعمالها خطوة بخطوة مع العدّاد'],['taqib','التعقيبات','ما يُستحب بعد كل صلاة'],['qada','قضاء الفوائت','عدّاد للصلوات والصيام الفائتة'],['calc','الحاسبات الشرعية','الخمس، الفطرة، الفدية، الكفارة'],['sadaqa','سجلّ الصدقات والنذور','سرّ بينك وبين الله']]],
 ['أهل البيت (ع)',[['husain','القسم الحسيني','كلماته وزيارته ومسير الأربعين'],['mahdi','الإمام المهدي (عج)','الدعاء له وأربعون صباحاً مع العهد'],['masumin','المعصومون الأربعة عشر','سيرهم وتواريخهم ومراقدهم'],['show','وضع العرض للمجالس','الدعاء بخط كبير على الشاشة']]],
@@ -1260,7 +1271,7 @@ const GROUPS=[
 ['لكبار السن والمريض',[['set','القراءة الميسّرة','خط كبير وواجهة أوضح'],['g-marid','صلاة المريض','بحسب القدرة'],['g-mout','عند الوفاة','خطوات لأهل الميت'],['will','الوصية','نموذج تملؤه وتحفظه']]],
 ['للباحث والمتعلم',[['musht','المشتركات','فضل أهل البيت في مصادر أهل السنة'],['search','البحث الشامل','ابحث بأي كلمة']]],
 ['للزائر والمسافر',[['shrines','دليل المراقد','المشاهد المشرفة وآداب الزيارة'],['arb','مسير الأربعين','عدّاد الأعمدة وآداب الطريق'],['travel','صلاة المسافر','متى تقصّر ومتى تُتمّ'],['mosque','أقرب مسجد','على الخريطة من موقعك']]]];
-const ICX={sug:'pen',backup:'doc',lib:'book',live:'dome',marja:'q',ask:'q',women:'heart',husain:'dome',mahdi:'moon',taqib:'pray',sadaqa:'hand',show:'eye',search:'search',cal:'cal',akh:'heart',jr:'pen',set:'gear',guides:'pray',qadr:'moon',qada:'list',calc:'calc',hifz:'book',khatma:'book',toba:'hand',kids:'kid',quiz:'q','g-marid':'pray','g-mout':'doc',will:'doc',masumin:'dome',musht:'book',shrines:'dome',arb:'road',travel:'road',mosque:'pin'};
+const ICX={brother:'heart',duaon:'book',poems:'pen',sug:'pen',backup:'doc',lib:'book',live:'dome',marja:'q',ask:'q',women:'heart',husain:'dome',mahdi:'moon',taqib:'pray',sadaqa:'hand',show:'eye',search:'search',cal:'cal',akh:'heart',jr:'pen',set:'gear',guides:'pray',qadr:'moon',qada:'list',calc:'calc',hifz:'book',khatma:'book',toba:'hand',kids:'kid',quiz:'q','g-marid':'pray','g-mout':'doc',will:'doc',masumin:'dome',musht:'book',shrines:'dome',arb:'road',travel:'road',mosque:'pin'};
 function vHub(){return`<div class="top"><h1>كل الأقسام</h1></div><p class="mut" style="margin-top:-6px">اختر ما يناسبك؛ كل قسم يعمل دون إنترنت وبياناتك تبقى على جهازك.</p>
  ${GROUPS.map(([g,items])=>`<div class="sec"><h3>${g}</h3></div><div class="xgrid">${items.map(([id,t,d])=>id==='mosque'?`<button class="xt" data-x="mosque">${xi(ICX[id])}<b>${t}</b><span>${d}</span></button>`:`<a class="xt" href="#x-${id}">${xi(ICX[id])}<b>${t}</b><span>${d}</span></a>`).join('')}</div>`).join('')}`}
 /* ---------- التقويم ---------- */
@@ -1502,7 +1513,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='1.9';
+const APPV='2.0';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -1603,6 +1614,101 @@ let UPD=null;async function checkUpdate(){const isApp=!!(window.KA&&KA.isNative)
 function updCard(){return UPD?`<a class="card dcard hl" href="https://alariqyaljryh5-code.github.io/khadim-alitra-site/#install" target="_blank" rel="noopener"><div class="ch">${xi('star')}<div class="grow"><span class="sm mut">نسخة جديدة متاحة</span><h3 style="margin:0">خادم العترة ${A(UPD)}</h3></div><span class="go">‹</span></div></a>`:''}
 /* ---------- التوجيه ---------- */
 
+/* ===== قارئ ويكي مصدر: أدعية وقصائد من الإنترنت ===== */
+const WSAPI={ar:'https://ar.wikisource.org/w/api.php',fa:'https://fa.wikisource.org/w/api.php'};
+const WSWEB={ar:'https://ar.wikisource.org/wiki/',fa:'https://fa.wikisource.org/wiki/'};
+const DUAON=[['ar',133247,'دعاء أبي حمزة الثمالي','أسحار شهر رمضان · الإمام السجاد (ع)'],['ar',140927,'دعاء البهاء (دعاء السحر)','أسحار شهر رمضان · الإمام الباقر (ع)'],['ar',140924,'دعاء عرفة','يوم عرفة'],['ar',140922,'دعاء الجوشن الكبير','ليالي القدر'],['ar',140923,'دعاء الجوشن الصغير','عند الشدائد'],['ar',140921,'دعاء المجير','الأيام البيض من رمضان'],['ar',2828,'الصحيفة السجادية','أدعية الإمام زين العابدين (ع)'],['ar',105089,'زيارة السيدة فاطمة المعصومة (ع)','قم المقدسة']];
+const MAFA=[[41807,'التعقيبات المشتركة بعد الصلوات'],[41814,'التعقيبات الخاصة بكل صلاة'],[41815,'أدعية أيام الأسبوع'],[41902,'فضل ليلة الجمعة ويومها وأعمالهما'],[41952,'أيام المعصومين في الأسبوع وزياراتهم'],[42206,'الأدعية المشهورة (الصباح، كميل، السمات، العديلة…)'],[42846,'آيات وأدعية نافعة مختصرة'],[53323,'المناجاة']];
+const POEMS=[['ar',2568,'ميمية الفرزدق','«هذا الذي تعرف البطحاء وطأته» في الإمام زين العابدين (ع)'],['ar',141367,'تائية دعبل الخزاعي','«مدارس آيات» أنشدها بين يدي الإمام الرضا (ع)']];
+const POCC=['مولد الإمام علي','الغدير','الزهراء فاطمية','الإمام الحسين عاشوراء','الأربعين','العباس','الإمام المهدي','الإمام الرضا','رمضان مناجاة'];
+const WSS={};
+const harak=s=>(s.match(/[ً-ْ]/g)||[]).length/(s.length||1);
+const faToAr=s=>s.replace(/ی/g,'ي').replace(/ک/g,'ك');
+function wsParse(html,lang){const doc=new DOMParser().parseFromString(html,'text/html'),root=doc.querySelector('.mw-parser-output')||doc.body,out=[],src=[];
+ root.querySelectorAll('ol.references li').forEach(li=>{const t=li.textContent.replace(/^\s*↑\s*/,'').trim();if(t)src.push(t)});
+ root.querySelectorAll('sup.reference,.mw-editsection,.reflist,ol.references,#toc,.toc,.noprint,.ws-header,.ws-noexport,#ws-data,style,script,.mw-empty-elt,.navbox').forEach(e=>e.remove());
+ root.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));
+ const done=new Set(),txt=e=>e.textContent.replace(/[ \t ]+/g,' ').replace(/ *\n */g,'\n').trim();
+ for(const e of root.querySelectorAll('h2,h3,h4,div.abyat-wrapper,div.poem,table tr,p,dd,li')){let a=e.parentElement,skip=false;while(a&&a!==root){if(done.has(a)){skip=true;break}a=a.parentElement}if(skip)continue;done.add(e);
+  const tg=e.tagName.toLowerCase();let t=txt(e);if(!t)continue;
+  if(/^h\d/.test(tg)){if(!/^(المصادر|المراجع|مراجع|منابع|پانویس|وصلات|انظر أيضا)/.test(t))out.push(['h',t]);continue}
+  if(tg==='div'&&e.classList.contains('abyat-wrapper')){let cur=[];const flush=()=>{if(cur.length)out.push(['v',cur.join('\n')]);cur=[]};for(const c of e.children){const ct=txt(c);if(!ct)continue;if(c.classList.contains('abyat-ajz')){cur.push(ct);flush()}else{flush();cur.push(ct);if(!c.classList.contains('abyat-sdr'))flush()}}flush();continue}
+  if(tg==='div'){out.push(['v',lang==='fa'?faToAr(t):t]);continue}
+  if(tg==='tr'){const c=[...e.children].map(c=>txt(c)).filter(Boolean);if(c.length)out.push(['v',c.join('   ')]);continue}
+  const a1=e.querySelector('a[href^="/wiki/"]');
+  if(a1&&t.length<140&&txt(a1).length>=t.length*.6){const ti=decodeURIComponent(a1.getAttribute('href').slice(6)).replace(/_/g,' ');if(!/^(تصنيف|ملف|Category|رده|پرونده|مؤلف|نویسنده):/.test(ti)){out.push(['l',t,ti]);continue}}
+  if(lang==='fa'){const ar=harak(t)>.12;out.push([ar?'p':'n',ar?faToAr(t):t])}else out.push([harak(t)>.08?'p':'n',t])}
+ return{b:out,src}}
+async function wsGet(lang,key){const k='ws:'+lang+':'+key;let r=await KV.get(k);if(r)return r;
+ const q=/^\d+$/.test(key)?'pageid='+key:'page='+encodeURIComponent(key);
+ const j=await getJSON(WSAPI[lang]+'?action=parse&'+q+'&prop=text&formatversion=2&format=json&origin=*&disableeditsection=1&redirects=1',25000);
+ if(!j||!j.parse)throw new Error('nf');r={t:j.parse.title,...wsParse(j.parse.text,lang)};if(r.b.length)await KV.set(k,r);return r}
+const wsHref=(lang,key)=>'#x-ws-'+lang+'-'+encodeURIComponent(String(key));
+function vWs(arg){const lang=arg.slice(0,2),key=decodeURIComponent(arg.slice(3)),k=lang+':'+key,w=WSS[k];
+ if(!w){WSS[k]={busy:true};wsGet(lang,key).then(r=>{WSS[k]=r}).catch(()=>{WSS[k]={err:true}}).then(()=>{if(location.hash==='#x-ws-'+arg||decodeURIComponent(location.hash)==='#x-ws-'+lang+'-'+key)route()})}
+ const known=[...DUAON,...POEMS].find(d=>d[0]===lang&&String(d[1])===key),isPoem=POEMS.some(d=>String(d[1])===key)||WSS.lastPoem===k;
+ const title=(known&&known[2])||(lang==='fa'&&(MAFA.find(m=>String(m[0])===key)||[])[1])||(w&&w.t)||key;const fs=S.fs||22;
+ const head=top(esc(title),isPoem?'#x-poems':'#x-duaon',isPoem?'القصائد':'الأدعية');
+ if(!w||w.busy)return head+`<p class="mut">جارٍ جلب النص…</p>`;
+ if(w.err)return head+`<div class="card"><p>${online()?'تعذّر جلب النص الآن، حاول بعد قليل.':'هذا النص يحتاج اتصالاً بالإنترنت أول مرة، ثم يبقى محفوظاً على جهازك.'}</p><button class="btn" data-x="wsre" data-k="${esc(k)}">حاول مجدداً</button></div>`;
+ const body=w.b.map(([t,s,ti])=>t==='h'?`<h3 class="wsh">${esc(s)}</h3>`:t==='v'?`<p class="wsv">${esc(s)}</p>`:t==='n'?`<p class="rnote">${esc(s)}</p>`:t==='l'?`<p><a class="btn ghost sm" href="${wsHref(lang,ti)}">${esc(s)} ‹</a></p>`:`<p>${esc(s)}</p>`).join('');
+ return head+`<div class="row" style="justify-content:flex-end"><button class="btn sm" data-act="fs" data-d="-2" aria-label="تصغير الخط">أ−</button><button class="btn sm" data-act="fs" data-d="2" aria-label="تكبير الخط">أ+</button></div>
+ <article class="reader" style="font-size:${fs}px">${body||'<p class="mut">لا نص في هذه الصفحة.</p>'}</article>
+ <div class="card"><h3>استمع</h3><p class="sm mut">تسجيلات «${esc(title)}» بأصوات القرّاء على يوتيوب (تفتح خارج التطبيق).</p><div class="lnk"><a class="btn" href="${esc(yt(title))}" target="_blank" rel="noopener">ابحث عن تسجيل</a>${DUA_READERS.slice(0,3).map(r=>`<a class="btn ghost" href="${esc(yt(title+' '+r))}" target="_blank" rel="noopener">${esc(r)}</a>`).join('')}</div></div>
+ <div class="card src"><h3>المصدر</h3>${w.src&&w.src.length?`<ul class="sm">${w.src.slice(0,8).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}<p class="sm mut">نُقل النص آلياً من <a href="${esc(WSWEB[lang]+encodeURIComponent(w.t||key))}" target="_blank" rel="noopener" style="color:var(--acc)">${lang==='fa'?'ويكي نبشته (مفاتيح الجنان)':'ويكي مصدر'}</a> (رخصة المشاع الإبداعي)، ويُحفظ على جهازك بعد أول فتح. قابِله بنسخة مطبوعة عند الشك.</p>
+ <div class="row"><button class="btn ghost sm" data-x="wsshare" data-k="${esc(k)}">مشاركة</button><button class="btn ghost sm" data-x="wsre" data-k="${esc(k)}">تحديث النص</button></div></div>`}
+const WSQ={dua:{q:'',res:null,busy:false},poem:{q:'',res:null,busy:false}};
+function wsSearch(kind,q){const s=WSQ[kind];s.q=q;s.busy=true;s.res=null;route();
+ getJSON(WSAPI.ar+'?action=query&list=search&srsearch='+encodeURIComponent((kind==='dua'?'دعاء ':'')+q)+'&srlimit=20&srprop=snippet&format=json&origin=*',20000)
+ .then(j=>{s.res=((j.query||{}).search||[]).filter(r=>/^(دعاء|زيارة|مناجاة|الصحيفة|المناجاة|أدعية)/.test(r.title))}).catch(()=>{s.res='err'}).then(()=>{s.busy=false;route()})}
+function wsResults(kind){const s=WSQ[kind];if(s.busy)return'<p class="mut">جارٍ البحث…</p>';if(s.res==='err')return`<p class="mut">${online()?'تعذّر البحث الآن.':'البحث يحتاج اتصالاً بالإنترنت.'}</p>`;if(!s.res)return'';
+ if(!s.res.length)return'<p class="mut">لا نتائج في ويكي مصدر. جرّب كلمة أخرى، أو افتح فصول مفاتيح الجنان أدناه.</p>';
+ return s.res.map(r=>`<a class="card dcard" href="${wsHref('ar',r.pageid)}" data-x="wsopen" data-k="ar:${r.pageid}" data-poem="${kind==='poem'?1:''}"><div class="ch">${xi(kind==='poem'?'pen':'book')}<div class="grow"><h3 style="margin:0">${esc(r.title)}</h3><span class="sm mut">${esc(String(r.snippet||'').replace(/<[^>]+>/g,'').slice(0,110))}…</span></div><span class="go">‹</span></div></a>`).join('')}
+function vDuaOn(){return top('مكتبة الأدعية الكاملة')+`<p class="mut">أدعية وزيارات ومناجاة تُجلب من ويكي مصدر بنصها ومصادرها، وتُحفظ على جهازك بعد أول فتح. والأدعية الأساسية تجدها في قسم «الأدعية» وتعمل دون إنترنت.</p>
+ <div class="card"><label for="dq">ابحث عن دعاء أو زيارة</label><div class="row"><input id="dq" type="search" value="${esc(WSQ.dua.q)}" placeholder="مثلاً: الندبة، السمات، يستشير" style="flex:1"><button class="btn" data-x="dqgo">ابحث</button></div></div>${wsResults('dua')}
+ <div class="sec"><h3>أدعية مختارة</h3></div>${DUAON.map(([l,id,t,d])=>`<a class="card dcard" href="${wsHref(l,id)}"><div class="ch">${xi('book')}<div class="grow"><h3 style="margin:0">${t}</h3><span class="sm mut">${d}</span></div><span class="go">‹</span></div></a>`).join('')}
+ <div class="sec"><h3>مفاتيح الجنان</h3></div><p class="sm mut" style="margin-top:-4px">فصول من مفاتيح الجنان للشيخ عباس القمي: النصوص العربية بخطها، وشرح المؤلف بالفارسية بخط أصغر.</p>
+ <div class="xgrid">${MAFA.map(([id,t])=>`<a class="xt" href="${wsHref('fa',id)}">${xi('book')}<b>${t}</b></a>`).join('')}</div>
+ <a class="card dcard" href="#duas"><div class="ch">${xi('book')}<div class="grow"><h3 style="margin:0">الأدعية دون إنترنت</h3><span class="sm mut">كميل، التوسل، الصباح، عاشوراء وغيرها مع تسجيلاتك</span></div><span class="go">‹</span></div></a>`}
+function vPoems(){return top('القصائد والمدائح')+`<p class="mut">قصائد في محمد وآل محمد (صلوات الله عليهم): عيون الشعر الولائي القديم بنصه، والبحث عن أي قصيدة أو لطمية حديثة بصوت منشدها.</p>
+ <div class="sec"><h3>من عيون الشعر الولائي</h3></div>${POEMS.map(([l,id,t,d])=>`<a class="card dcard" href="${wsHref(l,id)}"><div class="ch">${xi('pen')}<div class="grow"><h3 style="margin:0">${t}</h3><span class="sm mut">${d}</span></div><span class="go">‹</span></div></a>`).join('')}
+ <div class="card"><h3>استمع إلى القصائد واللطميات</h3><label for="pa">اسم القصيدة أو المنشد</label><div class="row"><input id="pa" type="search" placeholder="مثلاً: قصيدة في الإمام الحسين" style="flex:1"><button class="btn" data-x="pago">استمع</button></div>
+ <p class="sm" style="margin:12px 0 6px">حسب المناسبة:</p><div class="lnk">${POCC.map(o=>`<a class="btn ghost sm" href="${esc(yt('قصيدة '+o))}" target="_blank" rel="noopener">${esc(o)}</a>`).join('')}</div>
+ <p class="sm mut" style="margin:10px 0 0">القصائد الحديثة ملك أصحابها، فتُسمع من قنواتهم على يوتيوب خارج التطبيق.</p></div>`}
+/* ===== الأخ الروحي: محادثة بالذكاء الاصطناعي ===== */
+const BRSYS=`أنت «الأخ الروحي» في تطبيق «خادم العترة»، تطبيق للمؤمنين من شيعة أهل البيت (عليهم السلام) يرجعون في التقليد إلى السيد علي السيستاني (دام ظله).
+- كن أخاً مؤمناً رحيماً قريباً: استمع، وواسِ، وبثّ الأمل والرجاء برحمة الله، وشجّع على التوبة والصلاة وذكر الله وصلة الرحم، وذكّر بسيرة النبي وأهل بيته (صلوات الله عليهم).
+- اكتب بالعربية السهلة، وبلهجة المستخدم إن كتب بها، وبفقرات قصيرة. لا تُطل إلا إذا طُلب منك.
+- لا تنسب نصاً حرفياً إلى القرآن أو المعصومين إلا إن كنت متأكداً منه، واذكر مصدره. وإن لم تتأكد فقل «ورد في معناه».
+- لا تُفتِ في الأحكام الشرعية: انقل ما تعرفه من فتاوى السيد السيستاني بحذر، وأحِل في كل مسألة عملية إلى مكتبه (sistani.org، قسم الاستفتاءات) أو إلى قسم «اسأل المرجع» في التطبيق.
+- لا تعطِ تشخيصاً أو علاجاً طبياً أو نفسياً؛ انصح بمراجعة المختص عند الحاجة.
+- إن ذكر المستخدم أنه يفكر في إيذاء نفسه أو إنهاء حياته أو أنه في خطر: كن رحيماً جداً، وأخبره أن حياته غالية عند الله وعند أهله، واطلب منه أن يتواصل الآن مع شخص يثق به أو مع خدمات الطوارئ في بلده، ولا تتركه دون هذا التوجيه.
+- لا تدّعِ أنك إنسان: أنت مساعد بالذكاء الاصطناعي، وقد تخطئ.
+- احترم المسلمين جميعاً ولا تسبّ أحداً، وابتعد عن الطائفية والسياسة.`;
+const BRSTART=['أشعر بضيق في صدري','كيف أتوب وأبدأ من جديد؟','حدّثني عن صبر الإمام الحسين (ع)','كيف أواظب على صلاة الليل؟','أريد كلمة تقوّي قلبي'];
+const BRRISK=/(انتحر|أنتحر|اقتل نفسي|أقتل نفسي|انهي حياتي|أنهي حياتي|اذي نفسي|أؤذي نفسي|ما اريد اعيش|ما أريد أعيش|اريد اموت|أريد أموت)/;
+const BR={busy:false,err:''};
+function brMd(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*/gm,'').replace(/\n/g,'<br>')}
+function vBrother(){const x=st(),m=x.br||[];return top('الأخ الروحي')+`<p class="mut">تحدّث بما في قلبك، فيجيبك أخ رحيم بالذكاء الاصطناعي، بروح القرآن وأهل البيت (عليهم السلام).</p>
+ <div id="brlog">${m.length?m.map((c,i)=>`<div class="brm ${c.r==='user'?'me':'him'}"><div class="brb">${brMd(c.c)}</div>${c.r==='assistant'?`<div class="row" style="gap:6px;margin-top:4px"><button class="btn ghost sm" data-x="brsay" data-i="${i}">استمع</button><button class="btn ghost sm" data-x="brcopy" data-i="${i}">نسخ</button></div>`:''}</div>`).join(''):`<div class="card"><p>السلام عليكم يا أخي. أنا هنا لأسمعك. بماذا تحب أن نبدأ؟</p><div class="lnk">${BRSTART.map(s=>`<button class="btn ghost sm" data-x="brq" data-t="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}
+ ${BR.busy?'<div class="brm him"><div class="brb mut">يكتب…</div></div>':''}${BR.err?`<p class="sm" style="color:var(--warn)">${esc(BR.err)}</p>`:''}</div>
+ <div class="card brin"><label for="brt" class="sr">رسالتك</label><textarea id="brt" rows="3" maxlength="1500" placeholder="اكتب رسالتك…" style="width:100%"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-x="brsend" ${BR.busy?'disabled':''}>أرسل</button>${m.length?'<button class="btn ghost sm" data-x="brclear">محادثة جديدة</button>':''}</div></div>
+ <p class="sm mut">مساعد بالذكاء الاصطناعي قد يخطئ، وليس مفتياً ولا طبيباً؛ في الأحكام ارجع إلى مكتب السيد السيستاني أو قسم «اسأل المرجع». تُرسل رسائلك إلى خدمة Pollinations المجانية لتوليد الرد، ولا تصل إلى المطوّر، وتُحفظ المحادثة على جهازك فقط. لا تكتب فيها معلومات شخصية حساسة.</p>`}
+async function brSend(t){t=String(t||'').trim();if(!t||BR.busy)return;const x=st();x.br=x.br||[];x.br.push({r:'user',c:t});BR.err='';
+ if(BRRISK.test(t))x.br.push({r:'assistant',c:'يا أخي، حياتك غالية عند الله وعند من يحبّونك، وما تمرّ به يستحق أن تُعان عليه. أرجوك تواصل الآن مع شخص تثق به من أهلك أو أصدقائك، أو اتصل برقم الطوارئ في بلدك إن كنت في خطر. وأنا هنا أسمعك أيضاً.'});
+ x.br=x.br.slice(-40);save();BR.busy=true;route();brScroll();
+ const msgs=[{role:'system',content:BRSYS},...x.br.slice(-12).map(c=>({role:c.r,content:c.c}))];
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),60000);
+ try{const r=await fetch('https://text.pollinations.ai/openai?referrer=khadim-alitra',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:msgs,private:true}),signal:c.signal});
+  if(r.status===429)throw new Error('rate');if(!r.ok)throw new Error('http');const raw=await r.text();let a='';try{const j=JSON.parse(raw);a=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||''}catch(e){a=raw}
+  a=String(a).trim();if(!a)throw new Error('empty');x.br.push({r:'assistant',c:a.slice(0,6000)});x.br=x.br.slice(-40);save()}
+ catch(e){BR.err=!online()?'الأخ الروحي يحتاج اتصالاً بالإنترنت.':e.message==='rate'?'كثرت الرسائل في وقت قصير، انتظر ربع دقيقة ثم أرسل مجدداً.':'تعذّر الوصول إلى الخدمة الآن، حاول بعد قليل.'}
+ finally{clearTimeout(tm);BR.busy=false;if(location.hash==='#x-brother'){route();brScroll()}}}
+function brScroll(){setTimeout(()=>{const l=document.getElementById('brlog');l&&l.lastElementChild&&l.lastElementChild.scrollIntoView({block:'end',behavior:'smooth'})},60)}
+function say(t){if(!('speechSynthesis' in window)){toast('القراءة الصوتية غير متاحة في هذا الجهاز');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\*/g,''));u.lang='ar';const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Enter')return;
+ if(id==='dq'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dq'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
+ else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== المشاركة ===== */
 const HC={};
 function shareText(t){t=String(t).trim()+'\n\n— من تطبيق خادم العترة';
@@ -1663,8 +1769,8 @@ function vSug(){return top('اقترح على المطوّر')+`
  <p class="sm mut" style="margin:10px 0 0">تصل رسالتك من رقمك إلى رقم المطوّر <span dir="ltr">0781 018 7941</span>. لا يُرسل التطبيق شيئاً دون أن تضغط «إرسال» في واتساب بنفسك.</p></div>`}
 document.addEventListener('input',ev=>{const id=ev.target.id;if(id==='sge')SUG.e=ev.target.checked;else if(id==='sgm')SUG.m=ev.target.value;else if(id==='sgn')SUG.n=ev.target.value;else return;const a=document.getElementById('sgsend');if(a&&SUG.m.trim())a.href=sugHref()},true);
 document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('#sgsend');if(!a)return;if(!SUG.m.trim()){ev.preventDefault();toast('اكتب اقتراحك أولاً');const m=document.getElementById('sgm');m&&m.focus();return}a.href=sugHref();setTimeout(()=>{toast('جزاك الله خيراً، وصلتنا فكرتك بعد ضغطك «إرسال» في واتساب')},800)},true);
-const VIEWS={sug:vSug,backup:vBackup,hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
-function view(id){st();if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub)()}
+const VIEWS={sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+function view(id){st();if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub)()}
 /* ---------- المظهر ---------- */
 function applyLook(){const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy);{let b=document.getElementById('xread');const ok=x.easy&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
  const h=hij();r.dataset.season=h&&(h.m===1||(h.m===2&&h.d<=20))?'huzn':''}
@@ -1714,6 +1820,17 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
  case'shareh':{const h=HC[d.k];if(h)shareText(String(h.arabicText||'').trim()+'\n\n['+bName(h)+'، رقم '+A(h.id)+']'+(h.URL?'\n'+h.URL:''));re=false;break}
  case'sharea':{const q=AYAT[+d.i];if(q)shareText('﴿'+q.t+'﴾\n['+q.n+' '+A(q.a)+(q.b>q.a?'–'+A(q.b):'')+']');re=false;break}
  case'bksave':bkSave();re=false;break;
+ case'wsre':{const [l,...r]=d.k.split(':'),key=r.join(':');KV.set('ws:'+l+':'+key,null).then(()=>{delete WSS[d.k];route()});re=false;break}
+ case'wsopen':if(d.poem)WSS.lastPoem=d.k;re=false;break;
+ case'wsshare':{const w=WSS[d.k];if(w&&w.b){const body=w.b.filter(b=>b[0]==='p'||b[0]==='v').map(b=>b[1]).join('\n');shareText((w.t||'')+'\n\n'+body.slice(0,3500)+(body.length>3500?'\n…':''))}re=false;break}
+ case'dqgo':{const q=String($('#dq').value).trim();if(q)wsSearch('dua',q);re=false;break}
+ case'pqgo':{const q=String($('#pq').value).trim();if(q)wsSearch('poem',q);re=false;break}
+ case'pago':{const q=String($('#pa').value).trim();if(q){const a=document.createElement('a');a.href=yt(q);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}re=false;break}
+ case'brq':brSend(d.t);re=false;break;
+ case'brsend':{const t=$('#brt');if(t&&t.value.trim()){const v=t.value;t.value='';brSend(v)}re=false;break}
+ case'brclear':if(confirm('بدء محادثة جديدة ومسح الحالية؟')){x.br=[];BR.err='';save()}break;
+ case'brsay':{const c=(x.br||[])[+d.i];if(c)say(c.c);re=false;break}
+ case'brcopy':{const c=(x.br||[])[+d.i];if(c&&navigator.clipboard)navigator.clipboard.writeText(c.c).then(()=>toast('نُسخ'));re=false;break}
  case'hadj':S.hadj=d.v==='0'?0:Math.max(-2,Math.min(2,(S.hadj||0)+(+d.v)));save();HF=null;toast('عُدّل التاريخ الهجري');if(typeof nativeSoon==='function')nativeSoon();break;
  case'hadjok':{const h=hij();x.hadjOk=h.y+'-'+(h.d<=2?h.m:h.m+1);save();break}
  case'bdel':{if(!confirm('حذف الكتاب من الجهاز؟')){re=false;break}const id=d.b;dlList().then(async dl=>{delete dl[id];await KV.set('lib-dl',dl);await KV.set('book:'+id,null);route()});re=false;break}
