@@ -1503,7 +1503,7 @@ const BOOKAR=[[/^Al-Kafi-Volume-(\d)/,m=>'الكافي · الجزء '+A(m[1])],
  [/^Kamil-al-Ziyarat/,()=>'كامل الزيارات · ابن قولويه'],[/^Kamal-al-Din/,()=>'كمال الدين وتمام النعمة · الصدوق'],[/^Kitab-al-Ghayba-Numani/,()=>'الغيبة · النعماني'],[/^Kitab-al-Ghayba-Tusi/,()=>'الغيبة · الشيخ الطوسي'],
  [/^Maani-al-Akhbar/,()=>'معاني الأخبار · الصدوق'],[/^Kitab-al-Mumin/,()=>'كتاب المؤمن · الأهوازي'],[/^Kitab-al-Zuhd/,()=>'كتاب الزهد · الأهوازي'],[/^Fadail-al-Shia/,()=>'فضائل الشيعة · الصدوق'],
  [/^Fadail-al-Ashhur/,()=>'فضائل الأشهر الثلاثة · الصدوق'],[/^Mujam-al-Ahadith/,()=>'معجم الأحاديث المعتبرة · المحسني'],[/^Uyun-akhbar-al-Rida-Volume-(\d)/,m=>'عيون أخبار الرضا · الجزء '+A(m[1])],
- [/^Thawab-al-Amal/,()=>'ثواب الأعمال وعقاب الأعمال · الصدوق'],[/^Al-Imama/,()=>'الإمامة والتبصرة · ابن بابويه'],[/^Sifat-al-Shia/,()=>'صفات الشيعة · الصدوق'],[/^Risalat-al-Huquq/,()=>'رسالة الحقوق · الإمام السجاد'],[/^Kitab-al-Duafa/,()=>'كتاب الضعفاء · ابن الغضائري']];
+ [/^Tahdhib-al-Ahkam-Volume-(\d)/,m=>'تهذيب الأحكام · الطوسي · الجزء '+A(m[1])],[/^Thawab-al-Amal/,()=>'ثواب الأعمال وعقاب الأعمال · الصدوق'],[/^Al-Imama/,()=>'الإمامة والتبصرة · ابن بابويه'],[/^Sifat-al-Shia/,()=>'صفات الشيعة · الصدوق'],[/^Risalat-al-Huquq/,()=>'رسالة الحقوق · الإمام السجاد'],[/^Kitab-al-Duafa/,()=>'كتاب الضعفاء · ابن الغضائري']];
 const bName=b=>{for(const [r,f] of BOOKAR){const m=String(b.bookId).match(r);if(m)return f(m)}return b.BookName+(b.volume>1?' · '+A(b.volume):'')};
 let LIB={books:null,cur:null,q:'',res:null,busy:false,err:''};
 async function libBooks(){if(LIB.books)return LIB.books;let b=await KV.get('lib-books');if(b&&b.t>Date.now()-7*864e5){LIB.books=b.v;return b.v}
@@ -1511,9 +1511,9 @@ async function libBooks(){if(LIB.books)return LIB.books;let b=await KV.get('lib-
 async function libHadith(book,id){const k='h:'+book+':'+id;let h=await KV.get(k);if(h)return h;h=await getJSON(TQ+encodeURIComponent(book)+'/'+id);KV.set(k,h);return h}
 function hadithCard(h,full){if(!h)return'';const gr=[['المجلسي',h.majlisiGrading],['البهبودي',h.behbudiGrading],['المحسني',h.mohseniGrading]].filter(g=>g[1]);
  const fav=st().lf.some(f=>f.b===h.bookId&&f.i===h.id);
- return`<div class="card"><span class="sm mut">${esc(bName(h))} · رقم ${A(h.id)}${h.chapter?' · '+esc(h.chapter):''}</span><p class="hadith lib">${esc(h.arabicText||'')}</p>
+ return`<div class="card"><span class="sm mut">${esc(bName(h))} · رقم ${A(h.id)}${h.chapter?' · '+esc(h.chapter):''}</span><p class="hadith lib">${(()=>{const t=String(h.arabicText||'');return esc(full||t.length<=420?t:t.slice(0,420)+'…')})()}</p>
  ${gr.length?`<p class="sm">${gr.map(g=>`<span class="pill">${g[0]}: ${esc(g[1])}</span>`).join(' ')}</p>`:''}
- ${h.englishText?`<details${st().lt?' open':''}><summary class="sm">English · الترجمة الإنجليزية</summary><p dir="ltr" lang="en" class="sm" style="line-height:1.8">${esc(h.englishText)}</p></details>`:''}
+ ${h.englishText&&full?`<details${st().lt?' open':''}><summary class="sm">English · الترجمة الإنجليزية</summary><p dir="ltr" lang="en" class="sm" style="line-height:1.8">${esc(h.englishText)}</p></details>`:''}
  <div class="row" style="margin-top:8px">${full?'':`<a class="btn sm" href="#x-lib-${encodeURIComponent(h.bookId)}-${h.id}">افتح</a>`}<button class="btn sm ${fav?'':'ghost'}" data-x="lfav" data-b="${esc(h.bookId)}" data-i="${h.id}">${fav?'★ محفوظ':'☆ احفظ'}</button>${h.URL?`<a class="btn ghost sm" href="${esc(h.URL)}" target="_blank" rel="noopener">المصدر</a>`:''}</div></div>`}
 function vLib(){const x=st();const favs=x.lf.slice().reverse();
  if(LIB.books===null&&!LIB.busy){LIB.busy=true;libBooks().then(()=>{LIB.busy=false;if(location.hash==='#x-lib')route()})}
