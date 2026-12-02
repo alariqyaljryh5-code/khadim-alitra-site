@@ -876,12 +876,13 @@ function vMore(){
   const q=adhan.Qibla(new adhan.Coordinates(S.lat,S.lng));
   return`<div class="top"><h1>المزيد</h1></div>
   <a class="card dcard allx" href="#x-hub"><div class="ch">${ic('star')}<div class="grow"><h3 style="margin:0">كل الأقسام</h3><span class="sm mut">أكثر من عشرين قسماً لكل أفراد الأسرة</span></div><span class="go" aria-hidden="true">‹</span></div></a>
+  <a class="card dcard" href="#x-sug"><div class="ch">${ic('pen')}<div class="grow"><h3 style="margin:0">اقترح على المطوّر</h3><span class="sm mut">فكرتك أو ملاحظتك تصل إلى المطوّر عبر واتساب</span></div><span class="go" aria-hidden="true">‹</span></div></a>
   <a class="card dcard" href="#x-set"><div class="ch">${ic('sun')}<div class="grow"><h3 style="margin:0">المظهر والقراءة</h3><span class="sm mut">الوضع الليلي، الخط الكبير، ترجمة المعاني</span></div><span class="go" aria-hidden="true">‹</span></div></a>
   <div class="card"><div class="ch"><h3 class="grow" style="margin:0">القبلة</h3><a class="btn pri sm" href="#x-qibla">البوصلة الحية</a></div><svg class="compass" viewBox="0 0 200 200" role="img" aria-label="اتجاه القبلة ${Math.round(q)} درجة من الشمال"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="2"/><text x="100" y="26" text-anchor="middle" font-size="14" fill="var(--mut)">ش</text><g transform="rotate(${q.toFixed(1)} 100 100)"><path d="M100 22 L110 100 L100 92 L90 100Z" fill="var(--acc)"/><rect x="92" y="10" width="16" height="14" rx="2" fill="var(--ink)"/></g><circle cx="100" cy="100" r="5" fill="var(--ink)"/></svg>
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٧</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٨</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -1245,7 +1246,7 @@ let sQ='',sK='';
 /* ---------- القائمة الرئيسية للأقسام ---------- */
 const GROUPS=[
 ['ابدأ من هنا',[['ask','اسأل المرشد','اكتب ما تمرّ به فيدلّك على ما ينفعك'],['search','البحث الشامل','في القرآن والأدعية والأحاديث والأدلة']]],
-['مع الإنترنت',[['lib','المكتبة الكبرى','الكافي ونهج البلاغة والفقيه وغيرها'],['live','العتبات مباشرة','البث المباشر والزيارة بالنيابة'],['marja','اسأل المرجع','استفتاءات مكتب السيد السيستاني'],['set','ترجمات القرآن','بلغة هاتفك: فارسي، أردو، إنجليزي…']]],
+['مع الإنترنت',[['lib','المكتبة الكبرى','الكافي ونهج البلاغة والفقيه وغيرها'],['live','العتبات مباشرة','البث المباشر والزيارة بالنيابة'],['marja','اسأل المرجع','استفتاءات مكتب السيد السيستاني'],['sug','اقترح على المطوّر','أرسل فكرتك أو ملاحظتك عبر واتساب'],['set','ترجمات القرآن','بلغة هاتفك: فارسي، أردو، إنجليزي…']]],
 ['للجميع',[['cal','التقويم والمناسبات','الأعياد والوفيات وأعمالها'],['akh','مدرسة الأخلاق','فضيلة كل أسبوع وتمرينها'],['jr','دفتر القلب','يومياتك الروحية بقفل خاص'],['set','المظهر والقراءة','الوضع الليلي والخط الكبير والترجمة']]],
 ['العبادات',[['guides','أدلة الصلوات','الليل، الآيات، جعفر، الميت، الوحشة'],['qadr','ليلة القدر','أعمالها خطوة بخطوة مع العدّاد'],['taqib','التعقيبات','ما يُستحب بعد كل صلاة'],['qada','قضاء الفوائت','عدّاد للصلوات والصيام الفائتة'],['calc','الحاسبات الشرعية','الخمس، الفطرة، الفدية، الكفارة'],['sadaqa','سجلّ الصدقات والنذور','سرّ بينك وبين الله']]],
 ['أهل البيت (ع)',[['husain','القسم الحسيني','كلماته وزيارته ومسير الأربعين'],['mahdi','الإمام المهدي (عج)','الدعاء له وأربعون صباحاً مع العهد'],['masumin','المعصومون الأربعة عشر','سيرهم وتواريخهم ومراقدهم'],['show','وضع العرض للمجالس','الدعاء بخط كبير على الشاشة']]],
@@ -1256,7 +1257,7 @@ const GROUPS=[
 ['لكبار السن والمريض',[['set','القراءة الميسّرة','خط كبير وواجهة أوضح'],['g-marid','صلاة المريض','بحسب القدرة'],['g-mout','عند الوفاة','خطوات لأهل الميت'],['will','الوصية','نموذج تملؤه وتحفظه']]],
 ['للباحث والمتعلم',[['musht','المشتركات','فضل أهل البيت في مصادر أهل السنة'],['search','البحث الشامل','ابحث بأي كلمة']]],
 ['للزائر والمسافر',[['shrines','دليل المراقد','المشاهد المشرفة وآداب الزيارة'],['arb','مسير الأربعين','عدّاد الأعمدة وآداب الطريق'],['travel','صلاة المسافر','متى تقصّر ومتى تُتمّ'],['mosque','أقرب مسجد','على الخريطة من موقعك']]]];
-const ICX={lib:'book',live:'dome',marja:'q',ask:'q',women:'heart',husain:'dome',mahdi:'moon',taqib:'pray',sadaqa:'hand',show:'eye',search:'search',cal:'cal',akh:'heart',jr:'pen',set:'gear',guides:'pray',qadr:'moon',qada:'list',calc:'calc',hifz:'book',khatma:'book',toba:'hand',kids:'kid',quiz:'q','g-marid':'pray','g-mout':'doc',will:'doc',masumin:'dome',musht:'book',shrines:'dome',arb:'road',travel:'road',mosque:'pin'};
+const ICX={sug:'pen',lib:'book',live:'dome',marja:'q',ask:'q',women:'heart',husain:'dome',mahdi:'moon',taqib:'pray',sadaqa:'hand',show:'eye',search:'search',cal:'cal',akh:'heart',jr:'pen',set:'gear',guides:'pray',qadr:'moon',qada:'list',calc:'calc',hifz:'book',khatma:'book',toba:'hand',kids:'kid',quiz:'q','g-marid':'pray','g-mout':'doc',will:'doc',masumin:'dome',musht:'book',shrines:'dome',arb:'road',travel:'road',mosque:'pin'};
 function vHub(){return`<div class="top"><h1>كل الأقسام</h1></div><p class="mut" style="margin-top:-6px">اختر ما يناسبك؛ كل قسم يعمل دون إنترنت وبياناتك تبقى على جهازك.</p>
  ${GROUPS.map(([g,items])=>`<div class="sec"><h3>${g}</h3></div><div class="xgrid">${items.map(([id,t,d])=>id==='mosque'?`<button class="xt" data-x="mosque">${xi(ICX[id])}<b>${t}</b><span>${d}</span></button>`:`<a class="xt" href="#x-${id}">${xi(ICX[id])}<b>${t}</b><span>${d}</span></a>`).join('')}</div>`).join('')}`}
 /* ---------- التقويم ---------- */
@@ -1498,7 +1499,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='1.7';
+const APPV='1.8';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -1598,7 +1599,24 @@ let UPD=null;async function checkUpdate(){const isApp=!!(window.KA&&KA.isNative)
   x.updc=dkey();x.updv=best!==APPV?best:'';save();UPD=x.updv||null;if(UPD&&location.hash.replace('#','')==='today')route()}catch(e){}}
 function updCard(){return UPD?`<a class="card dcard hl" href="https://alariqyaljryh5-code.github.io/khadim-alitra-site/#install" target="_blank" rel="noopener"><div class="ch">${xi('star')}<div class="grow"><span class="sm mut">نسخة جديدة متاحة</span><h3 style="margin:0">خادم العترة ${A(UPD)}</h3></div><span class="go">‹</span></div></a>`:''}
 /* ---------- التوجيه ---------- */
-const VIEWS={hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+
+/* ===== الاقتراحات: تُرسل إلى المطوّر عبر واتساب ===== */
+const DEVWA='9647810187941';
+const SUGT=['اقتراح قسم أو ميزة جديدة','تحسين قسم موجود','خطأ أو مشكلة في التطبيق','تصحيح نص أو مصدر','كلمة شكر أو دعاء','أخرى'];
+const SUG={t:0,m:'',n:''};
+function platName(){const u=navigator.userAgent;if(window.KA)return'أندرويد';if(/Electron/.test(u))return/Windows/.test(u)?'ويندوز':'لينكس';if(/iPhone|iPad/.test(u))return'آيفون';return'المتصفح'}
+function sugText(){return'اقتراح لتطبيق خادم العترة\n\nالنوع: '+SUGT[SUG.t]+'\n\n'+SUG.m.trim()+(SUG.n.trim()?'\n\nالمرسل: '+SUG.n.trim():'')+'\n\nالإصدار '+APPV+' · '+platName()}
+const sugHref=()=>'https://wa.me/'+DEVWA+'?text='+encodeURIComponent(sugText());
+function vSug(){return top('اقترح على المطوّر')+`
+ <p class="mut">هذا التطبيق يكبر بأفكاركم. اكتب ما تحتاجه أو ما لاحظته، فيُفتح واتساب برسالتك جاهزة إلى المطوّر، وتضغط «إرسال».</p>
+ <div class="card"><label for="sgt">نوع الرسالة</label><select id="sgt" data-x-change="sgt">${SUGT.map((t,i)=>`<option value="${i}" ${i===SUG.t?'selected':''}>${t}</option>`).join('')}</select>
+ <label for="sgm" style="margin-top:12px;display:block">اقتراحك</label><textarea id="sgm" rows="6" maxlength="2000" placeholder="مثلاً: أتمنى إضافة دعاء…، أو: في قسم كذا تظهر مشكلة عندما…" style="width:100%">${esc(SUG.m)}</textarea>
+ <label for="sgn" style="margin-top:12px;display:block">اسمك (اختياري)</label><input id="sgn" type="text" maxlength="60" value="${esc(SUG.n)}" style="width:100%">
+ <div class="row" style="margin-top:14px"><a class="btn pri" id="sgsend" href="#x-sug" target="_blank" rel="noopener">أرسل عبر واتساب</a></div>
+ <p class="sm mut" style="margin:10px 0 0">تصل رسالتك من رقمك إلى رقم المطوّر <span dir="ltr">0781 018 7941</span>. لا يُرسل التطبيق شيئاً دون أن تضغط «إرسال» في واتساب بنفسك.</p></div>`}
+document.addEventListener('input',ev=>{const id=ev.target.id;if(id==='sgm')SUG.m=ev.target.value;else if(id==='sgn')SUG.n=ev.target.value;else return;const a=document.getElementById('sgsend');if(a&&SUG.m.trim())a.href=sugHref()},true);
+document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('#sgsend');if(!a)return;if(!SUG.m.trim()){ev.preventDefault();toast('اكتب اقتراحك أولاً');const m=document.getElementById('sgm');m&&m.focus();return}a.href=sugHref();setTimeout(()=>{toast('جزاك الله خيراً، وصلتنا فكرتك بعد ضغطك «إرسال» في واتساب')},800)},true);
+const VIEWS={sug:vSug,hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub)()}
 /* ---------- المظهر ---------- */
 function applyLook(){const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy);{let b=document.getElementById('xread');const ok=x.easy&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
@@ -1668,7 +1686,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
  default:re=false}
  save();if(re)route()});
 document.addEventListener('change',ev=>{const e=ev.target.closest('[data-x-change]');if(!e)return;const x=st(),k=e.dataset.xChange;
- if(k==='xth')x.theme=e.value;if(k==='xeasy')x.easy=e.checked;if(k==='xtr')x.tr=e.checked;if(k==='xtred')x.tred=e.value;if(k==='xwb'){x.wb=+e.value;wbStart=Date.now();x.wbd=''}save();applyLook()});
+ if(k==='sgt'){SUG.t=+e.value;return}if(k==='xth')x.theme=e.value;if(k==='xeasy')x.easy=e.checked;if(k==='xtr')x.tr=e.checked;if(k==='xtred')x.tred=e.value;if(k==='xwb'){x.wb=+e.value;wbStart=Date.now();x.wbd=''}save();applyLook()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lw'){ev.preventDefault();const b=document.querySelector('[data-x=lweb]');b&&b.click()}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lq'){ev.preventDefault();const b=document.querySelector('[data-x=lsearch]');b&&b.click()}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='aq'){ev.preventDefault();ev.stopPropagation();aQ=ev.target.value;route()}},true);
