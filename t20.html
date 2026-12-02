@@ -124,7 +124,7 @@ nav.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:10
 .reader{font-family:Amiri,serif;line-height:2.15;margin:14px 0}
 .reader p{margin:0 0 14px}
 .reader .wsh{font-size:.8em;color:var(--acc);margin:18px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.reader .wsv{white-space:pre-line;text-align:center;line-height:2.1}
+.reader .wsv{white-space:pre-line;text-align:center;line-height:2.1;margin:0 0 14px}
 #brlog{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
 .brm{max-width:88%}.brm.me{align-self:flex-start}.brm.him{align-self:flex-end}
 .brb{padding:10px 14px;border-radius:18px;line-height:1.9;font-size:16px;white-space:normal;word-wrap:break-word}
@@ -1617,12 +1617,13 @@ const harak=s=>(s.match(/[ً-ْ]/g)||[]).length/(s.length||1);
 const faToAr=s=>s.replace(/ی/g,'ي').replace(/ک/g,'ك');
 function wsParse(html,lang){const doc=new DOMParser().parseFromString(html,'text/html'),root=doc.querySelector('.mw-parser-output')||doc.body,out=[],src=[];
  root.querySelectorAll('ol.references li').forEach(li=>{const t=li.textContent.replace(/^\s*↑\s*/,'').trim();if(t)src.push(t)});
- root.querySelectorAll('sup.reference,.mw-editsection,.reflist,ol.references,#toc,.toc,.noprint,style,script,.mw-empty-elt,.navbox').forEach(e=>e.remove());
+ root.querySelectorAll('sup.reference,.mw-editsection,.reflist,ol.references,#toc,.toc,.noprint,.ws-header,.ws-noexport,#ws-data,style,script,.mw-empty-elt,.navbox').forEach(e=>e.remove());
  root.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));
  const done=new Set(),txt=e=>e.textContent.replace(/[ \t ]+/g,' ').replace(/ *\n */g,'\n').trim();
- for(const e of root.querySelectorAll('h2,h3,h4,div.poem,table tr,p,dd,li')){let a=e.parentElement,skip=false;while(a&&a!==root){if(done.has(a)){skip=true;break}a=a.parentElement}if(skip)continue;done.add(e);
+ for(const e of root.querySelectorAll('h2,h3,h4,div.abyat-wrapper,div.poem,table tr,p,dd,li')){let a=e.parentElement,skip=false;while(a&&a!==root){if(done.has(a)){skip=true;break}a=a.parentElement}if(skip)continue;done.add(e);
   const tg=e.tagName.toLowerCase();let t=txt(e);if(!t)continue;
   if(/^h\d/.test(tg)){if(!/^(المصادر|المراجع|مراجع|منابع|پانویس|وصلات|انظر أيضا)/.test(t))out.push(['h',t]);continue}
+  if(tg==='div'&&e.classList.contains('abyat-wrapper')){let cur=[];const flush=()=>{if(cur.length)out.push(['v',cur.join('\n')]);cur=[]};for(const c of e.children){const ct=txt(c);if(!ct)continue;if(c.classList.contains('abyat-ajz')){cur.push(ct);flush()}else{flush();cur.push(ct);if(!c.classList.contains('abyat-sdr'))flush()}}flush();continue}
   if(tg==='div'){out.push(['v',lang==='fa'?faToAr(t):t]);continue}
   if(tg==='tr'){const c=[...e.children].map(c=>txt(c)).filter(Boolean);if(c.length)out.push(['v',c.join('   ')]);continue}
   const a1=e.querySelector('a[href^="/wiki/"]');
@@ -1637,7 +1638,7 @@ const wsHref=(lang,key)=>'#x-ws-'+lang+'-'+encodeURIComponent(String(key));
 function vWs(arg){const lang=arg.slice(0,2),key=decodeURIComponent(arg.slice(3)),k=lang+':'+key,w=WSS[k];
  if(!w){WSS[k]={busy:true};wsGet(lang,key).then(r=>{WSS[k]=r}).catch(()=>{WSS[k]={err:true}}).then(()=>{if(location.hash==='#x-ws-'+arg||decodeURIComponent(location.hash)==='#x-ws-'+lang+'-'+key)route()})}
  const known=[...DUAON,...POEMS].find(d=>d[0]===lang&&String(d[1])===key),isPoem=POEMS.some(d=>String(d[1])===key)||WSS.lastPoem===k;
- const title=(w&&w.t)||(known&&known[2])||(MAFA.find(m=>String(m[0])===key)||[])[1]||key;const fs=S.fs||22;
+ const title=(known&&known[2])||(lang==='fa'&&(MAFA.find(m=>String(m[0])===key)||[])[1])||(w&&w.t)||key;const fs=S.fs||22;
  const head=top(esc(title),isPoem?'#x-poems':'#x-duaon',isPoem?'القصائد':'الأدعية');
  if(!w||w.busy)return head+`<p class="mut">جارٍ جلب النص…</p>`;
  if(w.err)return head+`<div class="card"><p>${online()?'تعذّر جلب النص الآن، حاول بعد قليل.':'هذا النص يحتاج اتصالاً بالإنترنت أول مرة، ثم يبقى محفوظاً على جهازك.'}</p><button class="btn" data-x="wsre" data-k="${esc(k)}">حاول مجدداً</button></div>`;
