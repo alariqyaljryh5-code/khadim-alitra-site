@@ -881,7 +881,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٦</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٧</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -1498,7 +1498,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='1.6';
+const APPV='1.7';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -1517,7 +1517,7 @@ const bName=b=>{for(const [r,f] of BOOKAR){const m=String(b.bookId).match(r);if(
 let LIB={books:null,cur:null,q:'',res:null,busy:false,err:''};
 async function libBooks(){if(LIB.books)return LIB.books;let b=await KV.get('lib-books');if(b&&b.t>Date.now()-7*864e5){LIB.books=b.v;return b.v}
  try{const v=await getJSON(TQ+'allbooks');LIB.books=v;KV.set('lib-books',{t:Date.now(),v})}catch(e){LIB.books=b?b.v:null}return LIB.books}
-async function libHadith(book,id){const k='h:'+book+':'+id;let h=await KV.get(k);if(h)return h;h=await getJSON(TQ+encodeURIComponent(book)+'/'+id);KV.set(k,h);return h}
+async function libHadith(book,id){const loc=await bookLocal(book);if(loc){const f=loc.find(x=>x.id===id);if(f)return f}const k='h:'+book+':'+id;let h=await KV.get(k);if(h)return h;h=await getJSON(TQ+encodeURIComponent(book)+'/'+id);KV.set(k,h);return h}
 function hadithCard(h,full){if(!h)return'';const gr=[['المجلسي',h.majlisiGrading],['البهبودي',h.behbudiGrading],['المحسني',h.mohseniGrading]].filter(g=>g[1]);
  const fav=st().lf.some(f=>f.b===h.bookId&&f.i===h.id);
  return`<div class="card"><span class="sm mut">${esc(bName(h))} · رقم ${A(h.id)}${h.chapter?' · '+esc(h.chapter):''}</span><p class="hadith lib">${(()=>{const t=String(h.arabicText||'');return esc(full||t.length<=420?t:t.slice(0,420)+'…')})()}</p>
@@ -1525,13 +1525,17 @@ function hadithCard(h,full){if(!h)return'';const gr=[['المجلسي',h.majlisi
  ${h.englishText&&full?`<details${st().lt?' open':''}><summary class="sm">English · الترجمة الإنجليزية</summary><p dir="ltr" lang="en" class="sm" style="line-height:1.8">${esc(h.englishText)}</p></details>`:''}
  <div class="row" style="margin-top:8px">${full?'':`<a class="btn sm" href="#x-lib-${encodeURIComponent(h.bookId)}-${h.id}">افتح</a>`}<button class="btn sm ${fav?'':'ghost'}" data-x="lfav" data-b="${esc(h.bookId)}" data-i="${h.id}">${fav?'★ محفوظ':'☆ احفظ'}</button>${h.URL?`<a class="btn ghost sm" href="${esc(h.URL)}" target="_blank" rel="noopener">المصدر</a>`:''}</div></div>`}
 function vLib(){const x=st();const favs=x.lf.slice().reverse();
- if(LIB.books===null&&!LIB.busy){LIB.busy=true;libBooks().then(()=>{LIB.busy=false;if(location.hash==='#x-lib')route()})}
+ if(LIB.books===null&&!LIB.busy){LIB.busy=true;Promise.all([libBooks(),dlList()]).then(()=>{LIB.busy=false;if(location.hash==='#x-lib')route()})}else if(!DLS)dlList().then(()=>{if(location.hash==='#x-lib')route()});
  const bl=LIB.books;
- return top('المكتبة الكبرى')+`<p class="mut">آلاف الأحاديث من الكافي ونهج البلاغة ومن لا يحضره الفقيه وكتب الصدوق والطوسي وغيرها، بنصها العربي وترجمتها الإنجليزية، من مشروع «ثقلين». ما تفتحه يُحفظ على جهازك.</p>
+ return top('المكتبة الكبرى')+`<p class="mut">أكثر من ٣٥ ألف حديث في ٣٩ كتاباً، منها الكتب الأربعة ونهج البلاغة وكتب الصدوق والطوسي، بنصها العربي وترجمتها الإنجليزية. يمكنك تنزيل أي كتاب كاملاً لتقرأه وتبحث فيه دون إنترنت. ومعها كتب المراجع العظام وكبرى المكتبات الشيعية على الإنترنت.</p>
  <div class="card"><label for="lq">ابحث في المكتبة</label><div class="row"><input id="lq" type="search" value="${esc(LIB.q)}" placeholder="مثلاً: الصبر، العقل، الدعاء" style="flex:1"><button class="btn pri" data-x="lsearch">ابحث</button></div>${LIB.err?`<p class="sm" style="color:#b44">${esc(LIB.err)}</p>`:''}</div>
  <div id="lres">${LIB.res?(LIB.res.length?`<p class="sm mut">${A(LIB.res.length)} نتيجة</p>`+LIB.res.slice(0,30).map(h=>hadithCard(h)).join(''):'<p class="mut">لا نتائج. جرّب كلمة أخرى، أو ابحث بالإنجليزية.</p>'):''}</div>
  ${favs.length?`<div class="sec"><h3>محفوظاتك</h3></div>`+favs.map(f=>`<a class="card dcard" href="#x-lib-${encodeURIComponent(f.b)}-${f.i}"><span class="sm mut">${esc(f.n)} · ${A(f.i)}</span><p class="hadith" style="font-size:18px;margin:4px 0 0">${esc(f.t.slice(0,140))}${f.t.length>140?'…':''}</p></a>`).join(''):''}
- <div class="sec"><h3>الكتب</h3></div>${bl?`<div class="xgrid">${bl.map(b=>`<a class="xt" href="#x-lib-${encodeURIComponent(b.bookId)}-1">${xi('book')}<b>${esc(bName(b))}</b><span>${A(b.idRangeMax)} حديثاً</span></a>`).join('')}</div>`:(LIB.busy?'<p class="mut">جارٍ تحميل قائمة الكتب…</p>':NET_OFF)}`}
+ <div class="card"><label for="lw">ابحث عن أي كتاب في كبرى المكتبات الشيعية على الإنترنت</label><div class="row"><input id="lw" type="search" placeholder="اسم كتاب أو مؤلف، مثلاً: تفسير الميزان" style="flex:1"><button class="btn" data-x="lweb">ابحث</button></div><p class="sm mut" style="margin:6px 0 0">يبحث في المكتبة الشيعية ومكتبة مدرسة الفقاهة ومكتبة القائمية وAl-Islam.org معاً، ويفتح النتائج في المتصفح.</p></div>
+ ${bl?(()=>{const g={};bl.forEach(b=>{const c=libCat(b);(g[c]=g[c]||[]).push(b)});const dl=DLS||{};return [...LIBCATS.map(c=>c[0]),'كتب أخرى'].filter(c=>g[c]).map(c=>`<div class="sec"><h3>${c}</h3><span class="sm mut">${A(g[c].length)}</span></div><div class="xgrid">${g[c].map(b=>`<a class="xt" href="#x-lib-${encodeURIComponent(b.bookId)}-1">${xi('book')}<b>${esc(bName(b))}</b><span>${A(b.idRangeMax)} حديثاً${dl[b.bookId]?' · ✓ على جهازك':''}</span></a>`).join('')}</div>`).join('')})():(LIB.busy?'<p class="mut">جارٍ تحميل قائمة الكتب…</p>':NET_OFF)}
+ <div class="sec"><h3>كتب المراجع العظام</h3></div><p class="sm mut" style="margin-top:-4px">من المواقع الرسمية لمكاتبهم، وتُفتح في المتصفح.</p>${MARAJI.map(([t,d,u])=>`<a class="card dcard" href="${u}" target="_blank" rel="noopener"><div class="ch">${xi('book')}<div class="grow"><h3 style="margin:0">${t}</h3><span class="sm mut">${d}</span></div><span class="go">‹</span></div></a>`).join('')}
+ <div class="sec"><h3>مكتبات شيعية كبرى</h3></div>${LIBS.map(([t,d,u])=>`<a class="card dcard" href="${u}" target="_blank" rel="noopener"><div class="ch">${xi('dome')}<div class="grow"><h3 style="margin:0">${t}</h3><span class="sm mut">${d}</span></div><span class="go">‹</span></div></a>`).join('')}
+ <p class="sm mut">الكتب المعروضة داخل التطبيق من مشروع «ثقلين». أما كتب المكتبات الأخرى والمراجع فتبقى على مواقعها احتراماً لحقوق ناشريها.</p>`}
 let LH={k:'',h:null,err:false};
 function vLibBook(arg){const i=arg.lastIndexOf('-');const book=decodeURIComponent(arg.slice(0,i)),id=Math.max(1,parseInt(arg.slice(i+1))||1);const k=book+':'+id;
  if(LH.k!==k){LH={k,h:null,err:false};libHadith(book,id).then(h=>{if(LH.k===k){LH.h=h;route()}}).catch(()=>{if(LH.k===k){LH.err=true;route()}})}
@@ -1539,7 +1543,29 @@ function vLibBook(arg){const i=arg.lastIndexOf('-');const book=decodeURIComponen
  return top(meta?bName(meta):'المكتبة','#x-lib','المكتبة')+`${LH.h?hadithCard(LH.h,true):LH.err?NET_OFF:'<p class="mut center">جارٍ التحميل…</p>'}
  <div class="row" style="justify-content:center">${id>1?`<a class="btn" href="#x-lib-${encodeURIComponent(book)}-${id-1}">‹ السابق</a>`:''}<span class="pill">${A(id)} / ${A(max)}</span>${id<max?`<a class="btn pri" href="#x-lib-${encodeURIComponent(book)}-${id+1}">التالي ›</a>`:''}</div>
  <div class="row" style="justify-content:center;margin-top:10px"><input id="lj" inputmode="numeric" placeholder="رقم" style="width:110px"><button class="btn sm" data-x="ljump" data-b="${esc(book)}">انتقل</button><button class="btn ghost sm" data-x="lrand" data-b="${esc(book)}" data-m="${max}">حديث عشوائي</button></div>
+ <div class="row" style="justify-content:center;margin-top:10px">${(DLS||{})[book]?`<span class="pill">✓ الكتاب على جهازك (${A(DLS[book].n)} حديثاً)</span><button class="btn ghost sm" data-x="bdel" data-b="${esc(book)}">احذفه من الجهاز</button>`:`<button class="btn" data-x="bdl" data-b="${esc(book)}">نزّل الكتاب للقراءة دون إنترنت</button>`}</div>
  ${meta&&meta.bookDescription?`<details class="card"><summary>عن الكتاب</summary><p dir="ltr" lang="en" class="sm">${esc(meta.bookDescription)}</p><p class="sm mut">${esc(meta.author||'')}${meta.translator?' · Translator: '+esc(meta.translator):''}</p></details>`:''}`}
+/* ===== المكتبة: الأقسام والتنزيل والمراجع والمكتبات الكبرى ===== */
+const LIBCATS=[['الكتب الأربعة',/^(Al-Kafi|Man-La-Yahduruh|Tahdhib-al-Ahkam)/],['نهج البلاغة والصحائف',/^(Nahj-al-Balagha|Risalat-al-Huquq)/],['العقيدة والإمامة والتوحيد',/^(Al-Tawhid|Al-Imama|Kamal-al-Din|Kitab-al-Ghayba|Uyun-akhbar)/],
+ ['الأخلاق والزهد والثواب',/^(Kitab-al-Zuhd|Kitab-al-Mumin|Thawab-al-Amal|Sifat-al-Shia|Fadail-al-Shia|Al-Khisal)/],['الأمالي والمعاني والفضائل',/^(Al-Amali|Maani-al-Akhbar|Fadail-al-Ashhur)/],['الزيارات',/^Kamil-al-Ziyarat/],['الرجال والتحقيق',/^(Kitab-al-Duafa|Mujam-al-Ahadith)/]];
+const MARAJI=[['السيد علي السيستاني (دام ظله)','الكتب الفتوائية: منهاج الصالحين بأجزائه، المسائل المنتخبة، مناسك الحج، الفتاوى الميسرة، الفقه للمغتربين','https://www.sistani.org/arabic/book/fatwa/'],
+ ['منهاج الصالحين · السيد السيستاني','الجزء الأول للقراءة مباشرة فصلاً فصلاً','https://www.sistani.org/arabic/book/23720/'],
+ ['الشيخ بشير حسين النجفي (دام ظله)','الموقع الرسمي ومؤلفاته','https://www.alnajafy.com/'],
+ ['الشيخ محمد إسحاق الفياض (دام ظله)','الموقع الرسمي ومؤلفاته','http://www.alfayadh.org'],
+ ['السيد محمد سعيد الحكيم (قدس سره)','الموقع الرسمي ومؤلفاته، ومنها المحكم في أصول الفقه ومصباح المنهاج','https://alhakeem.com/ar'],
+ ['السيد أبو القاسم الخوئي (قدس سره)','مؤسسة الإمام الخوئي: آثاره ودراسات عنه','https://www.alkhoei.net/ar'],
+ ['الشيخ ناصر مكارم الشيرازي (دام ظله)','الموقع الرسمي (فارسي وعربي): تفسير الأمثل ومؤلفاته','https://makarem.ir']];
+const LIBS=[['المكتبة الشيعية','آلاف الكتب الشيعية مرقّمة وقابلة للبحث','https://shiaonlinelibrary.com/'],['مكتبة مدرسة الفقاهة','مكتبة رقمية ضخمة في الفقه والأصول والحديث والتفسير، مع البحث في النصوص','https://lib.eshia.ir/'],
+ ['مكتبة القائمية الرقمية','آلاف الكتب المجانية بثماني لغات للتحميل','https://ghbook.ir/'],['مكتبة العتبة العباسية المقدسة','مكتبة ودار مخطوطات العتبة','https://alkafeel.net/library/'],
+ ['Al-Islam.org','مكتبة أهل البيت الرقمية بالإنجليزية','https://www.al-islam.org/'],['Thaqalayn','موقع المكتبة التي يقرأ منها التطبيق','https://thaqalayn.net/']];
+const libCat=b=>{for(const [n,r] of LIBCATS)if(r.test(b.bookId))return n;return'كتب أخرى'};
+let DLS=null;async function dlList(){if(DLS)return DLS;DLS=(await KV.get('lib-dl'))||{};return DLS}
+async function bookDownload(id,btn){try{btn.disabled=true;btn.textContent='جارٍ التنزيل…';const all=await getJSON(TQ+encodeURIComponent(id),180000);if(!Array.isArray(all)||!all.length)throw 0;
+  await KV.set('book:'+id,all);const d=await dlList();d[id]={n:all.length,t:Date.now()};await KV.set('lib-dl',d);toast('نُزّل الكتاب ('+A(all.length)+' حديثاً) ويعمل الآن دون إنترنت');route()}
+ catch(e){btn.disabled=false;btn.textContent='نزّل الكتاب للقراءة دون إنترنت';toast(online()?'تعذّر التنزيل، حاول لاحقاً':'التنزيل يحتاج اتصالاً بالإنترنت')}}
+async function bookLocal(id){const d=await dlList();if(!d[id])return null;return await KV.get('book:'+id)}
+async function offlineSearch(q){const d=await dlList(),k=norm(q),out=[];for(const id of Object.keys(d)){const all=await KV.get('book:'+id);if(!all)continue;for(const h of all){if(norm(h.arabicText||'').includes(k)){out.push(h);if(out.length>=60)return out}}}return out}
+const webSearch=q=>'https://www.google.com/search?q='+encodeURIComponent(q+' (site:shiaonlinelibrary.com OR site:lib.eshia.ir OR site:ghbook.ir OR site:al-islam.org)');
 /* حكمة اليوم من نهج البلاغة */
 let DH=null;async function dailyHikma(){const k='hikma:'+dkey();let h=await KV.get(k);if(!h&&online()){try{h=await getJSON(TQ+'Nahj-al-Balagha-Radi/random',8000);if(h&&h.arabicText)KV.set(k,h)}catch(e){}}if(!h)h=await KV.get('hikma:last');if(h){KV.set('hikma:last',h);DH=h;const el=$('#xhikma');if(el)el.outerHTML=hikmaCard()}}
 function hikmaCard(){if(!DH)return'<div id="xhikma"></div>';return`<a id="xhikma" class="card dcard" href="#x-lib-${encodeURIComponent(DH.bookId)}-${DH.id}"><div class="ch">${xi('book')}<div class="grow"><span class="sm mut">من نهج البلاغة · اليوم</span><p class="hadith" style="font-size:19px;margin:4px 0 0">${esc(String(DH.arabicText).replace(/^[\d٠-٩]+\.\s*/,'').slice(0,260))}</p></div></div></a>`}
@@ -1618,7 +1644,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
  case'wcopy':{const t=$('#willtxt').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نُسخ النص'),()=>toast('حدّد النص وانسخه يدوياً'));re=false;break}
  case'sk':sK=d.k;break;
  case'lsearch':{const q=String($('#lq').value).trim();LIB.q=q;if(q.length<2){re=false;break}LIB.err='';LIB.res=null;$('#lres').innerHTML='<p class="mut">جارٍ البحث…</p>';
-  getJSON(TQ+'query?q='+encodeURIComponent(q),20000).then(r=>{LIB.res=Array.isArray(r)?r:[];route()}).catch(()=>{LIB.err=online()?'تعذّر البحث الآن، حاول لاحقاً.':'البحث يحتاج اتصالاً بالإنترنت.';route()});re=false;break}
+  getJSON(TQ+'query?q='+encodeURIComponent(q),20000).then(r=>{LIB.res=Array.isArray(r)?r:[];route()}).catch(async()=>{const off=await offlineSearch(q);if(off.length){LIB.res=off;LIB.err='دون إنترنت: النتائج من الكتب المنزّلة على جهازك.'}else LIB.err=online()?'تعذّر البحث الآن، حاول لاحقاً.':'البحث دون إنترنت يعمل في الكتب التي نزّلتها فقط.';route()});re=false;break}
+ case'bdl':bookDownload(d.b,b);re=false;break;
+ case'bdel':{if(!confirm('حذف الكتاب من الجهاز؟')){re=false;break}const id=d.b;dlList().then(async dl=>{delete dl[id];await KV.set('lib-dl',dl);await KV.set('book:'+id,null);route()});re=false;break}
+ case'lweb':{const q=String($('#lw').value).trim();if(q)window.open(webSearch(q),'_blank','noopener');re=false;break}
  case'lfav':{const b=d.b,i=+d.i,j=x.lf.findIndex(f=>f.b===b&&f.i===i);if(j>=0)x.lf.splice(j,1);else{const h=(LH.h&&LH.h.bookId===b&&LH.h.id===i)?LH.h:(LIB.res||[]).find(h=>h.bookId===b&&h.id===i);if(h)x.lf.push({b,i,n:bName(h),t:String(h.arabicText||'').slice(0,600)})}break}
  case'ljump':{const v=parseInt(nIn('lj'));if(v>0)location.hash='#x-lib-'+encodeURIComponent(d.b)+'-'+v;re=false;break}
  case'lrand':location.hash='#x-lib-'+encodeURIComponent(d.b)+'-'+(1+Math.floor(Math.random()*(+d.m||100)));re=false;break;
@@ -1640,6 +1669,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
  save();if(re)route()});
 document.addEventListener('change',ev=>{const e=ev.target.closest('[data-x-change]');if(!e)return;const x=st(),k=e.dataset.xChange;
  if(k==='xth')x.theme=e.value;if(k==='xeasy')x.easy=e.checked;if(k==='xtr')x.tr=e.checked;if(k==='xtred')x.tred=e.value;if(k==='xwb'){x.wb=+e.value;wbStart=Date.now();x.wbd=''}save();applyLook()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lw'){ev.preventDefault();const b=document.querySelector('[data-x=lweb]');b&&b.click()}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lq'){ev.preventDefault();const b=document.querySelector('[data-x=lsearch]');b&&b.click()}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='aq'){ev.preventDefault();ev.stopPropagation();aQ=ev.target.value;route()}},true);
 let sT=0;document.addEventListener('input',ev=>{if(ev.target.id!=='xq')return;sQ=ev.target.value;clearTimeout(sT);sT=setTimeout(()=>{const r=$('#xres');if(!r)return;const tmp=document.createElement('div');tmp.innerHTML=vSearch();const nr=tmp.querySelector('#xres');if(nr)r.innerHTML=nr.innerHTML},250)});
