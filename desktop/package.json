@@ -1,7 +1,7 @@
 {
   "name": "khadim-alitra",
   "productName": "Khadim Alitra",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "خادم العترة: مواقيت الصلاة الجعفرية والقرآن والأدعية والزيارات",
   "main": "main.js",
   "author": { "name": "Muslim Hani Sadiq", "email": "khadim-alitra@users.noreply.github.com" },

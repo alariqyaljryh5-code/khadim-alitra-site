@@ -264,6 +264,10 @@ html.easy .tab{font-size:14px}html.easy .xt b{font-size:19px}html.easy .xt span:
 #xshow .st{flex:1;display:flex;align-items:safe center;justify-content:center;text-align:center;padding:4vh 6vw;font-family:"Amiri Quran",Amiri,serif;line-height:2.1;overflow:auto}
 #xshow .sh-n{position:absolute;inset:70px 0 0 0;display:flex;pointer-events:none}#xshow .sh-n button{flex:1;pointer-events:auto;background:transparent;border:0;color:transparent;cursor:pointer}
 #xread{position:fixed;left:12px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:50;width:52px;height:52px;opacity:.92;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer}#xread svg{width:28px;height:28px}
+.qwrap{position:relative;width:min(300px,82vw);margin:6px auto 0}.qpointer{display:block;width:100%;height:auto;margin-bottom:-6px}
+.qdial{display:block;width:100%;height:auto;color:var(--ink);transition:transform .12s linear;will-change:transform}
+.qstat{font-size:14px;color:var(--mut);min-height:22px}.qdiff{font-size:20px;margin:12px 0;min-height:30px}
+.qcard.good{border-color:#2fa36b;box-shadow:0 0 0 3px rgba(47,163,107,.25)}.qcard.good .qdiff{color:#1f8a57}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b4a3a">
@@ -532,7 +536,7 @@ function vToday(){
   <button class="card dcard" data-act="calm" data-id="" style="width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer"><div class="ch">${ic('khushu')}<div class="grow"><h3 style="margin:0">ضاق صدري</h3><span class="sm mut">آيات وأحاديث وأدعية تهدّئ القلب</span></div><span class="go" aria-hidden="true">‹</span></div></button>
   ${X.todayCards()}
   <a class="card dcard allx" href="#x-hub"><div class="ch">${ic('star')}<div class="grow"><h3 style="margin:0">كل الأقسام</h3><span class="sm mut">الأطفال، التائب، المريض، الباحث، الزائر، الحاسبات، الحفظ…</span></div><span class="go" aria-hidden="true">‹</span></div></a>
-  <div class="qas"><button class="qa" data-act="khushu">${ic('khushu')}وضع الخشوع</button><button class="qa" data-act="tasbih">${ic('tasbih')}تسبيح الزهراء</button><a class="qa" href="#more">${ic('qibla')}القبلة</a><a class="qa" href="#more" data-act="toguide">${ic('book')}الدليل</a><a class="qa" href="${S.ls?'#sura-'+S.ls:'#quran'}">${ic('book')}${S.ls?'تابع المصحف':'المصحف'}</a></div>
+  <div class="qas"><button class="qa" data-act="khushu">${ic('khushu')}وضع الخشوع</button><button class="qa" data-act="tasbih">${ic('tasbih')}تسبيح الزهراء</button><a class="qa" href="#x-qibla">${ic('qibla')}القبلة</a><a class="qa" href="#more" data-act="toguide">${ic('book')}الدليل</a><a class="qa" href="${S.ls?'#sura-'+S.ls:'#quran'}">${ic('book')}${S.ls?'تابع المصحف':'المصحف'}</a></div>
   ${(()=>{const [sid,why]=duaSuggest(),sd=DUAS.find(x=>x.id===sid);return sd?`<a class="card dcard sug" href="#dua-${sd.id}"><div class="ch">${ic('book')}<div class="grow"><span class="sm mut">${esc(why)}</span><h3>${esc(sd.t)}</h3></div><span class="go" aria-hidden="true">‹</span></div></a>`:''})()}
   <div class="sec"><h3>${n.tomorrow?'مواقيت الغد':'مواقيت اليوم'}</h3><span class="sm mut">${esc(city)}</span></div>
   <ul class="times" aria-label="${n.tomorrow?'مواقيت الغد':'مواقيت اليوم'}">${ORDER.map(k=>`<li class="${k===n.k?'on':''}"><span>${PN[k]}</span><span>${fmtT(t[k])}</span></li>`).join('')}</ul>
@@ -872,11 +876,11 @@ function vMore(){
   return`<div class="top"><h1>المزيد</h1></div>
   <a class="card dcard allx" href="#x-hub"><div class="ch">${ic('star')}<div class="grow"><h3 style="margin:0">كل الأقسام</h3><span class="sm mut">أكثر من عشرين قسماً لكل أفراد الأسرة</span></div><span class="go" aria-hidden="true">‹</span></div></a>
   <a class="card dcard" href="#x-set"><div class="ch">${ic('sun')}<div class="grow"><h3 style="margin:0">المظهر والقراءة</h3><span class="sm mut">الوضع الليلي، الخط الكبير، ترجمة المعاني</span></div><span class="go" aria-hidden="true">‹</span></div></a>
-  <div class="card"><h3>القبلة</h3><svg class="compass" viewBox="0 0 200 200" role="img" aria-label="اتجاه القبلة ${Math.round(q)} درجة من الشمال"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="2"/><text x="100" y="26" text-anchor="middle" font-size="14" fill="var(--mut)">ش</text><g transform="rotate(${q.toFixed(1)} 100 100)"><path d="M100 22 L110 100 L100 92 L90 100Z" fill="var(--acc)"/><rect x="92" y="10" width="16" height="14" rx="2" fill="var(--ink)"/></g><circle cx="100" cy="100" r="5" fill="var(--ink)"/></svg>
+  <div class="card"><div class="ch"><h3 class="grow" style="margin:0">القبلة</h3><a class="btn pri sm" href="#x-qibla">البوصلة الحية</a></div><svg class="compass" viewBox="0 0 200 200" role="img" aria-label="اتجاه القبلة ${Math.round(q)} درجة من الشمال"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="2"/><text x="100" y="26" text-anchor="middle" font-size="14" fill="var(--mut)">ش</text><g transform="rotate(${q.toFixed(1)} 100 100)"><path d="M100 22 L110 100 L100 92 L90 100Z" fill="var(--acc)"/><rect x="92" y="10" width="16" height="14" rx="2" fill="var(--ink)"/></g><circle cx="100" cy="100" r="5" fill="var(--ink)"/></svg>
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٤</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٥</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -1453,8 +1457,46 @@ let LNK={};function ayahLinks(n){if(LNK[n])return LNK[n];const v=Q()[n-1][2],out
  const D=(typeof DUAS!=='undefined'?DUAS:[]).map(d=>{const t=[];(d.p||[]).forEach(p=>Array.isArray(p)&&p.forEach(z=>typeof z==='string'&&t.push(z)));return[d,skel(t.join(' '))]});
  v.forEach((a,i)=>{const k=skel(a);if(k.length<20)return;const W=[];for(let j=0;j+20<=k.length;j+=10)W.push(k.slice(j,j+20));const ds=D.filter(([,t])=>W.some(w=>t.includes(w))).map(([d])=>d);if(ds.length)out.push([i+1,ds])});
  return LNK[n]=out}
+/* ---------- البوصلة الحية للقبلة ---------- */
+const KAABA=[21.4225,39.8262];
+function kaabaKm(){const R=6371,r=Math.PI/180,[a,b]=KAABA,dl=(b-S.lng)*r,dp=(a-S.lat)*r;const h=Math.sin(dp/2)**2+Math.cos(S.lat*r)*Math.cos(a*r)*Math.sin(dl/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))}
+let CMP={on:false,h:null,sx:0,sy:0,ok:false,src:'',last:0,buzz:false};
+function qDeg(){return adhan.Qibla(new adhan.Coordinates(S.lat,S.lng))}
+function vQibla(){const q=qDeg(),city=S.city>=0&&CITIES[S.city]?CITIES[S.city][0]:'موقعك';
+ const ticks=[...Array(72)].map((_,i)=>{const a=i*5,l=a%30===0?14:7;return`<line x1="150" y1="${18}" x2="150" y2="${18+l}" stroke="currentColor" stroke-width="${a%30===0?2:1}" transform="rotate(${a} 150 150)" opacity="${a%30===0?.9:.45}"/>`}).join('');
+ const lbl=[['شمال',0],['شرق',90],['جنوب',180],['غرب',270]].map(([t,a])=>`<text x="150" y="52" text-anchor="middle" font-size="${a===0?17:15}" font-weight="700" fill="${a===0?'#c0392b':'currentColor'}" transform="rotate(${a} 150 150)">${t}</text>`).join('');
+ return top('القبلة','#more','المزيد')+`<div class="card center qcard">
+ <div class="qstat" id="qstat">اضغط «شغّل البوصلة» وأمسك الهاتف أفقياً</div>
+ <div class="qwrap"><svg class="qpointer" viewBox="0 0 300 40" aria-hidden="true"><path d="M150 4 L162 30 L150 24 L138 30Z" fill="var(--gold)"/></svg>
+ <svg class="qdial" id="qdial" viewBox="0 0 300 300" role="img" aria-label="بوصلة القبلة"><circle cx="150" cy="150" r="140" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>${ticks}${lbl}
+  <g transform="rotate(${q.toFixed(1)} 150 150)"><line x1="150" y1="150" x2="150" y2="62" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/><g transform="translate(150 50)"><rect x="-15" y="-15" width="30" height="30" rx="3" fill="#111"/><rect x="-15" y="-7" width="30" height="4" fill="#d6b25e"/></g></g>
+  <circle cx="150" cy="150" r="7" fill="var(--ink)"/></svg></div>
+ <div class="qdiff" id="qdiff"></div>
+ <div class="row" style="justify-content:center"><button class="btn pri" data-x="qon" id="qbtn">شغّل البوصلة</button></div>
+ <p class="sm mut">القبلة من ${esc(city)}: <b>${A(Math.round(q))}°</b> من الشمال باتجاه عقارب الساعة · المسافة إلى الكعبة نحو ${A(kaabaKm())} كم</p></div>
+ <details class="card"><summary>لضبط دقة البوصلة</summary><ol class="xsteps"><li>ابتعد عن الحديد والمغناطيس والأجهزة الكهربائية وأغطية الهاتف المغناطيسية.</li><li>حرّك الهاتف في الهواء على شكل الرقم ٨ ثلاث مرات لمعايرة الحسّاس.</li><li>أمسك الهاتف أفقياً موازياً للأرض، وأعلاه بعيداً عنك.</li><li>استدر ببطء حتى يلتقي السهم الأخضر بالمؤشر الذهبي في الأعلى ويصير اللون أخضر.</li><li>في تطبيق أندرويد تُصحَّح البوصلة تلقائياً بحسب الانحراف المغناطيسي لمكانك. في المتصفح قد يختلف الاتجاه بضع درجات.</li><li>إن كان مكانك غير مذكور في المدن فأدخل إحداثياته من «المزيد ← المواقيت» لتصح القبلة.</li></ol></details>`}
+function cmpApply(){const d=$('#qdial');if(!d||CMP.h==null)return;d.style.transform=`rotate(${-CMP.h}deg)`;
+ const q=qDeg(),diff=((q-CMP.h+540)%360)-180,ad=Math.abs(diff),el=$('#qdiff'),st=$('#qstat');
+ const good=ad<=4;$('.qcard')&&$('.qcard').classList.toggle('good',good);
+ if(el)el.innerHTML=good?'<b>أنت مستقبل القبلة</b>':`استدر <b>${diff>0?'يميناً':'يساراً'}</b> ${A(Math.round(ad))}°`;
+ if(st)st.textContent=CMP.src==='native'?(CMP.acc<2?'دقة البوصلة ضعيفة: حرّك الهاتف على شكل الرقم ٨':'البوصلة تعمل'):CMP.src==='ios'||CMP.src==='abs'?'البوصلة تعمل':'البوصلة تعمل (قد تقل دقتها في هذا الجهاز)';
+ if(good&&!CMP.buzz){CMP.buzz=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}if(ad>8)CMP.buzz=false}
+function cmpFeed(h,raw){const r=Math.PI/180;const ang=raw?0:((screen.orientation&&screen.orientation.angle)||window.orientation||0);h=(h+ang+360)%360;
+ CMP.sx=CMP.sx*.8+Math.cos(h*r)*.2;CMP.sy=CMP.sy*.8+Math.sin(h*r)*.2;CMP.h=(Math.atan2(CMP.sy,CMP.sx)/r+360)%360;CMP.last=Date.now();
+ if(!CMP.raf){CMP.raf=requestAnimationFrame(()=>{CMP.raf=0;cmpApply()})}}
+function onAbs(e){if(e.alpha==null)return;CMP.src='abs';cmpFeed(360-e.alpha)}
+function onOri(e){if(typeof e.webkitCompassHeading==='number'){CMP.src='ios';cmpFeed(e.webkitCompassHeading);return}if(CMP.src==='abs'||e.alpha==null)return;if(e.absolute===true){CMP.src='rel';cmpFeed(360-e.alpha)}}
+function cmpStart(){if(CMP.on)return;
+ if(window.KA&&typeof KA.compassStart==='function'){window.__kaHeading=(h,acc)=>{CMP.src='native';CMP.acc=acc;cmpFeed(h,true)};CMP.sx=0;CMP.sy=0;let ok=false;try{ok=KA.compassStart(S.lat,S.lng)}catch(e){}
+  if(ok){CMP.on=true;const b=$('#qbtn');if(b)b.textContent='أوقف البوصلة';return}}
+ const go=()=>{CMP.on=true;CMP.sx=0;CMP.sy=0;window.addEventListener('deviceorientationabsolute',onAbs);window.addEventListener('deviceorientation',onOri);
+  const b=$('#qbtn');if(b)b.textContent='أوقف البوصلة';setTimeout(()=>{if(CMP.on&&CMP.h==null){const s=$('#qstat');if(s)s.textContent='لم يصل شيء من حسّاس البوصلة. هذا الجهاز أو المتصفح لا يدعمها، فاستعمل الدرجة المكتوبة أسفل البوصلة مع بوصلة الهاتف.'}},2500)};
+ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(r=>{go();if(r!=='granted')setTimeout(()=>{if(CMP.h==null)toast('اسمح للتطبيق باستعمال حسّاس الحركة من إعدادات المتصفح')},1500)}).catch(()=>go())}else go()}
+function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP.on=false;CMP.h=null;window.removeEventListener('deviceorientationabsolute',onAbs);window.removeEventListener('deviceorientation',onOri);const b=$('#qbtn');if(b)b.textContent='شغّل البوصلة'}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- التوجيه ---------- */
-const VIEWS={hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList};
+const VIEWS={hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla};
 function view(id){st();if(id.startsWith('g-'))return vGuide(id.slice(2));return(VIEWS[id]||vHub)()}
 /* ---------- المظهر ---------- */
 function applyLook(){const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy);{let b=document.getElementById('xread');const ok=x.easy&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
@@ -1499,6 +1541,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
   const keep=['w1','w2','w3','w4','w5'].map(i=>[i,$('#'+i).value]);route();keep.forEach(([i,v])=>$('#'+i).value=v);re=false;break}
  case'wcopy':{const t=$('#willtxt').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نُسخ النص'),()=>toast('حدّد النص وانسخه يدوياً'));re=false;break}
  case'sk':sK=d.k;break;
+ case'qon':if(CMP.on)cmpStop();else cmpStart();re=false;break;
  case'who':{x.who=d.w;if(d.w==='elder'&&!x.easy){x.easy=true;applyLook();toast('فعّلنا القراءة الميسّرة لك')}break}
  case'ask':aQ=String($('#aq').value);break;case'askq':aQ=d.q;break;
  case'wstart':{const v=String($('#ws').value)||dkey();x.wm.push({s:v,e:''});break}
