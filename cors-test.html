@@ -1,8 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>test</title><pre id="o">...</pre><script>
-const T=[['thaq','https://www.thaqalayn-api.net/api/v2/Nahj-al-Balagha-Radi/5',j=>j.arabicText.slice(0,40)],
-['thaqq','https://www.thaqalayn-api.net/api/v2/query?q=patience',j=>Array.isArray(j)?'n='+j.length+' '+JSON.stringify(j[0]).slice(0,200):JSON.stringify(j).slice(0,200)],
-['eds','https://api.alquran.cloud/v1/edition?format=text&type=translation',j=>j.data.filter(e=>/qarai|makarem|jawadi|ansarian|safavi|shakir|ghomshei|pickthall/.test(e.identifier)).map(e=>e.identifier+':'+e.language).join(' ')],
-['sura','https://api.alquran.cloud/v1/surah/112/fa.makarem',j=>j.data.ayahs[0].text.slice(0,60)],
-['ar','https://api.alquran.cloud/v1/surah/112/en.qarai',j=>j.data.ayahs[0].text.slice(0,60)]];
-(async()=>{let out='';for(const [k,u,f] of T){try{const r=await fetch(u);const j=await r.json();out+=k+' OK '+f(j)+'\n'}catch(e){out+=k+' FAIL '+e+'\n'}document.getElementById('o').textContent=out}})();
-</script>

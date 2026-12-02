@@ -268,6 +268,7 @@ html.easy .tab{font-size:14px}html.easy .xt b{font-size:19px}html.easy .xt span:
 .qdial{display:block;width:100%;height:auto;color:var(--ink);transition:transform .12s linear;will-change:transform}
 .qstat{font-size:14px;color:var(--mut);min-height:22px}.qdiff{font-size:20px;margin:12px 0;min-height:30px}
 .qcard.good{border-color:#2fa36b;box-shadow:0 0 0 3px rgba(47,163,107,.25)}.qcard.good .qdiff{color:#1f8a57}
+.hadith.lib{font-size:21px;line-height:2.1}.trn ol[dir=rtl]{font-family:inherit;font-size:16px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b4a3a">
@@ -880,7 +881,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٥</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ١٫٦</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -1218,7 +1219,7 @@ function st(){const x=isO(S.x)?S.x:(S.x={});
  if(!isO(x.kp))x.kp={s:'',n:30,d:[]};if(!Array.isArray(x.kp.d))x.kp.d=[];
  x.theme=['auto','light','dark'].includes(x.theme)?x.theme:'auto';x.easy=x.easy===true;
  if(typeof x.tr!=='boolean')x.tr=!/^ar/i.test(navigator.language||'ar');
- if(!Array.isArray(x.wm))x.wm=[];if(!Array.isArray(x.sd))x.sd=[];if(!isO(x.ahd))x.ahd={s:'',d:[]};if(!Array.isArray(x.ahd.d))x.ahd.d=[];x.wb=[0,30,45,60,90].includes(+x.wb)?+x.wb:0;x.arb=Math.max(0,Math.min(1452,+x.arb||0));return x}
+ if(!Array.isArray(x.wm))x.wm=[];if(!Array.isArray(x.lf))x.lf=[];if(typeof x.lt!=='boolean')x.lt=!/^ar/i.test(navigator.language||'ar');if(typeof x.tred!=='string')x.tred=(x.tr===false?'':autoTr());if(!Array.isArray(x.sd))x.sd=[];if(!isO(x.ahd))x.ahd={s:'',d:[]};if(!Array.isArray(x.ahd.d))x.ahd.d=[];x.wb=[0,30,45,60,90].includes(+x.wb)?+x.wb:0;x.arb=Math.max(0,Math.min(1452,+x.arb||0));return x}
 const top=(t,back='#x-hub',lbl='الأقسام')=>`<div class="top"><a class="btn ghost" href="${back}">‹ ${lbl}</a></div><div class="shead"><h1>${t}</h1></div>`;
 const A=n=>num(n);
 /* ---------- التاريخ الهجري ---------- */
@@ -1244,6 +1245,7 @@ let sQ='',sK='';
 /* ---------- القائمة الرئيسية للأقسام ---------- */
 const GROUPS=[
 ['ابدأ من هنا',[['ask','اسأل المرشد','اكتب ما تمرّ به فيدلّك على ما ينفعك'],['search','البحث الشامل','في القرآن والأدعية والأحاديث والأدلة']]],
+['مع الإنترنت',[['lib','المكتبة الكبرى','الكافي ونهج البلاغة والفقيه وغيرها'],['live','العتبات مباشرة','البث المباشر والزيارة بالنيابة'],['marja','اسأل المرجع','استفتاءات مكتب السيد السيستاني'],['set','ترجمات القرآن','بلغة هاتفك: فارسي، أردو، إنجليزي…']]],
 ['للجميع',[['cal','التقويم والمناسبات','الأعياد والوفيات وأعمالها'],['akh','مدرسة الأخلاق','فضيلة كل أسبوع وتمرينها'],['jr','دفتر القلب','يومياتك الروحية بقفل خاص'],['set','المظهر والقراءة','الوضع الليلي والخط الكبير والترجمة']]],
 ['العبادات',[['guides','أدلة الصلوات','الليل، الآيات، جعفر، الميت، الوحشة'],['qadr','ليلة القدر','أعمالها خطوة بخطوة مع العدّاد'],['taqib','التعقيبات','ما يُستحب بعد كل صلاة'],['qada','قضاء الفوائت','عدّاد للصلوات والصيام الفائتة'],['calc','الحاسبات الشرعية','الخمس، الفطرة، الفدية، الكفارة'],['sadaqa','سجلّ الصدقات والنذور','سرّ بينك وبين الله']]],
 ['أهل البيت (ع)',[['husain','القسم الحسيني','كلماته وزيارته ومسير الأربعين'],['mahdi','الإمام المهدي (عج)','الدعاء له وأربعون صباحاً مع العهد'],['masumin','المعصومون الأربعة عشر','سيرهم وتواريخهم ومراقدهم'],['show','وضع العرض للمجالس','الدعاء بخط كبير على الشاشة']]],
@@ -1254,7 +1256,7 @@ const GROUPS=[
 ['لكبار السن والمريض',[['set','القراءة الميسّرة','خط كبير وواجهة أوضح'],['g-marid','صلاة المريض','بحسب القدرة'],['g-mout','عند الوفاة','خطوات لأهل الميت'],['will','الوصية','نموذج تملؤه وتحفظه']]],
 ['للباحث والمتعلم',[['musht','المشتركات','فضل أهل البيت في مصادر أهل السنة'],['search','البحث الشامل','ابحث بأي كلمة']]],
 ['للزائر والمسافر',[['shrines','دليل المراقد','المشاهد المشرفة وآداب الزيارة'],['arb','مسير الأربعين','عدّاد الأعمدة وآداب الطريق'],['travel','صلاة المسافر','متى تقصّر ومتى تُتمّ'],['mosque','أقرب مسجد','على الخريطة من موقعك']]]];
-const ICX={ask:'q',women:'heart',husain:'dome',mahdi:'moon',taqib:'pray',sadaqa:'hand',show:'eye',search:'search',cal:'cal',akh:'heart',jr:'pen',set:'gear',guides:'pray',qadr:'moon',qada:'list',calc:'calc',hifz:'book',khatma:'book',toba:'hand',kids:'kid',quiz:'q','g-marid':'pray','g-mout':'doc',will:'doc',masumin:'dome',musht:'book',shrines:'dome',arb:'road',travel:'road',mosque:'pin'};
+const ICX={lib:'book',live:'dome',marja:'q',ask:'q',women:'heart',husain:'dome',mahdi:'moon',taqib:'pray',sadaqa:'hand',show:'eye',search:'search',cal:'cal',akh:'heart',jr:'pen',set:'gear',guides:'pray',qadr:'moon',qada:'list',calc:'calc',hifz:'book',khatma:'book',toba:'hand',kids:'kid',quiz:'q','g-marid':'pray','g-mout':'doc',will:'doc',masumin:'dome',musht:'book',shrines:'dome',arb:'road',travel:'road',mosque:'pin'};
 function vHub(){return`<div class="top"><h1>كل الأقسام</h1></div><p class="mut" style="margin-top:-6px">اختر ما يناسبك؛ كل قسم يعمل دون إنترنت وبياناتك تبقى على جهازك.</p>
  ${GROUPS.map(([g,items])=>`<div class="sec"><h3>${g}</h3></div><div class="xgrid">${items.map(([id,t,d])=>id==='mosque'?`<button class="xt" data-x="mosque">${xi(ICX[id])}<b>${t}</b><span>${d}</span></button>`:`<a class="xt" href="#x-${id}">${xi(ICX[id])}<b>${t}</b><span>${d}</span></a>`).join('')}</div>`).join('')}`}
 /* ---------- التقويم ---------- */
@@ -1379,11 +1381,11 @@ function vWill(){return top('الوصية')+`<p class="mut">املأ ما يخص
 function vSet(){const x=st();const sel=(id,opts,v)=>`<select id="${id}" data-x-change="${id}">${opts.map(([k,l])=>`<option value="${k}" ${String(v)===String(k)?'selected':''}>${l}</option>`).join('')}</select>`;
  return top('المظهر والقراءة')+`<div class="card"><label for="xth">المظهر</label>${sel('xth',[['auto','تلقائي حسب الهاتف'],['light','نهاري'],['dark','ليلي']],x.theme)}
  <label class="chk" style="margin-top:14px"><input type="checkbox" data-x-change="xeasy" ${x.easy?'checked':''}> <b>القراءة الميسّرة</b>: خط أكبر وأزرار أوضح لكبار السن وضعاف البصر</label>
- <label class="chk"><input type="checkbox" data-x-change="xtr" ${x.tr?'checked':''}> إظهار ترجمة معاني القرآن بالإنجليزية تحت كل سورة</label>
+ <label for="xtred" style="margin-top:14px">ترجمة معاني القرآن تحت كل سورة</label>${sel('xtred',TREDS,x.tred)}<p class="sm mut" style="margin:4px 0 0">تُحمَّل الترجمة من الإنترنت أول مرة لكل سورة ثم تبقى على جهازك. الترجمات الإنجليزية (قرائي) والفارسية والأردية لمترجمين من مدرسة أهل البيت.</p>
  <label for="xwb" style="margin-top:14px">تذكير لطيف بترك الهاتف بعد</label>${sel('xwb',[[0,'لا تذكير'],[30,'نصف ساعة'],[45,'٤٥ دقيقة'],[60,'ساعة'],[90,'ساعة ونصف']],x.wb)}</div>
- <p class="sm mut">ترجمة المعاني: Saheeh International، من مشروع quran-json برخصة CC BY 4.0.</p>`}
+ <p class="sm mut">الترجمة المدمجة: Saheeh International من مشروع quran-json (CC BY 4.0). الترجمات الأخرى من خدمة alquran.cloud.</p>`}
 /* ---------- بطاقات «اليوم» ---------- */
-function todayCards(){const out=[whoCard()],h=hij(),hr=new Date().getHours(),wd=new Date().getDay();if(!h)return'';
+function todayCards(){setTimeout(()=>{dailyHikma();checkUpdate()},50);const out=[updCard(),whoCard(),hikmaCard()],h=hij(),hr=new Date().getHours(),wd=new Date().getDay();if(!h)return'';
  const u=upcoming(4);const t0=u.filter(e=>e.in===0),t1=u.filter(e=>e.in>0&&e.in<=3);
  if(t0.length)out.push(`<a class="card dcard occ k-${t0[0].o[3]}" href="#x-cal"><div class="ch">${xi('cal')}<div class="grow"><span class="sm mut">مناسبة اليوم</span><h3 style="margin:0">${esc(t0.map(e=>e.o[2]).join('، '))}</h3></div><span class="go">‹</span></div></a>`);
  else if(t1.length)out.push(`<a class="card dcard" href="#x-cal"><div class="ch">${xi('cal')}<div class="grow"><span class="sm mut">${inDays(t1[0].in)}</span><h3 style="margin:0">${esc(t1[0].o[2])}</h3></div><span class="go">‹</span></div></a>`);
@@ -1393,7 +1395,7 @@ function todayCards(){const out=[whoCard()],h=hij(),hr=new Date().getHours(),wd=
  return out.join('')}
 /* ---------- الترجمة ---------- */
 let TRD=null;function trans(n){let lk='';try{const L=ayahLinks(n);if(L.length)lk=`<details class="card"><summary>${xi('book')} ورد من آيات هذه السورة في الأدعية والزيارات (${A(L.length)})</summary><ul class="xsteps">${L.slice(0,40).map(([a,ds])=>`<li>الآية ${A(a)}: ${ds.map(d=>`<a href="#dua-${d.id}">${esc(d.t)}</a>`).join('، ')}</li>`).join('')}</ul></details>`}catch(e){}
- if(!st().tr)return lk;if(!TRD){try{TRD=JSON.parse(document.getElementById('trdata').textContent)}catch(e){TRD=[]}}const v=TRD[n-1];if(!v)return lk;
+ const ed=st().tred;if(ed&&ed!=='builtin')return lk+trBlock(n);if(ed!=='builtin')return lk;if(!TRD){try{TRD=JSON.parse(document.getElementById('trdata').textContent)}catch(e){TRD=[]}}const v=TRD[n-1];if(!v)return lk;
  return lk+`<details class="card trn" open><summary>Translation · ترجمة المعاني</summary><ol dir="ltr" lang="en">${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`}
 /* ---------- البحث ---------- */
 function vSearch(){let res='';if(sQ.trim().length>=2){const k=norm(sQ),words=k.split(' ').filter(Boolean),ix=index();const r=[];for(const e of ix){if(sK&&e.k!==sK)continue;if(words.every(w=>e.n.includes(w))){r.push(e);if(r.length>=60)break}}
@@ -1495,9 +1497,83 @@ function cmpStart(){if(CMP.on)return;
 function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP.on=false;CMP.h=null;window.removeEventListener('deviceorientationabsolute',onAbs);window.removeEventListener('deviceorientation',onOri);const b=$('#qbtn');if(b)b.textContent='شغّل البوصلة'}
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
+/* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
+const APPV='1.6';
+const online=()=>navigator.onLine!==false;
+const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+ async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
+ async set(k,v){try{const d=await this.open();await new Promise(r=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}};
+async function getJSON(u,ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+const NET_OFF=`<div class="card center"><p>هذا القسم يحتاج اتصالاً بالإنترنت.</p><p class="sm mut">ما فتحته من قبل محفوظ على جهازك ويظهر دون إنترنت.</p></div>`;
+/* ===== المكتبة الكبرى (thaqalayn) ===== */
+const TQ='https://www.thaqalayn-api.net/api/v2/';
+const BOOKAR=[[/^Al-Kafi-Volume-(\d)/,m=>'الكافي · الجزء '+A(m[1])],[/^Nahj-al-Balagha/,()=>'نهج البلاغة'],[/^Man-La-Yahduruh-al-Faqih-Volume-(\d)/,m=>'من لا يحضره الفقيه · الجزء '+A(m[1])],
+ [/^Al-Amali-Mufid/,()=>'الأمالي · الشيخ المفيد'],[/^Al-Amali-Saduq/,()=>'الأمالي · الشيخ الصدوق'],[/^Al-Khisal/,()=>'الخصال · الشيخ الصدوق'],[/^Al-Tawhid/,()=>'التوحيد · الشيخ الصدوق'],
+ [/^Kamil-al-Ziyarat/,()=>'كامل الزيارات · ابن قولويه'],[/^Kamal-al-Din/,()=>'كمال الدين وتمام النعمة · الصدوق'],[/^Kitab-al-Ghayba-Numani/,()=>'الغيبة · النعماني'],[/^Kitab-al-Ghayba-Tusi/,()=>'الغيبة · الشيخ الطوسي'],
+ [/^Maani-al-Akhbar/,()=>'معاني الأخبار · الصدوق'],[/^Kitab-al-Mumin/,()=>'كتاب المؤمن · الأهوازي'],[/^Kitab-al-Zuhd/,()=>'كتاب الزهد · الأهوازي'],[/^Fadail-al-Shia/,()=>'فضائل الشيعة · الصدوق'],
+ [/^Fadail-al-Ashhur/,()=>'فضائل الأشهر الثلاثة · الصدوق'],[/^Mujam-al-Ahadith/,()=>'معجم الأحاديث المعتبرة · المحسني'],[/^Uyun-akhbar-al-Rida-Volume-(\d)/,m=>'عيون أخبار الرضا · الجزء '+A(m[1])],
+ [/^Tahdhib-al-Ahkam-Volume-(\d)/,m=>'تهذيب الأحكام · الطوسي · الجزء '+A(m[1])],[/^Thawab-al-Amal/,()=>'ثواب الأعمال وعقاب الأعمال · الصدوق'],[/^Al-Imama/,()=>'الإمامة والتبصرة · ابن بابويه'],[/^Sifat-al-Shia/,()=>'صفات الشيعة · الصدوق'],[/^Risalat-al-Huquq/,()=>'رسالة الحقوق · الإمام السجاد'],[/^Kitab-al-Duafa/,()=>'كتاب الضعفاء · ابن الغضائري']];
+const bName=b=>{for(const [r,f] of BOOKAR){const m=String(b.bookId).match(r);if(m)return f(m)}return b.BookName+(b.volume>1?' · '+A(b.volume):'')};
+let LIB={books:null,cur:null,q:'',res:null,busy:false,err:''};
+async function libBooks(){if(LIB.books)return LIB.books;let b=await KV.get('lib-books');if(b&&b.t>Date.now()-7*864e5){LIB.books=b.v;return b.v}
+ try{const v=await getJSON(TQ+'allbooks');LIB.books=v;KV.set('lib-books',{t:Date.now(),v})}catch(e){LIB.books=b?b.v:null}return LIB.books}
+async function libHadith(book,id){const k='h:'+book+':'+id;let h=await KV.get(k);if(h)return h;h=await getJSON(TQ+encodeURIComponent(book)+'/'+id);KV.set(k,h);return h}
+function hadithCard(h,full){if(!h)return'';const gr=[['المجلسي',h.majlisiGrading],['البهبودي',h.behbudiGrading],['المحسني',h.mohseniGrading]].filter(g=>g[1]);
+ const fav=st().lf.some(f=>f.b===h.bookId&&f.i===h.id);
+ return`<div class="card"><span class="sm mut">${esc(bName(h))} · رقم ${A(h.id)}${h.chapter?' · '+esc(h.chapter):''}</span><p class="hadith lib">${(()=>{const t=String(h.arabicText||'');return esc(full||t.length<=420?t:t.slice(0,420)+'…')})()}</p>
+ ${gr.length?`<p class="sm">${gr.map(g=>`<span class="pill">${g[0]}: ${esc(g[1])}</span>`).join(' ')}</p>`:''}
+ ${h.englishText&&full?`<details${st().lt?' open':''}><summary class="sm">English · الترجمة الإنجليزية</summary><p dir="ltr" lang="en" class="sm" style="line-height:1.8">${esc(h.englishText)}</p></details>`:''}
+ <div class="row" style="margin-top:8px">${full?'':`<a class="btn sm" href="#x-lib-${encodeURIComponent(h.bookId)}-${h.id}">افتح</a>`}<button class="btn sm ${fav?'':'ghost'}" data-x="lfav" data-b="${esc(h.bookId)}" data-i="${h.id}">${fav?'★ محفوظ':'☆ احفظ'}</button>${h.URL?`<a class="btn ghost sm" href="${esc(h.URL)}" target="_blank" rel="noopener">المصدر</a>`:''}</div></div>`}
+function vLib(){const x=st();const favs=x.lf.slice().reverse();
+ if(LIB.books===null&&!LIB.busy){LIB.busy=true;libBooks().then(()=>{LIB.busy=false;if(location.hash==='#x-lib')route()})}
+ const bl=LIB.books;
+ return top('المكتبة الكبرى')+`<p class="mut">آلاف الأحاديث من الكافي ونهج البلاغة ومن لا يحضره الفقيه وكتب الصدوق والطوسي وغيرها، بنصها العربي وترجمتها الإنجليزية، من مشروع «ثقلين». ما تفتحه يُحفظ على جهازك.</p>
+ <div class="card"><label for="lq">ابحث في المكتبة</label><div class="row"><input id="lq" type="search" value="${esc(LIB.q)}" placeholder="مثلاً: الصبر، العقل، الدعاء" style="flex:1"><button class="btn pri" data-x="lsearch">ابحث</button></div>${LIB.err?`<p class="sm" style="color:#b44">${esc(LIB.err)}</p>`:''}</div>
+ <div id="lres">${LIB.res?(LIB.res.length?`<p class="sm mut">${A(LIB.res.length)} نتيجة</p>`+LIB.res.slice(0,30).map(h=>hadithCard(h)).join(''):'<p class="mut">لا نتائج. جرّب كلمة أخرى، أو ابحث بالإنجليزية.</p>'):''}</div>
+ ${favs.length?`<div class="sec"><h3>محفوظاتك</h3></div>`+favs.map(f=>`<a class="card dcard" href="#x-lib-${encodeURIComponent(f.b)}-${f.i}"><span class="sm mut">${esc(f.n)} · ${A(f.i)}</span><p class="hadith" style="font-size:18px;margin:4px 0 0">${esc(f.t.slice(0,140))}${f.t.length>140?'…':''}</p></a>`).join(''):''}
+ <div class="sec"><h3>الكتب</h3></div>${bl?`<div class="xgrid">${bl.map(b=>`<a class="xt" href="#x-lib-${encodeURIComponent(b.bookId)}-1">${xi('book')}<b>${esc(bName(b))}</b><span>${A(b.idRangeMax)} حديثاً</span></a>`).join('')}</div>`:(LIB.busy?'<p class="mut">جارٍ تحميل قائمة الكتب…</p>':NET_OFF)}`}
+let LH={k:'',h:null,err:false};
+function vLibBook(arg){const i=arg.lastIndexOf('-');const book=decodeURIComponent(arg.slice(0,i)),id=Math.max(1,parseInt(arg.slice(i+1))||1);const k=book+':'+id;
+ if(LH.k!==k){LH={k,h:null,err:false};libHadith(book,id).then(h=>{if(LH.k===k){LH.h=h;route()}}).catch(()=>{if(LH.k===k){LH.err=true;route()}})}
+ const meta=(LIB.books||[]).find(b=>b.bookId===book);const max=meta?meta.idRangeMax:99999;
+ return top(meta?bName(meta):'المكتبة','#x-lib','المكتبة')+`${LH.h?hadithCard(LH.h,true):LH.err?NET_OFF:'<p class="mut center">جارٍ التحميل…</p>'}
+ <div class="row" style="justify-content:center">${id>1?`<a class="btn" href="#x-lib-${encodeURIComponent(book)}-${id-1}">‹ السابق</a>`:''}<span class="pill">${A(id)} / ${A(max)}</span>${id<max?`<a class="btn pri" href="#x-lib-${encodeURIComponent(book)}-${id+1}">التالي ›</a>`:''}</div>
+ <div class="row" style="justify-content:center;margin-top:10px"><input id="lj" inputmode="numeric" placeholder="رقم" style="width:110px"><button class="btn sm" data-x="ljump" data-b="${esc(book)}">انتقل</button><button class="btn ghost sm" data-x="lrand" data-b="${esc(book)}" data-m="${max}">حديث عشوائي</button></div>
+ ${meta&&meta.bookDescription?`<details class="card"><summary>عن الكتاب</summary><p dir="ltr" lang="en" class="sm">${esc(meta.bookDescription)}</p><p class="sm mut">${esc(meta.author||'')}${meta.translator?' · Translator: '+esc(meta.translator):''}</p></details>`:''}`}
+/* حكمة اليوم من نهج البلاغة */
+let DH=null;async function dailyHikma(){const k='hikma:'+dkey();let h=await KV.get(k);if(!h&&online()){try{h=await getJSON(TQ+'Nahj-al-Balagha-Radi/random',8000);if(h&&h.arabicText)KV.set(k,h)}catch(e){}}if(!h)h=await KV.get('hikma:last');if(h){KV.set('hikma:last',h);DH=h;const el=$('#xhikma');if(el)el.outerHTML=hikmaCard()}}
+function hikmaCard(){if(!DH)return'<div id="xhikma"></div>';return`<a id="xhikma" class="card dcard" href="#x-lib-${encodeURIComponent(DH.bookId)}-${DH.id}"><div class="ch">${xi('book')}<div class="grow"><span class="sm mut">من نهج البلاغة · اليوم</span><p class="hadith" style="font-size:19px;margin:4px 0 0">${esc(String(DH.arabicText).replace(/^[\d٠-٩]+\.\s*/,'').slice(0,260))}</p></div></div></a>`}
+/* ===== ترجمات القرآن حسب لغة الهاتف ===== */
+const TREDS=[['','دون ترجمة'],['builtin','English · Saheeh International (مدمجة)'],['en.qarai','English · Ali Quli Qarai'],['fa.makarem','فارسی · مکارم شیرازی'],['fa.ansarian','فارسی · انصاریان'],['ur.jawadi','اردو · ذیشان جوادی'],['tr.diyanet','Türkçe · Diyanet'],['fr.hamidullah','Français · Hamidullah'],['id.indonesian','Bahasa Indonesia'],['ru.kuliev','Русский · Кулиев'],['es.cortes','Español · Cortés'],['de.aburida','Deutsch · Abu Rida'],['az.mammadaliyev','Azərbaycan · Məmmədəliyev'],['sw.barwani','Kiswahili · Barwani'],['hi.hindi','हिन्दी'],['bn.bengali','বাংলা']];
+function autoTr(){const l=(navigator.language||'ar').toLowerCase().slice(0,2);return({ar:'',en:'en.qarai',fa:'fa.makarem',ur:'ur.jawadi',tr:'tr.diyanet',fr:'fr.hamidullah',id:'id.indonesian',ms:'id.indonesian',ru:'ru.kuliev',es:'es.cortes',de:'de.aburida',az:'az.mammadaliyev',sw:'sw.barwani',hi:'hi.hindi',bn:'bn.bengali'})[l]??'en.qarai'}
+const TRC={};
+async function trLoad(ed,n){const key='tr:'+ed+':'+n;if(TRC[key])return TRC[key];let v=await KV.get(key);if(!v){const j=await getJSON('https://api.alquran.cloud/v1/surah/'+n+'/'+ed);v=j.data.ayahs.map(a=>a.text);KV.set(key,v)}return TRC[key]=v}
+function trBlock(n){const ed=st().tred;if(!ed||ed==='builtin')return'';const name=(TREDS.find(t=>t[0]===ed)||[0,ed])[1],rtl=/^(fa|ur)/.test(ed);
+ trLoad(ed,n).then(v=>{const el=$('#xtr');if(el&&el.dataset.n==String(n))el.innerHTML=`<summary>${esc(name)}</summary><ol dir="${rtl?'rtl':'ltr'}" lang="${ed.slice(0,2)}">${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`}).catch(()=>{const el=$('#xtr');if(el)el.innerHTML=`<summary>${esc(name)}</summary><p class="sm mut">تحتاج الترجمة اتصالاً بالإنترنت أول مرة، ثم تُحفظ على جهازك.</p>`});
+ return`<details class="card trn" id="xtr" data-n="${n}" open><summary>${esc(name)}</summary><p class="sm mut">جارٍ تحميل الترجمة…</p></details>`}
+/* ===== البث والزيارة بالنيابة واسأل المرجع ===== */
+const LIVE=[['كربلاء · مرقد الإمام الحسين (ع)','البث المباشر من العتبة الحسينية المقدسة','https://imamhussain.org/arabic/live'],['كربلاء · مرقد أبي الفضل العباس (ع)','البث المباشر من العتبة العباسية المقدسة','https://alkafeel.net/stream'],
+ ['النجف · مرقد أمير المؤمنين (ع)','الموقع الرسمي للعتبة العلوية المقدسة','https://www.imamali.net/'],['الكاظمية · مرقد الإمامين الجوادين (ع)','الموقع الرسمي للعتبة الكاظمية المقدسة','http://www.aljawadain.org/'],
+ ['سامراء · مرقد الإمامين العسكريين (ع)','الموقع الرسمي للعتبة العسكرية المقدسة','http://askarian.iq/'],['مشهد · مرقد الإمام الرضا (ع)','الموقع الرسمي للعتبة الرضوية المقدسة','https://globe.razavi.ir']];
+function vLive(){return top('العتبات المقدسة مباشرة')+`<p class="mut">تُفتح روابط العتبات الرسمية في المتصفح. البث في العتبة الحسينية من التاسعة صباحاً إلى التاسعة مساءً بتوقيت كربلاء، بحسب موقعها.</p>
+ ${LIVE.map(([t,d,u])=>`<a class="card dcard" href="${u}" target="_blank" rel="noopener"><div class="ch">${xi('dome')}<div class="grow"><h3 style="margin:0">${t}</h3><span class="sm mut">${d}</span></div><span class="go">‹</span></div></a>`).join('')}
+ <div class="sec"><h3>الزيارة بالنيابة</h3></div><a class="card dcard" href="https://imamhussain.org/arabic/message" target="_blank" rel="noopener"><div class="ch">${xi('hand')}<div class="grow"><h3 style="margin:0">عن الإمام الحسين (ع)</h3><span class="sm mut">خدمة العتبة الحسينية الرسمية</span></div><span class="go">‹</span></div></a>
+ <a class="card dcard" href="https://www.imamali.net/" target="_blank" rel="noopener"><div class="ch">${xi('hand')}<div class="grow"><h3 style="margin:0">عن أمير المؤمنين (ع)</h3><span class="sm mut">من الصفحة الرئيسية للعتبة العلوية</span></div><span class="go">‹</span></div></a>`}
+function vMarja(){const L=[['العربية','arabic'],['فارسی','persian'],['اردو','urdu'],['English','english']];
+ return top('اسأل المرجع')+`<p class="mut">للأحكام الشرعية ارجع إلى الموقع الرسمي لمكتب سماحة السيد علي السيستاني (دام ظله)، ففيه آلاف الاستفتاءات المرتبة حسب الموضوع، ويمكنك إرسال سؤالك إلى المكتب مباشرة.</p>
+ <a class="card dcard hl" href="https://www.sistani.org/arabic/qa/" target="_blank" rel="noopener"><div class="ch">${xi('search')}<div class="grow"><h3 style="margin:0">الاستفتاءات حسب الموضوع</h3><span class="sm mut">sistani.org</span></div><span class="go">‹</span></div></a>
+ <a class="card dcard" href="https://www.sistani.org/arabic/send-question/" target="_blank" rel="noopener"><div class="ch">${xi('pen')}<div class="grow"><h3 style="margin:0">أرسل سؤالك إلى المكتب</h3><span class="sm mut">اقرأ شروط الإرسال في الصفحة قبل الكتابة</span></div><span class="go">‹</span></div></a>
+ <div class="card"><span class="sm mut">بلغات أخرى</span><div class="chips wrap" style="margin-top:8px">${L.slice(1).map(([n,k])=>`<a class="chip" href="https://www.sistani.org/${k}/qa/" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div>
+ <p class="sm mut">التطبيق لا يُفتي، وهذه روابط إلى المصدر الرسمي فقط.</p>`}
+/* ===== التحقق من وجود نسخة جديدة ===== */
+let UPD=null;async function checkUpdate(){const isApp=!!(window.KA&&KA.isNative)||/Electron/.test(navigator.userAgent);if(!isApp||!online())return;const x=st();if(x.updc===dkey()){UPD=x.updv||null;return}
+ try{const r=await getJSON('https://api.github.com/repos/alariqyaljryh5-code/khadim-alitra-site/releases',10000);let best=APPV;
+  r.forEach(rel=>(rel.assets||[]).forEach(a=>{const m=String(a.name).match(/(\d+\.\d+)(?:\.\d+)?\.(apk|exe|deb|AppImage)$/);if(m&&parseFloat(m[1])>parseFloat(best))best=m[1]}));
+  x.updc=dkey();x.updv=best!==APPV?best:'';save();UPD=x.updv||null;if(UPD&&location.hash.replace('#','')==='today')route()}catch(e){}}
+function updCard(){return UPD?`<a class="card dcard hl" href="https://alariqyaljryh5-code.github.io/khadim-alitra-site/#install" target="_blank" rel="noopener"><div class="ch">${xi('star')}<div class="grow"><span class="sm mut">نسخة جديدة متاحة</span><h3 style="margin:0">خادم العترة ${A(UPD)}</h3></div><span class="go">‹</span></div></a>`:''}
 /* ---------- التوجيه ---------- */
-const VIEWS={hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla};
-function view(id){st();if(id.startsWith('g-'))return vGuide(id.slice(2));return(VIEWS[id]||vHub)()}
+const VIEWS={hub:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kids:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+function view(id){st();if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub)()}
 /* ---------- المظهر ---------- */
 function applyLook(){const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy);{let b=document.getElementById('xread');const ok=x.easy&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
  const h=hij();r.dataset.season=h&&(h.m===1||(h.m===2&&h.d<=20))?'huzn':''}
@@ -1541,6 +1617,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
   const keep=['w1','w2','w3','w4','w5'].map(i=>[i,$('#'+i).value]);route();keep.forEach(([i,v])=>$('#'+i).value=v);re=false;break}
  case'wcopy':{const t=$('#willtxt').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نُسخ النص'),()=>toast('حدّد النص وانسخه يدوياً'));re=false;break}
  case'sk':sK=d.k;break;
+ case'lsearch':{const q=String($('#lq').value).trim();LIB.q=q;if(q.length<2){re=false;break}LIB.err='';LIB.res=null;$('#lres').innerHTML='<p class="mut">جارٍ البحث…</p>';
+  getJSON(TQ+'query?q='+encodeURIComponent(q),20000).then(r=>{LIB.res=Array.isArray(r)?r:[];route()}).catch(()=>{LIB.err=online()?'تعذّر البحث الآن، حاول لاحقاً.':'البحث يحتاج اتصالاً بالإنترنت.';route()});re=false;break}
+ case'lfav':{const b=d.b,i=+d.i,j=x.lf.findIndex(f=>f.b===b&&f.i===i);if(j>=0)x.lf.splice(j,1);else{const h=(LH.h&&LH.h.bookId===b&&LH.h.id===i)?LH.h:(LIB.res||[]).find(h=>h.bookId===b&&h.id===i);if(h)x.lf.push({b,i,n:bName(h),t:String(h.arabicText||'').slice(0,600)})}break}
+ case'ljump':{const v=parseInt(nIn('lj'));if(v>0)location.hash='#x-lib-'+encodeURIComponent(d.b)+'-'+v;re=false;break}
+ case'lrand':location.hash='#x-lib-'+encodeURIComponent(d.b)+'-'+(1+Math.floor(Math.random()*(+d.m||100)));re=false;break;
  case'qon':if(CMP.on)cmpStop();else cmpStart();re=false;break;
  case'who':{x.who=d.w;if(d.w==='elder'&&!x.easy){x.easy=true;applyLook();toast('فعّلنا القراءة الميسّرة لك')}break}
  case'ask':aQ=String($('#aq').value);break;case'askq':aQ=d.q;break;
@@ -1558,7 +1639,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
  default:re=false}
  save();if(re)route()});
 document.addEventListener('change',ev=>{const e=ev.target.closest('[data-x-change]');if(!e)return;const x=st(),k=e.dataset.xChange;
- if(k==='xth')x.theme=e.value;if(k==='xeasy')x.easy=e.checked;if(k==='xtr')x.tr=e.checked;if(k==='xwb'){x.wb=+e.value;wbStart=Date.now();x.wbd=''}save();applyLook()});
+ if(k==='xth')x.theme=e.value;if(k==='xeasy')x.easy=e.checked;if(k==='xtr')x.tr=e.checked;if(k==='xtred')x.tred=e.value;if(k==='xwb'){x.wb=+e.value;wbStart=Date.now();x.wbd=''}save();applyLook()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lq'){ev.preventDefault();const b=document.querySelector('[data-x=lsearch]');b&&b.click()}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='aq'){ev.preventDefault();ev.stopPropagation();aQ=ev.target.value;route()}},true);
 let sT=0;document.addEventListener('input',ev=>{if(ev.target.id!=='xq')return;sQ=ev.target.value;clearTimeout(sT);sT=setTimeout(()=>{const r=$('#xres');if(!r)return;const tmp=document.createElement('div');tmp.innerHTML=vSearch();const nr=tmp.querySelector('#xres');if(nr)r.innerHTML=nr.innerHTML},250)});
 /* ---------- تذكير ترك الهاتف ---------- */
