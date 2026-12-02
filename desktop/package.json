@@ -1,7 +1,7 @@
 {
   "name": "khadim-alitra",
   "productName": "Khadim Alitra",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "خادم العترة: مواقيت الصلاة الجعفرية والقرآن والأدعية والزيارات",
   "main": "main.js",
   "author": { "name": "Muslim Hani Sadiq", "email": "khadim-alitra@users.noreply.github.com" },
@@ -14,8 +14,8 @@
     "productName": "Khadim Alitra",
     "files": ["main.js", "icon.png", "tray.png", "app/**/*"],
     "directories": { "buildResources": "build", "output": "dist" },
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png", "artifactName": "KhadimAlitra-Setup.${ext}" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png", "artifactName": "KhadimAlitra-Setup-${version}.${ext}" },
     "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "خادم العترة", "runAfterFinish": true },
-    "linux": { "target": ["AppImage", "deb"], "icon": "build/icon.png", "category": "Utility", "artifactName": "KhadimAlitra.${ext}", "synopsis": "Khadim Alitra - Shia prayer times, Quran and duas", "maintainer": "Muslim Hani Sadiq <khadim-alitra@users.noreply.github.com>" }
+    "linux": { "target": ["AppImage", "deb"], "icon": "build/icon.png", "category": "Utility", "artifactName": "KhadimAlitra-${version}.${ext}", "synopsis": "Khadim Alitra - Shia prayer times, Quran and duas", "maintainer": "Muslim Hani Sadiq <khadim-alitra@users.noreply.github.com>" }
   }
 }

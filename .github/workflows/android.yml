@@ -2,7 +2,7 @@ name: Publish Android APK
 on:
   push:
     branches: [main]
-    paths: ['khadim-alitra.apk', '.github/workflows/android.yml']
+    paths: ['khadim-alitra.apk', 'version.txt', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,8 +14,9 @@ jobs:
       - name: Upload APK to the "android" release (keeps download counts)
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
+          V=$(cat version.txt); cp khadim-alitra.apk "khadim-alitra-$V.apk"
           if gh release view android >/dev/null 2>&1; then
-            gh release upload android khadim-alitra.apk --clobber
+            gh release upload android "khadim-alitra-$V.apk" --clobber
           else
-            gh release create android khadim-alitra.apk --title "خادم العترة لأندرويد 1.2" --notes "ملف تثبيت أندرويد (APK)." --latest=false
+            gh release create android "khadim-alitra-$V.apk" --title "خادم العترة لأندرويد 1.2" --notes "ملف تثبيت أندرويد (APK)." --latest=false
           fi
