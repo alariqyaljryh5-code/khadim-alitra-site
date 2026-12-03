@@ -1,5 +1,6 @@
 // خادم العترة — نسخة الحاسوب (ويندوز ولينكس)
-const { app, BrowserWindow, Tray, Menu, Notification, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, Notification, shell, net } = require('electron');
+const crypto = require('crypto');
 const path = require('path'), fs = require('fs'), os = require('os');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
@@ -65,6 +66,8 @@ function create() {
   win.webContents.on('console-message', (e, level, message) => {
     const msg = typeof message === 'string' ? message : (e && e.message);
     if (typeof msg === 'string' && msg.startsWith('KA_ADHAN:')) onAdhan(msg.slice(9));
+    if (typeof msg === 'string' && msg.startsWith('KA_UPDATE:')) doUpdate();
+    if (typeof msg === 'string' && msg === 'KA_UPDCHECK') checkUpdate(true);
   });
   win.on('page-title-updated', e => e.preventDefault());
   win.on('close', e => {
@@ -76,11 +79,71 @@ function create() {
   });
 }
 
+
+/* ===== التحديث من داخل التطبيق ===== */
+const LATEST = 'https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const DL_PREFIX = 'https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/';
+const MY_CODE = (() => { try { return require('./package.json').khadimCode || 0; } catch (e) { return 0; } })();
+let LAST = null, UPDATING = false;
+function toPage(o) { if (win) win.webContents.executeJavaScript('window.__kaUpd&&window.__kaUpd(' + JSON.stringify(o) + ')').catch(() => {}); }
+async function checkUpdate(manual) {
+  try {
+    const r = await net.fetch(LATEST + '?t=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json(); LAST = j;
+    if (!(j.code > MY_CODE)) { if (manual) toPage({ state: 'latest' }); return; }
+    if (manual || once('upd-notified-' + j.code)) {
+      const n = new Notification({ title: 'تحديث جديد: ' + NAME + ' ' + j.v, body: ((j.notes || [])[0] || '') + '\nاضغط لتنزيله وتثبيته.', icon: ICON });
+      n.on('click', () => { showWin(); if (win) win.webContents.executeJavaScript("location.hash='#x-update'").catch(() => {}); });
+      n.show();
+    }
+  } catch (e) { if (manual) toPage({ state: 'error', msg: 'تعذّر الوصول إلى خادم التحديث.' }); }
+}
+function pickFile(j) {
+  const f = j.files || {};
+  if (process.platform === 'win32') return { kind: 'exe', f: f.exe };
+  if (process.env.APPIMAGE) return { kind: 'appimage', f: f.appimage };
+  return { kind: 'deb', f: f.deb };
+}
+async function doUpdate() {
+  if (UPDATING) return; UPDATING = true;
+  try {
+    if (!LAST) await checkUpdate(false);
+    const j = LAST; if (!j || !(j.code > MY_CODE)) { toPage({ state: 'latest' }); return; }
+    const { kind, f } = pickFile(j);
+    if (!f || typeof f.url !== 'string' || !f.url.startsWith(DL_PREFIX) || !/^[0-9a-f]{64}$/.test(f.sha256 || '')) { toPage({ state: 'error', msg: 'لا يوجد ملف تحديث لهذا النظام.' }); return; }
+    const res = await net.fetch(f.url);
+    if (!res.ok) throw new Error('http ' + res.status);
+    const total = +res.headers.get('content-length') || f.size || 0, rd = res.body.getReader(), parts = [], h = crypto.createHash('sha256');
+    let got = 0, lastP = -1;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(Buffer.from(value)); h.update(value); got += value.length; const p = total ? Math.floor(got * 100 / total) : 0; if (p !== lastP) { lastP = p; toPage({ state: 'run', p }); } }
+    if (h.digest('hex') !== f.sha256) { toPage({ state: 'error', msg: 'الملف المنزّل لا يطابق بصمة الإصدار، فلم يُثبَّت. حاول مجدداً.' }); return; }
+    const buf = Buffer.concat(parts);
+    if (kind === 'appimage') {
+      const cur = process.env.APPIMAGE, tmp = cur + '.new';
+      fs.writeFileSync(tmp, buf, { mode: 0o755 }); fs.renameSync(tmp, cur);
+      toPage({ state: 'done', msg: 'تمّ التحديث، يُعاد تشغيل التطبيق الآن.' });
+      setTimeout(() => { quitting = true; app.relaunch(); app.exit(0); }, 1500);
+    } else if (kind === 'exe') {
+      const out = path.join(app.getPath('temp'), 'KhadimAlitra-Setup-' + j.v + '.exe');
+      fs.writeFileSync(out, buf);
+      toPage({ state: 'done', msg: 'يُفتح برنامج التثبيت الآن، ويُغلق التطبيق ليُستبدل بالإصدار الجديد.' });
+      setTimeout(async () => { await shell.openPath(out); quitting = true; app.quit(); }, 1500);
+    } else {
+      const out = path.join(app.getPath('downloads'), 'KhadimAlitra-' + j.v + '.deb');
+      fs.writeFileSync(out, buf);
+      toPage({ state: 'done', msg: 'نُزّل ملف التحديث إلى مجلد التنزيلات، ويُفتح الآن في مثبّت البرامج. أكمل التثبيت ثم أعد فتح التطبيق.' });
+      shell.openPath(out);
+    }
+  } catch (e) { toPage({ state: 'error', msg: 'تعذّر تنزيل التحديث، تحقق من الاتصال وحاول مجدداً.' }); }
+  finally { UPDATING = false; }
+}
+
 function buildMenu() {
   if (!tray) return;
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'فتح ' + NAME, click: showWin },
     { label: 'إيقاف الأذان', click: stopAdhan },
+    { label: 'التحقق من التحديثات', click: () => checkUpdate(true) },
     { type: 'separator' },
     { label: 'التشغيل مع بدء الحاسوب', type: 'checkbox', checked: getAutostart(), click: m => setAutostart(m.checked) },
     { type: 'separator' },
@@ -95,6 +158,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     if (once('first-run')) setAutostart(true);
     create();
+    setTimeout(() => checkUpdate(false), 30000); setInterval(() => checkUpdate(false), 6 * 3600 * 1000);
     try { tray = new Tray(path.join(__dirname, 'tray.png')); tray.setToolTip(NAME); tray.on('click', showWin); buildMenu(); } catch (e) {}
   });
   app.on('before-quit', () => { quitting = true; });
