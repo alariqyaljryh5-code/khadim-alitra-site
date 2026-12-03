@@ -1,0 +1,35 @@
+{
+ "v": "2.3",
+ "code": 13,
+ "date": "2026-12-03",
+ "notes": [
+  "مركز التنزيلات: المصحف المرتّل كاملاً والكتب والأدعية والترجمات داخل التطبيق",
+  "مشغّل تكرار الآيات للحفظ، وملاحظاتك على الآيات، ومؤقّت النوم",
+  "البحث عن أي مدينة في العالم وموقعك الحالي، وأقرب المساجد والحسينيات",
+  "الصيام المستحب والمواسم، وعدّادات الذكر، وحصاد الشهر، وتذكير الخمس",
+  "الختمة الجماعية، ودفتر المجالس، ووضع كبار السن، وقفل الأطفال، وملف لكل فرد",
+  "الإدخال الصوتي، وأداة «آية اليوم»، ورسائل التطبيق"
+ ],
+ "files": {
+  "apk": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.3.apk",
+   "sha256": "aad04dda4ecca8c7d1c3c9f0f0c853aaffda078903b613ca3d29a52b27420942",
+   "size": 4212583
+  },
+  "exe": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.3.0.exe",
+   "sha256": "22850c691f6964bd011d1cf1283a1b5da6bd276958d840d88bd1cdd01f9a0790",
+   "size": 122885933
+  },
+  "appimage": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.3.0.AppImage",
+   "sha256": "d8c192655317d4d2dc40bb6320e3e47a1d484041af96aebefc394eb1da6908d9",
+   "size": 127027971
+  },
+  "deb": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.3.0.deb",
+   "sha256": "89611c135e196b377a65613235dab03664090172091056f93c9aeacd79fd5ce2",
+   "size": 102855488
+  }
+ }
+}

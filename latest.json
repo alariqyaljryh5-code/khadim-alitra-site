@@ -1,34 +1,35 @@
 {
- "v": "2.2",
- "code": 12,
+ "v": "2.3",
+ "code": 13,
  "date": "2026-12-03",
  "notes": [
-  "التحديث من داخل التطبيق: إشعار عند صدور إصدار جديد، وتنزيله وتثبيته بضغطة بعد التحقق من سلامة الملف",
-  "أعمال اليوم تلقائياً ومفاتيحي وسجلّ الصلاة والصيام",
-  "تذكيرات كميل والمحاسبة والمناسبات",
-  "جدول المواقيت للطباعة وشاشة الحسينية والمنبر",
-  "بطاقات وخلفيات للحالات، وأمواتي، ودفتر المشاعر"
+  "مركز التنزيلات: المصحف المرتّل كاملاً والكتب والأدعية والترجمات داخل التطبيق",
+  "مشغّل تكرار الآيات للحفظ، وملاحظاتك على الآيات، ومؤقّت النوم",
+  "البحث عن أي مدينة في العالم وموقعك الحالي، وأقرب المساجد والحسينيات",
+  "الصيام المستحب والمواسم، وعدّادات الذكر، وحصاد الشهر، وتذكير الخمس",
+  "الختمة الجماعية، ودفتر المجالس، ووضع كبار السن، وقفل الأطفال، وملف لكل فرد",
+  "الإدخال الصوتي، وأداة «آية اليوم»، ورسائل التطبيق"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.2.apk",
-   "sha256": "fe224fc7311395219839739e74d0032f66438f8f9351971a73ccc48b76731406",
-   "size": 4147271
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.3.apk",
+   "sha256": "aad04dda4ecca8c7d1c3c9f0f0c853aaffda078903b613ca3d29a52b27420942",
+   "size": 4212583
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.2.0.exe",
-   "sha256": "a350a2673f6b28d871a716c5e9c13ecea0ff00b3bf7817aac83a31ea4d481818",
-   "size": 122870856
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.3.0.exe",
+   "sha256": "22850c691f6964bd011d1cf1283a1b5da6bd276958d840d88bd1cdd01f9a0790",
+   "size": 122885933
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.2.0.AppImage",
-   "sha256": "b5083cc89e165a35ecbb8c8028c12fd5d4edf9925f2e861deccb9eba9d7a0f90",
-   "size": 127007540
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.3.0.AppImage",
+   "sha256": "d8c192655317d4d2dc40bb6320e3e47a1d484041af96aebefc394eb1da6908d9",
+   "size": 127027971
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.2.0.deb",
-   "sha256": "fd12b157324e4f0a15281422210ed5c4ca60bf93af8a92562644215d604ab701",
-   "size": 102840864
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.3.0.deb",
+   "sha256": "89611c135e196b377a65613235dab03664090172091056f93c9aeacd79fd5ce2",
+   "size": 102855488
   }
  }
 }
