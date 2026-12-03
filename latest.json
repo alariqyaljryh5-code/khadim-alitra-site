@@ -1,0 +1,34 @@
+{
+ "v": "2.2",
+ "code": 12,
+ "date": "2026-12-03",
+ "notes": [
+  "التحديث من داخل التطبيق: إشعار عند صدور إصدار جديد، وتنزيله وتثبيته بضغطة بعد التحقق من سلامة الملف",
+  "أعمال اليوم تلقائياً ومفاتيحي وسجلّ الصلاة والصيام",
+  "تذكيرات كميل والمحاسبة والمناسبات",
+  "جدول المواقيت للطباعة وشاشة الحسينية والمنبر",
+  "بطاقات وخلفيات للحالات، وأمواتي، ودفتر المشاعر"
+ ],
+ "files": {
+  "apk": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.2.apk",
+   "sha256": "fe224fc7311395219839739e74d0032f66438f8f9351971a73ccc48b76731406",
+   "size": 4147271
+  },
+  "exe": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.2.0.exe",
+   "sha256": "a350a2673f6b28d871a716c5e9c13ecea0ff00b3bf7817aac83a31ea4d481818",
+   "size": 122870856
+  },
+  "appimage": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.2.0.AppImage",
+   "sha256": "b5083cc89e165a35ecbb8c8028c12fd5d4edf9925f2e861deccb9eba9d7a0f90",
+   "size": 127007540
+  },
+  "deb": {
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.2.0.deb",
+   "sha256": "fd12b157324e4f0a15281422210ed5c4ca60bf93af8a92562644215d604ab701",
+   "size": 102840864
+  }
+ }
+}
