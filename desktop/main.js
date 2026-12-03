@@ -68,6 +68,7 @@ function create() {
     if (typeof msg === 'string' && msg.startsWith('KA_ADHAN:')) onAdhan(msg.slice(9));
     if (typeof msg === 'string' && msg.startsWith('KA_UPDATE:')) doUpdate();
     if (typeof msg === 'string' && msg === 'KA_UPDCHECK') checkUpdate(true);
+    if (typeof msg === 'string' && (msg === 'KA_BETA:1' || msg === 'KA_BETA:0')) { try { if (msg.endsWith('1')) fs.writeFileSync(flagFile('beta'), '1'); else if (fs.existsSync(flagFile('beta'))) fs.unlinkSync(flagFile('beta')); } catch (er) {} }
   });
   win.on('page-title-updated', e => e.preventDefault());
   win.on('close', e => {
@@ -88,8 +89,10 @@ let LAST = null, UPDATING = false;
 function toPage(o) { if (win) win.webContents.executeJavaScript('window.__kaUpd&&window.__kaUpd(' + JSON.stringify(o) + ')').catch(() => {}); }
 async function checkUpdate(manual) {
   try {
-    const r = await net.fetch(LATEST + '?t=' + Date.now(), { cache: 'no-store' });
-    const j = await r.json(); LAST = j;
+    let j = null;
+    if (fs.existsSync(flagFile('beta'))) { try { const rb = await net.fetch(LATEST.replace('latest.json', 'latest-beta.json') + '?t=' + Date.now(), { cache: 'no-store' }); if (rb.ok) j = await rb.json(); } catch (er) { j = null; } }
+    if (!j || typeof j.code !== 'number') { const r = await net.fetch(LATEST + '?t=' + Date.now(), { cache: 'no-store' }); j = await r.json(); }
+    LAST = j;
     if (!(j.code > MY_CODE)) { if (manual) toPage({ state: 'latest' }); return; }
     if (manual || once('upd-notified-' + j.code)) {
       const n = new Notification({ title: 'تحديث جديد: ' + NAME + ' ' + j.v, body: ((j.notes || [])[0] || '') + '\nاضغط لتنزيله وتثبيته.', icon: ICON });
