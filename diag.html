@@ -1,3 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>running…</pre><script>
-const T='https://www.thaqalayn-api.net/api/v2/query?q=';const qs=['33:33','5:55','الرجس'];let out='';
-(async()=>{for(const q of qs){const t=performance.now();try{const r=await fetch(T+encodeURIComponent(q));const s=await r.text();let n='?';try{const j=JSON.parse(s);n=Array.isArray(j)?j.length:JSON.stringify(j).slice(0,80)}catch(e){n='parse:'+e}out+=q+' status='+r.status+' len='+s.length+' n='+n+' ms='+Math.round(performance.now()-t)+'\n'}catch(e){out+=q+' ERR '+e+' ms='+Math.round(performance.now()-t)+'\n'}document.getElementById('o').textContent=out}out+='done';document.getElementById('o').textContent=out})()</script>
