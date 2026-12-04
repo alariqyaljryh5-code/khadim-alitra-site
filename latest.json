@@ -1,34 +1,32 @@
 {
- "v": "2.7",
- "code": 17,
+ "v": "2.8",
+ "code": 18,
  "date": "2026-12-04",
  "notes": [
-  "تفسير كل آية: اضغطها لروايات أهل البيت ومعاني المفردات والترجمة والنسخ والبطاقة",
-  "بحث أدق عن روايات أهل البيت (ع) في الآية",
-  "عدّاد الركعات والسجدات بحسّاس الهاتف",
-  "بوابة الحج والعمرة وفق فتاوى السيد السيستاني",
-  "إعدادات شاملة مع إضاءة الشاشة وحجم الخط، وصفحة للتقييم والآراء"
+  "روايات أهل البيت (ع) تظهر الآن لآيات أكثر، مثل آية التطهير وآية الولاية",
+  "الروايات المخصوصة بالآية تُعرض أولاً، والأقصر قبل الأطول",
+  "تحسينات في سرعة التفسير"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.7.apk",
-   "sha256": "d20c3e2a5e61410af6dc10961c2d67c89fd4f6dbef639d96a489d6ca6b70f4fb",
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.8.apk",
+   "sha256": "20c5774d360d8287450d8f6481c085eee0bf25c2947e361f271e868055fd1117",
    "size": 4353479
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.7.0.exe",
-   "sha256": "b3ee0f4d70f9c14bfc099bafe28f64865a91d72634cb3b8b4a44c59506cad0bb",
-   "size": 122917417
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.8.0.exe",
+   "sha256": "d0aa7ab25b7a0a88e3703e29209bc95df9a11d032d014c35fcff78ef1dc99beb",
+   "size": 122917356
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.7.0.AppImage",
-   "sha256": "8fa337755821ad2ee10942e4b29e9cee294303d79253518ba820dd7894d1f2be",
-   "size": 127069013
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.8.0.AppImage",
+   "sha256": "a388383d2bf87d46667ac82331e463ba3b0b4a78ebe36c5dc75876de5f18edf7",
+   "size": 127069001
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.7.0.deb",
-   "sha256": "92c6902a62505386c30498207500af12c74c371c6ee322757bdfbdf58147a2f8",
-   "size": 102865676
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.8.0.deb",
+   "sha256": "14dd05734695d56d440c37150ee5486363f71b1dfbad639299fd1bd904092d07",
+   "size": 102865160
   }
  }
 }
