@@ -1,32 +1,32 @@
 {
- "v": "2.8",
- "code": 18,
+ "v": "2.9",
+ "code": 19,
  "date": "2026-12-04",
  "notes": [
   "روايات أهل البيت (ع) تظهر الآن لآيات أكثر، مثل آية التطهير وآية الولاية",
   "الروايات المخصوصة بالآية تُعرض أولاً، والأقصر قبل الأطول",
-  "تحسينات في سرعة التفسير"
+  "إن تعذّر إيجاد رواية يُعاد البحث في المرة القادمة بدل حفظ نتيجة فارغة"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.8.apk",
-   "sha256": "20c5774d360d8287450d8f6481c085eee0bf25c2947e361f271e868055fd1117",
-   "size": 4353479
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-2.9.apk",
+   "sha256": "3424c71104677d676f8fa36ce67279a736d4e4cc3fc25eb2fa57693483af931e",
+   "size": 4353587
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.8.0.exe",
-   "sha256": "d0aa7ab25b7a0a88e3703e29209bc95df9a11d032d014c35fcff78ef1dc99beb",
-   "size": 122917356
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-2.9.0.exe",
+   "sha256": "2f0b9745cb0768f5890cdb6569c1520f5f309f19cd2bbbb26c9d597d80de428c",
+   "size": 122917347
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.8.0.AppImage",
-   "sha256": "a388383d2bf87d46667ac82331e463ba3b0b4a78ebe36c5dc75876de5f18edf7",
-   "size": 127069001
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.9.0.AppImage",
+   "sha256": "e9eb2f519e3a0bbb93609b4b7910c0a938845392ead580004c806f62fde02abc",
+   "size": 127068990
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.8.0.deb",
-   "sha256": "14dd05734695d56d440c37150ee5486363f71b1dfbad639299fd1bd904092d07",
-   "size": 102865160
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-2.9.0.deb",
+   "sha256": "9f2f73e73b066a4bdeaba3c7ae514f9455488184d06930315eaeba04f52cc2b9",
+   "size": 102864872
   }
  }
 }
