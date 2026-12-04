@@ -954,7 +954,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٢٫٦</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٢٫٧</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -1801,7 +1801,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='2.6';
+const APPV='2.7';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -1996,7 +1996,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dq'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dq'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=16,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=17,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -2752,7 +2752,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(
 document.addEventListener('change',ev=>{const e=ev.target.closest('[data-g-change]');if(!e)return;const k=e.dataset.gChange;if(k==='gsnd'){st().gsnd=e.checked;save()}if(k==='cqc')CQ.cat=e.value;if(k==='cql')CQ.lvl=+e.value});
 
 /* ===================== الإصدار ٢٫٦ ===================== */
-const NOTASH=s=>String(s).replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/\s+/g,' ').trim();
+const NOTASH=s=>String(s).replace(/\u0640/g,'').replace(/\u0648[\u064B-\u0652]*\u0670/g,'\u0627').replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/\s+/g,' ').trim();
 function copyTxt(t){const ok=()=>toast('نُسخ');try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>fb());return}}catch(e){}fb();function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('تعذّر النسخ')}a.remove()}}
 
 /* ---------- عدّاد السجدات والركعات ---------- */
@@ -2868,11 +2868,14 @@ function ayRender(){let s=$('#aysheet');if(!AYS2){if(s)s.remove();return}if(!s){
  <div class="aytabs">${[['ahl','روايات أهل البيت'],['words','معاني المفردات'],['tr','الترجمة'],['more','تفاسير أخرى']].map(([k,l])=>`<button data-z="aytab" data-t="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div><div id="aytf" class="aytf">${tfHTML()}</div></div>`}
 const TFC={};
 async function tfLoad(){if(!AYS2)return;const{n,a,tab}=AYS2,key=tab+':'+n+':'+a;if(TFC[key]||tab==='more')return;
- const c=await KV.get('tf:'+key);if(c){TFC[key]=c;tfPaint();return}if(!navigator.onLine){TFC[key]={err:'يحتاج اتصالاً بالإنترنت في أول مرة، ثم يبقى محفوظاً.'};tfPaint();return}
- try{let v;if(tab==='ahl'){const w=NOTASH(Q()[n-1][2][a-1]).split(' ').filter(s=>s.length>1);const qs=w.slice(0,Math.min(6,Math.max(3,w.length))).join(' ');const r=await getJSON(TQ+'query?q='+encodeURIComponent(qs),20000);const L=(Array.isArray(r)?r:[]).map(h=>({b:h.book,ar:String(h.arabicText||''),en:String(h.englishText||''),u:h.URL,ch:h.chapter,id:h.id,bk:h.bookId}));const ref=new RegExp('\\('+n+':'+a+'(?:[-–,]\\d+)?\\)');const exact=L.filter(h=>ref.test(h.en));v={exact:exact.length>0,L:(exact.length?exact:L).slice(0,6).map(h=>({b:h.b,ar:h.ar,u:h.u}))}}
+ const c=await KV.get('tf2:'+key);if(c){TFC[key]=c;tfPaint();return}if(!navigator.onLine){TFC[key]={err:'يحتاج اتصالاً بالإنترنت في أول مرة، ثم يبقى محفوظاً.'};tfPaint();return}
+ try{let v;if(tab==='ahl'){const w=NOTASH(Q()[n-1][2][a-1]).split(' ').filter(s=>s.length>1&&!/^\u0621/.test(s)),k=Math.min(5,w.length),wins=[];if(w.length){wins.push(w.slice(0,k));if(w.length>k)wins.push(w.slice(Math.max(0,Math.floor(w.length/2)-2),Math.max(0,Math.floor(w.length/2)-2)+k));if(w.length>2*k)wins.push(w.slice(-k))}
+   const inRef=en=>{const re=/\((\d+):(\d+)(?:\s*[-\u2013]\s*(\d+))?\)/g;let m;while((m=re.exec(en))){if(+m[1]===n&&a>=+m[2]&&a<=+(m[3]||m[2]))return true}return false};const seen=new Set(),L=[];
+   for(const ws of wins){let r=[];try{r=await getJSON(TQ+'query?q='+encodeURIComponent(ws.join(' ')),20000)}catch(e){}for(const h of(Array.isArray(r)?r:[])){const key=h.URL||h.bookId+':'+h.id;if(seen.has(key))continue;seen.add(key);L.push({b:h.book,ar:String(h.arabicText||''),en:String(h.englishText||''),u:h.URL})}if(L.filter(h=>inRef(h.en)).length>=3)break}
+   const exact=L.filter(h=>inRef(h.en));v={exact:exact.length>0,L:(exact.length?exact:L).slice(0,6).map(h=>({b:h.b,ar:h.ar,u:h.u}))}}
   else if(tab==='words'){const j=await getJSON(`https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/al-muyassar-fi-al-gharib/${n}/${a}.json`,15000);v={t:String(j&&j.text||'')}}
   else if(tab==='tr'){const t0=st().tred,ed=t0&&t0!=='builtin'?t0:'en.qarai';let arr=await KV.get('tr:'+ed+':'+n);if(!arr){const j=await getJSON(`https://api.alquran.cloud/v1/ayah/${n}:${a}/${ed}`,15000);v={t:String(j&&j.data&&j.data.text||''),ed}}else v={t:String(arr[a-1]||''),ed}}
-  TFC[key]=v;KV.set('tf:'+key,v)}catch(e){TFC[key]={err:'تعذّر التحميل الآن، حاول لاحقاً.'}}tfPaint()}
+  TFC[key]=v;KV.set('tf2:'+key,v)}catch(e){TFC[key]={err:'تعذّر التحميل الآن، حاول لاحقاً.'}}tfPaint()}
 function tfPaint(){const e=$('#aytf');if(e)e.innerHTML=tfHTML()}
 function tfHTML(){if(!AYS2)return'';const{n,a,tab}=AYS2,v=TFC[tab+':'+n+':'+a],q=Q()[n-1];
  if(tab==='more'){const s=encodeURIComponent;return`<p class="sm">تفاسير مدرسة أهل البيت (ع) المشهورة. تُفتح نتائج البحث عنها في المتصفح:</p><div class="row">${['الميزان في تفسير القرآن','مجمع البيان','التبيان في تفسير القرآن','تفسير الأمثل','تفسير نور الثقلين'].map(t=>`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${s(t+' سورة '+q[0]+' الآية '+a)}">${t}</a>`).join('')}</div><a class="btn ghost sm" href="${yt('تفسير سورة '+q[0]+' الآية '+a)}" target="_blank" rel="noopener" style="margin-top:8px">محاضرات مرئية في تفسيرها</a>`}
