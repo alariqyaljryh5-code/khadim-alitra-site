@@ -28,7 +28,7 @@ jobs:
         run: |
           for f in src/*; do n=$(basename "${f%.*}")
             echo "== $n"; ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_name,sample_rate,channels -of compact "$f"
-            ffmpeg -v error -i "$f" -af "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.2,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.4,areverse,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100" -ac 2 -c:a aac -b:a 112k -movflags +faststart "out/$n.m4a"
+            ffmpeg -v error -i "$f" -vn -sn -map_metadata -1 -af "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.2,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.4,areverse,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100" -ac 2 -c:a aac -b:a 96k -movflags +faststart "out/$n.m4a" || echo "ENCFAIL $n"
             ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$n.m4a"; ls -la "out/$n.m4a"
           done
       - name: Transcribe (check adhan words)
