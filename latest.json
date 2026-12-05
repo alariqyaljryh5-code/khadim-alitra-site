@@ -1,32 +1,31 @@
 {
- "v": "3.4",
- "code": 24,
+ "v": "3.6",
+ "code": 26,
  "date": "2026-12-06",
  "notes": [
-  "القصائد والمدائح المرئية داخل التطبيق: لطميات وقصائد حسينية ومدائح ومواليد",
-  "ركن أطفال جديد بدروس ونجوم ومستويات",
-  "بداية أسهل للمستخدم الجديد، وبحث في الأقسام"
+  "مشغّل عائم للمرئيات والقصائد يستمر أثناء تنقلك داخل التطبيق، مع التالي والسابق والانتقال التلقائي",
+  "ستة رواديد جدد في القصائد والمدائح"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.4.apk",
-   "sha256": "536a0ef8703565fc28d6750eb4e4c6ff9614ed2f315559625158e0555f399049",
-   "size": 43014569
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.6.apk",
+   "sha256": "a22f384cb55f29252077825e72fbef0afb30155369d6fd9bd2e495e1916e561a",
+   "size": 43018549
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.4.0.exe",
-   "sha256": "4c7cbc517530c590750494258706dc5a596254307945d89a4cefc8ca136434c1",
-   "size": 158622617
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.6.0.exe",
+   "sha256": "3cdabed5941b98c8bba2c1f3c03c5b3b47f8374ad559a2d1cade8df2b6d02459",
+   "size": 158623863
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.4.0.AppImage",
-   "sha256": "2b5782ad76acec43a5c3fbbc84c194b76ef5610ab64e4be4dd9f4e682ddc1e62",
-   "size": 162926155
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.6.0.AppImage",
+   "sha256": "0fbeeebc85863cbe821b37af9b923d6c9e560c662e5e37386cd9db63181328f0",
+   "size": 162926247
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.4.0.deb",
-   "sha256": "48655154f2ca6aab11693bb371199eb2c0bf6f7386f9d41b883da9e601ee907a",
-   "size": 138798468
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.6.0.deb",
+   "sha256": "d0b0be648d62605c68afb172ae38196a4c50dc161e3efd8735d1ac585304f44c",
+   "size": 138799328
   }
  }
 }
