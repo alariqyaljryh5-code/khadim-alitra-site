@@ -1,5 +1,6 @@
 name: Prepare adhan audio
 on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
   prep:
     runs-on: ubuntu-latest
@@ -12,8 +13,8 @@ jobs:
           dl(){ u=$(python3 -c 'import sys,urllib.parse as q;print(q.quote(sys.argv[1],safe=":/"))' "$2"); curl -fsSL --retry 4 -o "src/$1" "$u" || echo "FAILED $1"; ls -la "src/$1" || true; }
           dl moazzenzadeh.mp3 "$A/azan_shia/Azan/azan_moazenzadeh.mp3"
           dl sobhdel.mp3      "$A/azan_shia/Azan/azan_sobhdel.mp3"
-          dl hussaini.mp3     "$A/azan_shia/Azan/azan_Hussaini.mp3"
-          dl mansouri.mp3     "$A/azan_shia/Azan/azan_mansouri.mp3"
+          
+          
           C="$A/adhan-collection-aldirajix"
           dl kazemzadeh.opus "$C/آذان بصوت كاظم زادة.opus"
           dl yarrahi.opus    "$C/آذان بصوت مهدي يراحي.opus"
@@ -23,7 +24,7 @@ jobs:
           dl kanani.opus     "$C/آذان بصوت عمار الكناني.opus"
           dl halwaji.opus    "$C/آذان بصوت اباذر الحلواجي.opus"
           dl qatari.opus     "$C/آذان بصوت نزار القطري.opus"
-          dl talib.opus      "$C/آذان بصوت سيد طالب بورديغاهي.opus"
+          
       - name: Probe and encode
         run: |
           for f in src/*; do n=$(basename "${f%.*}")
@@ -31,19 +32,8 @@ jobs:
             ffmpeg -v error -i "$f" -vn -sn -map_metadata -1 -af "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.2,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.4,areverse,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100" -ac 2 -c:a aac -b:a 96k -movflags +faststart "out/$n.m4a" || echo "ENCFAIL $n"
             ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$n.m4a"; ls -la "out/$n.m4a"
           done
-      - uses: actions/upload-artifact@v4
-        with: { name: adhan, path: out }
-      - name: Transcribe (check adhan words)
-        continue-on-error: true
+      - name: Push selected files to branch adhan-files
         run: |
-          pip install -q faster-whisper
-          python3 - <<'P'
-          import glob,subprocess,numpy as np
-          from faster_whisper import WhisperModel
-          m=WhisperModel("small",device="cpu",compute_type="int8")
-          for f in sorted(glob.glob("out/*.m4a")):
-              a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar","16000","-f","s16le","-"],capture_output=True).stdout,np.int16).astype(np.float32)/32768
-              segs,_=m.transcribe(a,language="ar",beam_size=1,vad_filter=False)
-              t=" ".join(s.text.strip() for s in segs)
-              print("##",f,"\n",t,"\n",flush=True)
-          P
+          mkdir pub && for k in halu kadhimi diraji kanani moazzenzadeh sobhdel kazemzadeh yarrahi halwaji qatari; do cp out/$k.m4a pub/; done
+          cd pub && git init -q -b adhan-files && git add . && git -c user.name="Khadim Alitra" -c user.email="noreply@anthropic.com" commit -qm "Built-in adhan audio"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" adhan-files
