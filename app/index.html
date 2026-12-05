@@ -529,6 +529,17 @@ a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center
 .qsg a span{font-size:26px}.qsg a b{font-size:14px}.qsg a small{font-size:11.5px;color:var(--mut,#5b6b63)}
 .errc{border:1px solid rgba(200,60,60,.3)}
 .pvlux .top{background:rgba(20,13,6,.94)!important;box-shadow:none!important;border-bottom:1px solid rgba(226,187,99,.2)!important;backdrop-filter:blur(8px)}
+/* v3.6 المشغّل العائم */
+#vdfloat{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:min(calc(100vw - 16px),460px);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 44px -14px rgba(0,0,0,.75);border:1px solid rgba(226,187,99,.45);animation:vfin .25s ease}
+#vdfloat.up{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
+@keyframes vfin{from{opacity:0;transform:translate(-50%,20px)}}
+#vdfloat iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
+.vfbar{display:flex;align-items:center;gap:4px;padding:6px 8px;background:linear-gradient(180deg,#1f160b,#140d06);color:#fbefd2}
+.vfbar b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vfb{flex:none;width:34px;height:34px;border-radius:10px;border:0;background:rgba(226,187,99,.14);color:#f3d58f;font-size:15px;cursor:pointer}
+body.vfloat #view{padding-bottom:calc(var(--vfh,330px))}
+.vdc.playing{box-shadow:0 0 0 2.5px #e2bb63}.vdc.playing .vdth::after{content:"يُعرض الآن";position:absolute;inset:8px auto auto 8px;background:#e2bb63;color:#2b1d07;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+body.playing #vdfloat:not(.up),body.qpon #vdfloat:not(.up){bottom:calc(160px + env(safe-area-inset-bottom))}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1189,7 +1200,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٣٫٥</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٣٫٦</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2242,7 +2253,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='3.5';
+const APPV='3.6';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2456,7 +2467,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=25,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=26,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -3672,13 +3683,29 @@ function vdView(mode){VD.mode=mode;const m=VDM[mode],o=vdx();if(!VD.j&&!VD.busy)
  ${m.lux?'<div id="vdherobox"></div>':''}<div class="vdgrid" id="vdgrid"></div><div id="vdend" class="vdend"></div>
  <p class="sm mut" style="margin-top:14px">المقاطع من يوتيوب وتُحدَّث يومياً. ${m.note(o)}</p></div>`}
 const vVID=()=>vdView('vid'),vPV=()=>vdView('pv');
-function vdPlay(id,th){const art=th.closest('.vdc');if(!art)return;
-  if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank');return}
-  document.querySelectorAll('.vdc.playing').forEach(a=>{if(a!==art){a.classList.remove('playing');const f=a.querySelector('iframe');if(f){const v=a.dataset.vid;f.outerHTML=`<button class="vdth" data-vd="play" data-id="${esc(v)}" aria-label="شغّل"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v)}/hqdefault.jpg">${VDPL}</button>`}}});
-  try{if(window.__AU&&!__AU.paused)__AU.pause()}catch(e){}try{window.__qp&&__qp('pause')}catch(e){}
-  art.classList.add('playing');th.outerHTML=`<iframe class="vdfr" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="مقطع" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+/* المشغّل العائم: يبقى ظاهراً ويستمر أثناء التنقل داخل التطبيق (ضمن شروط يوتيوب) */
+const VF={id:'',list:[],mode:'',el:null,up:false};
+function vfEl(){if(VF.el&&document.body.contains(VF.el))return VF.el;const d=document.createElement('div');d.id='vdfloat';d.setAttribute('role','region');d.setAttribute('aria-label','مشغّل المقاطع');document.body.appendChild(d);VF.el=d;return d}
+function vdPlay(id){if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank');return}
+  try{if(window.__AU&&!__AU.paused)__AU.pause()}catch(e){}try{const qa=qpAu();if(qa&&!qa.paused)qa.pause()}catch(e){}
+  if(VF.mode!==VD.mode||!VF.list.some(v=>v.id===id)){VF.list=VD.list.slice();VF.mode=VD.mode}
+  const v=VF.list.find(z=>z.id===id)||{id,t:''};VF.id=id;const el=vfEl(),o=location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'';
+  el.className=VF.up?'up':'';document.body.classList.add('vfloat');
+  el.innerHTML=`<div class="vfbar"><b class="grow">${esc(v.t||'')}</b><button class="vfb" data-vf="prev" aria-label="السابق">⏮</button><button class="vfb" data-vf="next" aria-label="التالي">⏭</button><button class="vfb" data-vf="move" aria-label="انقل المشغّل">${VF.up?'⬇':'⬆'}</button><button class="vfb" data-vf="close" aria-label="أغلق المشغّل">✕</button></div>
+   <iframe id="vfif" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${o}" title="${esc(v.t||'مقطع')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const f=el.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
+  vfMark();try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:v.t||'',artist:vdName(v)||v.c||'',album:'خادم العترة'})}catch(e){}}
+function vfMark(){document.querySelectorAll('.vdc').forEach(a=>a.classList.toggle('playing',a.dataset.vid===VF.id))}
+function vfStep(d){const i=VF.list.findIndex(v=>v.id===VF.id);if(i<0)return;const n=VF.list[i+d];if(n)vdPlay(n.id);else toast(d>0?'هذا آخر مقطع في القائمة':'هذا أول مقطع')}
+function vfClose(){if(VF.el){VF.el.remove();VF.el=null}VF.id='';document.body.classList.remove('vfloat');vfMark()}
+addEventListener('message',ev=>{if(!VF.id||!/youtube(-nocookie)?\.com$/.test((()=>{try{return new URL(ev.origin).hostname}catch(e){return''}})()))return;
+  let d=ev.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(e){return}
+  const s=d&&d.info&&typeof d.info==='object'?d.info.playerState:(d&&d.event==='onStateChange'?d.info:undefined);if(s===0)vfStep(1)});
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-vf]');if(!e)return;const k=e.dataset.vf;
+  if(k==='close')vfClose();else if(k==='next')vfStep(1);else if(k==='prev')vfStep(-1);else if(k==='move'){VF.up=!VF.up;if(VF.el){VF.el.className=VF.up?'up':'';e.textContent=VF.up?'⬇':'⬆'}}});
+new MutationObserver(()=>{if(VF.id)vfMark()}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('click',ev=>{const e=ev.target.closest('[data-vd]');if(!e)return;const k=e.dataset.vd,o=vdx();
-  if(k==='play'){ev.preventDefault();vdPlay(e.dataset.id,e);return}
+  if(k==='play'){ev.preventDefault();vdPlay(e.dataset.id);return}
   if(k==='sec'){o.sec=e.dataset.s;save();VD.list=[];route();scrollTo(0,0);return}
   if(k==='who'){o.who=e.dataset.w;save();VD.list=[];route();return}
   if(k==='mix'){VD.seed=0;VD.list=[];route();scrollTo(0,0);return}
