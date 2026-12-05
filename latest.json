@@ -1,31 +1,32 @@
 {
- "v": "3.3",
- "code": 23,
+ "v": "3.4",
+ "code": 24,
  "date": "2026-12-06",
  "notes": [
-  "كتاب «كربلاء الشهود» للسيد أحمد النجفي في الواجهة الرئيسية",
-  "تحسينات على الأذان والمرئيات"
+  "القصائد والمدائح المرئية داخل التطبيق: لطميات وقصائد حسينية ومدائح ومواليد",
+  "ركن أطفال جديد بدروس ونجوم ومستويات",
+  "بداية أسهل للمستخدم الجديد، وبحث في الأقسام"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.3.apk",
-   "sha256": "e9de1e6ddc5d423bb30099d40f31b2b86bef6d112ab13fb0eb560dc33dea0d20",
-   "size": 42988145
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.4.apk",
+   "sha256": "536a0ef8703565fc28d6750eb4e4c6ff9614ed2f315559625158e0555f399049",
+   "size": 43014569
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.3.0.exe",
-   "sha256": "184217a6c1dedf7f095f5f03aa54a85778873054a636b050f6becfff12370f96",
-   "size": 158615955
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.4.0.exe",
+   "sha256": "4c7cbc517530c590750494258706dc5a596254307945d89a4cefc8ca136434c1",
+   "size": 158622617
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.3.0.AppImage",
-   "sha256": "28c72efebd648edd79cc8f6f19778d2aa9a9714e0ae27b3026b2d096b8fb14d1",
-   "size": 162918219
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.4.0.AppImage",
+   "sha256": "2b5782ad76acec43a5c3fbbc84c194b76ef5610ab64e4be4dd9f4e682ddc1e62",
+   "size": 162926155
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.3.0.deb",
-   "sha256": "86aab6c37b41966d96513257bbb3c4dd374079cdf5832063c251c60aaf1af6af",
-   "size": 138787720
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.4.0.deb",
+   "sha256": "48655154f2ca6aab11693bb371199eb2c0bf6f7386f9d41b883da9e601ee907a",
+   "size": 138798468
   }
  }
 }
