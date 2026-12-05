@@ -1,32 +1,31 @@
 {
- "v": "3.2",
- "code": 22,
- "date": "2026-12-05",
+ "v": "3.3",
+ "code": 23,
+ "date": "2026-12-06",
  "notes": [
-  "عشرة مؤذنين من العراق وإيران والخليج داخل التطبيق بجودة عالية، اختر مؤذنك واستمع إليه دون تنزيل",
-  "قسم المرئيات: نصائح ومحاضرات للسيد السيستاني والشيخ علي المياحي والشيخ زمان الحسناوي والشيخ أحمد الوائلي وآل المدرسي، تُحدَّث يومياً",
-  "التعليقات العامة تعمل الآن: يُنشر رأيك في صفحة الآراء خلال دقائق"
+  "كتاب «كربلاء الشهود» للسيد أحمد النجفي في الواجهة الرئيسية",
+  "تحسينات على الأذان والمرئيات"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.2.apk",
-   "sha256": "7cc6ca3c0ea1fc0c82b163d0ff065f0819af75ffc07bf45af2deac3643bb3ce3",
-   "size": 42984349
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.3.apk",
+   "sha256": "e9de1e6ddc5d423bb30099d40f31b2b86bef6d112ab13fb0eb560dc33dea0d20",
+   "size": 42988145
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.2.0.exe",
-   "sha256": "caca10b995da73a4d19184dac9fb723ddd0e823d8a42c35d2846441aa23cb842",
-   "size": 158614972
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.3.0.exe",
+   "sha256": "184217a6c1dedf7f095f5f03aa54a85778873054a636b050f6becfff12370f96",
+   "size": 158615955
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.2.0.AppImage",
-   "sha256": "0a41a4c9cead6821f44505330860cd21a421d137619d4a87694c5d9e7e7df21c",
-   "size": 162918073
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.3.0.AppImage",
+   "sha256": "28c72efebd648edd79cc8f6f19778d2aa9a9714e0ae27b3026b2d096b8fb14d1",
+   "size": 162918219
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.2.0.deb",
-   "sha256": "857fd988bf7f8bfa1aca9819221f02d73921b449d0554ac2fd49f5c7b0e284b8",
-   "size": 138786568
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.3.0.deb",
+   "sha256": "86aab6c37b41966d96513257bbb3c4dd374079cdf5832063c251c60aaf1af6af",
+   "size": 138787720
   }
  }
 }
