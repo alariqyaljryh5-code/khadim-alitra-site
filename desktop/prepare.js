@@ -8,4 +8,6 @@ rep('في نسخة المتصفح يعمل الأذان ما دامت الصفح
     'في نسخة الحاسوب يعمل الأذان بعد إغلاق النافذة ما دام التطبيق بجوار الساعة، ويبدأ تلقائياً مع تشغيل الحاسوب.');
 fs.mkdirSync(path.join(__dirname, 'app'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, 'app', 'index.html'), h);
+const src = path.join(__dirname, '..', 'app', 'adhan'), dst = path.join(__dirname, 'app', 'adhan');
+if (fs.existsSync(src)) { fs.mkdirSync(dst, { recursive: true }); for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(dst, f)); }
 console.log('app/index.html ready', h.length);

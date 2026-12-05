@@ -150,7 +150,7 @@ textarea:focus,input[type=text]:focus{outline:none;background:#fff;box-shadow:in
 .final .cta{justify-content:center;margin-top:22px}
 footer{background:#041c16;color:#9fc0b5;padding:30px 0;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}footer a{text-decoration:none}footer a:hover{color:#fff}
-.rvsum[hidden],.dlsum[hidden]{display:none}.tile.full{grid-column:1/-1}
+.rvsum[hidden],.dlsum[hidden]{display:none}.rvc.pend{opacity:.8;outline:1.5px dashed #c9b37a}.tile.full{grid-column:1/-1}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#13221d;color:#fff;padding:12px 22px;border-radius:999px;opacity:0;transition:all .3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translateX(-50%)}
 .rev{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rev.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -166,11 +166,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="kicker"><i></i>الإصدار <span class="ver">٣٫١</span> متاح الآن · مجاني بلا إعلانات</span>
+    <span class="kicker"><i></i>الإصدار <span class="ver">٣٫٢</span> متاح الآن · مجاني بلا إعلانات</span>
     <h1>رفيقك اليومي<br>على نهج <em>أهل البيت</em> (عليهم السلام)</h1>
     <p class="lead">مواقيت الصلاة على الطريقة الجعفرية وفق فتاوى سماحة السيد السيستاني (دام ظله)، والقرآن الكريم يُتلى داخل التطبيق آية آية بأصوات أشهر القرّاء، والأدعية والزيارات بمصادرها، ومسبحة وألعاب دينية لكل العائلة.</p>
     <div class="cta">
-      <a class="btn btn-gold dl auto" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>حمّل لأندرويد</span></a>
+      <a class="btn btn-gold dl auto" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>حمّل لأندرويد</span></a>
       <a class="btn btn-glass" href="app/">جرّبه في المتصفح</a>
     </div>
     <p class="meta">متوفر لـ<b>أندرويد</b> و<b>آيفون</b> و<b>ويندوز</b> و<b>لينكس</b> — <a href="#install" style="color:#f6dc9a">كل الأنظمة</a></p>
@@ -206,8 +206,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 </div></section>
 
 <section class="new" id="new"><div class="wrap">
-  <div class="head rev"><span class="eyebrow">ما الجديد في الإصدار <span class="ver">٣٫١</span></span><h2>أجمل وأسرع وأكثر إفادة</h2><p>تحديث كبير يشمل كل الواجهات.</p></div>
+  <div class="head rev"><span class="eyebrow">ما الجديد في الإصدار <span class="ver">٣٫٢</span></span><h2>أذان بأصوات مختارة ومرئيات بلا حدود</h2><p>إضافات طلبها المستخدمون.</p></div>
   <div class="tl">
+    <div class="it rev"><small>الأذان</small><b>عشرة مؤذنين داخل التطبيق</b><p>من العراق وإيران والخليج: السيد حسينين الحلو، الشيخ عامر الكاظمي، رحيم مؤذن زاده الأردبيلي وغيرهم، بجودة عالية ودون تنزيل.</p></div>
+    <div class="it rev"><small>المرئيات</small><b>نصائح ومحاضرات</b><p>آلاف المقاطع للسيد السيستاني والشيخ علي المياحي والشيخ زمان الحسناوي والشيخ أحمد الوائلي وآل المدرسي، تُحدَّث يومياً وتعمل داخل التطبيق.</p></div>
+    <div class="it rev"><small>الآراء</small><b>تعليقات تُنشر للجميع</b><p>اكتب رأيك من الموقع أو التطبيق فيظهر في صفحة الآراء خلال دقائق، أو أرسله للمطوّر وحده.</p></div>
     <div class="it rev"><small>القرآن</small><b>مشغّل داخل التطبيق</b><p>أكثر من ١٥ قارئاً، آية آية مع التظليل أو السورة كاملة، مع التكرار والسرعة ومؤقّت النوم وإشعار التحكم.</p></div>
     <div class="it rev"><small>الذكر</small><b>مسبحة احترافية</b><p>حبّات تضيء، وتسبيح الزهراء بمراحله الثلاث، وأذكار بأهداف، وإحصاءات يومية وشهرية.</p></div>
     <div class="it rev"><small>الألعاب</small><b>ثلاث ألعاب جديدة</b><p>خمّن السورة، صح أم خطأ، سباق الدقيقة، وبنك أسئلة تضاعف إلى أكثر من ٣٠٠ سؤال.</p></div>
@@ -221,8 +224,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
   <div class="split rev">
     <div><span class="eyebrow" style="background:rgba(226,187,99,.15);color:#f6dc9a">أندرويد والحاسوب</span>
       <h2>الأذان بصوت مؤذنك المفضّل، حتى والتطبيق مغلق</h2>
-      <p>اختر صوت الأذان الذي تحبه، فيرفعه جهازك عند دخول وقت الفجر والظهر والمغرب ولو كانت الشاشة مقفلة.</p>
-      <ul><li>يحفظ مواقيت سنة كاملة فيبقى الأذان يعمل دون فتح التطبيق.</li><li>يعيد ضبط نفسه بعد إعادة تشغيل الهاتف.</li><li>تختار الصلوات التي تريد الأذان لها.</li></ul></div>
+      <p>اختر من عشرة مؤذنين من العراق وإيران والخليج موجودين داخل التطبيق، فيرفع جهازك الأذان عند دخول الوقت ولو كانت الشاشة مقفلة.</p>
+      <ul><li>أصوات بجودة عالية لا تحتاج إلى تنزيل، ويمكنك إضافة صوتك الخاص.</li><li>يحفظ مواقيت سنة كاملة فيبقى الأذان يعمل دون فتح التطبيق.</li><li>يعيد ضبط نفسه بعد إعادة تشغيل الهاتف.</li><li>تختار الصلوات التي تريد الأذان لها.</li></ul></div>
     <div class="lock" aria-hidden="true"><div class="clk">١٢:٠٤</div><div class="dt">السبت · ٢٥ جمادى الآخرة</div>
       <div class="noti"><img src="img/icon.png" alt=""><div><b>حان وقت صلاة الظهر</b><small>الأذان بصوت مؤذنك المختار</small></div></div></div>
   </div>
@@ -246,7 +249,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
   <div class="head rev"><span class="eyebrow">أندرويد • آيفون • ويندوز • لينكس</span><h2>حمّله على جهازك</h2><p>كل النسخ مجانية وفيها المحتوى نفسه، وبياناتك تبقى على جهازك.</p><p class="dlsum" id="dlSum" hidden></p></div>
   <div class="plats">
     <article class="plat rev" id="p-and"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M7 9a5 5 0 0 1 10 0M9 4l1.2 2M15 4l-1.2 2M5 10v5M19 10v5M10 18v3M14 18v3"/></svg></div><div><h3>أندرويد</h3><span class="badge ok">الأذان والتلاوة والتطبيق مغلق</span><small class="cnt" data-p="and"></small></div></div>
-      <div class="pb"><a class="btn btn-gold dl" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>حمّل التطبيق</a></div>
+      <div class="pb"><a class="btn btn-gold dl" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>حمّل التطبيق</a></div>
       <p class="pn">أندرويد ٧ فما فوق · نحو ٥ ميغابايت</p>
       <details><summary>طريقة التثبيت</summary><ol><li>حمّل الملف وافتحه من الإشعار أو من «التنزيلات».</li><li>إن ظهرت رسالة الحظر فاضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، ثم «تثبيت».</li><li>من «المزيد» ← «الأذان» أضف صوت المؤذن، واسمح بالإشعارات، واجعل البطارية «غير مقيّدة».</li></ol><p class="pn">إن حذّرك Google Play Protect فاختر «التثبيت على أي حال».</p></details></article>
     <article class="plat rev" id="p-ios"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><div><h3>آيفون وآيباد</h3><span class="badge">الأذان والتطبيق مفتوح</span></div></div>
@@ -254,13 +257,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
       <p class="pn">يعمل من Safari ويُضاف إلى الشاشة الرئيسية</p>
       <details><summary>طريقة التثبيت</summary><ol><li>افتح الرابط في متصفح <b>Safari</b> تحديداً.</li><li>اضغط زر المشاركة <span class="kbd">⬆</span> أسفل الشاشة.</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol><p class="pn">لا تسمح Apple للتطبيقات من خارج متجرها بتشغيل الصوت والتطبيق مغلق، لذلك يُرفع الأذان ما دام التطبيق مفتوحاً.</p></details></article>
     <article class="plat rev" id="p-win"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><h3>ويندوز</h3><span class="badge ok">الأذان بعد إغلاق النافذة</span><small class="cnt" data-p="win"></small></div></div>
-      <div class="pb"><a class="btn btn-gold dl" data-asset="exe" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.1.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>حمّل لويندوز</a></div>
+      <div class="pb"><a class="btn btn-gold dl" data-asset="exe" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.2.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>حمّل لويندوز</a></div>
       <p class="pn">ويندوز ١٠ و١١ (٦٤ بت)</p>
       <details><summary>طريقة التثبيت</summary><ol><li>شغّل الملف المحمَّل واتبع خطوات التثبيت.</li><li>إن ظهرت رسالة «⁦Windows protected your PC⁩» فاضغط «⁦More info⁩» ثم «⁦Run anyway⁩».</li><li>عند إغلاق النافذة يبقى التطبيق بجوار الساعة ليرفع الأذان.</li></ol><p class="pn">يظهر التحذير لأن التطبيق غير موقَّع بشهادة تجارية.</p></details></article>
     <article class="plat rev" id="p-lin"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m7 8 3 2-3 2M12 12h4M8 20h8M12 16v4"/></svg></div><div><h3>لينكس</h3><span class="badge ok">الأذان بعد إغلاق النافذة</span><small class="cnt" data-p="lin"></small></div></div>
-      <div class="pb"><a class="btn btn-gold dl" data-asset="deb" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.1.0.deb">حزمة ⁦.deb⁩</a><a class="btn btn-line dl" data-asset="appimage" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.1.0.AppImage">AppImage</a></div>
+      <div class="pb"><a class="btn btn-gold dl" data-asset="deb" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.2.0.deb">حزمة ⁦.deb⁩</a><a class="btn btn-line dl" data-asset="appimage" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.2.0.AppImage">AppImage</a></div>
       <p class="pn">أوبونتو وديبيان ومينت وغيرها</p>
-      <details><summary>طريقة التثبيت</summary><ol><li>افتح ملف ⁦.deb⁩ بمثبّت البرامج، أو نفّذ: <code dir="ltr">sudo apt install ./KhadimAlitra-3.1.0.deb</code></li><li>بقية التوزيعات: اجعل ملف AppImage قابلاً للتشغيل ثم شغّله.</li></ol><p class="pn">قد يحتاج AppImage حزمة libfuse2 في الإصدارات الحديثة من أوبونتو.</p></details></article>
+      <details><summary>طريقة التثبيت</summary><ol><li>افتح ملف ⁦.deb⁩ بمثبّت البرامج، أو نفّذ: <code dir="ltr">sudo apt install ./KhadimAlitra-3.2.0.deb</code></li><li>بقية التوزيعات: اجعل ملف AppImage قابلاً للتشغيل ثم شغّله.</li></ol><p class="pn">قد يحتاج AppImage حزمة libfuse2 في الإصدارات الحديثة من أوبونتو.</p></details></article>
   </div>
   <p class="note">أو استعمله فوراً من المتصفح على أي جهاز: <a href="app/">افتح خادم العترة في المتصفح</a></p>
 </div></section>
@@ -274,7 +277,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
       <label for="rvt">تعليقك</label><textarea id="rvt" rows="4" maxlength="1000" placeholder="ما الذي أعجبك؟ وما الذي تتمنى تحسينه؟"></textarea>
       <label for="rvn">اسمك (اختياري)</label><input type="text" id="rvn" maxlength="40" placeholder="مثلاً: أبو علي">
       <div class="how" role="radiogroup" aria-label="طريقة الإرسال">
-        <label><input type="radio" name="how" value="web" checked><span><b>انشر في الموقع</b>يظهر تعليقك هنا للجميع</span></label>
+        <label><input type="radio" name="how" value="web" checked><span><b>انشر في الموقع</b>يظهر هنا للجميع خلال دقائق</span></label>
         <label><input type="radio" name="how" value="wa"><span><b>للمطوّر فقط</b>يصله عبر واتساب ولا يُنشر</span></label>
       </div>
       <button class="btn btn-gold" id="rvsend" type="button">أرسل رأيك</button>
@@ -306,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 <section class="final"><div class="wrap">
   <h2>ابدأ يومك مع خادم العترة</h2>
   <p>مجاني، خفيف، ويحترم خصوصيتك. شاركه مع أهلك وأحبتك، فالدال على الخير كفاعله.</p>
-  <div class="cta"><a class="btn btn-gold dl auto" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>حمّل لأندرويد مجاناً</span></a><button class="btn btn-line" id="share" type="button">انسخ رابط الموقع</button></div>
+  <div class="cta"><a class="btn btn-gold dl auto" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>حمّل لأندرويد مجاناً</span></a><button class="btn btn-line" id="share" type="button">انسخ رابط الموقع</button></div>
 </div></section>
 </main>
 
@@ -349,27 +352,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
   fetch(API,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(rel){var c=count(rel);show(c);try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),c:c}))}catch(e){}}).catch(function(){})})();
  /* الآراء */
  var v=0,st=document.querySelectorAll('#rvstars button');st.forEach(function(b){b.addEventListener('click',function(){v=+b.dataset.v;st.forEach(function(x){x.classList.toggle('on',+x.dataset.v<=v)})})});
- var FB=null,fbReady=fetch('fb.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.projectId&&j.apiKey)FB=j;return FB}).catch(function(){return null});
- var DOC=function(){return'https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents'};
- function card(r){var k=Math.max(0,Math.min(5,r.s|0)),n=r.n||'مستخدم';return'<div class="rvc"><div class="top"><div class="av">'+esc(n.trim().slice(0,1)||'م')+'</div><div><b>'+esc(n)+'</b><small>'+esc(r.d||'')+(r.src==='app'?' · من التطبيق':'')+'</small></div>'+(k?'<span class="s" aria-label="'+k+' من ٥">'+'★'.repeat(k)+'<span style="opacity:.25">'+'★'.repeat(5-k)+'</span></span>':'')+'</div><p>'+esc(r.t)+'</p>'+(r.r?'<p class="r">ردّ المطوّر: '+esc(r.r)+'</p>':'')+'</div>'}
+ var RVPOST='https://ntfy.sh/khadim-alitra-rv-5ff74ccd4eae';
+ function card(r){var k=Math.max(0,Math.min(5,r.s|0)),n=r.n||'مستخدم',d=r.d||(r.at?fdate(r.at):'');return'<div class="rvc'+(r.pend?' pend':'')+'"><div class="top"><div class="av">'+esc(n.trim().slice(0,1)||'م')+'</div><div><b>'+esc(n)+'</b><small>'+esc(d)+(r.src==='app'?' · من التطبيق':'')+(r.pend?' · قيد النشر':'')+'</small></div>'+(k?'<span class="s" aria-label="'+k+' من ٥">'+'★'.repeat(k)+'<span style="opacity:.25">'+'★'.repeat(5-k)+'</span></span>':'')+'</div><p>'+esc(r.t)+'</p>'+(r.r?'<p class="r">ردّ المطوّر: '+esc(r.r)+'</p>':'')+'</div>'}
  var ALL=[];function paint(){var L=ALL.filter(function(r){return r.t});if(!L.length){$('#rvlist').innerHTML='<div class="empty">لم تُنشر آراء بعد. كن أول من يشاركنا رأيه ✨</div>';$('#rvsum').hidden=true;return}
-  $('#rvlist').innerHTML=L.slice(0,40).map(card).join('');var rs=L.filter(function(r){return r.s>0}),avg=rs.length?rs.reduce(function(a,r){return a+r.s},0)/rs.length:0;
-  if(rs.length){var s=$('#rvsum');s.hidden=false;s.innerHTML='<b>'+A(avg.toFixed(1))+'</b><div><div class="s">'+'★'.repeat(Math.round(avg))+'<span style="opacity:.25">'+'★'.repeat(5-Math.round(avg))+'</span></div><small style="color:var(--mut)">من '+A(rs.length)+' تقييماً</small></div>'}}
+  $('#rvlist').innerHTML=L.slice(0,60).map(card).join('');var rs=L.filter(function(r){return r.s>0&&!r.pend}),avg=rs.length?rs.reduce(function(a,r){return a+r.s},0)/rs.length:0;
+  if(rs.length){var s=$('#rvsum');s.hidden=false;s.innerHTML='<b>'+A(avg.toFixed(1))+'</b><div><div class="s">'+'★'.repeat(Math.round(avg))+'<span style="opacity:.25">'+'★'.repeat(5-Math.round(avg))+'</span></div><small style="color:var(--mut)">من '+A(rs.length)+' تقييماً</small></div>'}else $('#rvsum').hidden=true}
  var fdate=function(iso){try{return new Date(iso).toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'})}catch(e){return''}};
- function load(){var cur=fetch('reviews.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){return(j&&j.items)||[]}).catch(function(){return[]});
-  var live=fbReady.then(function(){if(!FB)return[];return fetch(DOC()+':runQuery?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'reviews'}],orderBy:[{field:{fieldPath:'at'},direction:'DESCENDING'}],limit:80}})}).then(function(r){return r.json()}).then(function(a){return(a||[]).filter(function(x){return x.document}).map(function(x){var f=x.document.fields||{},g=function(k,t){return f[k]?f[k][t]:undefined};return{s:+(g('s','integerValue')||0),t:g('t','stringValue')||'',n:g('n','stringValue')||'',src:g('src','stringValue')||'web',ok:g('ok','booleanValue')!==false,r:g('r','stringValue')||'',d:fdate(g('at','timestampValue')),at:g('at','timestampValue')}}).filter(function(r){return r.ok})}).catch(function(){return[]})});
-  Promise.all([live,cur]).then(function(rs){ALL=rs[0].concat(rs[1]);paint()})}
- load();
- fbReady.then(function(){if(!FB){var w=document.querySelector('input[value=web]');w.disabled=true;w.closest('label').style.opacity=.55;w.closest('label').querySelector('span').lastChild.textContent='يتفعّل قريباً';document.querySelector('input[value=wa]').checked=true}});
+ function mine(){try{return JSON.parse(localStorage.getItem('ka-rv-mine')||'[]')}catch(e){return[]}}
+ function load(){fetch('reviews.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return(j&&j.items)||[]}).catch(function(){return[]}).then(function(items){
+  var pub={};items.forEach(function(r){pub[(r.n||'')+'|'+r.t]=1});
+  var M=mine().filter(function(r){return!pub[(r.n||'')+'|'+r.t]&&Date.now()-r.ts<3*864e5});try{localStorage.setItem('ka-rv-mine',JSON.stringify(M))}catch(e){}
+  ALL=M.map(function(r){return{s:r.s,t:r.t,n:r.n,src:'web',at:new Date(r.ts).toISOString(),pend:1}}).concat(items);paint()})}
+ load();setInterval(function(){if(mine().length)load()},90000);
  $('#rvsend').addEventListener('click',function(){var t=$('#rvt').value.trim(),n=$('#rvn').value.trim(),how=(document.querySelector('input[name=how]:checked')||{}).value;
   if(!v&&!t){toast('اختر عدد النجوم أو اكتب تعليقاً');return}
-  if(how==='wa'||!FB){var m='⭐ تقييم خادم العترة (من الموقع): '+'★'.repeat(v)+(v?' ('+v+'/5)':'')+(t?'\n\n'+t+'\n':'')+'\nالاسم: '+(n||'—');window.open('https://wa.me/9647810187941?text='+encodeURIComponent(m),'_blank');return}
+  if(how==='wa'){var m='⭐ تقييم خادم العترة (من الموقع): '+'★'.repeat(v)+(v?' ('+v+'/5)':'')+(t?'\n\n'+t+'\n':'')+'\nالاسم: '+(n||'—');window.open('https://wa.me/9647810187941?text='+encodeURIComponent(m),'_blank');return}
   if(t.length<3){toast('اكتب تعليقاً قصيراً على الأقل');return}
+  if(/(https?:\/\/|www\.)/i.test(t+n)){toast('لا تُقبل الروابط في التعليقات');return}
   if(localStorage.getItem('ka-rv-last')&&Date.now()-(+localStorage.getItem('ka-rv-last'))<6e4){toast('انتظر دقيقة قبل تعليق آخر');return}
-  var b=this;b.disabled=true;b.textContent='جارٍ النشر…';
-  fetch(DOC()+'/reviews?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{s:{integerValue:String(v)},t:{stringValue:t.slice(0,1000)},n:{stringValue:n.slice(0,40)},src:{stringValue:'web'},ok:{booleanValue:true},at:{timestampValue:new Date().toISOString()}}})})
-  .then(function(r){if(!r.ok)throw 0;localStorage.setItem('ka-rv-last',Date.now());ALL.unshift({s:v,t:t,n:n,src:'web',d:fdate(new Date().toISOString())});paint();$('#rvt').value='';toast('نُشر تعليقك، جزاك الله خيراً 🤍')})
-  .catch(function(){toast('تعذّر النشر الآن، حاول بعد قليل')}).then(function(){b.disabled=false;b.textContent='أرسل رأيك'})});
+  var b=this;b.disabled=true;b.textContent='جارٍ الإرسال…';
+  fetch(RVPOST,{method:'POST',body:JSON.stringify({v:1,s:v,t:t.slice(0,1000),n:n.slice(0,40),src:'web'})})
+  .then(function(r){if(!r.ok)throw 0;localStorage.setItem('ka-rv-last',Date.now());var M=mine();M.unshift({s:v,t:t.slice(0,1000),n:n.slice(0,40),ts:Date.now()});try{localStorage.setItem('ka-rv-mine',JSON.stringify(M.slice(0,10)))}catch(e){}
+   load();$('#rvt').value='';toast('وصل تعليقك، وسيظهر للجميع خلال دقائق. جزاك الله خيراً 🤍')})
+  .catch(function(){toast(navigator.onLine===false?'الإرسال يحتاج اتصالاً بالإنترنت':'تعذّر الإرسال الآن، حاول بعد قليل')}).then(function(){b.disabled=false;b.textContent='أرسل رأيك'})});
 })();
 </script>
 </body>
