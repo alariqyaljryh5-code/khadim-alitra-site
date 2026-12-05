@@ -19,7 +19,7 @@ def search(q, n):
         print('ERR', q, e); return []
 old = {}
 if os.path.exists('videos.json'):
-    for sec in ('tips', 'lect'):
+    for sec in ('tips', 'lect', 'lat', 'mad'):
         for v in json.load(open('videos.json', encoding='utf-8')).get(sec, []): old[(sec, v['id'])] = v
 now = int(time.time()); new = dict(old); cnt = 0
 for key, name, must, names in S:
@@ -35,10 +35,40 @@ for key, name, must, names in S:
                     new[(sec, vid)] = {'id': vid, 't': t[:140], 'd': int(d), 's': key, 'c': (e.get('channel') or e.get('uploader') or '')[:60], 'v': e.get('view_count') or 0, 'at': now}
                     cnt += 1
         print(key, sec, cnt, flush=True)
-res = {'v': 1, 'at': now, 'who': {k: n for k, n, _, _ in S}, 'tips': [], 'lect': []}
+# القصائد والمدائح
+P = [
+ ('karbalai', 'باسم الكربلائي', ['الكربلائي'], ['باسم الكربلائي']),
+ ('halfi', 'محمد الحلفي', ['الحلفي'], ['محمد الحلفي']),
+ ('kanani', 'عمار الكناني', ['الكناني'], ['عمار الكناني']),
+ ('bouhamad', 'علي بوحمد', ['بوحمد', 'بو حمد'], ['علي بوحمد']),
+ ('dalfi', 'علي الدلفي', ['الدلفي'], ['علي الدلفي']),
+ ('bayati', 'حيدر البياتي', ['البياتي'], ['حيدر البياتي']),
+]
+MADW = ['مولد', 'مواليد', 'ميلاد', 'مدح', 'مدائح', 'مديح', 'أفراح', 'افراح', 'فرح', 'الغدير', 'عيد']
+def addp(sec, e, key, must):
+    global cnt
+    vid, t, d = e.get('id'), (e.get('title') or '').strip(), e.get('duration') or 0
+    if not vid or len(vid) != 11 or not (60 <= d <= 1800): return
+    if must and not any(m in t for m in must): return
+    ismad = any(w in t for w in MADW)
+    if (sec == 'mad') != ismad: return
+    if (sec, vid) in new: return
+    new[(sec, vid)] = {'id': vid, 't': t[:140], 'd': int(d), 's': key, 'c': (e.get('channel') or e.get('uploader') or '')[:60], 'v': e.get('view_count') or 0, 'at': now}
+    cnt += 1
+for key, name, must, names in P:
+    for nm in names:
+        for q in ('قصيدة', 'لطمية', 'قصائد حسينية'):
+            for e in search(f'{nm} {q}', N): addp('lat', e, key, must)
+        for q in ('مولد', 'مواليد اهل البيت'):
+            for e in search(f'{nm} {q}', N): addp('mad', e, key, must)
+    print('poets', key, cnt, flush=True)
+for q in ('مدائح اهل البيت', 'مولد الامام علي', 'مولد السيدة الزهراء', 'مولد الامام الحسين', 'مولد الامام المهدي', 'مواليد عيد الغدير'):
+    for e in search(q, N): addp('mad', e, '', [])
+print('generic mad', cnt, flush=True)
+res = {'v': 1, 'at': now, 'who': {k: n for k, n, _, _ in S}, 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': []}
 for (sec, _), v in new.items(): res[sec].append(v)
-for sec in ('tips', 'lect'):
+for sec in ('tips', 'lect', 'lat', 'mad'):
     res[sec].sort(key=lambda v: (-v['at'], -v.get('v', 0)))
     res[sec] = res[sec][:6000]
 json.dump(res, open('videos.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('total tips', len(res['tips']), 'lect', len(res['lect']), 'new', cnt)
+print('total', {k: len(res[k]) for k in ('tips', 'lect', 'lat', 'mad')}, 'new', cnt)
