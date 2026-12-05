@@ -1,0 +1,47 @@
+name: Prepare adhan audio
+on: { workflow_dispatch: {} }
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Download
+        run: |
+          mkdir src out
+          A=https://archive.org/download
+          dl(){ curl -fsSL --retry 4 -o "src/$1" "$2"; ls -la "src/$1"; }
+          dl moazzenzadeh.mp3 "$A/azan_shia/Azan/azan_moazenzadeh.mp3"
+          dl sobhdel.mp3      "$A/azan_shia/Azan/azan_sobhdel.mp3"
+          dl hussaini.mp3     "$A/azan_shia/Azan/azan_Hussaini.mp3"
+          dl mansouri.mp3     "$A/azan_shia/Azan/azan_mansouri.mp3"
+          C="$A/adhan-collection-aldirajix"
+          dl kazemzadeh.opus "$C/آذان بصوت كاظم زادة.opus"
+          dl yarrahi.opus    "$C/آذان بصوت مهدي يراحي.opus"
+          dl halu.opus       "$C/آذان بصوت السيد حسينين الحلو.opus"
+          dl kadhimi.opus    "$C/آذان بصوت الشيخ عامر الكاظمي.opus"
+          dl diraji.opus     "$C/آذان بصوت باسم الدراجي.opus"
+          dl kanani.opus     "$C/آذان بصوت عمار الكناني.opus"
+          dl halwaji.opus    "$C/آذان بصوت اباذر الحلواجي.opus"
+          dl qatari.opus     "$C/آذان بصوت نزار القطري.opus"
+          dl talib.opus      "$C/آذان بصوت سيد طالب بورديغاهي.opus"
+      - name: Probe and encode
+        run: |
+          for f in src/*; do n=$(basename "${f%.*}")
+            echo "== $n"; ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_name,sample_rate,channels -of compact "$f"
+            ffmpeg -v error -i "$f" -af "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.2,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.4,areverse,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100" -ac 2 -c:a aac -b:a 112k -movflags +faststart "out/$n.m4a"
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$n.m4a"; ls -la "out/$n.m4a"
+          done
+      - name: Transcribe (check adhan words)
+        run: |
+          pip install -q faster-whisper
+          python3 - <<'P'
+          import glob
+          from faster_whisper import WhisperModel
+          m=WhisperModel("small",device="cpu",compute_type="int8")
+          for f in sorted(glob.glob("out/*.m4a")):
+              segs,_=m.transcribe(f,language="ar",beam_size=1,vad_filter=True)
+              t=" ".join(s.text.strip() for s in segs)
+              print("##",f,"\n",t,"\n",flush=True)
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: adhan, path: out }
