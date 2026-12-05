@@ -31,17 +31,19 @@ jobs:
             ffmpeg -v error -i "$f" -vn -sn -map_metadata -1 -af "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.2,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.4,areverse,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100" -ac 2 -c:a aac -b:a 96k -movflags +faststart "out/$n.m4a" || echo "ENCFAIL $n"
             ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$n.m4a"; ls -la "out/$n.m4a"
           done
+      - uses: actions/upload-artifact@v4
+        with: { name: adhan, path: out }
       - name: Transcribe (check adhan words)
+        continue-on-error: true
         run: |
           pip install -q faster-whisper
           python3 - <<'P'
-          import glob
+          import glob,subprocess,numpy as np
           from faster_whisper import WhisperModel
           m=WhisperModel("small",device="cpu",compute_type="int8")
           for f in sorted(glob.glob("out/*.m4a")):
-              segs,_=m.transcribe(f,language="ar",beam_size=1,vad_filter=True)
+              a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar","16000","-f","s16le","-"],capture_output=True).stdout,np.int16).astype(np.float32)/32768
+              segs,_=m.transcribe(a,language="ar",beam_size=1,vad_filter=False)
               t=" ".join(s.text.strip() for s in segs)
               print("##",f,"\n",t,"\n",flush=True)
           P
-      - uses: actions/upload-artifact@v4
-        with: { name: adhan, path: out }

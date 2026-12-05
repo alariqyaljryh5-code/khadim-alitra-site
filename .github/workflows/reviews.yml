@@ -1,0 +1,17 @@
+name: Publish reviews
+on:
+  schedule: [{ cron: '*/10 * * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: reviews, cancel-in-progress: false }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/collect_reviews.py
+      - run: |
+          if ! git diff --quiet reviews.json; then
+            git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+            git commit -qm "Publish new reviews" reviews.json && git pull -q --rebase && git push -q
+          fi
