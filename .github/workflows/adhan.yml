@@ -9,7 +9,7 @@ jobs:
         run: |
           mkdir src out
           A=https://archive.org/download
-          dl(){ curl -fsSL --retry 4 -o "src/$1" "$2"; ls -la "src/$1"; }
+          dl(){ u=$(python3 -c 'import sys,urllib.parse as q;print(q.quote(sys.argv[1],safe=":/"))' "$2"); curl -fsSL --retry 4 -o "src/$1" "$u" || echo "FAILED $1"; ls -la "src/$1" || true; }
           dl moazzenzadeh.mp3 "$A/azan_shia/Azan/azan_moazenzadeh.mp3"
           dl sobhdel.mp3      "$A/azan_shia/Azan/azan_sobhdel.mp3"
           dl hussaini.mp3     "$A/azan_shia/Azan/azan_Hussaini.mp3"
