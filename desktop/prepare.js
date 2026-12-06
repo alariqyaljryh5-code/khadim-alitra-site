@@ -10,4 +10,6 @@ fs.mkdirSync(path.join(__dirname, 'app'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, 'app', 'index.html'), h);
 const src = path.join(__dirname, '..', 'app', 'adhan'), dst = path.join(__dirname, 'app', 'adhan');
 if (fs.existsSync(src)) { fs.mkdirSync(dst, { recursive: true }); for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(dst, f)); }
+const bsrc = path.join(__dirname, '..', 'app', 'book'), bdst = path.join(__dirname, 'app', 'book');
+if (fs.existsSync(bsrc)) fs.cpSync(bsrc, bdst, { recursive: true });
 console.log('app/index.html ready', h.length);

@@ -2,7 +2,7 @@ name: Build desktop apps
 on:
   push:
     branches: [main]
-    paths: ['desktop/**', 'app/index.html', 'app/adhan/**', '.github/workflows/desktop.yml']
+    paths: ['desktop/**', 'app/index.html', 'app/adhan/**', 'app/book/**', '.github/workflows/desktop.yml']
   workflow_dispatch:
 permissions:
   contents: write
