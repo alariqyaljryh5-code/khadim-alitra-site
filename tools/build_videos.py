@@ -16,7 +16,7 @@ S = [  # key, display name, words that must appear in the title, search names
  ('safi', 'السيد محمد الصافي', ['محمد الصافي'], ['السيد محمد الصافي']),
  ('abdulmahdi', 'الشيخ عبد المهدي الكربلائي', ['عبد المهدي الكربلائي', 'عبدالمهدي الكربلائي'], ['الشيخ عبد المهدي الكربلائي']),
  ('baha', 'السيد بهاء الموسوي', ['بهاء الموسوي'], ['السيد بهاء الموسوي']),
- ('ansari', 'عن الشيخ مرتضى الأنصاري (قده)', ['مرتضى الأنصاري', 'مرتضى الانصاري'], ['الشيخ مرتضى الانصاري']),
+ ('ansari', 'السيد مرتضى الأنصاري', ['السيد مرتضى الأنصاري', 'السيد مرتضى الانصاري', 'سيد مرتضى الانصاري', 'سيد مرتضى الأنصاري'], ['السيد مرتضى الانصاري']),
 ]
 TIPS = ['نصيحة', 'نصائح', 'موعظة', 'مقطع مؤثر', 'shorts']
 LECT = ['محاضرة', 'محاضرات', 'مجلس', 'خطبة']
@@ -27,9 +27,10 @@ def search(q, n):
         return (json.loads(out) or {}).get('entries') or []
     except Exception as e:
         print('ERR', q, e); return []
+SECS = ('tips', 'lect', 'lat', 'mad', 'sp', 'si', 'su', 'sb', 'mw', 'amr')
 old = {}
 if os.path.exists('videos.json'):
-    for sec in ('tips', 'lect', 'lat', 'mad'):
+    for sec in SECS:
         for v in json.load(open('videos.json', encoding='utf-8')).get(sec, []): old[(sec, v['id'])] = v
 now = int(time.time()); new = dict(old); cnt = 0
 for key, name, must, names in S:
@@ -82,16 +83,47 @@ for key, name, must, names in P:
 for q in ('مدائح اهل البيت', 'مولد الامام علي', 'مولد السيدة الزهراء', 'مولد الامام الحسين', 'مولد الامام المهدي', 'مواليد عيد الغدير'):
     for e in search(q, N): addp('mad', e, '', [])
 print('generic mad', cnt, flush=True)
+# القصص والمواعظ: من خطباء الشيعة فقط (يُشترط اسم الخطيب في العنوان)
+SPK = [(k, m, names[0]) for k, _, m, names in S if k not in ('sistani', 'modarresi')] + [('ibrahimi', ['جعفر الإبراهيمي', 'جعفر الابراهيمي'], 'الشيخ جعفر الابراهيمي')]
+PROPH = ['آدم', 'ادم', 'إدريس', 'ادريس', 'نوح', 'هود', 'صالح', 'إبراهيم', 'ابراهيم', 'لوط', 'إسماعيل', 'اسماعيل', 'إسحاق', 'يعقوب', 'يوسف', 'أيوب', 'ايوب', 'شعيب', 'موسى', 'هارون', 'ذي الكفل', 'داود', 'سليمان', 'إلياس', 'الياس', 'اليسع', 'يونس', 'زكريا', 'يحيى', 'عيسى', 'المسيح', 'الأنبياء', 'الانبياء', 'نبي الله', 'النبي']
+IMAMW = ['الإمام', 'الامام', 'أمير المؤمنين', 'امير المؤمنين', 'الزهراء', 'فاطمة', 'أهل البيت', 'اهل البيت', 'العباس', 'زينب', 'الحسين', 'المهدي', 'رسول الله', 'المصطفى']
+ULAMA = ['المرجع', 'العلماء', 'العالم', 'آية الله', 'اية الله', 'الخوئي', 'السيستاني', 'بحر العلوم', 'الأنصاري', 'الانصاري', 'المقدس', 'القاضي', 'بهجت', 'الحكيم', 'الصدر', 'الشيرازي', 'كاشف الغطاء', 'الطباطبائي', 'المجلسي', 'الكليني', 'الشيخ المفيد', 'الطوسي', 'العلامة']
+def adds(sec, e, key, must, lo, hi):
+    global cnt
+    vid, t, d = e.get('id'), (e.get('title') or '').strip(), e.get('duration') or 0
+    if not vid or len(vid) != 11 or not (lo <= d <= hi) or not any(m in t for m in must): return
+    if (sec, vid) in new: return
+    new[(sec, vid)] = {'id': vid, 't': t[:140], 'd': int(d), 's': key, 'c': (e.get('channel') or e.get('uploader') or '')[:60], 'v': e.get('view_count') or 0, 'at': now}
+    cnt += 1
+def story_sec(t):
+    if 'قص' not in t and 'حكاية' not in t and 'سيرة' not in t: return None
+    if any(w in t for w in ULAMA) and not any(w in t for w in ('النبي', 'الإمام علي', 'الامام علي')): return 'su'
+    if 'نبي' in t or any(w in t for w in PROPH[:-2]): return 'sp'
+    if any(w in t for w in IMAMW): return 'si'
+    return 'sb'
+SN = int(os.environ.get('SN', '60'))
+for key, must, nm in SPK:
+    for q in ('قصة النبي', 'قصص الانبياء', 'قصة الامام', 'قصة العلماء', 'قصة مؤثرة'):
+        for e in search(f'{nm} {q}', SN):
+            sec = story_sec((e.get('title') or ''))
+            if sec: adds(sec, e, key, must, 60, 3600)
+    for q in ('موعظة', 'مواعظ', 'الامر بالمعروف والنهي عن المنكر'):
+        for e in search(f'{nm} {q}', SN):
+            t = e.get('title') or ''
+            if 'المعروف' in t or 'المنكر' in t: adds('amr', e, key, must, 30, 3600)
+            elif any(w in t for w in ('موعظ', 'مواعظ', 'وعظ', 'عبرة', 'عِبرة')): adds('mw', e, key, must, 30, 3600)
+    print('stories', key, cnt, flush=True)
 # تنظيف: أبقِ فقط ما يطابق شروط الاسم الحالية
 MUST = {k: m for k, _, m, _ in S + P}
+MUST['ibrahimi'] = ['جعفر الإبراهيمي', 'جعفر الابراهيمي']
 for key in list(new):
     v = new[key]
     if v.get('s') in MUST and not any(m in v['t'] for m in MUST[v['s']]): del new[key]
     elif any(x in v['t'] for x in ('عدنان إبراهيم', 'عدنان ابراهيم')): del new[key]
-res = {'v': 1, 'at': now, 'who': {k: n for k, n, _, _ in S}, 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': []}
+res = {'v': 1, 'at': now, 'who': dict([(k, n) for k, n, _, _ in S] + [('ibrahimi', 'الشيخ جعفر الإبراهيمي')]), 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': [], 'sp': [], 'si': [], 'su': [], 'sb': [], 'mw': [], 'amr': []}
 for (sec, _), v in new.items(): res[sec].append(v)
-for sec in ('tips', 'lect', 'lat', 'mad'):
+for sec in SECS:
     res[sec].sort(key=lambda v: (-v['at'], -v.get('v', 0)))
     res[sec] = res[sec][:6000]
 json.dump(res, open('videos.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('total', {k: len(res[k]) for k in ('tips', 'lect', 'lat', 'mad')}, 'new', cnt)
+print('total', {k: len(res[k]) for k in SECS}, 'new', cnt)
