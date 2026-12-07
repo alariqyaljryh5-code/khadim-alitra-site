@@ -1,31 +1,31 @@
 {
- "v": "3.7",
- "code": 27,
- "date": "2026-12-06",
+ "v": "3.8",
+ "code": 28,
+ "date": "2026-12-07",
  "notes": [
-  "كتاب «كربلاء الشهود» كاملاً داخل التطبيق: فهرس وعلامات ووضع ليلي وتكبير، ويُقرأ دون إنترنت",
-  "صوت أذان جديد مع باقي الأذانات"
+  "متحدثون جدد في المرئيات: السيد أكرم الموسوي، الشيخ صلاح الطفيلي، الشيخ حازم الغراوي، الشيخ فاضل الصفار، السيد جعفر المروج، السيد محمد سلمان الربيعي، السيد محمد الصافي، الشيخ عبد المهدي الكربلائي، السيد بهاء الموسوي",
+  "حيدر الفريجي في القصائد والمدائح"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.7.apk",
-   "sha256": "ba90b1625ea68430dec1f0acb25261ac0d2f36455123221269956c2e76afc928",
-   "size": 64670758
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.8.apk",
+   "sha256": "1a8a96010da42b95fcfab1bd0dbe041fc7ddda779e55108106bd77e0e89ed073",
+   "size": 64671806
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.7.0.exe",
-   "sha256": "e4a2ffae0d6d0ddc5c5d07cd109060c838bcf932b8c8eedb9b63f419dafaab6e",
-   "size": 180153413
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.8.0.exe",
+   "sha256": "09e7e31f5ca22df5424c5320a3eb73daa8a8ad6363d6c659d2f48c06ad6d53de",
+   "size": 180153657
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.7.0.AppImage",
-   "sha256": "def8c3b0cab7164d9baf3042c00a5374996d65b17cf9579eb7930bb8bda17445",
-   "size": 184419399
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.8.0.AppImage",
+   "sha256": "ae6e470dfb9b60c774ba96de08711b412a1fdddbc5fca31a9f4f4c3111fc9827",
+   "size": 184419402
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.7.0.deb",
-   "sha256": "cf709799de4324454f902be5b74371d5086c05a3eb4958b1837afaaa6453e76d",
-   "size": 160566816
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.8.0.deb",
+   "sha256": "3950e817d915350cdb2925e92df262078cd51f0fb5505795e2f0ba2b998e4de1",
+   "size": 160566632
   }
  }
 }
