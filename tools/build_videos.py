@@ -16,7 +16,7 @@ S = [  # key, display name, words that must appear in the title, search names
  ('safi', 'السيد محمد الصافي', ['محمد الصافي'], ['السيد محمد الصافي']),
  ('abdulmahdi', 'الشيخ عبد المهدي الكربلائي', ['عبد المهدي الكربلائي', 'عبدالمهدي الكربلائي'], ['الشيخ عبد المهدي الكربلائي']),
  ('baha', 'السيد بهاء الموسوي', ['بهاء الموسوي'], ['السيد بهاء الموسوي']),
- ('ansari', 'الشيخ مرتضى الأنصاري', ['مرتضى الأنصاري', 'مرتضى الانصاري'], ['الشيخ مرتضى الانصاري']),
+ ('ansari', 'عن الشيخ مرتضى الأنصاري (قده)', ['مرتضى الأنصاري', 'مرتضى الانصاري'], ['الشيخ مرتضى الانصاري']),
 ]
 TIPS = ['نصيحة', 'نصائح', 'موعظة', 'مقطع مؤثر', 'shorts']
 LECT = ['محاضرة', 'محاضرات', 'مجلس', 'خطبة']
@@ -87,6 +87,7 @@ MUST = {k: m for k, _, m, _ in S + P}
 for key in list(new):
     v = new[key]
     if v.get('s') in MUST and not any(m in v['t'] for m in MUST[v['s']]): del new[key]
+    elif any(x in v['t'] for x in ('عدنان إبراهيم', 'عدنان ابراهيم')): del new[key]
 res = {'v': 1, 'at': now, 'who': {k: n for k, n, _, _ in S}, 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': []}
 for (sec, _), v in new.items(): res[sec].append(v)
 for sec in ('tips', 'lect', 'lat', 'mad'):
