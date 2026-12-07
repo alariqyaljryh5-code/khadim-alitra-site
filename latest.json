@@ -1,33 +1,32 @@
 {
- "v": "3.9",
- "code": 29,
- "date": "2026-12-07",
+ "v": "4.0",
+ "code": 30,
+ "date": "2026-12-08",
  "notes": [
-  "صفحات أقسام جديدة ملوّنة: ١١ صفحة يسهل الوصول إليها، ولكل قسم لونه",
-  "قسم القصص: الأنبياء والرسل، أهل البيت (ع)، العلماء والمراجع، قصص وعِبَر",
-  "قسم الموعظة والأمر بالمعروف والنهي عن المنكر: آيات وشروط ومراتب وآداب ومواعظ مرئية",
-  "السيد مرتضى الأنصاري في المرئيات"
+  "إصلاح ظهور قسم القصص فارغاً",
+  "تصنيف أدق للقصص: الأنبياء، أهل البيت (ع)، العلماء",
+  "تظهر في كل قسم مرئي أسماء من لهم مقاطع فقط"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.9.apk",
-   "sha256": "46dfb906c43d9b81938a8be81ebe62672d30590300848dec4bc44612195ab1a6",
-   "size": 64690550
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.0.apk",
+   "sha256": "b8792c8ec679ce73ed5dbc5e313de59b567adf71a2bf6fdf44741c0afc9bb361",
+   "size": 64691038
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.9.0.exe",
-   "sha256": "a018efd8aece8a67670491ea5dbb3c9928db54b3452275a7395f9edc0accfc4c",
-   "size": 180157016
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.0.0.exe",
+   "sha256": "5a69f2b6510a1ca70aec67e8bd34e5e3bdf041ee1e51f7d9701b83997f715ccc",
+   "size": 180157353
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.9.0.AppImage",
-   "sha256": "ec8f6552422e7f5f5ee4b42871a0f9568ac866504bba0313948640b9f32b3c6f",
-   "size": 184427731
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.0.0.AppImage",
+   "sha256": "9f2f2bd14701a4d1a2c9d4816dd0f780105867e78f3bd65e14d70f76ded7b9bd",
+   "size": 184427638
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.9.0.deb",
-   "sha256": "9b331682ca469b82b5875b524abb22b51f81f2b7c20d593ef2ed69598ec94ddc",
-   "size": 160566144
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.0.0.deb",
+   "sha256": "9ecba4e5f1e49a251ef07f68dbda5d3c576b61759c2d8fa1f5405d213b1b3468",
+   "size": 160565992
   }
  }
 }
