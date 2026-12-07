@@ -1,32 +1,31 @@
 {
- "v": "4.0",
- "code": 30,
+ "v": "4.1",
+ "code": 31,
  "date": "2026-12-08",
  "notes": [
-  "إصلاح ظهور قسم القصص فارغاً",
-  "تصنيف أدق للقصص: الأنبياء، أهل البيت (ع)، العلماء",
-  "تظهر في كل قسم مرئي أسماء من لهم مقاطع فقط"
+  "مؤقّت نوم واحد لكل المشغّلات: القرآن والأدعية والقصائد والمرئيات والقصص",
+  "خيارات من ٥ دقائق إلى ساعة ونصف، أو بعد انتهاء المقطع الحالي، مع خفض الصوت تدريجياً"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.0.apk",
-   "sha256": "b8792c8ec679ce73ed5dbc5e313de59b567adf71a2bf6fdf44741c0afc9bb361",
-   "size": 64691038
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.1.apk",
+   "sha256": "ab5c91fbfc878086049e94c0924ec155559d27dcb0bd0f2bb38b8d81d114c4e1",
+   "size": 64696678
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.0.0.exe",
-   "sha256": "5a69f2b6510a1ca70aec67e8bd34e5e3bdf041ee1e51f7d9701b83997f715ccc",
-   "size": 180157353
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.1.0.exe",
+   "sha256": "c36e51eb7419a642286dd15007da71d93ad8be39986a1a095a1b8e0d7159aa7a",
+   "size": 180158723
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.0.0.AppImage",
-   "sha256": "9f2f2bd14701a4d1a2c9d4816dd0f780105867e78f3bd65e14d70f76ded7b9bd",
-   "size": 184427638
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.1.0.AppImage",
+   "sha256": "b374aab6b9cb4dd08dc57004c12dc28471b85afae38fab20b78af88640002ace",
+   "size": 184427569
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.0.0.deb",
-   "sha256": "9ecba4e5f1e49a251ef07f68dbda5d3c576b61759c2d8fa1f5405d213b1b3468",
-   "size": 160565992
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.1.0.deb",
+   "sha256": "e9ab54b7f2e80f3c749b14dfa13bb63fc68b15ea1429a95efb580817e7d0ad1c",
+   "size": 160378960
   }
  }
 }
