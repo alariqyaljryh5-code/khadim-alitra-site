@@ -87,7 +87,7 @@ print('generic mad', cnt, flush=True)
 SPK = [(k, m, names[0]) for k, _, m, names in S if k not in ('sistani', 'modarresi')] + [('ibrahimi', ['جعفر الإبراهيمي', 'جعفر الابراهيمي'], 'الشيخ جعفر الابراهيمي')]
 PROPH = ['آدم', 'ادم', 'إدريس', 'ادريس', 'نوح', 'هود', 'صالح', 'إبراهيم', 'ابراهيم', 'لوط', 'إسماعيل', 'اسماعيل', 'إسحاق', 'يعقوب', 'يوسف', 'أيوب', 'ايوب', 'شعيب', 'موسى', 'هارون', 'ذي الكفل', 'داود', 'سليمان', 'إلياس', 'الياس', 'اليسع', 'يونس', 'زكريا', 'يحيى', 'عيسى', 'المسيح', 'الأنبياء', 'الانبياء', 'نبي الله', 'النبي']
 IMAMW = ['الإمام', 'الامام', 'أمير المؤمنين', 'امير المؤمنين', 'الزهراء', 'فاطمة', 'أهل البيت', 'اهل البيت', 'العباس', 'زينب', 'الحسين', 'المهدي', 'رسول الله', 'المصطفى']
-ULAMA = ['المرجع', 'العلماء', 'العالم', 'آية الله', 'اية الله', 'الخوئي', 'السيستاني', 'بحر العلوم', 'الأنصاري', 'الانصاري', 'المقدس', 'القاضي', 'بهجت', 'الحكيم', 'الصدر', 'الشيرازي', 'كاشف الغطاء', 'الطباطبائي', 'المجلسي', 'الكليني', 'الشيخ المفيد', 'الطوسي', 'العلامة']
+ULAMA = ['المرجع', 'العلماء', 'العالم', 'آية الله', 'اية الله', 'الخوئي', 'السيستاني', 'بحر العلوم', 'الأنصاري', 'الانصاري', 'المقدس', 'القاضي', 'بهجت', 'السيد محسن الحكيم', 'الصدر', 'الشيرازي', 'كاشف الغطاء', 'الطباطبائي', 'المجلسي', 'الكليني', 'الشيخ المفيد', 'الطوسي', 'العلامة']
 def adds(sec, e, key, must, lo, hi):
     global cnt
     vid, t, d = e.get('id'), (e.get('title') or '').strip(), e.get('duration') or 0
@@ -97,9 +97,10 @@ def adds(sec, e, key, must, lo, hi):
     cnt += 1
 def story_sec(t):
     if 'قص' not in t and 'حكاية' not in t and 'سيرة' not in t: return None
-    if any(w in t for w in ULAMA) and not any(w in t for w in ('النبي', 'الإمام علي', 'الامام علي')): return 'su'
-    if 'نبي' in t or any(w in t for w in PROPH[:-2]): return 'sp'
-    if any(w in t for w in IMAMW): return 'si'
+    imam = any(w in t for w in ('الإمام', 'الامام', 'أمير المؤمنين', 'امير المؤمنين', 'الزهراء', 'أهل البيت', 'اهل البيت', 'العباس', 'زينب', 'المهدي', 'رسول الله', 'النبي محمد', 'المصطفى'))
+    if imam: return 'si'
+    if 'نبي الله' in t or 'الأنبياء' in t or 'الانبياء' in t or 'النبي' in t or 'مسيح' in t or any(('قصة ' + w) in t or ('سيدنا ' + w) in t for w in PROPH[:-4]): return 'sp'
+    if any(w in t.replace('العالمين', '') for w in ULAMA): return 'su'
     return 'sb'
 SN = int(os.environ.get('SN', '60'))
 for key, must, nm in SPK:
@@ -113,6 +114,10 @@ for key, must, nm in SPK:
             if 'المعروف' in t or 'المنكر' in t: adds('amr', e, key, must, 30, 3600)
             elif any(w in t for w in ('موعظ', 'مواعظ', 'وعظ', 'عبرة', 'عِبرة')): adds('mw', e, key, must, 30, 3600)
     print('stories', key, cnt, flush=True)
+# إعادة تصنيف القصص بقواعد التصنيف الحالية
+for key in [k for k in list(new) if k[0] in ('sp', 'si', 'su', 'sb')]:
+    v = new.pop(key); sec = story_sec(v['t']) or 'sb'
+    if (sec, key[1]) not in new: new[(sec, key[1])] = v
 # تنظيف: أبقِ فقط ما يطابق شروط الاسم الحالية
 MUST = {k: m for k, _, m, _ in S + P}
 MUST['ibrahimi'] = ['جعفر الإبراهيمي', 'جعفر الابراهيمي']
