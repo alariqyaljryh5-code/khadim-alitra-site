@@ -1,31 +1,33 @@
 {
- "v": "3.8",
- "code": 28,
+ "v": "3.9",
+ "code": 29,
  "date": "2026-12-07",
  "notes": [
-  "متحدثون جدد في المرئيات: السيد أكرم الموسوي، الشيخ صلاح الطفيلي، الشيخ حازم الغراوي، الشيخ فاضل الصفار، السيد جعفر المروج، السيد محمد سلمان الربيعي، السيد محمد الصافي، الشيخ عبد المهدي الكربلائي، السيد بهاء الموسوي",
-  "حيدر الفريجي في القصائد والمدائح"
+  "صفحات أقسام جديدة ملوّنة: ١١ صفحة يسهل الوصول إليها، ولكل قسم لونه",
+  "قسم القصص: الأنبياء والرسل، أهل البيت (ع)، العلماء والمراجع، قصص وعِبَر",
+  "قسم الموعظة والأمر بالمعروف والنهي عن المنكر: آيات وشروط ومراتب وآداب ومواعظ مرئية",
+  "السيد مرتضى الأنصاري في المرئيات"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.8.apk",
-   "sha256": "1a8a96010da42b95fcfab1bd0dbe041fc7ddda779e55108106bd77e0e89ed073",
-   "size": 64671806
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-3.9.apk",
+   "sha256": "46dfb906c43d9b81938a8be81ebe62672d30590300848dec4bc44612195ab1a6",
+   "size": 64690550
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.8.0.exe",
-   "sha256": "09e7e31f5ca22df5424c5320a3eb73daa8a8ad6363d6c659d2f48c06ad6d53de",
-   "size": 180153657
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-3.9.0.exe",
+   "sha256": "a018efd8aece8a67670491ea5dbb3c9928db54b3452275a7395f9edc0accfc4c",
+   "size": 180157016
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.8.0.AppImage",
-   "sha256": "ae6e470dfb9b60c774ba96de08711b412a1fdddbc5fca31a9f4f4c3111fc9827",
-   "size": 184419402
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.9.0.AppImage",
+   "sha256": "ec8f6552422e7f5f5ee4b42871a0f9568ac866504bba0313948640b9f32b3c6f",
+   "size": 184427731
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.8.0.deb",
-   "sha256": "3950e817d915350cdb2925e92df262078cd51f0fb5505795e2f0ba2b998e4de1",
-   "size": 160566632
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-3.9.0.deb",
+   "sha256": "9b331682ca469b82b5875b524abb22b51f81f2b7c20d593ef2ed69598ec94ddc",
+   "size": 160566144
   }
  }
 }
