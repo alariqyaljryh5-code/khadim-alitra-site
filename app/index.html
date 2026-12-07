@@ -1250,7 +1250,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٣٫٩</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٠</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2303,7 +2303,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='3.9';
+const APPV='4.0';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2517,7 +2517,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=29,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=30,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -3696,12 +3696,13 @@ const VD={j:null,busy:false,err:false,list:[],n:0,seed:0,obs:null,mode:'vid'};
 const VDWHO={sistani:'السيد السيستاني',mayahi:'الشيخ علي المياحي',hasnawi:'الشيخ زمان الحسناوي',waeli:'الشيخ أحمد الوائلي',modarresi:'آل المدرسي',akram:'السيد أكرم الموسوي',tufaili:'الشيخ صلاح الطفيلي',gharawi:'الشيخ حازم الغراوي',saffar:'الشيخ فاضل الصفار',murawwij:'السيد جعفر مروج',rubaie:'السيد محمد سلمان الربيعي',safi:'السيد محمد الصافي',abdulmahdi:'الشيخ عبد المهدي الكربلائي',baha:'السيد بهاء الموسوي',ansari:'السيد مرتضى الأنصاري'};
 const VDTT={sistani:'السيد السيستاني',mayahi:'الشيخ علي المياحي',hasnawi:'الشيخ زمان الحسناوي',waeli:'الشيخ احمد الوائلي',modarresi:'السيد محمد تقي المدرسي',akram:'السيد أكرم الموسوي',tufaili:'الشيخ صلاح الطفيلي',gharawi:'الشيخ حازم الغراوي',saffar:'الشيخ فاضل الصفار',murawwij:'السيد جعفر مروج',rubaie:'السيد محمد سلمان الربيعي',safi:'السيد محمد الصافي',abdulmahdi:'الشيخ عبد المهدي الكربلائي',baha:'السيد بهاء الموسوي',ansari:'السيد مرتضى الأنصاري'};
 const PVWHO={karbalai:'باسم الكربلائي',halfi:'محمد الحلفي',kanani:'عمار الكناني',bouhamad:'علي بوحمد',dalfi:'علي الدلفي',bayati:'حيدر البياتي',fraiji:'حيدر الفريجي',salam:'السيد سلام الحسيني',khaqani:'محمد باقر الخاقاني',faqid:'السيد فاقد الموسوي',aliwaeli:'علي الوائلي',muslimwaeli:'مسلم الوائلي',kaabi:'مجتبى الكعبي'};
-const VDM={vid:{k:'vd',title:'المرئيات',secs:[['tips','النصائح','مقطع'],['lect','المحاضرات','محاضرة']],who:()=>Object.assign({},VDWHO,(VD.j&&VD.j.who)||{}),note:o=>o.sec==='tips'?'النصائح مقاطع قصيرة لا تزيد على عشر دقائق.':'المحاضرات مقاطع تزيد على ربع ساعة.'},
- pv:{k:'pv',title:'القصائد والمدائح',secs:[['lat','قصائد ولطميات','قصيدة'],['mad','مدائح ومواليد','مقطع']],who:()=>Object.assign({},PVWHO,(VD.j&&VD.j.pwho)||{}),note:()=>'القصائد ملك أصحابها وقنواتهم، وتُعرض من يوتيوب كما نشروها.',lux:true,back:'#x-poems',backL:'القصائد'}};
+const VDM={vid:{k:'vd',title:'المرئيات',secs:[['tips','النصائح','مقطع'],['lect','المحاضرات','محاضرة']],who:()=>Object.assign({},VDWHO,(VD.j&&VD.j.who)||{}),note:o=>'المقاطع من يوتيوب وتُحدَّث يومياً. '+(o.sec==='tips'?'النصائح مقاطع قصيرة لا تزيد على عشر دقائق.':'المحاضرات مقاطع تزيد على ربع ساعة.')},
+ pv:{k:'pv',title:'القصائد والمدائح',secs:[['lat','قصائد ولطميات','قصيدة'],['mad','مدائح ومواليد','مقطع']],who:()=>Object.assign({},PVWHO,(VD.j&&VD.j.pwho)||{}),note:()=>'المقاطع من يوتيوب وتُحدَّث يومياً. القصائد ملك أصحابها وقنواتهم.',lux:true,back:'#x-poems',backL:'القصائد'}};
 function vdx(){const x=st(),m=VDM[VD.mode],k=m.k;if(!isO(x[k]))x[k]={sec:m.secs[0][0],who:''};if(!m.secs.some(z=>z[0]===x[k].sec))x[k].sec=m.secs[0][0];return x[k]}
+const VDSECS=['tips','lect','lat','mad','sp','si','su','sb','mw','amr'];const vdFull=j=>!!j&&VDSECS.every(k=>Array.isArray(j[k]))&&j.pwho&&j.pwho.fraiji;
 async function vdLoad(){if(VD.busy)return;VD.busy=true;VD.err=false;
-  try{const c=await KV.get('videos');if(c&&c.j&&c.j.lat&&c.j.pwho&&c.j.pwho.fraiji&&c.j.who&&c.j.who.ansari&&c.j.sp&&Date.now()-c.t<6*36e5){VD.j=c.j}
-    else{const j=await getJSON(SITE+'videos.json?t='+Math.floor(Date.now()/36e5),20000);if(j&&Array.isArray(j.tips)){VD.j=j;KV.set('videos',{t:Date.now(),j})}else if(c&&c.j)VD.j=c.j}
+  try{const c=await KV.get('videos');if(c&&c.j&&vdFull(c.j)&&Date.now()-c.t<3*36e5){VD.j=c.j}
+    else{const j=await getJSON(SITE+'videos.json?t='+Date.now(),20000);if(j&&Array.isArray(j.tips)){VD.j=j;KV.set('videos',{t:vdFull(j)?Date.now():0,j})}else if(c&&c.j)VD.j=c.j}
   }catch(e){try{const c=await KV.get('videos');if(c&&c.j)VD.j=c.j;else VD.err=true}catch(_){VD.err=true}}
   VD.busy=false;VD.list=[];if(['#x-vid','#x-pv','#x-stories','#x-mwv'].includes(location.hash))route()}
 function vdShuffle(a,seed){a=a.slice();let s=seed||1;for(let i=a.length-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -3721,7 +3722,7 @@ function vdMount(){const s=document.getElementById('vdend');if(!s)return;if(VD.o
   vdMore(12);
   if('IntersectionObserver' in window){VD.obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&VD.n<VD.list.length)vdMore(12)},{rootMargin:'900px 0px'});VD.obs.observe(s)}}
 function vdView(mode){VD.mode=mode;const m=VDM[mode],o=vdx();if(!VD.j&&!VD.busy)vdLoad();
-  const W=m.who(),chips=[['','الكل']].concat(Object.entries(W)).map(([k,t])=>`<button class="chip${o.who===k?' on':''}" data-vd="who" data-w="${k}" aria-pressed="${o.who===k}">${esc(t)}</button>`).join('');
+  const W0=m.who(),SL=(VD.j&&VD.j[o.sec])||[],HAS=new Set(SL.map(z=>z.s)),W=VD.j?Object.fromEntries(Object.entries(W0).filter(([k])=>HAS.has(k)||k===o.who)):W0,chips=[['','الكل']].concat(Object.entries(W)).map(([k,t])=>`<button class="chip${o.who===k?' on':''}" data-vd="who" data-w="${k}" aria-pressed="${o.who===k}">${esc(t)}</button>`).join('');
   const tabs=m.secs.map(([k,l,u])=>{const n=VD.j&&VD.j[k]?VD.j[k].length:0;return`<button role="tab" class="${o.sec===k?'on':''}" aria-selected="${o.sec===k}" data-vd="sec" data-s="${k}"><b>${l}</b>${n?'<small>'+A(n)+' '+u+'</small>':''}</button>`}).join('');
   const tt=mode==='vid'?`<a class="btn sm ghost" href="https://www.tiktok.com/search?q=${encodeURIComponent(o.who?VDTT[o.who]:'السيد السيستاني نصيحة')}" target="_blank" rel="noopener">على تيك توك ↗</a>`:'';
   setTimeout(vdMount,0);
@@ -3730,8 +3731,8 @@ function vdView(mode){VD.mode=mode;const m=VDM[mode],o=vdx();if(!VD.j&&!VD.busy)
  <div class="vdchips">${chips}</div>
  <div class="vdbar"><button class="btn sm ghost" data-vd="mix">↻ خلط جديد</button>${tt}</div>
  ${!online()&&!VD.j?'<div class="card"><p>هذا القسم يحتاج اتصالاً بالإنترنت. اتصل ثم افتحه من جديد.</p></div>':VD.err&&!VD.j?'<div class="card"><p>تعذّر تحميل المقاطع الآن.</p><button class="btn pri" data-vd="retry">حاول مجدداً</button></div>':!VD.j?'<div class="vdgrid">'+'<div class="vdc sk"></div>'.repeat(4)+'</div>':''}
- ${m.lux?'<div id="vdherobox"></div>':''}<div class="vdgrid" id="vdgrid"></div><div id="vdend" class="vdend"></div>
- <p class="sm mut" style="margin-top:14px">المقاطع من يوتيوب وتُحدَّث يومياً. ${m.note(o)}</p></div>`}
+ ${VD.j&&!Array.isArray(VD.j[o.sec])?'<div class="card"><p>يجري تحديث قائمة المقاطع الآن.</p><button class="btn pri" data-vd="retry">حدّث القائمة</button></div>':''}${m.lux?'<div id="vdherobox"></div>':''}<div class="vdgrid" id="vdgrid"></div><div id="vdend" class="vdend"></div>
+ <p class="sm mut" style="margin-top:14px">${m.note(o)}</p></div>`}
 const vVID=()=>vdView('vid'),vPV=()=>vdView('pv');
 /* المشغّل العائم: يبقى ظاهراً ويستمر أثناء التنقل داخل التطبيق (ضمن شروط يوتيوب) */
 const VF={id:'',list:[],mode:'',el:null,up:false};
@@ -3759,7 +3760,7 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-vd]');if
   if(k==='sec'){o.sec=e.dataset.s;save();VD.list=[];route();scrollTo(0,0);return}
   if(k==='who'){o.who=e.dataset.w;save();VD.list=[];route();return}
   if(k==='mix'){VD.seed=0;VD.list=[];route();scrollTo(0,0);return}
-  if(k==='retry'){vdLoad();route();return}
+  if(k==='retry'){VD.j=null;KV.set('videos',{t:0,j:null});vdLoad();route();return}
   if(k==='share'){const v=VD.list.find(x=>x.id===e.dataset.id);shareText((v?v.t+'\n':'')+'https://youtu.be/'+e.dataset.id)}});
 /* ===== كتاب مميّز في الواجهة الرئيسية: كربلاء الشهود ===== */
 const KB={t:'كربلاء الشهود',a:'السيد أحمد النجفي',pdf:'https://www.noor-book.com/%D9%83%D8%AA%D8%A7%D8%A8-%D9%83%D8%B1%D8%A8%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%B4%D9%87%D9%88%D8%AF-pdf',tg:'https://t.me/aghanajafi/943'};
