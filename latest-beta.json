@@ -1,31 +1,32 @@
 {
- "v": "4.1",
- "code": 31,
- "date": "2026-12-08",
+ "v": "4.2",
+ "code": 32,
+ "date": "2026-12-09",
  "notes": [
-  "مؤقّت نوم واحد لكل المشغّلات: القرآن والأدعية والقصائد والمرئيات والقصص",
-  "خيارات من ٥ دقائق إلى ساعة ونصف، أو بعد انتهاء المقطع الحالي، مع خفض الصوت تدريجياً"
+  "مكتبة صوتية داخل التطبيق: الأدعية والزيارات واللطميات والمحاضرات بالصوت فقط",
+  "زر «استمع إليه بالصوت» في صفحات الأدعية والزيارات",
+  "يعمل الصوت والشاشة مطفأة مع التحكم من الإشعار ومؤقّت النوم"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.1.apk",
-   "sha256": "ab5c91fbfc878086049e94c0924ec155559d27dcb0bd0f2bb38b8d81d114c4e1",
-   "size": 64696678
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.2.apk",
+   "sha256": "5138e97e9f1d39f82dd880d97f646644cbbc5dacc39de5762b410a8074d4cb3f",
+   "size": 64705182
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.1.0.exe",
-   "sha256": "c36e51eb7419a642286dd15007da71d93ad8be39986a1a095a1b8e0d7159aa7a",
-   "size": 180158723
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.2.0.exe",
+   "sha256": "238d4b99eaaa0f2ddf65970355a72915930f297aa2804d3469815b21ea2a1dc7",
+   "size": 180160406
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.1.0.AppImage",
-   "sha256": "b374aab6b9cb4dd08dc57004c12dc28471b85afae38fab20b78af88640002ace",
-   "size": 184427569
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.2.0.AppImage",
+   "sha256": "04380d0e20ff667aee768380f58840cc07272fa0ede10887f3c37e3240ad0bda",
+   "size": 184431646
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.1.0.deb",
-   "sha256": "e9ab54b7f2e80f3c749b14dfa13bb63fc68b15ea1429a95efb580817e7d0ad1c",
-   "size": 160378960
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.2.0.deb",
+   "sha256": "c5c9661b267d04711850c3810a5e609f30c42c9cc79aa38f7d9f88c33c053ff7",
+   "size": 160571520
   }
  }
 }
