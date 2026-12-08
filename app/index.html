@@ -612,6 +612,13 @@ body[data-cat] #view .shead.cat .ic{background:rgba(255,255,255,.18)!important}
 .gsopts button[data-gsv="-1"]{grid-column:1/-1}
 .gsbtn.on{color:#f3d58f!important;background:rgba(42,58,122,.85)!important;border-radius:12px}
 #player #psl{min-width:40px}
+/* v4.2 الصوتيات */
+.adtabs{grid-template-columns:repeat(4,1fr)!important}.adtabs button b{font-size:14px}
+.adrow{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--sh1)}
+.adrow b{display:block;font-size:15px;line-height:1.45}.adrow small{color:var(--mut);font-size:12.5px}
+.adpl{flex:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:15px;background:linear-gradient(150deg,var(--c1,#16a37a),var(--c2,#0b5a44))}
+.adrow.on{box-shadow:0 0 0 2px var(--c1,#16a37a)}
+.adduabtn{margin:4px 0 10px}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1105,6 +1112,7 @@ function duaSuggest(){const d=new Date(),wd=d.getDay(),h=d.getHours();
 function vDuas(){
   const q=duaQ.trim(),hits=q?X.duaLocal(q):null,list=hits?hits.map(h=>Object.assign({},h.d,{sn:h.sn})):DUAS;
   return`<div class="top"><h1>الأدعية والزيارات</h1></div>
+  <a class="pventry" href="#x-aud"><span class="pvorn">🎧</span><div class="grow"><small>بالصوت داخل التطبيق</small><b>الصوتيات</b><span>استمع إلى الأدعية والزيارات والقصائد والمحاضرات، وتستمر في الخلفية</span></div><span class="pvplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>
   <label for="dq" class="sm mut" style="margin-top:0">ابحث</label><input id="dq" type="search" value="${esc(duaQ)}" placeholder="مثلاً: كميل، عاشوراء، زيارة" autocomplete="off">
   <div id="dlist">${list.map(d=>`<a class="card dcard" href="#dua-${d.id}"><div class="ch">${ic(d.k==='زيارة'?'star':'book')}<div class="grow"><h3>${esc(d.t)}</h3><div class="sm mut">${d.sn?'…'+esc(d.sn)+'…':esc(d.k)+' · '+esc(d.when)}</div></div><span class="go" aria-hidden="true">‹</span></div></a>`).join('')||`<p class="mut">لا نتيجة على جهازك. <a href="#x-duaon" style="color:var(--acc)">ابحث في المكتبة الكاملة ‹</a></p>`}</div>${q?`<a class="btn ghost" href="#x-duaon" data-x="dqfull" data-q="${esc(q)}" style="margin:4px 0 10px">ابحث عن «${esc(q)}» في المكتبة الكاملة ‹</a>`:''}
   <a class="card dcard" href="#x-duaon"><div class="ch">${ic('book')}<div class="grow"><h3>مكتبة الأدعية الكاملة</h3><div class="sm mut">مفاتيح الجنان، الصحيفة السجادية، أبو حمزة، الجوشن، عرفة، والبحث في كل الأدعية (إنترنت)</div></div><span class="go" aria-hidden="true">‹</span></div></a>
@@ -1114,7 +1122,7 @@ function vDua(id){
   const d=DUAS.find(x=>x.id===id);if(!d)return vDuas();
   const fs=S.fs||22;
   return`<div class="top"><a class="btn ghost" href="#duas" aria-label="رجوع إلى القائمة">‹ القائمة</a><div class="row"><button class="btn sm" data-act="fs" data-d="-2" aria-label="تصغير الخط">أ−</button><button class="btn sm" data-act="fs" data-d="2" aria-label="تكبير الخط">أ+</button></div></div>
-  <h1 style="margin-top:6px">${esc(d.t)}</h1><p class="sm mut">${esc(d.k)} · ${esc(d.when)}</p>
+  <h1 style="margin-top:6px">${esc(d.t)}</h1><p class="sm mut">${esc(d.k)} · ${esc(d.when)}</p>${X.adDuaBtn?X.adDuaBtn(d.id):''}
   <article class="reader" style="font-size:${fs}px">${d.p.map(([k,s])=>k==='n'?`<p class="rnote">${esc(s)}</p>`:`<p>${esc(s)}</p>`).join('')}</article>
   <div class="card"><h3>استمع</h3><p class="sm mut">روابط بحث في يوتيوب عن «${esc(d.t)}» بأصوات قرّاء الأدعية (تفتح خارج التطبيق). وإن كان لديك ملف صوتي للدعاء فأضفه هنا ليعمل داخل التطبيق.</p><div class="lnk">${DUA_READERS.map(r=>`<a class="btn" href="${esc(yt(d.t+' '+r))}" target="_blank" rel="noopener">${esc(r)}</a>`).join('')}</div>
   <h3 style="margin-top:16px">تسجيلاتي المحفوظة</h3>${audioRows(AM.filter(f=>f.kind==='dua'&&f.ref===d.id))}
@@ -1263,7 +1271,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫١</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٢</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2316,7 +2324,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.1';
+const APPV='4.2';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2530,7 +2538,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=31,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=32,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -3938,8 +3946,55 @@ function gsOpen(){let s=document.getElementById('gssheet');if(s){s.remove();retu
 document.addEventListener('click',ev=>{const o=ev.target.closest('[data-gs]');if(o){ev.preventDefault();if(o.dataset.gs==='open')gsOpen();else{const s=document.getElementById('gssheet');if(s)s.remove()}return}
  const v=ev.target.closest('[data-gsv]');if(v){gsSet(+v.dataset.gsv);setTimeout(()=>{const s=document.getElementById('gssheet');if(s)s.remove()},250)}});
 window.__gsEnd=()=>{if(GS.cur){gsStopAll('انتهى المقطع وأُوقف التشغيل. تصبح على خير 🌙');return true}return false};
+/* ===== الصوتيات: أدعية وزيارات وقصائد ومحاضرات بالصوت داخل التطبيق (٤٫٢) ===== */
+XI.headph=XI.headph||'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>';
+Object.assign(ICX,{aud:'headph'});TINFO.aud=['الصوتيات','أدعية وزيارات وقصائد ومحاضرات بالصوت فقط'];
+(function(){const m=CATS.find(c=>c.k==='media');if(m){m.t='المرئيات والصوتيات';m.d='الصوتيات والمرئيات والقصائد';if(!m.items.includes('aud'))m.items.unshift('aud');CATMAP.aud=m}})();
+const AUC=[['dua','الأدعية'],['ziy','الزيارات'],['poem','القصائد'],['lect','المحاضرات']];
+const AD={j:null,busy:false,err:false,q:'',n:40,list:[],cur:-1,nat:false};
+function adx(){const x=st();if(!isO(x.aud))x.aud={c:'dua',k:''};return x.aud}
+async function adLoad(){if(AD.busy)return;AD.busy=true;AD.err=false;
+ try{const c=await KV.get('audio');if(c&&c.j&&Array.isArray(c.j.items)&&c.j.items.length&&Date.now()-c.t<12*36e5)AD.j=c.j;
+  else{const j=await getJSON(SITE+'audio.json?t='+Date.now(),20000);if(j&&Array.isArray(j.items)){AD.j=j;KV.set('audio',{t:Date.now(),j})}else if(c&&c.j)AD.j=c.j}}catch(e){try{const c=await KV.get('audio');if(c&&c.j)AD.j=c.j;else AD.err=true}catch(_){AD.err=true}}
+ AD.busy=false;if(location.hash==='#x-aud')route()}
+const adDur=d=>{d=d|0;const h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=String(d%60).padStart(2,'0');return((h?h+':'+String(m).padStart(2,'0'):m)+':'+s).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])};
+function adFilter(){const o=adx(),q=normA(AD.q.trim());return((AD.j&&AD.j.items)||[]).filter(v=>v.c===o.c&&(!o.k||v.k===o.k)&&(!q||normA(v.t+' '+v.it+' '+(v.w||'')).includes(q)))}
+function adRow(v,i){const on=AD.cur>=0&&AD.list[AD.cur]&&AD.list[AD.cur].u===v.u;return`<div class="adrow${on?' on':''}"><button class="adpl" data-ad="play" data-i="${i}" aria-label="${on&&!AU.paused?'إيقاف':'تشغيل'}: ${esc(v.t)}">${on&&!AU.paused?'❚❚':'▶'}</button><div class="grow"><b>${esc(v.t)}</b><small>${esc(v.w||v.it)}${v.d?' · '+adDur(v.d):''}</small></div></div>`}
+function vAud(){const o=adx();if(!AD.j&&!AD.busy)adLoad();const N=(AD.j&&AD.j.names)||{};
+ const all=(AD.j&&AD.j.items)||[],keys=[...new Set(all.filter(v=>v.c===o.c).map(v=>v.k))].filter(k=>k!=='poem');
+ const L=adFilter();AD.view=L;
+ return top('الصوتيات')+`<div class="vdtabs adtabs" role="tablist">${AUC.map(([k,l])=>{const n=all.filter(v=>v.c===k).length;return`<button role="tab" class="${o.c===k?'on':''}" aria-selected="${o.c===k}" data-ad="cat" data-c="${k}"><b>${l}</b>${n?'<small>'+A(n)+'</small>':''}</button>`}).join('')}</div>
+ ${keys.length?`<div class="vdchips">${[['','الكل']].concat(keys.map(k=>[k,N[k]||k])).map(([k,t])=>`<button class="chip${o.k===k?' on':''}" data-ad="key" data-k="${k}">${esc(t)}</button>`).join('')}</div>`:''}
+ <input id="adq" type="search" placeholder="ابحث باسم الدعاء أو القارئ…" value="${esc(AD.q)}" aria-label="ابحث في الصوتيات" autocomplete="off" style="margin:4px 0 10px">
+ ${!online()&&!AD.j?'<div class="card"><p>الصوتيات تحتاج اتصالاً بالإنترنت.</p></div>':AD.err&&!AD.j?'<div class="card"><p>تعذّر تحميل الصوتيات الآن.</p><button class="btn pri" data-ad="retry">حاول مجدداً</button></div>':!AD.j?'<div class="card"><p>جارٍ التحميل…</p></div>':''}
+ ${L.length?`<button class="btn pri" data-ad="all" style="width:100%;margin-bottom:10px">▶ شغّل الكل بالتتابع (${A(L.length)})</button>`:AD.j?'<p class="mut center">لا توجد تسجيلات هنا بعد.</p>':''}
+ <div id="adlist">${L.slice(0,AD.n).map((v,i)=>adRow(v,i)).join('')}</div>${L.length>AD.n?'<button class="btn ghost" data-ad="more" style="width:100%">المزيد</button>':''}
+ <p class="sm mut" style="margin-top:12px">تُسمع بالصوت فقط داخل التطبيق، وتستمر في الخلفية مع مؤقّت النوم. التسجيلات من أرشيف الإنترنت (archive.org) ويحتفظ أصحابها بحقوقها.</p>`}
+function adPlay(i,list){if(list)AD.list=list;const v=AD.list[i];if(!v)return;AD.cur=i;
+ try{if(VF.id)vfClose()}catch(e){}try{const a=qpAu();if(!a.paused)a.pause()}catch(e){}
+ try{if(AUurl){URL.revokeObjectURL(AUurl);AUurl=''}}catch(e){}AUid='aud:'+i;AU.src=v.u;AU.playbackRate=1;$('#pti').textContent=v.t;$('#player').hidden=false;document.body.classList.add('playing');
+ try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:v.t,artist:v.w||v.it||'',album:'خادم العترة'})}catch(e){}
+ AU.play().catch(()=>toast('تعذّر التشغيل، تحقّق من الاتصال'));adMark()}
+function adMark(){document.querySelectorAll('#adlist .adrow').forEach((r,i)=>{const v=(AD.view||[])[i],on=v&&AD.cur>=0&&AD.list[AD.cur]&&AD.list[AD.cur].u===v.u;r.classList.toggle('on',!!on);const b=r.querySelector('.adpl');if(b)b.textContent=on&&!AU.paused?'❚❚':'▶'})}
+const adActive=()=>String(AUid||'').startsWith('aud:')&&!!AU.src;
+function adNat(pl){try{const K=window.KA;if(!K||!K.qpState)return;const v=AD.list[AD.cur];K.qpState(!!pl,v?v.t:'خادم العترة',v?(v.w||v.it||'الصوتيات'):'الصوتيات');AD.nat=true}catch(e){}}
+AU.addEventListener('play',()=>{if(adActive())adNat(true);adMark()});
+AU.addEventListener('pause',()=>{if(adActive())adNat(false);adMark()});
+AU.addEventListener('ended',()=>{if(!adActive())return;if(GS.cur)return;if(AD.cur+1<AD.list.length)adPlay(AD.cur+1);else{try{KA.qpStop()}catch(e){}}});
+(function(){const oq=window.__qp;window.__qp=c=>{if(adActive()&&(AD.nat||!QP.n)){if(c==='toggle')AU.paused?AU.play():AU.pause();else if(c==='next')adPlay(AD.cur+1);else if(c==='prev')adPlay(Math.max(0,AD.cur-1));else if(c==='stop'){AU.pause();try{KA.qpStop()}catch(e){}}return}oq&&oq(c)}})();
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-ad]');if(!e)return;const k=e.dataset.ad,o=adx();
+ if(k==='cat'){o.c=e.dataset.c;o.k='';AD.n=40;save();route();return}
+ if(k==='key'){o.k=e.dataset.k;AD.n=40;save();route();return}
+ if(k==='more'){AD.n+=40;route();return}
+ if(k==='retry'){KV.set('audio',{t:0,j:null});AD.j=null;adLoad();route();return}
+ if(k==='all'){adPlay(0,AD.view.slice());return}
+ if(k==='play'){const i=+e.dataset.i,v=AD.view[i];if(adActive()&&AD.list[AD.cur]&&AD.list[AD.cur].u===v.u){AU.paused?AU.play():AU.pause();return}adPlay(i,AD.view.slice());return}
+ if(k==='go'){o.c=e.dataset.c;o.k=e.dataset.k||'';save();location.hash='#x-aud'}});
+document.addEventListener('input',ev=>{if(ev.target.id!=='adq')return;AD.q=ev.target.value;const L=adFilter();AD.view=L;const box=document.getElementById('adlist');if(box)box.innerHTML=L.slice(0,AD.n).map((v,i)=>adRow(v,i)).join('')});
+function adDuaBtn(id){const z={kumayl:['dua','kumayl'],tawassul:['dua','tawassul'],sabah:['dua','sabah'],mujir:['dua','mujir'],ashura:['ziy','ashura'],ahd:['dua','ahd'],nudba:['dua','nudba'],iftitah:['dua','iftitah'],jawshan:['dua','jawshan'],arafa:['dua','arafa'],arbaeen:['ziy','arbaeen'],warith:['ziy','warith']}[id];
+ return z?`<button class="btn pri adduabtn" data-ad="go" data-c="${z[0]}" data-k="${z[1]}">🎧 استمع إليه بالصوت</button>`:''}
 
-const VIEWS={stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+const VIEWS={aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
@@ -4072,7 +4127,7 @@ setInterval(()=>{const x=st();if(!x.wb||document.hidden)return;if(x.wbd===dkey()
  openOv(`<h2>يكفيك اليوم</h2><p>قضيت وقتاً طيباً مع خادم العترة. قم الآن إلى أهلك أو صلاتك أو راحتك، فإن لبدنك عليك حقاً.</p><div class="row" style="margin-top:16px"><button class="btn pri" data-act="close">حسناً</button></div>`)}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wbStart=Date.now()});
 applyLook();
-return{view,todayCards,trans,applyLook,pushWidget,pushRem,cardPreset,suraTools,placeExtra,gate,pushAyah,duaLocal,qpSuraCard,qpHome}})();
+return{adDuaBtn:(id)=>adDuaBtn(id),view,todayCards,trans,applyLook,pushWidget,pushRem,cardPreset,suraTools,placeExtra,gate,pushAyah,duaLocal,qpSuraCard,qpHome}})();
 
 function route(){try{const B=document.body,P={quran:['#1f8aa3','#0d4f60'],duas:['#d0a03a','#8a5d12'],heart:['#8a5bd8','#4a2a8a'],return:['#d9773a','#8a3d12'],family:['#d14f8c','#86275a']}[(location.hash||'').slice(1)];if(P){B.dataset.cat='pg';B.style.setProperty('--c1',P[0]);B.style.setProperty('--c2',P[1])}else{delete B.dataset.cat;B.style.removeProperty('--c1');B.style.removeProperty('--c2')}}catch(e){}
   const h=(location.hash||'#today').slice(1),v=$('#view');
