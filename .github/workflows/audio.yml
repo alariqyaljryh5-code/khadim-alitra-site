@@ -1,0 +1,16 @@
+name: Build audio library (review)
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: [tools/build_audio.py] }
+permissions: { contents: write }
+concurrency: { group: audio, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_audio.py | tee audio-report.txt
+      - run: |
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q -B audio-review
+          git add -f audio.json audio-report.txt && git commit -qm "Audio library for review" && git push -qf origin audio-review
