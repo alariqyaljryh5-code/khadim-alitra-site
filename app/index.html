@@ -640,6 +640,24 @@ body.playing .rdbar{bottom:calc(160px + env(safe-area-inset-bottom))}
 .sech{font-size:1.05rem;margin:18px 0 6px;color:var(--acc)}
 .abkc{margin:6px 0 10px}
 body.rdon #xasc{display:none!important}
+/* v4.4 العيادة النفسية */
+.psch{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.psch::-webkit-scrollbar{display:none}.psch .chip{flex:none}
+.pstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.pstat .card{margin:0;text-align:start;display:flex;flex-direction:column;gap:2px;font:inherit;color:inherit;cursor:pointer}.pstat b{font-size:1.3rem}
+.pstiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pstile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer;min-height:96px}
+.pstile span{font-size:1.6rem}.pstile b{font-size:1rem}.pstile small{color:var(--mut);font-size:.8rem;line-height:1.5}
+.psprog,.psbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}.psprog i,.psbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.psbar{height:10px}.psbar i{background:linear-gradient(90deg,#3aa76d,#e0b040,#d0553a)}
+.psq{font-size:1.2rem;line-height:1.8;margin:10px 0 14px}
+.psopts{display:flex;flex-direction:column;gap:8px;margin:8px 0}.psopts .btn{min-height:50px;justify-content:flex-start}
+.psopts .chk{display:block;padding:8px;border:1px solid var(--line);border-radius:12px}
+.psgr{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.psgr>span{font-size:1.6rem;font-weight:800;color:var(--acc);min-width:36px;text-align:center}.psgr small{display:block;color:var(--mut)}
+.orb.psorb.hold{transform:scale(1.25)}.orb.psorb{transition-property:transform}
+.psact{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.psact.done label{text-decoration:line-through;opacity:.7}
+.psmd{background:none;border:1px solid transparent;border-radius:10px;font-size:1.2rem;padding:2px 4px;cursor:pointer}.psmd.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.pswn{font-size:3rem;font-weight:800;color:var(--acc)}
+.pswbars{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:12px}.pswbars i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:3px}
+.psentry{border-inline-start:4px solid #8a5bd8}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1227,7 +1245,7 @@ function vHeart(){
     body=`<div class="card"><h3>رسالة إلى نفسك</h3><p class="mut">اكتب لنفسك ما تتمنى أن تكون عليه، ونختمها حتى موعدها. لا تُفتح قبله.</p><button class="btn pri" data-act="letter">اكتب رسالة</button></div>`+
     S.letters.map(l=>l.opens<=now?`<div class="card"><div class="sm mut">كتبتها ${esc(ago(l.w))}</div><p style="white-space:pre-wrap">${esc(l.t)}</p></div>`:`<div class="card"><h3>رسالة مختومة</h3><p class="mut">تُفتح بعد ${num(Math.ceil((l.opens-now)/864e5))} يوماً.</p></div>`).join('');
   }
-  return`<div class="top"><h1>القلب</h1></div><div class="chips" role="tablist">${subs.map(([k,l])=>`<button class="chip ${k===heartSub?'on':''}" role="tab" aria-selected="${k===heartSub}" data-sub="${k}">${l}</button>`).join('')}</div>${body}`;
+  return`<div class="top"><h1>القلب</h1></div><a class="card dcard psentry" href="#x-psy"><div class="ch"><span style="font-size:28px">🧠</span><div class="grow"><h3 style="margin:0">العيادة النفسية</h3><span class="sm mut">مقاييس، علاج معرفي سلوكي، استرخاء، وسواس، نوم، وخطة أمان</span></div><span class="go" aria-hidden="true">‹</span></div></a><div class="chips" role="tablist">${subs.map(([k,l])=>`<button class="chip ${k===heartSub?'on':''}" role="tab" aria-selected="${k===heartSub}" data-sub="${k}">${l}</button>`).join('')}</div>${body}`;
 }
 function insights(ent){
   if(ent.length<3)return'<p class="mut">بعد ثلاث ليالٍ من المحاسبة تظهر هنا أنماط حالك: أكثر ما يغلب على قلبك، والصلاة التي تتأخر فيها غالباً.</p>';
@@ -1293,7 +1311,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٣</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٤</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2346,7 +2364,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.3';
+const APPV='4.4';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2560,7 +2578,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=33,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=34,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -4153,7 +4171,229 @@ document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.classList&&d.c
 document.addEventListener('input',ev=>{if(ev.target.id!=='mfq')return;MF.q=ev.target.value;clearTimeout(MF.tq);MF.tq=setTimeout(()=>{const box=document.getElementById('mfres');if(box)box.innerHTML=MF.q.trim()?mafRes(MF.q):mafHome(MAFBK.find(b=>b[0]===mafx().bk)||MAFBK[0])},220)});
 window.addEventListener('hashchange',()=>setTimeout(()=>{rdBar();rdMark()},60));
 
-const VIEWS={maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+/* ===== v4.4: العيادة النفسية — أدوات علاج ذاتي مبنية على العلاج المعرفي السلوكي، بروح إيمانية ===== */
+XI.brain=XI.brain||'<path d="M9 4a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 10.5 3 3 0 0 0 5 13a3 3 0 0 0 1 5.5A3 3 0 0 0 9 20h0V4Z"/><path d="M15 4a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 3 3 3 0 0 1-1 2.5 3 3 0 0 1-1 5.5A3 3 0 0 1 15 20h0V4Z"/>';
+ICX.psy='brain';
+TINFO.psy=['العيادة النفسية','مقاييس وتمارين وعلاج ذاتي، بخصوصية تامة'];
+(function(){const h=CATS.find(c=>c.k==='heart');if(h&&!h.items.includes('psy')){h.items.unshift('psy');CATMAP.psy=h;h.d='العيادة النفسية ودفتر القلب والمشاعر'}})();
+
+const psx=()=>{const x=st();if(!isO(x.psy))x.psy={};const p=x.psy;['tests','cbt'].forEach(k=>{if(!Array.isArray(p[k]))p[k]=[]});if(!isO(p.act))p.act={};if(!isO(p.safe))p.safe={};if(!isO(p.ws))p.ws={};return p};
+const PS={sub:'home',t:null,ans:[],cbt:null,learn:'',relax:''};
+const PSUBS=[['home','الرئيسية'],['test','المقاييس'],['cbt','الأفكار'],['relax','الاسترخاء'],['act','النشاط'],['learn','افهم نفسك'],['ws','الوسواس'],['sleep','النوم'],['safe','خطة الأمان'],['help','المساعدة']];
+const OPT4=['أبداً','عدة أيام','أكثر من نصف الأيام','كل يوم تقريباً'];
+const TESTS={
+ phq:{t:'مقياس المزاج والاكتئاب (PHQ-9)',d:'تسعة أسئلة عن الأسبوعين الماضيين',max:27,
+  q:['قلّة الاهتمام أو المتعة في فعل الأشياء','الشعور بالحزن أو الإحباط أو اليأس','صعوبة في النوم أو الاستمرار فيه، أو النوم أكثر من اللازم','الشعور بالتعب أو قلّة الطاقة','ضعف الشهية أو الإفراط في الأكل','الشعور بالسوء تجاه نفسك، أو أنك فاشل، أو أنك خذلت نفسك أو أهلك','صعوبة في التركيز، كقراءة شيء أو متابعة برنامج','بطء في الحركة أو الكلام لاحظه غيرك، أو العكس: تململ وحركة زائدة على عادتك','أفكار بأنك ستكون أفضل حالاً لو متّ، أو أفكار بإيذاء نفسك بأي شكل'],
+  lv:[[4,'ضئيل','لا تظهر أعراض تُذكر. حافظ على ما يقوّي نفسك.'],[9,'خفيف','أعراض خفيفة. تمارين هذا القسم قد تكفي، وأعد المقياس بعد أسبوعين.'],[14,'متوسط','أعراض متوسطة. يُنصح بمراجعة طبيب أو مختص نفسي، مع الاستمرار على التمارين.'],[19,'متوسط إلى شديد','أعراض واضحة. راجع طبيباً نفسياً قريباً؛ العلاج فعّال جداً ولا عيب فيه.'],[27,'شديد','أعراض شديدة. راجع طبيباً نفسياً في أقرب وقت، ولا تنتظر أن تتحسن وحدها.']]},
+ gad:{t:'مقياس القلق (GAD-7)',d:'سبعة أسئلة عن الأسبوعين الماضيين',max:21,
+  q:['الشعور بالتوتر أو القلق أو العصبية','عدم القدرة على إيقاف القلق أو التحكم فيه','القلق الزائد حول أمور مختلفة','صعوبة الاسترخاء','التململ حتى يصعب عليك الجلوس بهدوء','سرعة الانزعاج أو الغضب','الخوف كأن شيئاً فظيعاً قد يحدث'],
+  lv:[[4,'ضئيل','قلق في الحدود الطبيعية.'],[9,'خفيف','قلق خفيف. جرّب تمارين الاسترخاء ووقت القلق، وأعد المقياس بعد أسبوعين.'],[14,'متوسط','قلق متوسط. يُنصح بمراجعة مختص نفسي، مع الاستمرار على التمارين.'],[21,'شديد','قلق شديد. راجع طبيباً أو مختصاً نفسياً قريباً.']]}};
+const lvOf=(k,s)=>TESTS[k].lv.find(l=>s<=l[0]);
+const CRISIS_LINK='<div class="sosbar">إن راودتك أفكار بإيذاء نفسك، فلست وحدك ولست مذنباً بذلك. <a href="#heart" data-act="calm" data-id="crisis" style="color:var(--warn);font-weight:700">اضغط هنا الآن</a>.</div>';
+
+/* تشوّهات التفكير الشائعة */
+const DIST=[['التهويل','تتوقع الأسوأ وتراه كارثة لا تُحتمل.','«سأفشل وتنتهي حياتي»','ما أسوأ ما قد يحدث فعلاً؟ وما الأرجح؟ وكيف سأتصرف لو حدث؟'],
+ ['الكل أو لا شيء','ترى الأمور أبيض أو أسود، بلا وسط.','«إن لم أكن كاملاً فأنا فاشل»','أين أقع بين الطرفين؟ ما الذي نجحت فيه ولو قليلاً؟'],
+ ['التعميم','حادثة واحدة تصبح قاعدة دائمة.','«دائماً أخطئ، لا شيء ينجح معي»','هل هذا «دائماً» حقاً؟ اذكر مرة واحدة كانت مختلفة.'],
+ ['قراءة الأفكار','تجزم بما يفكر فيه الناس عنك دون دليل.','«كلهم يرونني سخيفاً»','ما دليلي؟ هل سألتهم؟ وما التفسيرات الأخرى الممكنة؟'],
+ ['التنبؤ بالمستقبل','تتنبأ بنتيجة سيئة كأنها مؤكدة.','«لن أتحسن أبداً»','الغيب لله. ما الذي أعرفه فعلاً اليوم؟'],
+ ['التصفية السلبية','ترى السيئ وحده وتتجاهل الحسن.','يوم فيه عشر نِعم وموقف مزعج واحد، فتقول: «يوم سيئ»','ما الأشياء الحسنة التي حدثت اليوم ولو صغيرة؟'],
+ ['الاستدلال بالمشاعر','تعدّ شعورك دليلاً على الحقيقة.','«أشعر أني عديم القيمة، إذن أنا كذلك»','الشعور حقيقي، لكن هل هو دليل؟ ماذا يقول الواقع؟'],
+ ['الينبغيات','تُلزم نفسك أو غيرك بقواعد قاسية.','«يجب ألا أخطئ أبداً»','هل هذه القاعدة رحيمة؟ ماذا لو قلتها بصيغة «أتمنى» بدل «يجب»؟'],
+ ['الوصم','تختصر نفسك أو غيرك في كلمة واحدة.','«أنا فاشل»، «هو شرير»','صِف الفعل لا الشخص: «أخطأت في هذا الأمر».'],
+ ['لوم الذات','تحمّل نفسك مسؤولية كل ما يحدث.','«مرض أبي بسببي»','ما العوامل الأخرى؟ ما نصيبي الحقيقي؟'],
+ ['اليأس من رحمة الله','ترى ذنبك أو حالك أكبر من رحمة ربك.','«لن يغفر الله لي»','قال تعالى: «لا تقنطوا من رحمة الله» (الزمر: ٥٣). اليأس نفسه من وساوس الشيطان، والتوبة بابها مفتوح.']];
+
+/* مكتبة «افهم نفسك» */
+const LEARN=[
+ ['dep','الاكتئاب','حزن أو فراغ يستمر أسبوعين أو أكثر، ويؤثر في النوم والأكل والطاقة والعمل.',
+  ['حزن أو فراغ معظم اليوم','فقدان المتعة فيما كنت تحبه','تغيّر النوم والشهية','تعب وبطء وصعوبة تركيز','شعور بالذنب أو انعدام القيمة','أفكار عن الموت'],
+  ['قم بنشاط صغير يومياً حتى بلا رغبة (قسم «النشاط»)؛ الحركة تسبق الرغبة','راقب أفكارك السلبية واكتبها (قسم «الأفكار»)','نظّم نومك، واخرج إلى ضوء الشمس صباحاً','لا تنعزل: كلّم شخصاً واحداً كل يوم','حافظ على الصلاة في وقتها ولو بأقل قدر، فهي سكن ولا تحمل نفسك فوق طاقتها'],
+  'إن استمرت الأعراض أكثر من أسبوعين، أو أثّرت في عملك وأهلك، أو جاءتك أفكار بالموت. الاكتئاب مرض يُعالج بالدواء أو الجلسات أو كليهما، وليس ضعف إيمان.'],
+ ['anx','القلق العام','قلق زائد ومستمر على أمور كثيرة، يصعب إيقافه، ويتعب الجسد.',
+  ['توتر دائم وتوقّع الأسوأ','صعوبة الاسترخاء والنوم','شدّ عضلي وصداع','سرعة الانزعاج','صعوبة التركيز'],
+  ['خصّص «وقت القلق»: ربع ساعة يومياً تكتب فيها همومك، وأجّل القلق إليها','فرّق بين ما بيدك فتعمل له، وما ليس بيدك فتتوكل فيه على الله','تمارين التنفس والاسترخاء يومياً لا عند الشدة فقط','قلّل المنبهات (الشاي والقهوة ومشروبات الطاقة) خصوصاً مساءً','قلّل متابعة الأخبار ووسائل التواصل'],
+  'إن أعاقك القلق عن عملك ودراستك وعلاقاتك، أو صاحبته نوبات هلع متكررة.'],
+ ['pan','نوبات الهلع','نوبة خوف شديد مفاجئ تبلغ ذروتها في دقائق، مع أعراض جسدية مخيفة لكنها غير خطرة.',
+  ['خفقان شديد وضيق نفس','دوخة ورعشة وتعرّق','شعور بالاختناق أو ألم في الصدر','خوف من الموت أو فقدان السيطرة'],
+  ['تذكّر: النوبة تبلغ ذروتها ثم تهدأ خلال دقائق، ولا تقتل','تنفّس ببطء: شهيق ٤ ثوانٍ وزفير ٦ ثوانٍ','لا تهرب من المكان فوراً؛ ابقَ حتى تهدأ النوبة ليتعلم دماغك أنه آمن','استعمل تمرين «٥-٤-٣-٢-١» في قسم الاسترخاء','قلّل الكافيين'],
+  'افحص قلبك عند الطبيب مرة للاطمئنان. وإن تكررت النوبات أو صرت تتجنب أماكن خوفاً منها، فالعلاج المعرفي السلوكي فعّال جداً.'],
+ ['ocd','الوسواس القهري','أفكار مزعجة تتكرر رغماً عنك، تدفعك لأفعال متكررة (كالغسل والإعادة والتأكد) لتخفيف القلق.',
+  ['تكرار الوضوء أو الغسل أو الصلاة','التأكد المتكرر من الأبواب والغاز','أفكار مزعجة لا تريدها في الدين أو الطهارة أو الأذى','قلق شديد إن لم تكرر الفعل'],
+  ['اقرأ قسم «الوسواس» ففيه برنامج عملي وفتاوى السيد السيستاني','لا تناقش الفكرة الوسواسية ولا تبحث عن طمأنة متكررة','الأفكار المزعجة ليست منك ولا تحاسَب عليها','العلاج بالتعرض ومنع الاستجابة هو الأنجع، ويحتاج صبراً'],
+  'إن أخذ الوسواس أكثر من ساعة من يومك، أو عطّل عباداتك وأعمالك. يُعالج بالجلسات وبالدواء أحياناً بنتائج ممتازة.'],
+ ['grf','الحزن والفقد','الحزن على من فقدنا طبيعي ورحمة، ويأتي على موجات تخف مع الوقت.',
+  ['بكاء وشوق','صعوبة تصديق الفقد','غضب أو شعور بالذنب','اضطراب النوم والشهية'],
+  ['اسمح لنفسك بالبكاء؛ فقد بكى النبي (ص) على ابنه إبراهيم','تكلّم عن الفقيد مع من تحب','أهدِ له قراءة وصدقة ودعاء (في «الأهل» صفحة لمن فقدت)','حافظ على روتين بسيط: أكل ونوم وصلاة','لا تتخذ قرارات كبيرة في الأشهر الأولى'],
+  'إن بقي الحزن شديداً ومعطّلاً بعد أشهر طويلة، أو صاحبته أفكار بإيذاء النفس.'],
+ ['ang','الغضب','انفعال طبيعي، لكنه إن خرج عن السيطرة أفسد العلاقات والصحة.',
+  ['انفعال سريع لأسباب صغيرة','صراخ أو كسر أشياء','ندم بعد الغضب'],
+  ['اعرف علاماتك المبكرة: حرارة الوجه وشد الفك','غيّر وضعك: إن كنت قائماً فاجلس، وتوضأ بالماء البارد','قل: «أعوذ بالله من الشيطان الرجيم» واخرج من المكان دقائق','تكلّم بعد أن تهدأ، وبصيغة «أنا أشعر…» بدل «أنت دائماً…»','مارس الرياضة لتفريغ التوتر'],
+  'إن وصل الغضب إلى إيذاء أحد أو تكرر رغم محاولاتك.'],
+ ['trm','الصدمة النفسية','بعد حادث أو عنف أو حرب أو فقد مفاجئ، قد تبقى آثار نفسية مزعجة.',
+  ['ذكريات وكوابيس متكررة عن الحدث','تجنّب ما يذكّر به','يقظة زائدة وفزع لأقل صوت','خدر عاطفي وابتعاد عن الناس'],
+  ['ردود الفعل هذه طبيعية بعد حدث غير طبيعي، وتخفّ عند أكثر الناس خلال أسابيع','عد إلى روتينك اليومي تدريجياً','تكلّم مع من تثق به حين تكون مستعداً','استعمل تمارين التأريض والتنفس عند استرجاع الذكريات'],
+  'إن استمرت الأعراض أكثر من شهر أو اشتدت. علاج الصدمة المتخصص فعّال جداً.'],
+ ['adc','الإدمان والعادات','تعلّق بمادة أو سلوك (كالمخدرات أو التدخين أو القمار أو الإباحية أو الهاتف) رغم ضرره.',
+  ['رغبة ملحّة يصعب مقاومتها','زيادة المقدار مع الوقت','الاستمرار رغم الضرر','محاولات فاشلة للترك'],
+  ['استعمل قسم «العودة» في التطبيق: خطة خاصة وزر «أحتاج الآن»','اعرف محفّزاتك: المكان والوقت والشعور','الرغبة الملحّة موجة تبلغ ذروتها ثم تنحسر خلال ٢٠-٣٠ دقيقة؛ اصبر عليها','أبعد الوسائل، وابحث عن صحبة صالحة'],
+  'في إدمان المخدرات والكحول يجب الإشراف الطبي، فبعض حالات الانسحاب خطرة.'],
+ ['str','الضغط والإرهاق','حمل أعباء فوق الطاقة لمدة طويلة حتى ينفد الجهد.',
+  ['تعب لا يزول بالراحة','تهيّج وقلة صبر','صداع وآلام','فقدان الدافع للعمل'],
+  ['رتّب أولوياتك: ما الضروري، وما يمكن تأجيله أو تفويضه','خذ فترات راحة قصيرة خلال اليوم','قل «لا» لما يفوق طاقتك','قال تعالى: «لا يكلف الله نفساً إلا وسعها» (البقرة: ٢٨٦)، فلا تكلّف نفسك فوق وسعها'],
+  'إن صحبه اكتئاب أو قلق شديد أو أعراض جسدية مستمرة.']];
+
+const PMR=[['اليدان','اقبض يديك بقوة ٥ ثوانٍ… ثم أرخهما ولاحظ الفرق ١٠ ثوانٍ.'],['الذراعان','اثنِ ذراعيك وشدّ عضلاتهما… ثم أرخهما.'],['الكتفان','ارفع كتفيك نحو أذنيك… ثم أنزلهما ببطء.'],['الوجه','اعقد جبينك وأغلق عينيك بقوة… ثم أرخ وجهك كله.'],['الفك','اضغط أسنانك برفق… ثم افتح فمك قليلاً وأرخِ الفك.'],['البطن','شدّ عضلات بطنك… ثم أرخها مع زفير طويل.'],['الساقان','مدّ ساقيك وشدّ عضلات الفخذين… ثم أرخهما.'],['القدمان','اثنِ أصابع قدميك نحوك… ثم أرخهما.'],['الجسد كله','ابقَ دقيقة تشعر بالاسترخاء يسري في جسدك، وردّد: «حسبي الله ونعم الوكيل».']];
+const GROUND=[['٥','أشياء تراها حولك','سمِّها في نفسك واحداً واحداً.'],['٤','أشياء تلمسها','الكرسي، ملابسك، الأرض تحت قدميك…'],['٣','أصوات تسمعها','قريبة وبعيدة.'],['٢','روائح تشمها','أو رائحتين تحبهما وتتذكرهما.'],['١','شيء تتذوقه','أو اشرب رشفة ماء ببطء.']];
+const ACTS=[['عبادة','صلاة في أول الوقت','قراءة صفحة من القرآن','زيارة مرقد أو مسجد','تسبيح الزهراء (ع)'],['ناس','الاتصال بقريب','زيارة صديق','اللعب مع طفل','تناول الطعام مع العائلة'],['جسد','مشي ٢٠ دقيقة','رياضة خفيفة','حمّام دافئ','الخروج إلى الشمس صباحاً'],['إنجاز','ترتيب الغرفة','إنهاء مهمة مؤجلة','تعلّم شيء جديد','طبخ وجبة'],['عطاء','صدقة ولو قليلة','مساعدة جار','كلمة طيبة لشخص','إطعام حيوان أو طير'],['متعة','شرب الشاي مع شخص تحبه','قراءة كتاب','الاستماع إلى قصيدة','الجلوس في حديقة']];
+const SLEEP=[['ثبّت موعد الاستيقاظ','استيقظ في الوقت نفسه كل يوم، حتى في العطلة. صلاة الفجر تساعد على ذلك.'],['السرير للنوم فقط','لا تستعمل الهاتف في السرير. إن لم تنم خلال ٢٠ دقيقة فقم إلى مكان آخر واقرأ بضوء خافت حتى تنعس.'],['أبعد الشاشات','أطفئ الهاتف والتلفاز قبل النوم بساعة؛ ضوءها يؤخر النعاس.'],['انتبه للمنبهات','لا شاي ولا قهوة ولا مشروبات طاقة بعد العصر، ولا وجبة ثقيلة قبل النوم.'],['القيلولة قصيرة','إن احتجت قيلولة فلتكن قصيرة (٢٠-٣٠ دقيقة) وقبل العصر.'],['الضوء والحركة نهاراً','اخرج إلى ضوء النهار صباحاً، وتحرّك خلال اليوم.'],['هيّئ الغرفة','مظلمة وهادئة ومعتدلة الحرارة.'],['سنن النوم','الوضوء قبل النوم، وتسبيح الزهراء (ع)، وقراءة آية الكرسي والمعوذتين، والنوم على الجانب الأيمن.'],['أفرغ همومك','اكتب ما يشغلك قبل النوم بساعتين، ومعه خطوة واحدة للغد، ثم أغلق الدفتر.']];
+const SAFEQ=[['warn','علاماتي التحذيرية','ما الأفكار أو المشاعر أو المواقف التي تسبق أزمتي؟'],['cope','ما أفعله وحدي لأهدأ','صلاة، وضوء، مشي، تنفّس، قرآن…'],['dist','أشخاص وأماكن تشغلني','مقهى، بيت قريب، مسجد…'],['ppl','من أطلب منه المساعدة','اسم ورقم شخص تثق به'],['pro','مختص أو طبيب أو جهة','اسم الطبيب أو المستشفى ورقمه'],['env','كيف أجعل مكاني آمناً','إبعاد الأدوية أو الأدوات المؤذية…'],['why','أسبابي للحياة','أهلي، أولادي، ديني، أحلامي…']];
+
+function psTop(){return top('العيادة النفسية')+`<div class="chips psch" role="tablist">${PSUBS.map(([k,l])=>`<button class="chip ${k===PS.sub?'on':''}" role="tab" aria-selected="${k===PS.sub}" data-ps="sub" data-k="${k}">${l}</button>`).join('')}</div>`}
+function vPsy(){const p=psx();let b='';const s=PS.sub;
+ if(s==='home')b=psHome(p);else if(s==='test')b=psTest(p);else if(s==='cbt')b=psCbt(p);else if(s==='relax')b=psRelax();else if(s==='act')b=psAct(p);
+ else if(s==='learn')b=psLearn();else if(s==='ws')b=psWs(p);else if(s==='sleep')b=psSleep();else if(s==='safe')b=psSafe(p);else b=psHelp();
+ return psTop()+b+`<p class="sm mut" style="margin-top:16px">أدوات للعلاج الذاتي مبنية على العلاج المعرفي السلوكي، وهي لا تغني عن الطبيب أو المختص النفسي ولا تشخّص المرض. كل ما تكتبه هنا يبقى على هاتفك وحده.</p>`}
+function psHome(p){const last=k=>p.tests.filter(t=>t.k===k).slice(-1)[0];
+ const tiles=[['test','المقاييس','اعرف أين أنت: مزاج وقلق','📋'],['cbt','سجل الأفكار','غيّر الفكرة التي تؤلمك','🧠'],['relax','الاسترخاء','تنفّس، إرخاء العضلات، التأريض','🌿'],['act','النشاط','خطوات صغيرة ترفع المزاج','🚶'],['learn','افهم نفسك','الاكتئاب والقلق والهلع والحزن…','📚'],['ws','الوسواس','برنامج عملي وفتاوى المرجع','🔁'],['sleep','النوم','نوم أعمق بعادات بسيطة','🌙'],['safe','خطة الأمان','خطتك حين تشتد الأزمة','🛟'],['help','متى أطلب المساعدة؟','وأين أجد مختصاً','🤝']];
+ return`<div class="calm-hero"><h2>نفسك أمانة عندك</h2><p>هنا أدوات علاجية مجرّبة علمياً، تمشي معها خطوة خطوة، مع آيات تطمئن القلب. ابدأ بالمقياس لتعرف أين أنت، أو اختر ما تحتاجه الآن.</p></div>
+ <div class="pstat">${['phq','gad'].map(k=>{const l=last(k);return`<button class="card" data-ps="sub" data-k="test"><small>${k==='phq'?'المزاج':'القلق'}</small><b>${l?A(l.s)+' / '+A(TESTS[k].max):'—'}</b><span class="sm mut">${l?esc(lvOf(k,l.s)[1])+' · '+esc(ago(l.d)):'لم تقِس بعد'}</span></button>`}).join('')}</div>
+ <div class="pstiles">${tiles.map(([k,t,d,e])=>`<button class="pstile" data-ps="sub" data-k="${k}"><span>${e}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+ <a class="card dcard" href="#x-mood"><div class="ch"><span style="font-size:26px">📔</span><div class="grow"><h3 style="margin:0">دفتر المشاعر</h3><span class="sm mut">سجّل حالك كل يوم وراقب كيف يتغير</span></div><span class="go" aria-hidden="true">‹</span></div></a>
+ <a class="card dcard" href="#x-brother"><div class="ch"><span style="font-size:26px">💬</span><div class="grow"><h3 style="margin:0">الأخ الروحي</h3><span class="sm mut">حدّثه بما في قلبك</span></div><span class="go" aria-hidden="true">‹</span></div></a>
+ <div class="card">${ayahBlock([13,28])}${ayahBlock([94,5])}</div>${CRISIS_LINK}`}
+
+/* --- المقاييس --- */
+function psTest(p){if(PS.t){const T=TESTS[PS.t],i=PS.ans.length;
+  if(i<T.q.length)return`<div class="card"><p class="sm mut">${esc(T.t)} · السؤال ${A(i+1)} من ${A(T.q.length)}</p><div class="psprog"><i style="width:${i/T.q.length*100}%"></i></div>
+   <p class="sm mut">خلال الأسبوعين الماضيين، كم مرة أزعجك:</p><h3 class="psq">${esc(T.q[i])}</h3>
+   <div class="psopts">${OPT4.map((o,v)=>`<button class="btn" data-ps="ans" data-v="${v}">${o}</button>`).join('')}</div>
+   ${i?'<button class="btn ghost sm" data-ps="back">‹ السؤال السابق</button>':''} <button class="btn ghost sm" data-ps="tquit">إلغاء</button></div>`;
+  const s=PS.ans.reduce((a,b)=>a+b,0),l=lvOf(PS.t,s),i9=PS.t==='phq'&&PS.ans[8]>0;
+  return`<div class="card hl"><p class="sm mut">${esc(T.t)}</p><h2 style="margin:4px 0">${A(s)} من ${A(T.max)} · ${esc(l[1])}</h2><p>${esc(l[2])}</p>
+   <div class="psbar"><i style="width:${s/T.max*100}%"></i></div></div>
+   ${i9?`<div class="card" style="border:2px solid var(--warn)"><h3>أجبت بوجود أفكار عن الموت أو إيذاء النفس</h3><p>هذا يستحق اهتماماً الآن، مهما كانت بقية النتيجة. حدّث شخصاً تثق به اليوم، وراجع طبيباً أو مختصاً نفسياً. وإن شعرت أنك قد تؤذي نفسك فاضغط الزر الآن.</p><a class="btn pri" href="#heart" data-act="calm" data-id="crisis">أحتاج مساعدة الآن</a> <button class="btn" data-ps="sub" data-k="safe">اكتب خطة الأمان</button></div>`:''}
+   <div class="card"><h3>ماذا بعد؟</h3><ul class="xsteps">${PS.t==='phq'?'<li>ابدأ بقسم «النشاط»: نشاط صغير واحد يومياً.</li><li>سجّل فكرة مؤلمة واحدة في «الأفكار» وناقشها.</li>':'<li>تمرّن على التنفس والاسترخاء يومياً.</li><li>اقرأ عن القلق في «افهم نفسك» وجرّب «وقت القلق».</li>'}<li>أعد المقياس بعد أسبوعين لترى التغيّر.</li></ul>
+   <p class="sm mut">هذا مقياس للفرز وليس تشخيصاً. التشخيص يكون عند الطبيب أو المختص.</p></div>
+   <button class="btn pri" data-ps="tdone">تم</button>`}
+ const H=p.tests.slice(-12).reverse();
+ return`<p class="mut">مقياسان معتمدان عالمياً، يأخذ كل منهما دقيقتين. أجب بصدق عن الأسبوعين الماضيين، والنتيجة لا يراها أحد غيرك.</p>
+ ${Object.entries(TESTS).map(([k,T])=>`<div class="card"><h3>${esc(T.t)}</h3><p class="sm mut">${esc(T.d)}</p><button class="btn pri" data-ps="tstart" data-k="${k}">ابدأ</button></div>`).join('')}
+ ${H.length?`<div class="card"><h3>نتائجك السابقة</h3>${H.map(t=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span>${t.k==='phq'?'المزاج':'القلق'} · ${esc(ago(t.d))}</span><b>${A(t.s)} · ${esc(lvOf(t.k,t.s)[1])}</b></div>`).join('')}</div>`:''}
+ <p class="sm mut">المقياسان: PHQ-9 وGAD-7، وهما متاحان للاستعمال الحر، والترجمة العربية هنا مبسّطة.</p>`}
+
+/* --- سجل الأفكار --- */
+const CBTF=[['sit','الموقف','ماذا حدث؟ أين ومتى ومع من؟'],['emo','الشعور وشدته','حزن، قلق، غضب، خجل…'],['th','الفكرة التلقائية','ما الذي قلته لنفسك في تلك اللحظة؟'],['dist','نوع الخطأ في التفكير',''],['for','الدليل مع الفكرة','حقائق فقط، لا مشاعر'],['ag','الدليل ضد الفكرة','ما الذي لا يتفق مع الفكرة؟ ماذا كنت ستقول لصديق في موقفك؟'],['bal','الفكرة المتوازنة','فكرة أعدل وأصدق تجمع الدليلين'],['after','الشعور الآن وشدته','']];
+function psCbt(p){if(PS.cbt){const c=PS.cbt,i=c.i||0,f=CBTF[i];
+  const field=f[0]==='dist'?`<div class="psopts">${DIST.map((d,j)=>`<label class="chk"><input type="checkbox" data-psd="${j}" ${(c.dist||[]).includes(j)?'checked':''}> <b>${esc(d[0])}</b>: <span class="sm">${esc(d[1])}</span></label>`).join('')}</div>`
+   :(f[0]==='emo'||f[0]==='after')?`<input id="psf" value="${esc(c[f[0]]||'')}" placeholder="${esc(f[2]||'مثلاً: قلق')}"><label for="psr">الشدة: <b id="psrv">${A(c[f[0]+'R']??50)}٪</b></label><input id="psr" type="range" min="0" max="100" step="5" value="${c[f[0]+'R']??50}">`
+   :`<textarea id="psf" rows="4" placeholder="${esc(f[2])}">${esc(c[f[0]]||'')}</textarea>`;
+  return`<div class="card"><p class="sm mut">سجل الأفكار · الخطوة ${A(i+1)} من ${A(CBTF.length)}</p><div class="psprog"><i style="width:${i/CBTF.length*100}%"></i></div><h3>${esc(f[1])}</h3>${f[0]!=='dist'&&f[2]&&f[0]!=='emo'&&f[0]!=='after'?'':`<p class="sm mut">${esc(f[0]==='dist'?'اختر ما ينطبق على فكرتك (يمكن أكثر من واحد).':f[0]==='after'?'بعد أن نظرت في الدليلين، كيف شعورك الآن؟':'')}</p>`}${field}
+  ${f[0]==='bal'&&(c.dist||[]).length?`<div class="hq"><p>${esc(DIST[c.dist[0]][3])}</p><small>سؤال يساعدك</small></div>`:''}
+  <div class="row" style="margin-top:12px">${i?'<button class="btn" data-ps="cprev">‹ السابق</button>':''}<button class="btn pri" data-ps="cnext">${i<CBTF.length-1?'التالي ›':'احفظ'}</button><button class="btn ghost" data-ps="cquit">إلغاء</button></div></div>`}
+ return`<p class="mut">ليست الأحداث وحدها ما يؤلمنا، بل ما نقوله لأنفسنا عنها. سجل الأفكار يساعدك على التقاط الفكرة المؤلمة، ووزنها بالدليل، واستبدالها بفكرة أعدل. هذا قلب العلاج المعرفي السلوكي.</p>
+ <button class="btn pri" style="width:100%;min-height:52px" data-ps="cnew">سجّل فكرة جديدة</button>
+ ${p.cbt.length?`<h3 style="margin-top:16px">سجلاتك</h3>${p.cbt.slice().reverse().map((c,j)=>{const k=p.cbt.length-1-j;return`<details class="card"><summary><b>${esc((c.th||'').slice(0,60)||'فكرة')}</b> <span class="sm mut">· ${esc(ago(c.d))}${c.emoR!=null&&c.afterR!=null?` · ${A(c.emoR)}٪ ← ${A(c.afterR)}٪`:''}</span></summary>
+  ${CBTF.filter(f=>f[0]!=='dist').map(f=>c[f[0]]?`<p class="sm"><b>${esc(f[1])}:</b> ${esc(c[f[0]])}${c[f[0]+'R']!=null?' ('+A(c[f[0]+'R'])+'٪)':''}</p>`:'').join('')}${(c.dist||[]).length?`<p class="sm"><b>أخطاء التفكير:</b> ${c.dist.map(d=>esc(DIST[d][0])).join('، ')}</p>`:''}
+  <button class="btn ghost sm" data-ps="cdel" data-i="${k}">حذف</button></details>`}).join('')}`:''}
+ <h3 style="margin-top:16px">أخطاء التفكير الشائعة</h3>${DIST.map(d=>`<details class="card"><summary><b>${esc(d[0])}</b> <span class="sm mut">${esc(d[1])}</span></summary><p class="sm">مثال: ${esc(d[2])}</p><p class="sm"><b>اسأل نفسك:</b> ${esc(d[3])}</p></details>`).join('')}`}
+
+/* --- الاسترخاء --- */
+const PBR={on:false,t:null,mode:'box'};
+const BRM={box:['التنفس المربّع',[['شهيق',4],['احبس',4],['زفير',4],['احبس',4]]],calm:['تنفس التهدئة (٤-٦)',[['شهيق',4],['زفير',6]]],sleep:['تنفس النوم (٤-٧-٨)',[['شهيق',4],['احبس',7],['زفير',8]]]};
+function psRelax(){return`<div class="card"><h3>تمارين التنفس</h3><p class="sm mut">التنفس البطيء يهدّئ الجهاز العصبي خلال دقائق. اجلس مستقيماً، وتنفّس من بطنك.</p>
+ <div class="vdchips">${Object.entries(BRM).map(([k,[t]])=>`<button class="chip ${PBR.mode===k?'on':''}" data-ps="brm" data-k="${k}">${t}</button>`).join('')}</div>
+ <div class="breath"><div class="orb psorb" id="psorb" aria-live="polite">${PBR.on?'…':'ابدأ متى شئت'}</div><button class="btn ${PBR.on?'':'pri'}" data-ps="br">${PBR.on?'إيقاف':'ابدأ'}</button></div></div>
+ <details class="card" ${PS.relax==='pmr'?'open':''}><summary><b>إرخاء العضلات التدريجي</b> <span class="sm mut">١٠ دقائق · للتوتر والأرق</span></summary><p class="sm mut">شدّ كل مجموعة عضلات ٥ ثوانٍ ثم أرخها ١٠ ثوانٍ، ولاحظ الفرق بين الشد والارتخاء.</p><ol class="steps2">${PMR.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ol></details>
+ <details class="card" ${PS.relax==='gr'?'open':''}><summary><b>التأريض ٥-٤-٣-٢-١</b> <span class="sm mut">للهلع واسترجاع الذكريات المؤلمة</span></summary><p class="sm mut">يعيدك إلى اللحظة الحاضرة عبر حواسك.</p>${GROUND.map(([n,a,b])=>`<div class="psgr"><span>${n}</span><div><b>${a}</b><small>${b}</small></div></div>`).join('')}</details>
+ <details class="card"><summary><b>المكان الآمن</b> <span class="sm mut">تخيّل يهدّئ النفس</span></summary><ol class="steps2"><li>أغمض عينيك وتنفّس ببطء.</li><li>تخيّل مكاناً تشعر فيه بالأمان والسكينة، كصحن حرم أو بستان أو بيت طفولتك.</li><li>لاحظ تفاصيله: الألوان، الأصوات، الروائح، الهواء على وجهك.</li><li>ردّد في نفسك: «ألا بذكر الله تطمئن القلوب» (الرعد: ٢٨).</li><li>ابقَ فيه دقائق، واعلم أنك تستطيع العودة إليه متى شئت.</li></ol></details>
+ <div class="card"><h3>آيات السكينة</h3>${[[48,4],[9,40],[2,286]].map(ayahBlock).join('')}</div>`}
+function brLoop(){if(!PBR.on)return;const ph=BRM[PBR.mode][1];let k=0;const step=()=>{const o=document.getElementById('psorb');if(!PBR.on||!o){PBR.on=false;return}const [t,s]=ph[k%ph.length];o.textContent=t+' '+A(s);o.className='orb psorb '+(t==='شهيق'?'in':t==='زفير'?'out':'hold');o.style.transitionDuration=s+'s';k++;PBR.t=setTimeout(step,s*1000)};step()}
+
+/* --- التنشيط السلوكي --- */
+function psAct(p){const k=dkey(),L=p.act[k]||[];const days=Object.keys(p.act).sort().slice(-14);
+ return`<p class="mut">في الاكتئاب ننتظر الرغبة لنتحرك، والصحيح العكس: الحركة تأتي بالرغبة. اختر نشاطين أو ثلاثة صغيرة لليوم، وقيّم مزاجك قبلها وبعدها.</p>
+ <div class="card"><h3>أنشطة اليوم</h3>${L.length?L.map((a,i)=>`<div class="psact ${a.done?'done':''}"><label class="chk grow"><input type="checkbox" data-psa="${i}" ${a.done?'checked':''}> ${esc(a.t)}</label>${a.done?`<span class="sm">المزاج بعده: ${[1,2,3,4,5].map(v=>`<button class="psmd ${a.m===v?'on':''}" data-ps="am" data-i="${i}" data-v="${v}" aria-label="${v} من 5">${'😞😕😐🙂😊'[v-1]}</button>`).join('')}</span>`:''}<button class="btn ghost sm" data-ps="adel" data-i="${i}" aria-label="حذف">✕</button></div>`).join(''):'<p class="mut">لم تختر نشاطاً بعد.</p>'}
+ <div class="row" style="margin-top:8px"><input id="psnew" placeholder="نشاط من عندك" style="flex:1"><button class="btn" data-ps="aadd">أضف</button></div></div>
+ ${ACTS.map(([g,...xs])=>`<div class="card"><h3>${g}</h3><div class="vdchips">${xs.map(x=>`<button class="chip" data-ps="apick" data-t="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div></div>`).join('')}
+ ${days.length?`<div class="card"><h3>أيامك الأخيرة</h3>${days.reverse().map(d=>{const a=p.act[d]||[],dn=a.filter(x=>x.done);const ms=dn.filter(x=>x.m).map(x=>x.m);return`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span>${esc(d)}</span><span class="sm">${A(dn.length)} من ${A(a.length)}${ms.length?' · المزاج '+A((ms.reduce((s,v)=>s+v,0)/ms.length).toFixed(1)):''}</span></div>`}).join('')}</div>`:''}`}
+
+/* --- افهم نفسك --- */
+function psLearn(){const L=LEARN.find(l=>l[0]===PS.learn);
+ if(L)return`<button class="btn ghost" data-ps="learn" data-k="">‹ كل المواضيع</button><div class="calm-hero"><h2>${esc(L[1])}</h2><p>${esc(L[2])}</p></div>
+  <div class="card"><h3>علاماته</h3><ul class="xsteps">${L[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>ما الذي يساعد؟</h3><ul class="xsteps">${L[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card" style="border-inline-start:4px solid var(--warn)"><h3>متى تراجع مختصاً؟</h3><p>${esc(L[5])}</p></div>
+  ${L[0]==='ocd'?'<button class="btn pri" data-ps="sub" data-k="ws">برنامج الوسواس وفتاوى المرجع</button>':''}${L[0]==='dep'||L[0]==='anx'?`<button class="btn pri" data-ps="tstart" data-k="${L[0]==='dep'?'phq':'gad'}">قِس نفسك الآن</button>`:''}${CRISIS_LINK}`;
+ return`<p class="mut">فهم ما يجري في نفسك نصف العلاج. المرض النفسي كالمرض الجسدي: له أسباب وعلاج، ولا يعني ضعف الإيمان.</p>
+ <div class="pstiles">${LEARN.map(l=>`<button class="pstile" data-ps="learn" data-k="${l[0]}"><b>${esc(l[1])}</b><small>${esc(l[2].slice(0,58))}…</small></button>`).join('')}</div>`}
+
+/* --- الوسواس --- */
+function psWs(p){const w=p.ws,k=dkey(),t=w[k]||0;const days=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return dkey(d)});
+ return`<div class="calm-hero"><h2>الوسواس يُعالج</h2><p>الوسواس في الطهارة والصلاة والنية من أكثر ما يتعب المؤمنين، وعلاجه ممكن بالصبر على «عدم الاعتناء».</p></div>
+ <div class="card"><h3>من فتاوى السيد السيستاني (دام ظله)</h3>
+ <div class="hq"><p>كثير الشك لا يعتني بشكه، سواء أكان الشك في عدد الركعات، أم في الأفعال، أم في الشرائط.</p><small>استفتاءات مكتب السيد السيستاني · كثير الشك</small></div>
+ <div class="hq"><p>عن الوسواسي: لا يجوز له الاعتناء بشكه إذا كان مؤدياً إلى ارتكاب حرام كالإسراف، أو ترك واجب كترك الصلاة في وقتها.</p><small>استفتاءات مكتب السيد السيستاني · الوسواس</small></div>
+ <div class="hq"><p>إن مرض الوسواس ليس له علاج ناجع إلا عدم الاعتناء بالوسوسة وعدم ترتيب الأثر عليها لمدة طويلة.</p><small>من جواب مكتب السيد السيستاني عن علاج الوسواس</small></div>
+ <p class="sm mut">ومعنى كثرة الشك عرفاً: أن يشك أكثر من المعتاد عند الناس، كمن لا تمضي عليه ثلاث صلوات إلا ويشك في واحدة منها. للتفصيل راجع الرسالة العملية أو اسأل مكتب المرجع من قسم «اسأل المرجع».</p></div>
+ <div class="card"><h3>البرنامج العملي: التعرّض ومنع الاستجابة</h3><ol class="steps2">
+ <li>اكتب قائمة بأفعالك الوسواسية (إعادة الوضوء، تكرار التكبير، غسل اليد مرات…).</li>
+ <li>ابدأ بأسهلها: قرّر أن تفعله مرة واحدة فقط ثم تمضي، مهما ألحّت الفكرة.</li>
+ <li>سيرتفع القلق أولاً، ثم ينخفض وحده خلال دقائق إن لم تستجب له. هذا هو الشفاء يحدث.</li>
+ <li>لا تطلب الطمأنة من الناس ولا تبحث في الأحكام مراراً؛ هذه استجابة وسواسية أيضاً.</li>
+ <li>قل للفكرة: «هذا وسواس، والشرع أمرني ألّا أعتني به»، ثم أكمل عبادتك.</li>
+ <li>انتقل إلى الفعل الأصعب حين يسهل الأول، ولا تيأس من الانتكاس.</li></ol></div>
+ <div class="card"><h3>عدّاد الانتصار اليوم</h3><p class="sm mut">كلما تجاهلت وسوسة ولم تستجب لها، اضغط الزر. تقدّمك يُرى بالأيام.</p>
+ <div style="text-align:center"><div class="pswn">${A(t)}</div><button class="btn pri" data-ps="wsadd" style="min-height:52px">تجاهلت وسوسة ✓</button></div>
+ <div class="pswbars">${days.map(d=>{const v=w[d]||0;return`<i title="${esc(d)}" style="height:${Math.min(100,v*10)}%"></i>`}).join('')}</div><p class="sm mut center">آخر أسبوعين</p></div>
+ <p class="sm mut">إن كان الوسواس يأخذ أكثر من ساعة يومياً أو يعطّل حياتك، فراجع طبيباً نفسياً؛ العلاج الدوائي والجلسات فعّالان جداً ولا يتعارضان مع ما سبق.</p>`}
+
+function psSleep(){return`<p class="mut">النوم الجيد علاج بحد ذاته للمزاج والقلق. جرّب هذه العادات أسبوعين متتاليين.</p>
+ ${SLEEP.map(([t,d],i)=>`<div class="card"><h3>${A(i+1)}. ${esc(t)}</h3><p class="sm">${esc(d)}</p></div>`).join('')}
+ <button class="btn" data-ps="brgo" data-k="sleep">تمرين تنفس النوم</button> <button class="btn" data-ps="pmrgo">إرخاء العضلات</button>
+ <p class="sm mut" style="margin-top:10px">إن استمر الأرق أكثر من ثلاثة أسابيع، أو صحبه شخير شديد وانقطاع نفس، فراجع طبيباً.</p>`}
+
+function psSafe(p){const s=p.safe;return`<p class="mut">خطة الأمان تكتبها وأنت هادئ، لتعود إليها حين تشتد الأزمة. هي من أنجع الوسائل للوقاية من الأفكار الانتحارية. تبقى على هاتفك وحده.</p>
+ ${SAFEQ.map(([k,t,ph],i)=>`<div class="card"><label for="sf-${k}"><b>${A(i+1)}. ${esc(t)}</b></label><textarea id="sf-${k}" data-psf="${k}" rows="2" placeholder="${esc(ph)}">${esc(s[k]||'')}</textarea></div>`).join('')}
+ <div class="row"><button class="btn pri" data-ps="ssave">احفظ الخطة</button><button class="btn" data-ps="scopy">انسخها</button></div>
+ <div class="card" style="margin-top:12px"><h3>أرقام الطوارئ في العراق</h3><div class="tel"><div class="grow"><b>911</b><div class="sm mut">الطوارئ في عموم العراق</div></div><a class="btn pri" href="tel:911">اتصال</a></div><div class="tel"><div class="grow"><b>122</b><div class="sm mut">خط الصحة النفسية في إقليم كردستان</div></div><a class="btn" href="tel:122">اتصال</a></div></div>${CRISIS_LINK}`}
+
+function psHelp(){return`<div class="card"><h3>متى تطلب المساعدة المتخصصة؟</h3><ul class="xsteps"><li>إن استمرت الأعراض أكثر من أسبوعين وأثّرت في عملك أو دراستك أو بيتك.</li><li>إن جاءتك أفكار بالموت أو إيذاء نفسك أو غيرك (اطلبها فوراً).</li><li>إن لجأت إلى المخدرات أو الكحول أو الحبوب لتهدأ.</li><li>إن سمعت أو رأيت ما لا يراه غيرك، أو شعرت أن أفكارك ليست منك.</li><li>إن كانت نتيجة المقياس «متوسط» أو أعلى.</li></ul></div>
+ <div class="card"><h3>الطب النفسي من الأخذ بالأسباب</h3><p>التداوي مطلوب شرعاً وعقلاً، والدواء النفسي لا يُذهب الإيمان ولا يعني الجنون. كثير من الأدوية الحديثة آمنة ولا تسبب الإدمان إذا أخذتها بإشراف الطبيب. ولا توقف الدواء فجأة دون استشارته.</p></div>
+ <div class="card"><h3>أين أجد مختصاً في العراق؟</h3><ul class="xsteps"><li>العيادات النفسية في المستشفيات العامة والتعليمية في محافظتك، وأغلبها برسوم رمزية.</li><li>في بغداد: مستشفى ابن رشد للطب النفسي، ومستشفى الرشاد.</li><li>العيادات الخاصة لأطباء الطب النفسي، والمعالجون النفسيون المرخّصون.</li><li>مراكز الرعاية الصحية الأولية: يمكنها تحويلك إلى المختص.</li></ul>
+ <p class="sm mut">اسأل طبيب العائلة أو الصيدلي في منطقتك عن أقرب عيادة نفسية.</p></div>
+ <div class="card"><h3>كيف أستفيد من الجلسة؟</h3><ul class="xsteps"><li>اكتب قبلها ما تشعر به ومتى بدأ، وما الأدوية التي تأخذها.</li><li>خذ معك نتائج المقاييس من هذا القسم.</li><li>كن صريحاً؛ الطبيب ملزم بالسرية.</li></ul></div>${CRISIS_LINK}`}
+
+/* --- الأحداث --- */
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-ps]');if(!e)return;const k=e.dataset.ps,p=psx();
+ const go=()=>{route();window.scrollTo(0,0)};
+ if(k==='sub'){ev.preventDefault();PS.sub=e.dataset.k;if(PS.sub!=='relax'){PBR.on=false;clearTimeout(PBR.t)}if(location.hash!=='#x-psy')location.hash='x-psy';else go();return}
+ if(k==='tstart'){PS.sub='test';PS.t=e.dataset.k;PS.ans=[];if(location.hash!=='#x-psy')location.hash='x-psy';else go();return}
+ if(k==='ans'){PS.ans.push(+e.dataset.v);if(PS.ans.length===TESTS[PS.t].q.length){const s=PS.ans.reduce((a,b)=>a+b,0);p.tests.push({k:PS.t,s,d:new Date().toISOString(),i9:PS.t==='phq'?PS.ans[8]:0});save()}go();return}
+ if(k==='back'){PS.ans.pop();go();return}
+ if(k==='tquit'||k==='tdone'){PS.t=null;PS.ans=[];go();return}
+ if(k==='cnew'){PS.cbt={i:0,dist:[]};go();return}
+ if(k==='cnext'||k==='cprev'){psCbtGrab();const c=PS.cbt;if(k==='cprev'){c.i--;go();return}
+  if(c.i<CBTF.length-1){c.i++;go();return}const {i,...rec}=c;rec.d=new Date().toISOString();p.cbt.push(rec);save();PS.cbt=null;toast('حُفظ السجل. أحسنت');go();return}
+ if(k==='cquit'){PS.cbt=null;go();return}
+ if(k==='cdel'){if(confirm('حذف هذا السجل؟')){p.cbt.splice(+e.dataset.i,1);save();go()}return}
+ if(k==='brm'){PBR.mode=e.dataset.k;PBR.on=false;clearTimeout(PBR.t);go();return}
+ if(k==='br'){PBR.on=!PBR.on;clearTimeout(PBR.t);route();if(PBR.on)brLoop();return}
+ if(k==='brgo'){PS.sub='relax';PBR.mode=e.dataset.k||'calm';PBR.on=false;go();return}
+ if(k==='pmrgo'){PS.sub='relax';PS.relax='pmr';go();return}
+ if(k==='apick'||k==='aadd'){const t=k==='apick'?e.dataset.t:(document.getElementById('psnew')||{}).value||'';if(!t.trim())return;const d=dkey();(p.act[d]=p.act[d]||[]).push({t:t.trim().slice(0,80),done:false});save();go();return}
+ if(k==='adel'){const d=dkey();(p.act[d]||[]).splice(+e.dataset.i,1);save();go();return}
+ if(k==='am'){const a=(p.act[dkey()]||[])[+e.dataset.i];if(a){a.m=+e.dataset.v;save();go()}return}
+ if(k==='learn'){PS.learn=e.dataset.k;go();return}
+ if(k==='wsadd'){const d=dkey();p.ws[d]=(p.ws[d]||0)+1;save();route();return}
+ if(k==='ssave'){document.querySelectorAll('[data-psf]').forEach(t=>p.safe[t.dataset.psf]=t.value.slice(0,1000));save();toast('حُفظت خطة الأمان');return}
+ if(k==='scopy'){document.querySelectorAll('[data-psf]').forEach(t=>p.safe[t.dataset.psf]=t.value.slice(0,1000));save();const txt='خطة الأمان\n\n'+SAFEQ.map(([q,t])=>t+':\n'+(p.safe[q]||'—')).join('\n\n')+'\n\nالطوارئ: 911';try{navigator.clipboard.writeText(txt);toast('نُسخت الخطة')}catch(_){toast('تعذّر النسخ')}return}});
+function psCbtGrab(){const c=PS.cbt;if(!c)return;const f=CBTF[c.i][0];const el=document.getElementById('psf'),r=document.getElementById('psr');if(el)c[f]=el.value.slice(0,1000);if(r)c[f+'R']=+r.value;if(f==='dist')c.dist=[...document.querySelectorAll('[data-psd]:checked')].map(x=>+x.dataset.psd)}
+document.addEventListener('input',ev=>{if(ev.target.id==='psr'){const v=document.getElementById('psrv');if(v)v.textContent=A(ev.target.value)+'٪'}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.psa!=null){const a=(psx().act[dkey()]||[])[+t.dataset.psa];if(a){a.done=t.checked;save();route()}}});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#x-psy'){PBR.on=false;clearTimeout(PBR.t)}});
+
+const VIEWS={psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
