@@ -45,6 +45,16 @@ WL = [
     ('ZiyaratEAbbas', 'ziy', 'abbas', None, 1), ('ZiyaratZainab', 'ziy', 'zainab', None, 1),
     ('ZiyaratFatimahZahra', 'ziy', 'zahra', None, 1), ('ZiyaratUmulBannen', 'ziy', 'ummalbanin', None, 1),
     ('ziarat_emam_javad_farahmand.mp3_106895', 'ziy', 'jawad', None, 1), ('ziyarat_baqi_kaabi', 'ziy', 'baqi', None, 1),
+    # المناجاة الخمس عشرة (كتاب مسموع) وأدعية أخرى
+    ('altaayibin', 'book', 'munajat', None, 1), ('alkaefin', 'book', 'munajat', None, 1), ('alshakrin', 'book', 'munajat', None, 1),
+    ('alraghbin', 'book', 'munajat', None, 1), ('alraajin', 'book', 'munajat', None, 1), ('20260318_20260318_0801', 'book', 'munajat', None, 1),
+    ('almuftqrin', 'book', 'munajat', None, 1), ('alzahdin', 'book', 'munajat', None, 1), ('almutwslin', 'book', 'munajat', None, 1),
+    ('almu3tsmin', 'book', 'munajat', None, 1), ('almuredyn', 'book', 'munajat', None, 1), ('al3arfin', 'book', 'munajat', None, 1),
+    ('almu7byn', 'book', 'munajat', None, 1), ('alshaakrin', 'book', 'munajat', None, 1), ('aldakrin', 'book', 'munajat', None, 1),
+    ('almuta3yn', 'book', 'munajat', None, 1),
+    ('dua_Akhlaq', 'dua', 'makarim', None, 1), ('bualhasan_gmail', 'dua', 'shabaniya', None, 1),
+    ('alkahf_munajat_amir_almumineen_kufa_almousawi', 'dua', 'kufa', None, 1),
+    ('HadithAlKisa', 'dua', 'kisa', None, 1), ('amm_q8y_hotmail', 'dua', 'kisa', None, 1),
     # القصائد واللطميات
     ('fatemiyeh-basem', 'poem', 'basim', None, 12), ('alsadiq', 'poem', 'basim', None, 8), ('wahay_alqawafi', 'poem', 'basim', None, 12),
     ('BasimKarbalai_1443', 'poem', 'basim', None, 12), ('MindsFood14_gmail_50', 'poem', 'basim', None, 10),
@@ -63,7 +73,7 @@ NAMES = {'kumayl': 'دعاء كميل', 'tawassul': 'دعاء التوسل', 'sa
          'ashura': 'زيارة عاشوراء', 'warith': 'زيارة وارث', 'arbaeen': 'زيارة الأربعين', 'jamia': 'الزيارة الجامعة الكبيرة', 'hussain': 'زيارة الإمام الحسين',
          'abbas': 'زيارة أبي الفضل العباس', 'zainab': 'زيارة السيدة زينب', 'zahra': 'زيارة السيدة الزهراء', 'ummalbanin': 'زيارة أم البنين',
          'jawad': 'زيارة الإمام الجواد', 'baqi': 'زيارة أئمة البقيع',
-         'basim': 'باسم الكربلائي', 'fatimiya': 'فاطميات', 'nai': 'نعي ومجالس', 'waeli': 'الشيخ أحمد الوائلي'}
+         'basim': 'باسم الكربلائي', 'fatimiya': 'فاطميات', 'nai': 'نعي ومجالس', 'waeli': 'الشيخ أحمد الوائلي', 'munajat': 'المناجاة الخمس عشرة (الصحيفة السجادية)', 'makarim': 'دعاء مكارم الأخلاق', 'shabaniya': 'المناجاة الشعبانية', 'kufa': 'مناجاة أمير المؤمنين في مسجد الكوفة', 'kisa': 'حديث الكساء'}
 ALLOW_FMT = ('VBR MP3', '128Kbps MP3', '64Kbps MP3', '192Kbps MP3', '320Kbps MP3', '160Kbps MP3', 'MP3')
 def dur(x):
     try: return float(x or 0)
