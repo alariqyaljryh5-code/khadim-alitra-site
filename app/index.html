@@ -619,6 +619,27 @@ body[data-cat] #view .shead.cat .ic{background:rgba(255,255,255,.18)!important}
 .adpl{flex:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:15px;background:linear-gradient(150deg,var(--c1,#16a37a),var(--c2,#0b5a44))}
 .adrow.on{box-shadow:0 0 0 2px var(--c1,#16a37a)}
 .adduabtn{margin:4px 0 10px}
+/* v4.3 مفاتيح الجنان والقراءة الصوتية */
+.mfhero{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:22px;margin:4px 0 12px;color:#f8ecd0;background:radial-gradient(120% 160% at 100% 0%,#5a3d12 0%,#2a1c08 60%,#150e04 100%);border:1px solid rgba(226,187,99,.45)}
+.mfhero b{font-family:Amiri,serif;font-size:1.45rem}.mfhero span{opacity:.85;font-size:.9rem}
+.mfcont{display:block;text-decoration:none;color:inherit;border-inline-start:4px solid var(--acc)}.mfcont small{display:block;color:var(--mut)}
+#mfq{margin:4px 0 10px}
+.mfit{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:14px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);margin:6px 0}
+.mfit b{font-family:Amiri,serif;font-size:1.08rem;font-weight:700}.mfit small{color:var(--mut)}.mfit:active{transform:scale(.99)}
+.mfsec{border:1px solid var(--line);border-radius:18px;margin:8px 0;background:var(--card);overflow:hidden}
+.mfsec>summary{cursor:pointer;padding:14px;list-style:none;display:flex;flex-direction:column;gap:2px}.mfsec>summary::-webkit-details-marker{display:none}
+.mfsec>summary b{font-size:1.05rem}.mfsec>summary small{color:var(--mut)}.mfsec[open]>summary{border-bottom:1px solid var(--line)}
+.mfh{padding:6px 12px 10px}.mfhh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px}.mfhh b{color:var(--acc)}
+.mfbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.mfread p{transition:background .3s}.mfread p.rdon{background:color-mix(in srgb,var(--acc) 18%,transparent);border-radius:10px;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent)}
+.mfnav{display:flex;justify-content:space-between;gap:8px;margin:14px 0}
+.rdbar{position:fixed;z-index:59;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:min(calc(100vw - 16px),520px);display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:18px;background:#2a1c08;color:#f8ecd0;border:1px solid rgba(226,187,99,.5);box-shadow:0 16px 36px -14px rgba(0,0,0,.7)}
+.rdbar button{background:none;border:0;color:inherit;font-size:1.1rem;min-width:40px;min-height:40px;border-radius:12px}
+.rdbar a{color:inherit;text-decoration:none;min-width:0}.rdbar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdbar small{opacity:.8}
+body.playing .rdbar{bottom:calc(160px + env(safe-area-inset-bottom))}
+.sech{font-size:1.05rem;margin:18px 0 6px;color:var(--acc)}
+.abkc{margin:6px 0 10px}
+body.rdon #xasc{display:none!important}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1112,6 +1133,7 @@ function duaSuggest(){const d=new Date(),wd=d.getDay(),h=d.getHours();
 function vDuas(){
   const q=duaQ.trim(),hits=q?X.duaLocal(q):null,list=hits?hits.map(h=>Object.assign({},h.d,{sn:h.sn})):DUAS;
   return`<div class="top"><h1>الأدعية والزيارات</h1></div>
+  <a class="pventry mfentry" href="#x-maf"><span class="pvorn">📖</span><div class="grow"><small>كاملاً وبلا إنترنت</small><b>مفاتيح الجنان</b><span>كل الأدعية والزيارات والمناجاة وأعمال الشهور، مع البحث والقراءة الصوتية</span></div></a>
   <a class="pventry" href="#x-aud"><span class="pvorn">🎧</span><div class="grow"><small>بالصوت داخل التطبيق</small><b>الصوتيات</b><span>استمع إلى الأدعية والزيارات والقصائد والمحاضرات، وتستمر في الخلفية</span></div><span class="pvplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>
   <label for="dq" class="sm mut" style="margin-top:0">ابحث</label><input id="dq" type="search" value="${esc(duaQ)}" placeholder="مثلاً: كميل، عاشوراء، زيارة" autocomplete="off">
   <div id="dlist">${list.map(d=>`<a class="card dcard" href="#dua-${d.id}"><div class="ch">${ic(d.k==='زيارة'?'star':'book')}<div class="grow"><h3>${esc(d.t)}</h3><div class="sm mut">${d.sn?'…'+esc(d.sn)+'…':esc(d.k)+' · '+esc(d.when)}</div></div><span class="go" aria-hidden="true">‹</span></div></a>`).join('')||`<p class="mut">لا نتيجة على جهازك. <a href="#x-duaon" style="color:var(--acc)">ابحث في المكتبة الكاملة ‹</a></p>`}</div>${q?`<a class="btn ghost" href="#x-duaon" data-x="dqfull" data-q="${esc(q)}" style="margin:4px 0 10px">ابحث عن «${esc(q)}» في المكتبة الكاملة ‹</a>`:''}
@@ -1271,7 +1293,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٢</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٣</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2324,7 +2346,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.2';
+const APPV='4.3';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2538,7 +2560,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=32,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=33,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -3994,8 +4016,145 @@ document.addEventListener('input',ev=>{if(ev.target.id!=='adq')return;AD.q=ev.ta
 function adDuaBtn(id){const z={kumayl:['dua','kumayl'],tawassul:['dua','tawassul'],sabah:['dua','sabah'],mujir:['dua','mujir'],ashura:['ziy','ashura'],ahd:['dua','ahd'],nudba:['dua','nudba'],iftitah:['dua','iftitah'],jawshan:['dua','jawshan'],arafa:['dua','arafa'],arbaeen:['ziy','arbaeen'],warith:['ziy','warith']}[id];
  return z?`<button class="btn pri adduabtn" data-ad="go" data-c="${z[0]}" data-k="${z[1]}">🎧 استمع إليه بالصوت</button>`:''}
 
-const VIEWS={aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
-function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
+/* ===== v4.3: مفاتيح الجنان كاملاً داخل التطبيق، والقراءة الصوتية، والكتب المسموعة ===== */
+XI.keyb=XI.keyb||'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>';
+Object.assign(ICX,{maf:'keyb',abk:'headph'});
+TINFO.maf=['مفاتيح الجنان','كل الأدعية والزيارات والأعمال، بلا إنترنت'];
+TINFO.abk=['الكتب المسموعة','كتب دينية تُسمع داخل التطبيق'];
+(function(){const d=CATS.find(c=>c.k==='dua');if(d&&!d.items.includes('maf')){d.items.unshift('maf');CATMAP.maf=d}
+ const m=CATS.find(c=>c.k==='media');if(m&&!m.items.includes('abk')){m.items.splice(1,0,'abk');CATMAP.abk=m}
+ const k=CATS.find(c=>c.k==='know');if(k&&!k.items.includes('abk'))k.items.unshift('abk')})();
+
+/* ---------- تحميل الكتاب ---------- */
+const MF={on:false,busy:false,err:false,T:null,H:null,S:null,sk:null,q:'',open:{}};
+function mafLoad(){if(MF.on)return Promise.resolve(true);if(MF.p)return MF.p;MF.busy=true;MF.err=false;
+ MF.p=new Promise(res=>{const s=document.createElement('script');s.src='mafatih.js?v=1';s.async=true;
+  s.onload=()=>{try{mafIndex();MF.on=true}catch(e){MF.err=true}MF.busy=false;res(MF.on);rerenderMaf()};
+  s.onerror=()=>{MF.busy=false;MF.err=true;MF.p=null;res(false);rerenderMaf()};document.head.appendChild(s)});return MF.p}
+function rerenderMaf(){const h=location.hash;if(h==='#x-maf'||h.startsWith('#x-mt-')||h==='#x-abk')route()}
+function mafIndex(){const M=window.MAF;MF.S={};MF.H={};MF.T={};MF.byH={};
+ M.s.forEach(([o,t,g])=>MF.S[o]={o,t,g});M.h.forEach(([o,so,t])=>MF.H[o]={o,so,t});
+ M.t.forEach(([id,ho,t,k,p])=>{MF.T[id]={id,ho,t,k,p};(MF.byH[ho]=MF.byH[ho]||[]).push(id)})}
+const GEN=/^(?:ال)?(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر|حادي عشر|ثاني عشر|ثالث عشر|رابع عشر|خامس عشر)(?:ة)?$/;
+function mafTitle(x){const t=String(x.t||'').replace(/\s*—\s*/g,' — ');const h=MF.H[x.ho];if(h&&x.t===h.t){const n=(MF.byH[x.ho]||[]).length;return n>1?'مقدمة: '+(h.t.split('—').slice(-1)[0].trim()):h.t.split('—').slice(-1)[0].trim()||h.t}if(GEN.test(t.trim())||t.length<4)return(h?h.t.split('—').slice(-1)[0].trim()+' · ':'')+t;return t}
+const mafShort=t=>String(t).split('—')[0].trim();
+const MAFBK=[['m','مفاتيح الجنان',[2,3,4,5,6]],['b','الباقيات الصالحات',[8,9,10,11,12,13,14,15,16]]];
+const MAFQ=[['d','الأدعية المشهورة',[9]],['z','الزيارات',null,4],['mn','المناجاة الخمس عشرة',[11]],['w','أدعية الأيام والتعقيبات',[4,5,6,7,8]],['sh','أعمال الشهور',null,3],['r','شهر رمضان',[14,15,16,17]],['bq','الباقيات الصالحات',null,'b']];
+function mafSk(){if(MF.sk)return MF.sk;MF.sk={};for(const id in MF.T){const x=MF.T[id];MF.sk[id]=normA(x.t+' '+x.p.map(p=>p[1]).join(' '))}return MF.sk}
+function mafSearch(q){q=normA(q.trim());if(!q)return[];const ws=q.split(/\s+/).filter(Boolean),out=[];const S=mafSk();
+ for(const id in MF.T){const x=MF.T[id],tn=normA(x.t+' '+((MF.H[x.ho]||{}).t||''));let sc=0;
+  if(ws.every(w=>tn.includes(w)))sc=10+(normA(x.t).startsWith(ws[0])?5:0);else if(ws.every(w=>S[id].includes(w)))sc=1;
+  if(sc)out.push([sc,id])}
+ return out.sort((a,b)=>b[0]-a[0]).slice(0,80).map(x=>x[1])}
+function mafSnip(id,q){const s=mafSk()[id]||'',w=normA(q.trim()).split(/\s+/)[0]||'',i=s.indexOf(w);if(i<0)return'';return'…'+s.slice(Math.max(0,i-40),i+70)+'…'}
+const mafx=()=>{const x=st();if(!isO(x.maf))x.maf={last:'',bk:'m'};return x.maf};
+function mafItem(id,q){const x=MF.T[id];if(!x)return'';const h=MF.H[x.ho]||{},s=MF.S[h.so]||{};
+ return`<a class="mfit" href="#x-mt-${id}"><b>${esc(mafTitle(x))}</b><small>${esc(mafShort(h.t||''))}${s.g?' · '+esc(s.g):''}</small>${q?`<span class="sm mut">${esc(mafSnip(id,q))}</span>`:''}</a>`}
+function mafHeads(secs){return Object.values(MF.H).filter(h=>secs.includes(h.so))}
+function vMaf(){if(!MF.on&&!MF.busy&&!MF.err)mafLoad();const o=mafx();
+ if(!MF.on)return top('مفاتيح الجنان')+(MF.err?'<div class="card"><p>تعذّر فتح الكتاب.</p><button class="btn pri" data-mf="retry">حاول مجدداً</button></div>':'<div class="card"><p>جارٍ فتح مفاتيح الجنان…</p></div>');
+ const q=MF.q,last=o.last&&MF.T[o.last];
+ const bk=MAFBK.find(b=>b[0]===o.bk)||MAFBK[0];
+ return top('مفاتيح الجنان')+`<p class="sm mut" style="margin:0 0 8px">للشيخ عباس القمي مع ملحقه «الباقيات الصالحات» · ${A(Object.keys(MF.T).length)} نصاً من الأدعية والزيارات والأعمال</p>
+ ${last?`<a class="card mfcont" href="#x-mt-${o.last}"><small>تابع القراءة</small><b>${esc(mafTitle(last))}</b></a>`:''}
+ <input id="mfq" type="search" placeholder="ابحث: كميل، عاشوراء، أمين الله، ليلة القدر…" value="${esc(q)}" aria-label="ابحث في مفاتيح الجنان" autocomplete="off">
+ <div class="vdchips">${MAFQ.map(([k,t])=>`<button class="chip" data-mf="q" data-k="${k}">${esc(t)}</button>`).join('')}</div>
+ <div id="mfres">${q?mafRes(q):mafHome(bk)}</div>
+ <p class="sm mut" style="margin-top:14px">النص من نسخة عربية محققة لمفاتيح الجنان وملحقها الباقيات الصالحات (الشيخ عباس القمي)، مع حذف الهوامش. في كل صفحة زر «اقرأ لي» للاستماع.</p>`}
+function mafRes(q){const L=mafSearch(q);return L.length?`<p class="sm mut">${A(L.length)} نتيجة</p>`+L.map(id=>mafItem(id,q)).join(''):'<p class="mut center">لا نتائج. جرّب كلمة أخرى.</p>'}
+function mafHome(bk){const o=mafx();
+ return`<div class="vdtabs adtabs" role="tablist">${MAFBK.map(([k,t])=>`<button role="tab" class="${bk[0]===k?'on':''}" aria-selected="${bk[0]===k}" data-mf="bk" data-k="${k}"><b>${t}</b></button>`).join('')}</div>
+ ${bk[2].map(so=>{const s=MF.S[so];if(!s)return'';const hs=mafHeads([so]);
+  return`<details class="mfsec"${MF.open[so]?' open':''} data-so="${so}"><summary><b>${esc(mafShort(s.t).replace(/^الباب/,'الباب'))}</b><small>${esc(s.t.split('—').slice(1).join(' — ')||'')}</small></summary>
+  ${hs.map(h=>{const ids=MF.byH[h.o]||[];if(!ids.length)return'';return`<div class="mfh"><div class="mfhh"><b>${esc(h.t.split('—').slice(-1)[0].trim()||h.t)}</b><button class="btn sm ghost" data-mf="listen" data-h="${h.o}" aria-label="استمع إلى هذا الفصل">🔊 استمع</button></div>${ids.map(id=>mafItem(id)).join('')}</div>`}).join('')}</details>`}).join('')}`}
+function mafQuick(k){const d=MAFQ.find(x=>x[0]===k);if(!d)return[];let hs=[];
+ if(d[2])hs=d[2];else if(d[3]==='b')hs=mafHeads(MAFBK[1][2]).map(h=>h.o);else hs=mafHeads([d[3]]).map(h=>h.o);
+ return hs.flatMap(h=>MF.byH[h]||[])}
+
+/* ---------- صفحة النص ---------- */
+const MAFAUD=[[/كميل/,'dua','kumayl'],[/دعاء الصباح|دُعاءُ الصَّباح/,'dua','sabah'],[/المجير/,'dua','mujir'],[/الجوشن الكبير/,'dua','jawshan'],[/عاشوراء/,'ziy','ashura'],[/الأربعين/,'ziy','arbaeen'],[/العهد/,'dua','ahd'],[/الندبة/,'dua','nudba'],[/مكارم الأخلاق/,'dua','makarim'],[/أئمة البقيع/,'ziy','baqi'],[/العباس/,'ziy','abbas'],[/الشعبانية/,'dua','shabaniya'],[/الكساء/,'dua','kisa']];
+function mafAud(x){const t=normA(x.t);const items=(AD.j&&AD.j.items)||[];
+ const mm=t.match(/(?:^|\s)مناجاه\s+(ال\S+)/);if(mm){const hit=items.find(v=>v.c==='book'&&normA(v.t+' '+v.it).includes(mm[1]));if(hit)return{play:hit}}
+ for(const [re,c,k] of MAFAUD)if(re.test(x.t)&&(!items.length||items.some(v=>v.c===c&&v.k===k)))return{c,k};return null}
+function vMafT(id){if(!MF.on){if(!MF.busy)mafLoad();return top('مفاتيح الجنان')+'<div class="card"><p>جارٍ فتح النص…</p></div>'}
+ const x=MF.T[id];if(!x)return vMaf();const o=mafx();if(o.last!==id){o.last=id;save()}if(!AD.j&&!AD.busy)adLoad().then(()=>{if(AD.j&&location.hash==='#x-mt-'+id)route()});
+ const h=MF.H[x.ho]||{},s=MF.S[h.so]||{},ids=MF.byH[x.ho]||[],i=ids.indexOf(id),fs=S.fs||22,au=mafAud(x),on=RD.on&&RD.src===id;
+ return top(mafShort(h.t||'مفاتيح الجنان'))+`<h1 style="margin-top:4px">${esc(mafTitle(x))}</h1><p class="sm mut">${esc(s.g||'')} · ${esc(mafShort(s.t||''))}</p>
+ <div class="mfbar"><button class="btn pri" data-mf="read" data-id="${id}">${on?'⏹ أوقف القراءة':'🔊 اقرأ لي'}</button>
+ ${au?(au.play?`<button class="btn" data-mf="playrec" data-u="${esc(au.play.u)}">🎧 تسجيل بصوت قارئ</button>`:`<button class="btn" data-ad="go" data-c="${au.c}" data-k="${au.k}">🎧 تسجيلات بأصوات القرّاء</button>`):''}
+ <button class="btn sm" data-act="fs" data-d="-2" aria-label="تصغير الخط">أ−</button><button class="btn sm" data-act="fs" data-d="2" aria-label="تكبير الخط">أ+</button><button class="btn sm" data-mf="copy" data-id="${id}">نسخ</button></div>
+ <article class="reader mfread" style="font-size:${fs}px">${x.p.map(([k,s],j)=>`<p data-pi="${j}"${k==='n'?' class="rnote"':''}>${esc(s)}</p>`).join('')}</article>
+ <div class="mfnav">${i>0?`<a class="btn" href="#x-mt-${ids[i-1]}">‹ السابق</a>`:'<span></span>'}<a class="btn ghost" href="#x-maf">الفهرس</a>${i>=0&&i<ids.length-1?`<a class="btn" href="#x-mt-${ids[i+1]}">التالي ›</a>`:'<span></span>'}</div>
+ <p class="sm mut">المصدر: «مفاتيح الجنان» للشيخ عباس القمي${h.so>=8?'، الملحق «الباقيات الصالحات»':''}. القراءة الصوتية آلية بصوت الجهاز وقد تخطئ في نطق بعض الكلمات، والمعتمد هو النص المكتوب.</p>`}
+
+/* ---------- القارئ الصوتي ---------- */
+const RD={on:false,src:'',chunks:[],map:[],i:0,title:'',nat:null,ready:null,paused:false};
+function rdChunks(paras){const out=[],map=[];paras.forEach(([k,s],j)=>{const parts=s.length>380?s.split(/(?<=[.،؛:؟!])\s+/).reduce((a,w)=>{if(a.length&&a[a.length-1].length+w.length<380)a[a.length-1]+=' '+w;else a.push(w);return a},[]):[s];
+ parts.forEach(p=>{p=p.trim();if(p){out.push(p);map.push(j)}})});return{out,map}}
+function rdNative(){return !!(window.KA&&KA.ttsSpeak)}
+function rdWeb(){return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
+function rdInit(){if(RD.ready!==null)return Promise.resolve(RD.ready);
+ if(rdNative())return new Promise(res=>{RD._res=res;try{KA.ttsInit()}catch(e){RD.ready=false;res(false)}setTimeout(()=>{if(RD.ready===null){RD.ready=false;res(false)}},8000)});
+ RD.ready=rdWeb();return Promise.resolve(RD.ready)}
+window.__tts=(ev,a)=>{if(ev==='ready'){RD.ready=!!a;if(RD._res){RD._res(RD.ready);RD._res=null}return}
+ if(!RD.on)return;const i=+a;if(ev==='start'){RD.i=i;rdMark()}else if(ev==='done'){if(i>=RD.chunks.length-1)rdEnd()}else if(ev==='error'){if(i>=RD.chunks.length-1)rdEnd()}};
+async function rdStart(src,title,paras,from){rdStop(true);const ok=await rdInit();
+ if(!ok){toast(rdNative()?'لا يوجد صوت عربي في محرّك الكلام بهاتفك. ثبّت «خدمات الكلام من Google» واختر العربية من إعدادات تحويل النص إلى كلام.':'القراءة الصوتية غير متاحة في هذا الجهاز');return}
+ const {out,map}=rdChunks(paras);RD.on=true;RD.src=src;RD.chunks=out;RD.map=map;RD.title=title;RD.i=from||0;RD.paused=false;
+ try{AU.pause()}catch(e){}try{const a=qpAu();if(!a.paused)a.pause()}catch(e){}try{if(VF.id)vfClose()}catch(e){}
+ rdGo(RD.i);rdNat(true);rdBar();rdMark()}
+function rdGo(i){RD.i=i;if(rdNative()){try{KA.ttsRate(st().ttsr||1)}catch(e){}KA.ttsSpeak(JSON.stringify(RD.chunks),i);return}
+ speechSynthesis.cancel();const say=k=>{if(!RD.on||RD.paused)return;if(k>=RD.chunks.length){rdEnd();return}RD.i=k;rdMark();const u=new SpeechSynthesisUtterance(RD.chunks[k]);u.lang='ar-SA';u.rate=.9*(st().ttsr||1);
+  const v=(speechSynthesis.getVoices()||[]).find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{if(RD.on&&!RD.paused&&RD.i===k)say(k+1)};u.onerror=u.onend;speechSynthesis.speak(u)};say(i)}
+function rdPause(){if(!RD.on)return;RD.paused=!RD.paused;if(RD.paused){if(rdNative())KA.ttsStop();else speechSynthesis.cancel()}else rdGo(RD.i);rdNat(!RD.paused);rdBar()}
+function rdStop(silent){if(!silent)RD.next=null;if(!RD.on)return;RD.on=false;RD.paused=false;try{if(rdNative())KA.ttsStop();else if(rdWeb())speechSynthesis.cancel()}catch(e){}if(RD.nat){try{KA.qpStop()}catch(e){}RD.nat=null}rdBar();rdMark();if(!silent&&(location.hash.startsWith('#x-mt-')))route()}
+function rdEnd(){const src=RD.src;rdStop(true);if(RD.next&&!GS.cur){const n=RD.next;RD.next=null;n();return}toast('انتهت القراءة');if(location.hash==='#x-mt-'+src)route()}
+function rdNat(pl){try{if(window.KA&&KA.qpState){KA.qpState(!!pl,RD.title||'خادم العترة','قراءة صوتية');RD.nat=true}}catch(e){}}
+function rdMark(){document.querySelectorAll('.mfread p.rdon').forEach(p=>p.classList.remove('rdon'));if(!RD.on||location.hash!=='#x-mt-'+RD.src)return;const p=document.querySelector(`.mfread p[data-pi="${RD.map[RD.i]}"]`);if(p){p.classList.add('rdon');if(st().rdfollow!==false)p.scrollIntoView({block:'center',behavior:'smooth'})}}
+function rdBar(){let b=document.getElementById('rdbar');document.body.classList.toggle('rdon',RD.on);if(!RD.on){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='rdbar';b.className='rdbar';document.body.appendChild(b)}
+ b.innerHTML=`<button data-mf="rdp" aria-label="${RD.paused?'تابع':'إيقاف مؤقت'}">${RD.paused?'▶':'❚❚'}</button><a class="grow" href="#x-mt-${RD.src}"><b>${esc(RD.title)}</b><small>قراءة صوتية · ${A(RD.i+1)}/${A(RD.chunks.length)}</small></a><button data-gs="open" class="gsbtn" aria-label="مؤقّت النوم">⏾</button><button data-mf="rdx" aria-label="إغلاق">✕</button>`}
+setInterval(()=>{if(RD.on){const s=document.querySelector('#rdbar small');if(s)s.textContent='قراءة صوتية · '+A(RD.i+1)+'/'+A(RD.chunks.length)}},1500);
+AU.addEventListener('play',()=>{if(RD.on)rdStop(true)});
+try{const _g=gsStopAll;gsStopAll=function(){try{rdStop(true)}catch(e){}return _g.apply(this,arguments)}}catch(e){}
+(function(){const oq=window.__qp;window.__qp=c=>{if(RD.on){if(c==='toggle')rdPause();else if(c==='next'&&RD.i+1<RD.chunks.length)rdGo(RD.i+1);else if(c==='prev')rdGo(Math.max(0,RD.i-1));else if(c==='stop')rdStop();return}oq&&oq(c)}})();
+function mafListenHead(ho){const ids=(MF.byH[ho]||[]).slice();if(!ids.length)return;let k=0;
+ const next=()=>{if(k>=ids.length)return;const x=MF.T[ids[k++]];RD.next=k<ids.length?next:null;rdStart(x.id,mafTitle(x),x.p,0)};next()}
+
+/* ---------- الكتب المسموعة ---------- */
+if(!AUC.some(a=>a[0]==='book'))AUC.push(['book','الكتب المسموعة']);
+function vAbk(){if(!AD.j&&!AD.busy)adLoad();const N=(AD.j&&AD.j.names)||{},items=((AD.j&&AD.j.items)||[]).filter(v=>v.c==='book');
+ const keys=[...new Set(items.map(v=>v.k))];const ok=rdNative()||rdWeb();
+ return top('الكتب المسموعة')+`<p class="mut">كتب دينية تُسمع داخل التطبيق، وتستمر في الخلفية مع مؤقّت النوم.</p>
+ <h2 class="sech">بأصوات القرّاء</h2>${keys.length?keys.map(k=>{const L=items.filter(v=>v.k===k);return`<a class="pventry abkc" href="#x-aud" data-ad="go" data-c="book" data-k="${k}"><span class="pvorn">📖</span><div class="grow"><b>${esc(N[k]||k)}</b><span>${A(L.length)} تسجيلاً · ${esc([...new Set(L.map(v=>v.w).filter(Boolean))].slice(0,2).join('، ')||'تسجيلات صوتية')}</span></div><span class="pvplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>`}).join(''):(AD.j?'<p class="mut">لا توجد تسجيلات بعد.</p>':'<p class="mut">جارٍ التحميل…</p>')}
+ <h2 class="sech">تُقرأ لك بصوت الجهاز</h2>
+ ${[['m','مفاتيح الجنان','الأدعية والزيارات وأعمال الشهور كاملة'],['b','الباقيات الصالحات','أعمال الليل والنهار والأحراز والعوذات']].map(([k,t,d])=>`<a class="pventry abkc" href="#x-maf" data-mf="bkgo" data-k="${k}"><span class="pvorn">📚</span><div class="grow"><small>الشيخ عباس القمي</small><b>${t}</b><span>${d}. اختر فصلاً واضغط «استمع»</span></div></a>`).join('')}
+ ${ok?'':'<div class="card"><p>القراءة بصوت الجهاز غير متاحة هنا. في أندرويد ثبّت «خدمات الكلام من Google» وأضف اللغة العربية.</p></div>'}
+ <div class="card"><h3>سرعة القراءة</h3><div class="vdchips">${[[.8,'أبطأ'],[1,'عادية'],[1.2,'أسرع']].map(([r,t])=>`<button class="chip${(st().ttsr||1)===r?' on':''}" data-mf="rate" data-r="${r}">${t}</button>`).join('')}</div>
+ <p class="sm mut">القراءة الآلية قد تخطئ في نطق بعض الكلمات، فالمعتمد هو النص المكتوب.</p></div>`}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-mf]');if(!e)return;const k=e.dataset.mf;
+ if(k==='retry'){MF.err=false;MF.p=null;mafLoad();route();return}
+ if(k==='bk'){mafx().bk=e.dataset.k;save();route();return}
+ if(k==='bkgo'){mafx().bk=e.dataset.k;MF.q='';save();return}
+ if(k==='q'){const ids=mafQuick(e.dataset.k),d=MAFQ.find(x=>x[0]===e.dataset.k);const box=document.getElementById('mfres');if(box)box.innerHTML=`<p><button class="btn sm ghost" data-mf="home">‹ الفهرس</button> <b>${esc(d?d[1]:'')}</b> <span class="sm mut">${A(ids.length)}</span></p>`+ids.map(id=>mafItem(id)).join('');return}
+ if(k==='home'){MF.q='';route();return}
+ if(k==='read'){ev.preventDefault();const id=e.dataset.id,x=MF.T[id];if(!x)return;if(RD.on&&RD.src===id){rdStop();return}
+  RD.next=null;rdStart(id,mafTitle(x),x.p,0).then(()=>route());return}
+ if(k==='listen'){ev.preventDefault();ev.stopPropagation();mafListenHead(+e.dataset.h);toast('بدأت القراءة');return}
+ if(k==='rdp'){rdPause();return}
+ if(k==='rdx'){rdStop();return}
+ if(k==='rate'){st().ttsr=+e.dataset.r;save();route();return}
+ if(k==='copy'){const x=MF.T[e.dataset.id];if(x){try{navigator.clipboard.writeText(mafTitle(x)+'\n\n'+x.p.map(p=>p[1]).join('\n\n')+'\n\n— مفاتيح الجنان');toast('نُسخ النص')}catch(_){toast('تعذّر النسخ')}}return}
+ if(k==='playrec'){ev.preventDefault();const u=e.dataset.u,items=(AD.j&&AD.j.items)||[],L=items.filter(v=>v.c==='book'),i=L.findIndex(v=>v.u===u);if(i>=0){rdStop(true);adPlay(i,L)}return}});
+document.addEventListener('click',ev=>{const p=ev.target.closest('.mfread p[data-pi]');if(!p||!RD.on)return;const j=+p.dataset.pi,i=RD.map.indexOf(j);if(i>=0&&location.hash==='#x-mt-'+RD.src){RD.paused=false;rdGo(i);rdBar()}});
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.classList&&d.classList.contains('mfsec'))MF.open[d.dataset.so]=d.open},true);
+document.addEventListener('input',ev=>{if(ev.target.id!=='mfq')return;MF.q=ev.target.value;clearTimeout(MF.tq);MF.tq=setTimeout(()=>{const box=document.getElementById('mfres');if(box)box.innerHTML=MF.q.trim()?mafRes(MF.q):mafHome(MAFBK.find(b=>b[0]===mafx().bk)||MAFBK[0])},220)});
+window.addEventListener('hashchange',()=>setTimeout(()=>{rdBar();rdMark()},60));
+
+const VIEWS={maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
  const h=hij();r.dataset.season=h&&(h.m===1||(h.m===2&&h.d<=20))?'huzn':''}

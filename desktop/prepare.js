@@ -13,3 +13,5 @@ if (fs.existsSync(src)) { fs.mkdirSync(dst, { recursive: true }); for (const f o
 const bsrc = path.join(__dirname, '..', 'app', 'book'), bdst = path.join(__dirname, 'app', 'book');
 if (fs.existsSync(bsrc)) fs.cpSync(bsrc, bdst, { recursive: true });
 console.log('app/index.html ready', h.length);
+const msrc = path.join(__dirname, '..', 'app', 'mafatih.js');
+if (fs.existsSync(msrc)) fs.copyFileSync(msrc, path.join(__dirname, 'app', 'mafatih.js'));
