@@ -1,33 +1,33 @@
 {
- "v": "4.5",
- "code": 35,
+ "v": "4.6",
+ "code": 36,
  "date": "2026-12-10",
  "notes": [
   "نسخة جاهزة لمتجر Google Play ولأحدث هواتف أندرويد (أندرويد ١٦)",
   "نزّل الأدعية والقصائد واسمعها بلا إنترنت (زر ⬇ في الصوتيات)",
   "التقويم: الأعمال والزيارة لكل مناسبة مع تذكير",
-  "تقارير أعطال تلقائية بلا أي بيانات شخصية، وإضافة الشيخ مصطفى الأنصاري"
+  "تقارير أعطال بلا بيانات شخصية، وزر الإبلاغ في الأخ الروحي، وإضافة الشيخ مصطفى الأنصاري"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.5.apk",
-   "sha256": "eccee1c2bf500d3ee7e6b89ea2723bc378fb18eceef59186e64e4d059d875d3d",
-   "size": 66767479
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.6.apk",
+   "sha256": "1f90802906601c66bb4d87b20fddd5a2d1e09a1233d21499111d77f3c27232a5",
+   "size": 66768487
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.5.0.exe",
-   "sha256": "0f220fc4793e2d4c76f3abab3201d20608777faa9da58353199c3e176c5d2007",
-   "size": 180679477
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.6.0.exe",
+   "sha256": "d78c24b5dca5b80e3c46164ae5e48258e22be01a7a8965e8584d6af857be6933",
+   "size": 180679784
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.5.0.AppImage",
-   "sha256": "5fa353900026f37cfe7853f8b47bf9249e1d852403e206a8dc025736cf21fdd4",
-   "size": 185256632
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.6.0.AppImage",
+   "sha256": "682a1eb93de10ea693baef61510f0b46101f3fc7daf705ee0b2040b4cccbc5a2",
+   "size": 185256582
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.5.0.deb",
-   "sha256": "45b5ff7e49662f9459c734f5796722760051539aadf87fe3a23b5092b95234a4",
-   "size": 160949284
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.6.0.deb",
+   "sha256": "281651d02899d255c918a08df605dbb1a9b48f189d36bf0b7a2d277a37160c9a",
+   "size": 160949052
   }
  }
 }
