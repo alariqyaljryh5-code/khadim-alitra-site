@@ -1,33 +1,33 @@
 {
- "v": "4.4",
- "code": 34,
+ "v": "4.5",
+ "code": 35,
  "date": "2026-12-10",
  "notes": [
-  "قسم جديد: العيادة النفسية — علاج ذاتي بروح إيمانية",
-  "مقياسا المزاج والقلق (PHQ-9 وGAD-7) مع متابعة النتائج",
-  "سجل الأفكار من العلاج المعرفي السلوكي، والاسترخاء، والتنشيط السلوكي",
-  "برنامج الوسواس مع فتاوى السيد السيستاني، ودليل النوم، وخطة الأمان"
+  "نسخة جاهزة لمتجر Google Play ولأحدث هواتف أندرويد (أندرويد ١٦)",
+  "نزّل الأدعية والقصائد واسمعها بلا إنترنت (زر ⬇ في الصوتيات)",
+  "التقويم: الأعمال والزيارة لكل مناسبة مع تذكير",
+  "تقارير أعطال تلقائية بلا أي بيانات شخصية، وإضافة الشيخ مصطفى الأنصاري"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.4.apk",
-   "sha256": "0ba1cb1611165ddb2ac51c36d8a53bd814b2d5e7d7b0cce8db63d607775ea93a",
-   "size": 65562813
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.5.apk",
+   "sha256": "eccee1c2bf500d3ee7e6b89ea2723bc378fb18eceef59186e64e4d059d875d3d",
+   "size": 66767479
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.4.0.exe",
-   "sha256": "0323a8aa7b802682f00deb90b66e0e7fb65db6d7f30bf82fca9812e9ba7f3f42",
-   "size": 180676056
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.5.0.exe",
+   "sha256": "0f220fc4793e2d4c76f3abab3201d20608777faa9da58353199c3e176c5d2007",
+   "size": 180679477
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.4.0.AppImage",
-   "sha256": "265d20602d093851583b6d79189a9bd55e6fbe42fc95e1c4131e733977502f22",
-   "size": 185248387
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.5.0.AppImage",
+   "sha256": "5fa353900026f37cfe7853f8b47bf9249e1d852403e206a8dc025736cf21fdd4",
+   "size": 185256632
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.4.0.deb",
-   "sha256": "36643d878d033115fa739cdab25c19d11fea0865d8d6e11359c7325b9626807f",
-   "size": 160946852
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.5.0.deb",
+   "sha256": "45b5ff7e49662f9459c734f5796722760051539aadf87fe3a23b5092b95234a4",
+   "size": 160949284
   }
  }
 }
