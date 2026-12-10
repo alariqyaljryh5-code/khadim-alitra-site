@@ -125,6 +125,7 @@ for key in list(new):
     v = new[key]
     if v.get('s') in MUST and not any(m in v['t'] for m in MUST[v['s']]): del new[key]
     elif any(x in v['t'] for x in ('عدنان إبراهيم', 'عدنان ابراهيم')): del new[key]
+    elif any(x in v['t'] for x in ('ردا على', 'رداً على', 'رد على', 'الرد على', 'اللا شيخ', 'يقلل أدبه', 'احذروا', 'أحذروا', 'فضيحة', 'كذب')): del new[key]
     elif key[0] == 'amr' and not any(x in v['t'] for x in ('المنكر', 'الأمر بالمعروف', 'الامر بالمعروف', 'يأمرون بالمعروف', 'وأمر بالمعروف', 'وامر بالمعروف')): del new[key]
 res = {'v': 1, 'at': now, 'who': dict([(k, n) for k, n, _, _ in S] + [('ibrahimi', 'الشيخ جعفر الإبراهيمي')]), 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': [], 'sp': [], 'si': [], 'su': [], 'sb': [], 'mw': [], 'amr': []}
 for (sec, _), v in new.items(): res[sec].append(v)
