@@ -663,6 +663,7 @@ body.rdon #xasc{display:none!important}
 .addl.ghost{color:var(--mut)}.addone{color:var(--acc);font-weight:700}
 .occa{display:block;font-size:.82rem;color:var(--acc);text-decoration:none;margin-top:2px}
 .adtabs{display:flex!important;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}.adtabs::-webkit-scrollbar{display:none}.adtabs button{flex:none!important;white-space:nowrap;min-width:84px}
+.adrow>.grow{flex:1 1 auto;min-width:0}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1316,7 +1317,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٥</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٦</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2369,7 +2370,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.5';
+const APPV='4.6';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2563,7 +2564,7 @@ const BRRISK=/(انتحر|أنتحر|اقتل نفسي|أقتل نفسي|انه�
 const BR={busy:false,err:''};
 function brMd(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*/gm,'').replace(/\n/g,'<br>')}
 function vBrother(){const x=st(),m=x.br||[];return top('الأخ الروحي')+`<p class="mut">تحدّث بما في قلبك، فيجيبك أخ رحيم بالذكاء الاصطناعي، بروح القرآن وأهل البيت (عليهم السلام).</p>
- <div id="brlog">${m.length?m.map((c,i)=>`<div class="brm ${c.r==='user'?'me':'him'}"><div class="brb">${brMd(c.c)}</div>${c.r==='assistant'?`<div class="row" style="gap:6px;margin-top:4px"><button class="btn ghost sm" data-x="brsay" data-i="${i}">استمع</button><button class="btn ghost sm" data-x="brcopy" data-i="${i}">نسخ</button></div>`:''}</div>`).join(''):`<div class="card"><p>السلام عليكم يا أخي. أنا هنا لأسمعك. بماذا تحب أن نبدأ؟</p><div class="lnk">${BRSTART.map(s=>`<button class="btn ghost sm" data-x="brq" data-t="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}
+ <div id="brlog">${m.length?m.map((c,i)=>`<div class="brm ${c.r==='user'?'me':'him'}"><div class="brb">${brMd(c.c)}</div>${c.r==='assistant'?`<div class="row" style="gap:6px;margin-top:4px"><button class="btn ghost sm" data-x="brsay" data-i="${i}">استمع</button><button class="btn ghost sm" data-x="brcopy" data-i="${i}">نسخ</button>${c.rep?'<span class="sm mut">أُبلغ عنه</span>':`<button class="btn ghost sm" data-brrep="${i}" aria-label="أبلغ عن رد غير لائق">🚩 إبلاغ</button>`}</div>`:''}</div>`).join(''):`<div class="card"><p>السلام عليكم يا أخي. أنا هنا لأسمعك. بماذا تحب أن نبدأ؟</p><div class="lnk">${BRSTART.map(s=>`<button class="btn ghost sm" data-x="brq" data-t="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}
  ${BR.busy?'<div class="brm him"><div class="brb mut">يكتب…</div></div>':''}${BR.err?`<p class="sm" style="color:var(--warn)">${esc(BR.err)}</p>`:''}</div>
  <div class="card brin"><label for="brt" class="sr">رسالتك</label><textarea id="brt" rows="3" maxlength="1500" placeholder="اكتب رسالتك…" style="width:100%"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-x="brsend" ${BR.busy?'disabled':''}>أرسل</button>${micBtn('brt')}${m.length?'<button class="btn ghost sm" data-x="brclear">محادثة جديدة</button>':''}</div></div>
  <p class="sm mut">مساعد بالذكاء الاصطناعي قد يخطئ، وليس مفتياً ولا طبيباً؛ في الأحكام ارجع إلى مكتب السيد السيستاني أو قسم «اسأل المرجع». تُرسل رسائلك إلى خدمة Pollinations المجانية لتوليد الرد، ولا تصل إلى المطوّر، وتُحفظ المحادثة على جهازك فقط. لا تكتب فيها معلومات شخصية حساسة.</p>`}
@@ -2583,7 +2584,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=35,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=36,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -4459,6 +4460,11 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-st]');if
 try{adhanCard=(function(f){return function(){const h=f.apply(this,arguments);let ok=true;try{ok=!(window.KA&&KA.exactOk)||KA.exactOk()}catch(e){}
  return ok?h:`<div class="card" style="border:2px solid var(--warn)"><h3>اسمح بالتنبيه في الوقت الدقيق</h3><p class="sm">ليصدح الأذان في وقته تماماً، اسمح للتطبيق بـ«المنبّهات والتذكيرات» من إعدادات الهاتف. بدونه قد يتأخر الأذان دقائق.</p><button class="btn pri" data-st="exact">افتح الإعداد</button></div>`+h}})(adhanCard)}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&/^#(x-adhan|settings)/.test(location.hash))route()});
+
+/* ---------- الإبلاغ عن ردّ غير لائق من الذكاء الاصطناعي (سياسة Google Play) ---------- */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-brrep]');if(!b)return;ev.preventDefault();const x=st(),i=+b.dataset.brrep,c=(x.br||[])[i];if(!c||c.r!=='assistant')return;
+ if(!confirm('الإبلاغ عن هذا الرد بأنه خاطئ أو غير لائق؟ يُرسل نص الرد وحده إلى المطوّر، دون رسالتك ولا أي معلومة عنك.'))return;
+ c.rep=1;save();fetch(CRPOST,{method:'POST',headers:{'Title':'AI report '+APPV},body:'بلاغ عن رد الأخ الروحي (v'+APPV+'):\n'+String(c.c).slice(0,900)}).catch(()=>{});toast('شكراً، وصل البلاغ وسنراجعه');route()});
 
 const VIEWS={psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
