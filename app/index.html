@@ -658,6 +658,11 @@ body.rdon #xasc{display:none!important}
 .pswn{font-size:3rem;font-weight:800;color:var(--acc)}
 .pswbars{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:12px}.pswbars i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:3px}
 .psentry{border-inline-start:4px solid #8a5bd8}
+/* v4.5 */
+.addl{flex:none;min-width:44px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:1.05rem;cursor:pointer}
+.addl.ghost{color:var(--mut)}.addone{color:var(--acc);font-weight:700}
+.occa{display:block;font-size:.82rem;color:var(--acc);text-decoration:none;margin-top:2px}
+.adtabs{display:flex!important;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}.adtabs::-webkit-scrollbar{display:none}.adtabs button{flex:none!important;white-space:nowrap;min-width:84px}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1311,7 +1316,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٤</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٥</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2364,7 +2369,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.4';
+const APPV='4.5';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2578,7 +2583,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=34,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=35,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -2598,6 +2603,7 @@ function vUpdate(){const x=st(),p=plat();
   else act=`<button class="btn pri" data-x="upweb" ${UP.busy?'disabled':''}>حدّث الآن</button><p class="sm mut" style="margin:6px 0 0">يُحمَّل الإصدار الجديد ويُعاد فتح التطبيق، وبياناتك باقية كما هي.</p>`}
  return top('التحديث')+`<div class="card"><div class="ch">${xi('star')}<div class="grow"><span class="sm mut">إصدارك الحالي</span><h3 style="margin:0">خادم العترة ${AV(APPV)}</h3></div></div>
  ${UP.busy&&!j?'<p class="mut">جارٍ التحقق من وجود إصدار جديد…</p>':UP.err?`<p class="sm">${esc(UP.err)}</p><button class="btn ghost sm" data-x="upchk">حاول مجدداً</button>`:j?(newer?`<div class="card hl" style="margin:10px 0 0"><span class="sm mut">إصدار جديد متاح</span><h3 style="margin:0">خادم العترة ${AV(j.v)}</h3>${Array.isArray(j.notes)&&j.notes.length?`<ul class="sm">${j.notes.slice(0,12).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}${act}${UP.msg?`<p class="sm" style="margin:8px 0 0">${esc(UP.msg)}</p>`:''}</div>`:`<p>✓ لديك أحدث إصدار.</p><button class="btn ghost sm" data-x="upchk">تحقّق مجدداً</button>`):''}</div>
+ <div class="card"><label class="chk"><input type="checkbox" data-x-change="crashrep" ${x.crash!==false?'checked':''}> أرسل تقارير الأعطال تلقائياً</label><p class="sm mut" style="margin:6px 0 0">عند حدوث خطأ يُرسل نصّه ورقم الإصدار واسم الصفحة فقط، بلا اسمك ولا موقعك ولا أي شيء كتبته، لنصلحه بسرعة.</p></div>
  ${p==='android'?`<div class="card"><label class="chk"><input type="checkbox" data-x-change="upnot" ${x.updn!==false?'checked':''}> أشعرني عند صدور تحديث جديد</label><p class="sm mut" style="margin:6px 0 0">يتحقق التطبيق مرتين يومياً بهدوء. وكل ملف تحديث يُتحقق من بصمته قبل تثبيته، ويرفض أندرويد أي ملف غير موقّع بتوقيع التطبيق نفسه.</p></div>`:p==='desktop'?`<p class="sm mut">يتحقق التطبيق من التحديثات كل ست ساعات وينبّهك بإشعار، ويُتحقق من بصمة الملف قبل تثبيته.</p>`:`<p class="sm mut">نسخة الآيفون والمتصفح تتحدّث تلقائياً عند فتحها مع الإنترنت. وتظهر هنا بطاقة عند صدور إصدار جديد.</p>`}`}
 /* ===== المشاركة ===== */
 const HC={};
@@ -3754,8 +3760,8 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-qs]');if
 window.__errlog=window.__errlog||[];addEventListener('error',e=>{try{__errlog.push((e.message||'')+' @'+(e.lineno||''));__errlog=__errlog.slice(-5)}catch(_){}});
 window.__errCard=function(err){const msg=String(err&&err.message||err||'').slice(0,160);return`<div class="card errc"><h3>تعذّر عرض هذه الصفحة</h3><p class="mut">نعتذر، حدث خطأ غير متوقع. بياناتك محفوظة ولم يتأثر شيء.</p><div class="row"><a class="btn pri" href="#today">الصفحة الرئيسية</a><button class="btn ghost" onclick="location.reload()">أعد التحميل</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/9647810187941?text=${encodeURIComponent('خطأ في خادم العترة '+APPV+' · '+location.hash+'\n'+msg)}">أبلغ المطوّر</a></div></div>`};
 const VD={j:null,busy:false,err:false,list:[],n:0,seed:0,obs:null,mode:'vid'};
-const VDWHO={sistani:'السيد السيستاني',mayahi:'الشيخ علي المياحي',hasnawi:'الشيخ زمان الحسناوي',waeli:'الشيخ أحمد الوائلي',modarresi:'آل المدرسي',akram:'السيد أكرم الموسوي',tufaili:'الشيخ صلاح الطفيلي',gharawi:'الشيخ حازم الغراوي',saffar:'الشيخ فاضل الصفار',murawwij:'السيد جعفر مروج',rubaie:'السيد محمد سلمان الربيعي',safi:'السيد محمد الصافي',abdulmahdi:'الشيخ عبد المهدي الكربلائي',baha:'السيد بهاء الموسوي',ansari:'السيد مرتضى الأنصاري'};
-const VDTT={sistani:'السيد السيستاني',mayahi:'الشيخ علي المياحي',hasnawi:'الشيخ زمان الحسناوي',waeli:'الشيخ احمد الوائلي',modarresi:'السيد محمد تقي المدرسي',akram:'السيد أكرم الموسوي',tufaili:'الشيخ صلاح الطفيلي',gharawi:'الشيخ حازم الغراوي',saffar:'الشيخ فاضل الصفار',murawwij:'السيد جعفر مروج',rubaie:'السيد محمد سلمان الربيعي',safi:'السيد محمد الصافي',abdulmahdi:'الشيخ عبد المهدي الكربلائي',baha:'السيد بهاء الموسوي',ansari:'السيد مرتضى الأنصاري'};
+const VDWHO={sistani:'السيد السيستاني',mayahi:'الشيخ علي المياحي',hasnawi:'الشيخ زمان الحسناوي',waeli:'الشيخ أحمد الوائلي',modarresi:'آل المدرسي',akram:'السيد أكرم الموسوي',tufaili:'الشيخ صلاح الطفيلي',gharawi:'الشيخ حازم الغراوي',saffar:'الشيخ فاضل الصفار',murawwij:'السيد جعفر مروج',rubaie:'السيد محمد سلمان الربيعي',safi:'السيد محمد الصافي',abdulmahdi:'الشيخ عبد المهدي الكربلائي',baha:'السيد بهاء الموسوي',ansari:'الشيخ مصطفى الأنصاري'};
+const VDTT={sistani:'السيد السيستاني',mayahi:'الشيخ علي المياحي',hasnawi:'الشيخ زمان الحسناوي',waeli:'الشيخ احمد الوائلي',modarresi:'السيد محمد تقي المدرسي',akram:'السيد أكرم الموسوي',tufaili:'الشيخ صلاح الطفيلي',gharawi:'الشيخ حازم الغراوي',saffar:'الشيخ فاضل الصفار',murawwij:'السيد جعفر مروج',rubaie:'السيد محمد سلمان الربيعي',safi:'السيد محمد الصافي',abdulmahdi:'الشيخ عبد المهدي الكربلائي',baha:'السيد بهاء الموسوي',ansari:'الشيخ مصطفى الأنصاري'};
 const PVWHO={karbalai:'باسم الكربلائي',halfi:'محمد الحلفي',kanani:'عمار الكناني',bouhamad:'علي بوحمد',dalfi:'علي الدلفي',bayati:'حيدر البياتي',fraiji:'حيدر الفريجي',salam:'السيد سلام الحسيني',khaqani:'محمد باقر الخاقاني',faqid:'السيد فاقد الموسوي',aliwaeli:'علي الوائلي',muslimwaeli:'مسلم الوائلي',kaabi:'مجتبى الكعبي'};
 const VDM={vid:{k:'vd',title:'المرئيات',secs:[['tips','النصائح','مقطع'],['lect','المحاضرات','محاضرة']],who:()=>Object.assign({},VDWHO,(VD.j&&VD.j.who)||{}),note:o=>'المقاطع من يوتيوب وتُحدَّث يومياً. '+(o.sec==='tips'?'النصائح مقاطع قصيرة لا تزيد على عشر دقائق.':'المحاضرات مقاطع تزيد على ربع ساعة.')},
  pv:{k:'pv',title:'القصائد والمدائح',secs:[['lat','قصائد ولطميات','قصيدة'],['mad','مدائح ومواليد','مقطع']],who:()=>Object.assign({},PVWHO,(VD.j&&VD.j.pwho)||{}),note:()=>'المقاطع من يوتيوب وتُحدَّث يومياً. القصائد ملك أصحابها وقنواتهم.',lux:true,back:'#x-poems',backL:'القصائد'}};
@@ -4393,6 +4399,67 @@ document.addEventListener('input',ev=>{if(ev.target.id==='psr'){const v=document
 document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.psa!=null){const a=(psx().act[dkey()]||[])[+t.dataset.psa];if(a){a.done=t.checked;save();route()}}});
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-psy'){PBR.on=false;clearTimeout(PBR.t)}});
 
+/* ===== v4.5: تقارير الأعطال، وتنزيل الصوتيات، والودجت، والمناسبات ===== */
+
+/* ---------- تقارير الأعطال: نص الخطأ والإصدار والصفحة فقط، بلا أي بيانات شخصية ---------- */
+const CRPOST='https://ntfy.sh/khadim-alitra-err-12cf8b78367e';
+const CR={sent:{},n:0};
+function crSend(msg){try{const x=st();if(x.crash===false||!online())return;msg=String(msg||'').slice(0,300);if(!msg||/Script error\.?$/.test(msg))return;
+ const k=dkey()+'|'+msg;const done=x.crsent||(x.crsent={});const d=dkey();for(const kk in done)if(!kk.startsWith(d))delete done[kk];
+ if(done[k]||CR.n>=5||Object.keys(done).length>=8)return;done[k]=1;CR.n++;save();
+ const page=(location.hash||'#').replace(/[?&].*$/,'').slice(0,40);
+ fetch(CRPOST,{method:'POST',headers:{'Title':'khadim '+APPV+' '+plat()},body:`v${APPV} (${APPC}) · ${plat()} · ${page}\n${msg}`,keepalive:true}).catch(()=>{})}catch(e){}}
+window.addEventListener('error',e=>{if(e&&e.message)crSend(e.message+(e.filename?' '+String(e.filename).split('/').pop():'')+(e.lineno?' @'+e.lineno+':'+(e.colno||0):''))});
+window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;if(r&&r.message&&!/fetch|network|aborted|NotAllowed|play\(\)/i.test(r.message))crSend('promise: '+r.message)});
+
+/* ---------- تنزيل الصوتيات للاستماع بلا إنترنت ---------- */
+const DL={busy:{},cache:'khadim-audio'};
+if(!AUC.some(a=>a[0]==='dl'))AUC.push(['dl','المنزّلة']);
+const dlx=()=>{const x=st();if(!Array.isArray(x.addl))x.addl=[];return x.addl};
+const dlHas=u=>dlx().some(v=>v.u===u);
+async function dlGet(u){try{if(!window.caches)return'';const c=await caches.open(DL.cache),r=await c.match(u);if(!r)return'';return URL.createObjectURL(await r.blob())}catch(e){return''}}
+async function dlStart(v){if(!window.caches){toast('التنزيل غير متاح في هذا الجهاز');return}if(DL.busy[v.u])return;if(!online()){toast('التنزيل يحتاج اتصالاً بالإنترنت');return}
+ DL.busy[v.u]=0;dlPaint(v.u);
+ try{const r=await fetch(v.u,{mode:'cors'});if(!r.ok)throw new Error('http '+r.status);
+  const tot=+r.headers.get('content-length')||0,rd=r.body&&r.body.getReader?r.body.getReader():null;let blob;
+  if(rd){const parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(tot){DL.busy[v.u]=got/tot;dlPaint(v.u)}}blob=new Blob(parts,{type:r.headers.get('content-type')||'audio/mpeg'})}
+  else blob=await r.blob();
+  const c=await caches.open(DL.cache);await c.put(v.u,new Response(blob,{headers:{'content-type':blob.type||'audio/mpeg'}}));
+  const L=dlx();if(!dlHas(v.u))L.push({u:v.u,t:v.t,it:v.it,w:v.w,d:v.d,c:v.c,k:v.k,sz:blob.size});save();toast('نُزّل: '+v.t)}
+ catch(e){toast('تعذّر التنزيل. تحقّق من الاتصال وحاول مجدداً')}
+ delete DL.busy[v.u];if(location.hash==='#x-aud')route()}
+async function dlDel(u){try{const c=await caches.open(DL.cache);await c.delete(u)}catch(e){}const x=st();x.addl=dlx().filter(v=>v.u!==u);save();if(location.hash==='#x-aud')route()}
+function dlPaint(u){document.querySelectorAll('[data-ad="dl"]').forEach(b=>{if(b.dataset.u!==u)return;const p=DL.busy[u];b.textContent=p>0?Math.round(p*100).toLocaleString('ar-EG')+'٪':'…';b.disabled=true})}
+const dlSize=L=>{const b=L.reduce((s,v)=>s+(v.sz||0),0);return b>1e9?(b/1e9).toFixed(1)+' غ.ب':Math.round(b/1e6)+' م.ب'};
+adFilter=(function(f){return function(){const o=adx();if(o.c==='dl'){const q=normA(AD.q.trim());return dlx().filter(v=>!q||normA(v.t+' '+v.it+' '+(v.w||'')).includes(q))}return f.apply(this,arguments)}})(adFilter);
+adRow=function(v,i){const on=AD.cur>=0&&AD.list[AD.cur]&&AD.list[AD.cur].u===v.u,has=dlHas(v.u),b=v.u in DL.busy;
+ return`<div class="adrow${on?' on':''}"><button class="adpl" data-ad="play" data-i="${i}" aria-label="${on&&!AU.paused?'إيقاف':'تشغيل'}: ${esc(v.t)}">${on&&!AU.paused?'❚❚':'▶'}</button><div class="grow"><b>${esc(v.t)}</b><small>${esc(v.w||v.it)}${v.d?' · '+adDur(v.d):''}${has?' · <span class="addone">محفوظ بلا إنترنت</span>':''}</small></div>
+ ${has?`<button class="addl ghost" data-ad="dldel" data-u="${esc(v.u)}" aria-label="احذف التنزيل: ${esc(v.t)}">🗑</button>`:`<button class="addl" data-ad="dl" data-u="${esc(v.u)}" ${b?'disabled':''} aria-label="نزّل للاستماع بلا إنترنت: ${esc(v.t)}">${b?'…':'⬇'}</button>`}</div>`};
+adPlay=(function(f){return function(i,list){f.apply(this,arguments);const v=AD.list[i];if(!v||!dlHas(v.u))return;
+ dlGet(v.u).then(url=>{if(!url)return;if(AD.list[AD.cur]!==v){URL.revokeObjectURL(url);return}try{AU.src=url;AUurl=url;AU.play().catch(()=>{})}catch(e){}})}})(adPlay);
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-ad="dl"],[data-ad="dldel"]');if(!e)return;ev.preventDefault();ev.stopImmediatePropagation();const u=e.dataset.u;
+ if(e.dataset.ad==='dldel'){if(confirm('حذف هذا التسجيل من الهاتف؟'))dlDel(u);return}
+ const v=((AD.j&&AD.j.items)||[]).find(z=>z.u===u)||dlx().find(z=>z.u===u);if(v)dlStart(v)},true);
+/* ملاحظة في تبويب المنزّلة */
+vAud=(function(f){return function(){const h=f.apply(this,arguments);if(adx().c!=='dl')return h;const L=dlx();
+ return h.replace('<div id="adlist">',`<div class="card sm">${L.length?`${A(L.length)} تسجيلاً محفوظاً على هاتفك (${dlSize(L)}). تعمل بلا إنترنت.`:'لم تنزّل شيئاً بعد. اضغط ⬇ بجانب أي دعاء أو قصيدة لتحفظه وتسمعه بلا إنترنت.'}</div><div id="adlist">`)}})(vAud);
+
+/* ---------- تقويم المناسبات: الأعمال والزيارة لكل مناسبة، والتذكير من الصفحة نفسها ---------- */
+const OCCK=[['عاشوراء','زيارة عاشوراء'],['الأربعين','زيارة الأربعين'],['المبعث','المبعث'],['الغدير','الغدير'],['المباهلة','المباهلة'],['عرفة','يوم عرفة'],['النصف من شعبان','النصف من شعبان'],['ليلة القدر','ليالي القدر'],['زين العابدين','زيارة زين العابدين'],['الحسين','زيارة الحسين'],['الكاظم','زيارة الكاظم'],['الرضا','زيارة الرضا'],['العسكري','زيارة العسكريين'],['الهادي','زيارة العسكريين'],['الجواد','زيارة الجواد'],['الباقر','زيارة أئمة البقيع'],['الصادق','زيارة أئمة البقيع'],['الحسن (ع)','زيارة أئمة البقيع'],['الزهراء','زيارة فاطمة'],['فاطمة','زيارة فاطمة'],['أمير المؤمنين','زيارة أمير المؤمنين'],['علي (ع)','زيارة أمير المؤمنين'],['المهدي','صاحب الأمر'],['رسول الله','زيارة النبي'],['النبوي','زيارة النبي'],['زينب','زينب'],['العباس','زيارة العباس'],['رجب','رجب'],['شعبان','شعبان'],['رمضان','شهر رمضان']];
+const occQ=t=>{const m=OCCK.find(([k])=>t.includes(k));return m?m[1]:''};
+vCal=(function(f){return function(){const h=f.apply(this,arguments),x=st();
+ const add=`<div class="card"><label class="chk"><input type="checkbox" data-x-change="rem-oc" ${x.rem&&x.rem.oc?'checked':''}> <b>ذكّرني بكل مناسبة</b> <span class="sm mut">مساء اليوم الذي يسبقها</span></label></div>`;
+ return h.replace('<ul class="xlist">',add+'<ul class="xlist">').replace(/<li class="([^"]*)"><div><b>([^<]*)<\/b>/g,(m,c,t)=>{const q=occQ(t.replace(/&quot;/g,'"'));return`<li class="${c}"><div><b>${t}</b>${q?`<a class="occa" href="#x-maf" data-mfq="${esc(q)}">الأعمال والزيارة ‹</a>`:''}`})}})(vCal);
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-mfq]');if(!a)return;MF.q=a.dataset.mfq;mafx().bk='m'});
+
+/* ---------- نسخة متجر Google Play ---------- */
+const STORE=(()=>{try{return window.KA&&KA.store?String(KA.store()):''}catch(e){return''}})();
+if(STORE==='play'){vUpdate=function(){return top('التحديث')+`<div class="card"><span class="sm mut">إصدارك الحالي</span><h3 style="margin:0">خادم العترة ${AV(APPV)}</h3><p>تصلك التحديثات تلقائياً من متجر Google Play.</p><button class="btn pri" data-st="store">افتح صفحة التطبيق في المتجر</button></div>`}}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-st]');if(!e)return;ev.preventDefault();if(e.dataset.st==='store'){try{KA.openStore()}catch(_){}}else if(e.dataset.st==='exact'){try{KA.exactAsk()}catch(_){}}});
+try{adhanCard=(function(f){return function(){const h=f.apply(this,arguments);let ok=true;try{ok=!(window.KA&&KA.exactOk)||KA.exactOk()}catch(e){}
+ return ok?h:`<div class="card" style="border:2px solid var(--warn)"><h3>اسمح بالتنبيه في الوقت الدقيق</h3><p class="sm">ليصدح الأذان في وقته تماماً، اسمح للتطبيق بـ«المنبّهات والتذكيرات» من إعدادات الهاتف. بدونه قد يتأخر الأذان دقائق.</p><button class="btn pri" data-st="exact">افتح الإعداد</button></div>`+h}})(adhanCard)}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&/^#(x-adhan|settings)/.test(location.hash))route()});
+
 const VIEWS={psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
@@ -4515,7 +4582,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(
  default:re=false}
  save();if(re)route()});
 document.addEventListener('change',ev=>{const e=ev.target.closest('[data-x-change]');if(!e)return;const x=st(),k=e.dataset.xChange;
- if(k==='sgt'){SUG.t=+e.value;return}if(k==='upnot'){x.updn=e.checked;save();try{KA.updateNotify(e.checked)}catch(er){}return}if(k==='xacc')x.acc=ACC[e.value]?e.value:'green';if(k.startsWith('rem-')){x.rem[k.slice(4)]=e.checked;save();pushRem();return}if(k==='xth')x.theme=e.value;if(k==='xeasy')x.easy=e.checked;if(k==='xtr')x.tr=e.checked;if(k==='xtred')x.tred=e.value;if(k==='xwb'){x.wb=+e.value;wbStart=Date.now();x.wbd=''}save();applyLook()});
+ if(k==='sgt'){SUG.t=+e.value;return}if(k==='crashrep'){x.crash=e.checked;save();return}if(k==='upnot'){x.updn=e.checked;save();try{KA.updateNotify(e.checked)}catch(er){}return}if(k==='xacc')x.acc=ACC[e.value]?e.value:'green';if(k.startsWith('rem-')){x.rem[k.slice(4)]=e.checked;save();pushRem();return}if(k==='xth')x.theme=e.value;if(k==='xeasy')x.easy=e.checked;if(k==='xtr')x.tr=e.checked;if(k==='xtred')x.tred=e.value;if(k==='xwb'){x.wb=+e.value;wbStart=Date.now();x.wbd=''}save();applyLook()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lw'){ev.preventDefault();const b=document.querySelector('[data-x=lweb]');b&&b.click()}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lq'){ev.preventDefault();const b=document.querySelector('[data-x=lsearch]');b&&b.click()}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='aq'){ev.preventDefault();ev.stopPropagation();aQ=ev.target.value;route()}},true);
