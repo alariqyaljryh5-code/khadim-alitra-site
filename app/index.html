@@ -917,7 +917,7 @@ function ayahCard(i,withWrite){
   const a=AYAT[i],past=(S.refl[i]||[]).filter(r=>r.d!==dkey()),mine=(S.refl[i]||[]).find(r=>r.d===dkey());
   return`<div class="card"><div class="ch">${ic('book')}<h3 class="grow">آية اليوم</h3><span class="ref">${esc(a.n)} · ${num(a.a)}${a.b>a.a?'–'+num(a.b):''}</span></div>
   <p class="ayah">${esc(ayahNums(a.t))}</p><p class="q">${esc(QS[i])}</p>
-  ${past.length?`<div class="past"><div class="sm mut">مرآتك: كتبتَ عن هذه الآية ${esc(ago(past.at(-1).d))}</div><p>${esc(past.at(-1).t)}</p></div>`:''}
+  ${past.length?`<div class="past"><div class="sm mut">مرآتك: كتبتَ عن هذه الآية ${esc(ago(past[past.length-1].d))}</div><p>${esc(past.at(-1).t)}</p></div>`:''}
   ${mine?`<div class="past"><div class="sm mut">خاطرتك اليوم</div><p>${esc(mine.t)}</p></div>`:''}
   <div class="row" style="margin-top:10px">${withWrite?`<button class="btn ${mine?'':'pri'}" data-act="write" data-i="${i}">${mine?'عدّل خاطرتك':'اكتب خاطرتك'}</button>`:''}<button class="btn ghost" data-x="sharea" data-i="${i}">مشاركة</button><button class="btn ghost" data-x="ayahcard" data-i="${i}">بطاقة</button></div></div>`;
 }
@@ -1317,7 +1317,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٦</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٧</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2370,7 +2370,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.6';
+const APPV='4.7';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2584,7 +2584,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=36,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=37,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -4114,7 +4114,7 @@ function vMafT(id){if(!MF.on){if(!MF.busy)mafLoad();return top('مفاتيح ا�
 
 /* ---------- القارئ الصوتي ---------- */
 const RD={on:false,src:'',chunks:[],map:[],i:0,title:'',nat:null,ready:null,paused:false};
-function rdChunks(paras){const out=[],map=[];paras.forEach(([k,s],j)=>{const parts=s.length>380?s.split(/(?<=[.،؛:؟!])\s+/).reduce((a,w)=>{if(a.length&&a[a.length-1].length+w.length<380)a[a.length-1]+=' '+w;else a.push(w);return a},[]):[s];
+function rdChunks(paras){const out=[],map=[];paras.forEach(([k,s],j)=>{const parts=s.length>380?s.replace(/([.،؛:؟!])\s+/g,'$1\n').split('\n').reduce((a,w)=>{if(a.length&&a[a.length-1].length+w.length<380)a[a.length-1]+=' '+w;else a.push(w);return a},[]):[s];
  parts.forEach(p=>{p=p.trim();if(p){out.push(p);map.push(j)}})});return{out,map}}
 function rdNative(){return !!(window.KA&&KA.ttsSpeak)}
 function rdWeb(){return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
