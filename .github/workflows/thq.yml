@@ -1,0 +1,16 @@
+name: Export Thaqalayn texts
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth 1 https://github.com/narmafraz/ThaqalaynData.git /tmp/thq
+      - run: |
+          python3 tools/export_thq.py /tmp/thq thqx
+          ls -la thqx
+      - run: |
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q -B thq-raw
+          git add -f thqx && git commit -qm "thaqalayn export" && git push -qf origin thq-raw
