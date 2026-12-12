@@ -1,0 +1,13 @@
+name: Fetch texts
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_sahifa.py
+      - run: |
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q -B texts-raw
+          git add -f sahifa.wikitext && git commit -qm "raw texts" && git push -qf origin texts-raw
