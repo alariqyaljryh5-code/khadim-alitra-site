@@ -1,0 +1,16 @@
+name: Fetch ad audio
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p adraw
+          for a in 001 002 003 004 005 006; do curl -fsSL --retry 3 -o adraw/055$a.mp3 "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/055$a.mp3"; done
+          ls -la adraw
+      - run: |
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q -B ad-raw
+          git add -f adraw && git commit -qm "ad audio" && git push -qf origin ad-raw
