@@ -1333,7 +1333,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٨</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٩</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2386,7 +2386,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.8';
+const APPV='4.9';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2600,7 +2600,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=38,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=39,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -4717,7 +4717,159 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-ch]');if
  <a class="sm" href="https://www.sistani.org/arabic/book/13/595/" target="_blank" rel="noopener">المصدر: المسائل المنتخبة، أحكام قضاء الصلاة ‹</a></details>`}}
 {const _a=vArb;vArb=function(){return _a.apply(this,arguments)+`<div class="card"><h3>أعمال الزائر في الطريق</h3><div class="vdchips"><a class="chip" href="#x-maf" data-mfq="زيارة الأربعين">زيارة الأربعين</a><a class="chip" href="#x-maf" data-mfq="زيارة عاشوراء">زيارة عاشوراء</a><a class="chip" href="#x-maf" data-mfq="الزيارة الجامعة">الزيارة الجامعة</a><a class="chip" href="#x-travel">صلاة المسافر</a><a class="chip" href="#x-shrines">دليل المراقد</a></div></div>`}}
 
-const VIEWS={nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+/* ===== v4.9: الغسل والتيمم مصوّرين، دليل الطهارة، حاسبة القصر، المقادير الشرعية، حاسبة الزكاة ===== */
+Object.assign(XI,{
+ drop:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/>',
+ ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+ coins:'<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 15v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.7-2.7-3-6-3"/>'});
+Object.assign(ICX,{tahara:'drop',maqadir:'ruler',zakat:'coins',travel:'road'});
+Object.assign(TINFO,{tahara:['دليل الطهارة','النجاسات والمطهّرات، وكم مرة تغسل'],travel:['صلاة المسافر وحاسبة القصر','هل أقصّر؟ احسبها من موقعك'],
+ maqadir:['المقادير الشرعية','الفرسخ والكُرّ والصاع والمثقال بالوحدات الحديثة'],zakat:['حاسبة الزكاة','الغلات والأنعام ومال التجارة'],learn:['تعلّم الطهارة والصلاة','الوضوء والغسل والتيمم والصلاة بالرسوم']});
+(function(){const c=CATS.find(z=>z.k==='ibada');if(!c)return;const at=c.items.indexOf('learn')+1||3;['tahara'].forEach((id,j)=>{if(!c.items.includes(id))c.items.splice(at+j,0,id)});
+ const ci=c.items.indexOf('calc');['zakat','maqadir'].forEach(id=>{if(!c.items.includes(id))c.items.splice(ci<0?c.items.length:ci+1,0,id)});c.items.forEach(i=>{if(!CATMAP[i])CATMAP[i]=c})})();
+const SRC=(id,t)=>`<a class="sm srcl" href="https://www.sistani.org/arabic/book/24/${id}/" target="_blank" rel="noopener">المصدر: ${t||'الوجيز في أحكام العبادات'} ‹</a>`;
+const nAr=v=>+String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[^\d.]/g,'')||0;
+const fmt=(v,d)=>A(Number(v).toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})).replace(/,/g,'٬').replace(/\./g,'٫');
+
+/* ---------- الغسل والتيمم مصوّرين ---------- */
+const BODY='<circle cx="60" cy="16" r="10"/><path d="M56 26h8v6h-8z"/><path d="M44 34h32l-2 36H46z"/><path d="M44 36l-8 30M76 36l8 30"/><path d="M46 70h14l-2 40h-10zM60 70h14l-2 40H62z"/>';
+const HAND=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M0 0h22v18c0 6-4 10-11 10S0 24 0 18Z"/><path d="M3 0v-14M8 0v-17M13 0v-16M18 0v-12M22 8l7-7"/></g>`;
+const GF={
+ head:BODY.replace('<circle cx="60" cy="16" r="10"/><path d="M56 26h8v6h-8z"/>','<circle cx="60" cy="16" r="10" class="fgf"/><path d="M56 26h8v6h-8z" class="fgf"/>')+'<path d="M84 8c6 2 8 6 6 10M92 4c6 2 8 8 5 13" class="fga"/>',
+ right:BODY+'<path d="M44 34h16v36H46zM46 70h14l-2 40h-10z" class="fgf"/><path d="M44 36l-8 30" class="fga"/><text x="30" y="118" class="fgt">الأيمن</text>',
+ left:BODY+'<path d="M60 34h16l-2 36H60zM60 70h14l-2 40H62z" class="fgf"/><path d="M76 36l8 30" class="fga"/><text x="74" y="118" class="fgt">الأيسر</text>',
+ irt:BODY+'<path d="M8 2c8 4 16-4 24 0s16-4 24 0 16-4 24 0 16-4 24 0 8 2 8 2v110H8z" class="fgf" style="opacity:.55"/>',
+ strike:'<path d="M8 104h104" class="fgg"/>'+HAND(24,76)+HAND(70,76)+'<path d="M20 108h6M40 110h6M66 108h6M88 110h6M54 106h4" class="fga"/><path d="M60 20v30M54 42l6 10 6-10" class="fga"/>',
+ brow:'<ellipse cx="60" cy="66" rx="30" ry="40"/><path d="M36 44h48v16H36z" class="fgf"/><path d="M42 62c5-3 11-3 14 0M64 62c3-3 9-3 14 0"/><path d="M60 62v16l-4 4"/><path d="M50 92c6 4 14 4 20 0"/><path d="M30 26v32M24 50l6 10 6-10M90 26v32M84 50l6 10 6-10" class="fga"/><text x="60" y="38" class="fgt" text-anchor="middle">الجبهة</text>',
+ backr:'<path d="M14 54h44v20H14z" class="fgf"/><path d="M58 54l30-4M58 60l34 0M58 66l32 4M58 72l26 6"/><path d="M14 54h44v20H14z"/><path d="M10 92h84M86 86l10 6-10 6" class="fga"/><text x="8" y="44" class="fgt">الزند</text><text x="112" y="44" class="fgt" text-anchor="end">الأصابع</text>',
+ niyya:WD.niyya};
+delete LRN.salah;const _sal={t:'الصلاة',d:'خطوات الصلاة الواجبة باختصار، من دليل «كيفية الصلاة اليومية» في التطبيق.',s:null};
+LRN.ghusl={t:'الغسل',d:'الغسل نوعان: ترتيبي وارتماسي. يجب للجنابة والحيض والنفاس والاستحاضة ومسّ الميت، وغسل الميت واجب على المسلمين. ويغني غسل الجنابة وكل غسل ثابت المشروعية عن الوضوء.',src:['1835','الوجيز: الغسل'],s:[
+ ['niyya','النية','تنوي الغسل قربةً إلى الله تعالى، وتعيّنه (جنابة أو غيرها). ويُشترط أن يكون الماء طاهراً مباحاً مطلقاً، وأن يكون البدن طاهراً قبل الغسل.',GF.niyya],
+ ['head','غسل الرأس والرقبة','الترتيبي: تبدأ بغسل الرأس والرقبة كاملين حتى تطمئن بوصول الماء إلى البشرة. ولا يُشترط هنا الغسل من الأعلى إلى الأسفل.',GF.head],
+ ['right','الجانب الأيمن','ثم تغسل بقية البدن. والأفضل أن تبدأ بالجانب الأيمن ثم الأيسر، ويجوز في غير غسل الميت أن تغسل البدن كله بعد الرأس دفعة واحدة أو تدريجاً.',GF.right],
+ ['left','الجانب الأيسر','ثم الجانب الأيسر. ولا تُشترط الموالاة في الغسل، فلو غسلت الرأس ثم أكملت البدن بعد مدة صحّ.',GF.left],
+ ['irt','الغسل الارتماسي','أو تغتسل ارتماساً: تنوي ثم تغمس جسدك كله في الماء دفعة واحدة، كمن يغطس في حوض أو نهر، حتى يحيط الماء بالبدن كله.',GF.irt]]};
+LRN.tayam={t:'التيمم',d:'يتيمم بدلاً من الوضوء أو الغسل من عنده عذر: فقد الماء، أو ضرر استعماله، أو ضيق الوقت، أو مشقة لا تُحتمل عادة. ويصح على وجه الأرض: التراب والرمل والحجر.',src:['1844','الوجيز: التيمم'],s:[
+ ['niyya','النية','تنوي التيمم بدلاً عن الوضوء أو الغسل قربةً إلى الله تعالى، ولا تتيمم لصلاة لها وقت إلا إذا يئست من زوال العذر قبل خروج وقتها.',GF.niyya],
+ ['strike','ضرب الكفين على الأرض','تضرب بباطن كفّيك على الأرض، ويكفي وضعهما عليها، والأحوط وجوباً أن يكون دفعة واحدة، وأن يعلق بالكفين شيء من التراب أو الغبار.',GF.strike],
+ ['brow','مسح الجبهة','تمسح بباطن الكفين جبهتك من منبت الشعر إلى أعلى الأنف وإلى الحاجبين، من الأعلى إلى الأسفل، والأحوط مسح الجبينين أيضاً.',GF.brow],
+ ['backr','مسح ظاهر الكفين','تمسح بباطن الكف اليسرى ظاهر الكف اليمنى كله من الزند إلى أطراف الأصابع، ثم بباطن اليمنى ظاهر اليسرى. ويجب الترتيب والموالاة، وألّا يكون حائل.',GF.backr]]};
+LRN.salah=_sal;
+{const _lv=vLearn;vLearn=function(){const h=_lv.apply(this,arguments),L=LRN[LR.k];return L&&L.src?h.replace(/(<details class="card"><summary>كل الخطوات)/,`<p>${SRC(L.src[0],L.src[1])}</p>$1`):h}}
+
+/* ---------- دليل الطهارة ---------- */
+const NJS=[['البول والغائط','من الإنسان، ومن كل حيوان محرّم الأكل له دم سائل. أما الطيور ففضلاتها طاهرة.'],['الميتة','من الإنسان ومن كل ما له دم سائل، وكذلك ما يُقطع منه وهو حي.'],['المنيّ','من الإنسان، ومن كل ما له دم سائل على الأحوط.'],['الدم','الخارج من الإنسان ومن كل ما له دم سائل.'],['الكلب البري',''],['الخنزير البري',''],['الخمر','ويلحق بها الفُقّاع (البيرة) على الأحوط.'],['الكافر','غير الكتابي، أما اليهودي والنصراني والمجوسي فليسوا من النجاسات.'],['عرق الحيوان الجلّال','وهو الذي اعتاد أكل عذرة الإنسان.']];
+const THMT=[['الماء المطلق','يطهّر كل متنجس قابل للغسل.'],['الشمس','تطهّر الأرض والأبنية والحيطان إذا جففتها بإشراقها بعد زوال عين النجاسة.'],['الأرض','تطهّر باطن القدم والحذاء بالمشي عليها أو المسح بها حتى تزول النجاسة.'],['الاستحالة','كالخشب المتنجس إذا صار رماداً.'],['الانقلاب','كالخمر إذا صارت خلّاً.'],['الإسلام','يطهّر الكافر.'],['التبعية','كيد الغاسل مع الثوب، وإناء الخمر إذا صار خلّاً.'],['زوال العين','عن بدن الحيوان وبواطن الإنسان كداخل الفم والأنف.'],['غيبة المسلم','إذا غاب ثم رأيته يعامل الشيء معاملة الطاهر، بشروط.'],['الانتقال','كدم الإنسان الذي يمتصه البعوض فيصير دماً له.'],['خروج الدم المتعارف','من الذبيحة المذكّاة شرعاً، فما يتخلّف في جوفها طاهر.'],['استبراء الحيوان الجلّال','بمنعه عن أكل العذرة مدة.']];
+const TH={o:'body',n:'urine',w:'qalil'};
+function thAns(){const {o,n,w}=TH;
+ if(o==='body'){if(n==='urine')return w==='jari'?'مرة واحدة بالماء الجاري.':'مرتين بالماء القليل أو بماء الكُرّ.';if(n==='baby')return'يكفي أن تصبّ عليه الماء مرة بحيث يحيط بموضع البول، إذا كان رضيعاً لم يتغذَّ بالطعام.';return'مرة واحدة بعد إزالة عين النجاسة'+(w==='qalil'?'، مع انفصال ماء الغسل عنه.':'.')}
+ if(n==='khamr')return'ثلاث مرات.';if(n==='pig')return'سبع مرات.';if(n==='dog')return'يُمسح بالتراب أولاً، ثم يُغسل بالماء مرتين.';if(n==='dog2')return'الأحوط وجوباً أن يُمسح بالتراب ثم يُغسل ثلاث مرات.';
+ return w==='qalil'?'ثلاث مرات بالماء القليل.':'ثلاث مرات على الأحوط، ولو بالكُرّ أو الجاري.'}
+const THO={body:[['urine','البول'],['baby','بول رضيع لم يأكل الطعام'],['other','نجاسة أخرى (دم، غائط…)']],ves:[['other','نجاسة عامة'],['khamr','الخمر'],['dog','ولوغ الكلب (شربه منه أو لطعه)'],['dog2','وقوع لعاب الكلب فيه أو مباشرته ببدنه'],['pig','ولوغ الخنزير، أو موت الجرذ فيه']]};
+function vTahara(){const ns=THO[TH.o];if(!ns.some(z=>z[0]===TH.n))TH.n=ns[0][0];
+ return top('دليل الطهارة')+`<p class="mut">ما ينجس وما يطهّر، وكم مرة تغسل، مختصراً من فتاوى سماحة السيد السيستاني (دام ظله).</p>
+ <div class="card thcalc"><h3>كم مرة أغسل؟</h3>
+ <div class="vdchips">${[['body','البدن أو الثوب'],['ves','داخل الإناء']].map(([k,t])=>`<button class="chip${TH.o===k?' on':''}" data-th="o" data-k="${k}">${t}</button>`).join('')}</div>
+ <label>تنجّس بـ</label><div class="vdchips">${ns.map(([k,t])=>`<button class="chip${TH.n===k?' on':''}" data-th="n" data-k="${k}">${t}</button>`).join('')}</div>
+ <label>بأي ماء؟</label><div class="vdchips">${[['qalil','قليل (إناء، إبريق، حوض صغير)'],['kurr','كُرّ (خزان كبير يبلغ الكُرّ)'],['jari','جارٍ (نهر، عين)']].map(([k,t])=>`<button class="chip${TH.w===k?' on':''}" data-th="w" data-k="${k}">${t}</button>`).join('')}</div>
+ <div class="res" aria-live="polite"><b>${esc(thAns())}</b></div>
+ <p class="sm mut">أزل عين النجاسة أولاً، ثم اغسل.</p></div>
+ <div class="card"><h3>كيف تنتقل النجاسة؟</h3><p>لا تنتقل النجاسة بالملاقاة إلا مع رطوبة مسرية في أحد الطرفين. أما مع الجفاف أو النداوة الخفيفة فلا تنتقل. والمتنجّس ينجّس ما يلاقيه بالشرط نفسه، إلا إذا تعددت الوسائط بينه وبين عين النجاسة ثلاثاً.</p></div>
+ <div class="card"><h3>الماء المعتصم والقليل</h3><p>المعتصم لا ينجس بمجرد الملاقاة ما لم يتغير لونه أو طعمه أو رائحته بالنجاسة: ماء الكُرّ (نحو ${A(384)} لتراً فأكثر)، والجاري، وماء البئر، والمطر حال نزوله. أما القليل، كماء الإناء والحوض الصغير، فينجس بمجرد الملاقاة.</p><a class="sm" href="#x-maqadir">ما هو الكُرّ؟ ‹</a></div>
+ <details class="card" open><summary><b>النجاسات</b></summary><ol class="xsteps">${NJS.map(([t,d])=>`<li><b>${t}</b>${d?': '+esc(d):''}</li>`).join('')}</ol></details>
+ <details class="card"><summary><b>المطهّرات</b></summary><ol class="xsteps">${THMT.map(([t,d])=>`<li><b>${t}</b>: ${esc(d)}</li>`).join('')}</ol></details>
+ <a class="card dcard" href="#x-learn" data-lr2="ghusl"><div class="ch">${xi('learn')}<div class="grow"><h3 style="margin:0">الوضوء والغسل والتيمم بالرسوم</h3><span class="sm mut">خطوة بخطوة</span></div><span class="go">‹</span></div></a>
+ <p>${SRC('1845','الوجيز: الطهارة من الخبث')}</p>${note()}`}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-th]');if(e){TH[e.dataset.th]=e.dataset.k;route();return}const l=ev.target.closest('[data-lr2]');if(l){LR.k=l.dataset.lr2;LR.i=0}});
+
+/* ---------- حاسبة القصر ---------- */
+const QDEST=[['كربلاء المقدسة',32.6165,44.0324],['النجف الأشرف',31.9962,44.3143],['الكوفة',32.0300,44.4007],['الكاظمية',33.3800,44.3384],['سامراء',34.1990,43.8735],['بغداد',33.3152,44.3661],['الحلة',32.4831,44.4330],['البصرة',30.5085,47.7804],['مشهد المقدسة',36.2880,59.6157],['قم المقدسة',34.6416,50.8746],['طهران',35.6892,51.3890],['مكة المكرمة',21.4225,39.8262],['المدينة المنورة',24.4672,39.6111],['السيدة زينب (دمشق)',33.4444,36.3411],['الكويت',29.3759,47.9774]];
+const QS={dest:'',km:'',back:true};
+function qsHav(a,b,c,d){const R=6371,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function qsVerdict(){const km=nAr(QS.km);let d=0,road=false,src='';
+ if(km>0){d=km;road=true;src='المسافة التي كتبتها على الطريق'}else if(QS.dest){const z=QDEST.find(x=>x[0]===QS.dest);if(z&&isFinite(S.lat)){d=qsHav(S.lat,S.lng,z[1],z[2]);src='المسافة بخط مستقيم من موقعك المحفوظ في الإعدادات'}}
+ if(!d)return'';const D=fmt(d,0);
+ if(d>=44)return`<div class="res ok"><b>تقصّر</b> صلاتك الرباعية (الظهر والعصر والعشاء ركعتين). ${src}: نحو ${D} كم، وهي أكثر من المسافة الشرعية (نحو ٤٤ كم).${road?'':' والطريق الفعلي أطول من الخط المستقيم، فالحكم أوضح.'}</div>`;
+ if(QS.back&&d*2>=44)return`<div class="res ok"><b>تقصّر</b> لأن ذهابك وإيابك معاً يبلغان المسافة الشرعية (${D} كم × ٢ = نحو ${fmt(d*2,0)} كم)، ولو بتّ ليلة أو أكثر في الطريق أو المقصد ما لم تنوِ إقامة عشرة أيام.${d<22?' وبما أن ذهابك أقل من النصف، فالأحوط استحباباً أن تجمع بين القصر والتمام.':''}</div>`;
+ return`<div class="res"><b>${road?'تُتمّ':'غالباً تُتمّ'}</b> صلاتك؛ ${src} نحو ${D} كم${QS.back?' ذهاباً، ومجموعها مع الإياب':''} أقل من ${A(44)} كم.${road?'':' لكن المسافة على الطريق أطول من الخط المستقيم، فاقرأ عدّاد السيارة واكتبها في الخانة أعلاه للحكم الدقيق.'}</div>`}
+vTravel=function(){const v=qsVerdict();
+ return top('صلاة المسافر')+`<p class="mut">يقصّر المسافر الرباعية فتصير ركعتين، إذا بلغ سفره المسافة الشرعية: ثمانية فراسخ، وهي نحو <b>٤٤ كيلومتراً</b>، ذهاباً وحده أو ذهاباً وإياباً معاً.</p>
+ <div class="card"><h3>هل أقصّر؟</h3>
+ <label for="qsdest">إلى أين تسافر؟ (من موقعك في الإعدادات)</label><select id="qsdest" data-qr="dest"><option value="">اختر وجهة</option>${QDEST.map(z=>`<option${QS.dest===z[0]?' selected':''}>${z[0]}</option>`).join('')}</select>
+ <label for="qskm">أو اكتب المسافة على الطريق ذهاباً (كم)، من آخر بلدك إلى مقصدك</label><input id="qskm" data-qr="km" inputmode="decimal" placeholder="مثلاً ٣٠" value="${esc(QS.km)}">
+ <label class="chk"><input type="checkbox" data-qr="back"${QS.back?' checked':''}> سأرجع إلى بلدي</label>
+ <div id="qsres" aria-live="polite">${v||'<p class="sm mut">اختر وجهة أو اكتب المسافة.</p>'}</div></div>
+ <div class="card"><h3>شروط القصر الثمانية</h3><ol class="xsteps"><li>قصد المسافة من البداية.</li><li>استمرار القصد، فلا يعدل عنه في الطريق.</li><li>ألّا يمرّ بوطنه، ولا ينوي إقامة عشرة أيام، ولا يبقى ثلاثين يوماً متردداً.</li><li>أن يكون السفر سائغاً، لا لفعل حرام.</li><li>ألّا يكون السفر للصيد لهواً.</li><li>ألّا يكون ممن بيته معه، كأهل البادية الرحّالة.</li><li>ألّا يكون كثير السفر، كالسائق ومن يعمل في بلد ويسكن في آخر ويتنقل كل يوم.</li><li>أن يبلغ حدّ الترخّص: يبتعد حتى يتوارى عن أنظار أهل البلد.</li></ol></div>
+ <div class="card"><h3>متى ينتهي القصر؟</h3><p>إذا وصل إلى وطنه ونزل فيه، أو نوى الإقامة عشرة أيام في مكان، أو بقي ثلاثين يوماً في مكان متردداً.</p><h3>أماكن التخيير</h3><p>يتخيّر المسافر بين القصر والتمام في: مكة المكرمة، والمدينة المنورة، ومسجد الكوفة، وحرم الإمام الحسين (ع) في حدود خمسة وعشرين ذراعاً من القبر الشريف.</p></div>
+ <div class="card"><h3>الصوم في السفر</h3><ul class="sm" style="line-height:1.9"><li>من وجب عليه القصر لا يصح منه الصوم.</li><li>من سافر قبل الزوال أفطر، لكن لا يفطر قبل أن يبلغ حدّ الترخّص.</li><li>من سافر بعد الزوال أتمّ صومه على الأحوط وجوباً.</li><li>من وصل إلى بلده قبل الزوال ولم يتناول مفطراً نوى الصوم وأجزأه على الأحوط وجوباً.</li></ul></div>
+ <p>${SRC('1852','الوجيز: صلاة المسافر')} · ${SRC('1856','الوجيز: أحكام الصوم')}</p>
+ <p class="sm mut">تُحسب المسافة من آخر بلدك غالباً إلى مقصدك داخل البلد الآخر. الحاسبة للتقريب، والحكم بحسب حالك الفعلي.</p>`};
+function qsUpd(){const b=document.getElementById('qsres');if(b)b.innerHTML=qsVerdict()||'<p class="sm mut">اختر وجهة أو اكتب المسافة.</p>'}
+document.addEventListener('input',ev=>{const e=ev.target.closest('[data-qr]');if(!e)return;const k=e.dataset.qr;if(k==='km')QS.km=e.value;else if(k==='back')QS.back=e.checked;else if(k==='dest')QS.dest=e.value;qsUpd()});
+document.addEventListener('change',ev=>{const e=ev.target.closest('[data-qr]');if(!e)return;const k=e.dataset.qr;if(k==='back')QS.back=e.checked;else if(k==='dest')QS.dest=e.value;qsUpd()});
+
+/* ---------- المقادير الشرعية ---------- */
+const MQL=[
+ ['farsakh','الفرسخ','طول',5.5,'كم','ثلاثة أميال. والمسافة الشرعية ثمانية فراسخ: نحو ٤٤ كم.'],
+ ['mil','الميل الشرعي','طول',1.833,'كم','أربعة آلاف ذراع، وثلث الفرسخ.'],
+ ['dhira','الذراع','طول',46,'سم','من المرفق إلى أطراف الأصابع لإنسان معتدل، تقريباً.'],
+ ['kurr','الكُرّ','حجم',384,'لتر','حدّ الماء الكثير الذي لا ينجس بمجرد الملاقاة.'],
+ ['mudd','المُدّ','وزن',750,'غرام','نحو ثلاثة أرباع الكيلو من الطعام. هو مقدار الفدية والكفارة عن كل يوم.'],
+ ['saa','الصاع','وزن',3,'كغم','أربعة أمداد. وهو مقدار زكاة الفطرة عن كل شخص.'],
+ ['wasq','الوَسق','وزن',169.4,'كغم','ستون صاعاً. ونصاب الغلات خمسة أوسق (٣٠٠ صاع)، وتقارب ٨٤٧ كغم.'],
+ ['mithqs','المثقال الصيرفي','وزن',4.64,'غرام','أربع وعشرون حمّصة. ونصاب الذهب ١٥ مثقالاً صيرفياً.'],
+ ['mithq','المثقال الشرعي','وزن',3.48,'غرام','ثلاثة أرباع المثقال الصيرفي.'],
+ ['hims','الحمّصة (النخود)','وزن',0.193,'غرام','جزء من ٢٤ جزءاً من المثقال الصيرفي.']];
+const MQS={k:'farsakh',v:'1'};
+function mqRes(){const m=MQL.find(z=>z[0]===MQS.k),v=nAr(MQS.v);if(!m||!v)return'';let x=v*m[3],u=m[4];if(u==='غرام'&&x>=1000){x/=1000;u='كغم'}if(u==='سم'&&x>=100){x/=100;u='متر'}if(u==='متر'&&x>=1000){x/=1000;u='كم'}return`${fmt(v,3)} ${esc(m[1])} ≈ <b>${fmt(x,x<10?3:1)} ${u}</b>`}
+function vMaqadir(){return top('المقادير الشرعية')+`<p class="mut">المقادير الواردة في الأحكام بالوحدات الحديثة. الأرقام تقريبية، وما زاد احتياطاً فهو أبرأ للذمة.</p>
+ <div class="card"><h3>حوّل</h3><div class="row"><input id="mqv" data-mq="v" inputmode="decimal" value="${esc(MQS.v)}" style="flex:1" aria-label="المقدار"><select id="mqk" data-mq="k" style="flex:2" aria-label="الوحدة">${MQL.map(z=>`<option value="${z[0]}"${MQS.k===z[0]?' selected':''}>${z[1]}</option>`).join('')}</select></div><div class="res" id="mqres" aria-live="polite">${mqRes()}</div></div>
+ ${['طول','حجم','وزن'].map(g=>`<div class="card"><h3>${{'طول':'المسافات','حجم':'الأحجام','وزن':'الأوزان والمكاييل'}[g]}</h3><table class="irt">${MQL.filter(z=>z[2]===g).map(z=>`<tr><td><b>${z[1]}</b><br><span class="sm mut">${esc(z[5])}</span></td><td>≈ ${fmt(z[3],3)} ${z[4]}</td></tr>`).join('')}</table></div>`).join('')}
+ <p class="sm mut">المصادر: الوجيز في أحكام العبادات (المسافة ٤٤ كم، والكُرّ ٣٨٤ لتراً، ونصاب الغلات ٨٤٧ كغم، والفدية ثلاثة أرباع الكيلو)، واستفتاء مكتب السيد السيستاني في المثقال الصيرفي (٤٫٦٤ غرام). وما سواها مستخرج منها بالحساب.</p>
+ <p>${SRC('1852','الوجيز: صلاة المسافر')} · <a class="sm" href="https://www.sistani.org/arabic/qa/0321/" target="_blank" rel="noopener">استفتاء المثقال ‹</a></p>`}
+document.addEventListener('input',ev=>{const e=ev.target.closest('[data-mq]');if(!e)return;MQS[e.dataset.mq]=e.value;const b=document.getElementById('mqres');if(b)b.innerHTML=mqRes()});
+document.addEventListener('change',ev=>{const e=ev.target.closest('[data-mq]');if(!e)return;MQS[e.dataset.mq]=e.value;const b=document.getElementById('mqres');if(b)b.innerHTML=mqRes()});
+
+/* ---------- حاسبة الزكاة ---------- */
+const ZK={t:'ghal',r:''};
+function zkSheep(n){if(n<40)return'';if(n<=120)return'شاة واحدة';if(n<=200)return'شاتان';if(n<=300)return'ثلاث شياه';if(n<400)return'أربع شياه';return A(Math.floor(n/100))+' شياه (شاة عن كل مئة)'}
+function zkCamel(n){if(n<5)return'';if(n<26){const s=Math.floor(n/5);return['','شاة واحدة','شاتان','ثلاث شياه','أربع شياه','خمس شياه'][s]}if(n<36)return'ناقة دخلت سنتها الثانية';if(n<46)return'ناقة دخلت سنتها الثالثة';return null}
+function zkCow(n){if(n<30)return'';if(n<40)return'تبيع (عجل دخل سنته الثانية)';if(n<60)return'مُسنّة (بقرة دخلت سنتها الثالثة)';return null}
+function vZakat(){const tab=ZK.t;
+ return top('حاسبة الزكاة')+`<p class="mut">تجب الزكاة في: الغلات الأربع (الحنطة والشعير والتمر والزبيب)، والأنعام الثلاثة (الإبل والبقر والغنم)، والذهب والفضة المسكوكين، ومال التجارة على الأحوط.</p>
+ <div class="vdtabs adtabs" role="tablist">${[['ghal','الغلات'],['an','الأنعام'],['tij','مال التجارة'],['naq','الذهب والفضة']].map(([k,t])=>`<button role="tab" class="${tab===k?'on':''}" aria-selected="${tab===k}" data-zk="tab" data-k="${k}"><b>${t}</b></button>`).join('')}</div>
+ ${tab==='ghal'?`<div class="card"><h3>زكاة الغلات</h3><p class="sm mut">نصابها ٣٠٠ صاع بعد الجفاف، وتقارب ٨٤٧ كغم. تُحسب على الحاصل كله إذا بلغ النصاب.</p>
+  <label for="zkw">وزن الحاصل بعد الجفاف (كغم)</label><input id="zkw" inputmode="decimal" placeholder="مثلاً ٢٠٠٠">
+  <label for="zki">طريقة السقي</label><select id="zki"><option value="10">بالمطر أو النهر أو العيون، بلا آلة (العشر ١٠٪)</option><option value="5">بالدلو أو المضخة أو الآلة (نصف العشر ٥٪)</option><option value="7.5">بالطريقتين معاً (ثلاثة أرباع العشر ٧٫٥٪)</option></select>
+  <div class="row" style="margin-top:10px"><button class="btn pri" data-zk="ghal">احسب</button></div>${ZK.r}</div>`:''}
+ ${tab==='an'?`<div class="card"><h3>زكاة الأنعام</h3><p class="sm mut">تجب إذا كانت سائمة ترعى من المراعي الطبيعية طوال السنة (لا معلوفة)، ومضى عليها في ملكك أحد عشر شهراً ودخل الثاني عشر.</p>
+  <div class="row"><div style="flex:1"><label for="zks">الغنم والماعز</label><input id="zks" inputmode="numeric" placeholder="٠"></div><div style="flex:1"><label for="zkb">البقر والجاموس</label><input id="zkb" inputmode="numeric" placeholder="٠"></div><div style="flex:1"><label for="zkc">الإبل</label><input id="zkc" inputmode="numeric" placeholder="٠"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn pri" data-zk="an">احسب</button></div>${ZK.r}</div>`:''}
+ ${tab==='tij'?`<div class="card"><h3>زكاة مال التجارة (على الأحوط)</h3><p class="sm mut">إذا بلغت قيمة البضاعة نصاب الذهب (١٥ مثقالاً صيرفياً ≈ ${fmt(15*4.64,1)} غرام ذهب)، ومضت عليها سنة من حين قصد الربح بها، وبقي قصد الربح طوال السنة، ولم تنقص قيمتها عن رأس مالها: فزكاتها ربع العشر (٢٫٥٪).</p>
+  <label for="zkv">قيمة البضاعة اليوم</label><input id="zkv" inputmode="decimal" placeholder="بعملتك">
+  <label for="zkg">سعر غرام الذهب اليوم (بالعملة نفسها)</label><input id="zkg" inputmode="decimal" placeholder="مثلاً ١٥٠٠٠٠">
+  <div class="row" style="margin-top:10px"><button class="btn pri" data-zk="tij">احسب</button></div>${ZK.r}</div>`:''}
+ ${tab==='naq'?`<div class="card"><h3>الذهب والفضة</h3><p>لا تجب الزكاة إلا في الذهب والفضة المسكوكين عملةً متداولة في البيع والشراء. فلا زكاة في الحليّ والسبائك، ولا في العملات الورقية والمعدنية المتداولة اليوم، ولا في المسكوكات المتروك التعامل بها.</p><p class="sm mut">نصاب الذهب المسكوك ١٥ مثقالاً صيرفياً (≈ ${fmt(15*4.64,1)} غرام)، ونصاب الفضة ١٠٥ مثاقيل (≈ ${fmt(105*4.64,0)} غرام)، والزكاة ٢٫٥٪ بعد مضي الحول.</p><p class="sm">أما المال المدّخر من الأرباح فعليه <a href="#x-calc">الخمس</a> لا الزكاة.</p></div>`:''}
+ <details class="card"><summary><b>لمن تُعطى الزكاة؟</b></summary><ol class="xsteps"><li>الفقراء: من لا يملك قوت سنته له ولعياله.</li><li>المساكين: وهم أسوأ حالاً من الفقراء.</li><li>العاملون عليها.</li><li>المؤلفة قلوبهم.</li><li>في الرقاب.</li><li>الغارمون: العاجزون عن أداء ديونهم المشروعة.</li><li>في سبيل الله: سبل الخير العامة كبناء المساجد والمدارس.</li><li>ابن السبيل: المسافر المنقطع.</li></ol>
+ <p class="sm">ويُشترط في المستحق أن يكون مؤمناً، وألّا تجب نفقته على المزكّي كالزوجة والأولاد، وألّا يكون هاشمياً إن كان المزكّي غير هاشمي، وألّا يصرفها في المعصية.</p></details>
+ <p>${SRC('1859','الوجيز: زكاة الأموال')}</p>${note()}`}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-zk]');if(!e)return;const a=e.dataset.zk,v=id=>nAr((document.getElementById(id)||{}).value);
+ if(a==='tab'){ZK.t=e.dataset.k;ZK.r='';route();return}
+ if(a==='ghal'){const w=v('zkw'),r=+document.getElementById('zki').value;ZK.r=!w?'<p class="bad">اكتب وزن الحاصل.</p>':w<847?`<div class="res">لم يبلغ النصاب (نحو ${A(847)} كغم)، فلا زكاة فيه.</div>`:`<div class="res">الزكاة: <b>${fmt(w*r/100,1)} كغم</b> من الحاصل نفسه (${A(r)}٪)، أو قيمتها.</div>`}
+ if(a==='an'){const s=Math.floor(v('zks')),b=Math.floor(v('zkb')),c=Math.floor(v('zkc'));const L=[];
+  const so=zkSheep(s),bo=zkCow(b),co=zkCamel(c);
+  if(s)L.push(`الغنم (${A(s)}): ${so?'<b>'+so+'</b>':'لم تبلغ النصاب (٤٠)'}`);
+  if(b)L.push(`البقر (${A(b)}): ${bo===null?'العدد كبير، راجع الرسالة العملية لتفصيل النُّصب':bo?'<b>'+bo+'</b>':'لم تبلغ النصاب (٣٠)'}`);
+  if(c)L.push(`الإبل (${A(c)}): ${co===null?'العدد كبير، راجع الرسالة العملية لتفصيل النُّصب':co?'<b>'+co+'</b>':'لم تبلغ النصاب (٥)'}`);
+  ZK.r=L.length?`<div class="res">${L.join('<br>')}</div>`:'<p class="bad">اكتب عدد الأنعام.</p>'}
+ if(a==='tij'){const val=v('zkv'),g=v('zkg');if(!val||!g)ZK.r='<p class="bad">اكتب القيمة وسعر غرام الذهب.</p>';else{const nis=15*4.64*g;ZK.r=val<nis?`<div class="res">لم تبلغ النصاب (${money(nis)})، فلا زكاة.</div>`:`<div class="res">الزكاة على الأحوط: <b>${money(val*.025)}</b> (٢٫٥٪). النصاب اليوم ≈ ${money(nis)}.</div>`}}
+ route()});
+
+/* روابط من الحاسبات */
+{const _c=vCalc;vCalc=function(){return _c.apply(this,arguments)+`<div class="vdchips" style="margin-top:8px"><a class="chip" href="#x-zakat">حاسبة الزكاة</a><a class="chip" href="#x-maqadir">المقادير الشرعية</a><a class="chip" href="#x-travel">حاسبة القصر</a></div>`}}
+
+const VIEWS={tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
