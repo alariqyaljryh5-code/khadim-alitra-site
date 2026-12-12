@@ -664,6 +664,22 @@ body.rdon #xasc{display:none!important}
 .occa{display:block;font-size:.82rem;color:var(--acc);text-decoration:none;margin-top:2px}
 .adtabs{display:flex!important;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}.adtabs::-webkit-scrollbar{display:none}.adtabs button{flex:none!important;white-space:nowrap;min-width:84px}
 .adrow>.grow{flex:1 1 auto;min-width:0}
+/* v4.8 */
+.lrcard{text-align:center}.lrhd{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:6px}
+.lrfig{direction:ltr;width:min(240px,70vw);height:auto;display:block;margin:6px auto;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.lrfig circle{fill:var(--card,#fff)}.lrfig .fgf{fill:color-mix(in srgb,var(--c1,#16a37a) 28%,transparent);stroke:var(--c1,#16a37a)}
+.lrfig .fga{stroke:var(--c1,#16a37a);stroke-width:3.6}.lrfig .fgg{stroke-width:1.6;opacity:.45}.lrfig .fgh{stroke-dasharray:4 4}
+.lrfig .fgt{fill:currentColor;stroke:none;font-size:9px;font-family:inherit}
+.lrtx{font-size:1.08em;line-height:1.9;text-align:start}.lrnav{justify-content:center}
+.lrdots{display:flex;gap:6px;justify-content:center;margin-top:10px}.lrdots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line,#ccc)}.lrdots button.on{background:var(--c1,#16a37a);width:22px;border-radius:6px}
+.aqu{width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.aqq{margin:10px 0}.aqq .chip{display:block;width:100%;text-align:start;margin:6px 0;white-space:normal}
+.chip.ok{background:#1b8a5a;color:#fff;border-color:#1b8a5a}.chip.bad{background:#b33a3a;color:#fff;border-color:#b33a3a}
+.aqcert .aqc-in{border:3px double var(--c1,#4561c9);border-radius:16px;padding:22px 14px;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c1,#4561c9) 10%,transparent),transparent);margin-bottom:10px}
+.aqcert h2{margin:6px 0 2px;font-size:1.6em}.aqcert .aqn{display:block;font-size:1.5em;margin:10px 0;color:var(--c1,#4561c9)}
+.chgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}.chgrid i{aspect-ratio:1;border-radius:4px;background:var(--line,#ddd)}.chgrid i.on{background:var(--c1,#8a5bd8)}
+.irt{width:100%;border-collapse:collapse}.irt td{padding:6px 4px;border-bottom:1px solid var(--line,#ddd)}.irt td:last-child{text-align:end;white-space:nowrap}
+.lrfig .fgn{font-size:12px;font-weight:700}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1317,7 +1333,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٧</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٨</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2370,7 +2386,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.7';
+const APPV='4.8';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2584,7 +2600,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=37,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=38,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -4466,7 +4482,242 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-brrep]')
  if(!confirm('الإبلاغ عن هذا الرد بأنه خاطئ أو غير لائق؟ يُرسل نص الرد وحده إلى المطوّر، دون رسالتك ولا أي معلومة عنك.'))return;
  c.rep=1;save();fetch(CRPOST,{method:'POST',headers:{'Title':'AI report '+APPV},body:'بلاغ عن رد الأخ الروحي (v'+APPV+'):\n'+String(c.c).slice(0,900)}).catch(()=>{});toast('شكراً، وصل البلاغ وسنراجعه');route()});
 
-const VIEWS={psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+/* ===== v4.8: نهج البلاغة والصحيفة السجادية بلا إنترنت، تعلّم الوضوء والصلاة، دورة العقائد، دليل الزواج، حاسبة الميراث، التحديات الروحية ===== */
+Object.assign(XI,{
+ nahj:'<path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5Z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5Z"/>',
+ learn:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v6"/><path d="M8 11l4-2 4 2"/><path d="M12 14l-3 7"/><path d="M12 14l3 7"/>',
+ aqd:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
+ ring:'<circle cx="12" cy="14" r="6"/><path d="M9 4h6l-1.5 4h-3z"/>',
+ scale:'<path d="M12 3v18"/><path d="M5 21h14"/><path d="M4 7h16"/><path d="M6 7l-3 7h6z"/><path d="M18 7l-3 7h6z"/>',
+ flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'});
+Object.assign(ICX,{nahj:'nahj',sahifa:'nahj',learn:'learn',aqaed:'aqd',zawaj:'ring',irth:'scale',chal:'flag'});
+Object.assign(TINFO,{nahj:['نهج البلاغة','خطب الإمام علي (ع) ورسائله وحِكَمه، بلا إنترنت'],sahifa:['الصحيفة السجادية','أدعية الإمام زين العابدين (ع) كاملة، بلا إنترنت'],
+ learn:['تعلّم الوضوء والصلاة','خطوة بخطوة بالرسوم، للكبار والصغار'],aqaed:['دورة العقائد','أصول الدين في خمس وحدات، مع اختبار وشهادة'],
+ zawaj:['دليل الزواج','أحكام العقد والصيغة وإذن الولي'],irth:['حاسبة الميراث','تقسيم التركة في الحالات الشائعة'],chal:['التحديات الروحية','التزام أربعين يوماً بعمل صالح']});
+(function(){const add=(k,id,at)=>{const c=CATS.find(z=>z.k===k);if(c&&!c.items.includes(id)){at==null?c.items.push(id):c.items.splice(at,0,id);if(!CATMAP[id])CATMAP[id]=c}};
+ add('know','nahj',0);add('know','sahifa',1);add('know','aqaed',2);add('dua','sahifa');add('ibada','learn',3);add('family','zawaj');add('family','irth');add('ibada','irth');add('heart','chal',1)})();
+
+/* ---------- تحميل النصوص ---------- */
+const NB={n:null,s:null,p:{},err:{},q:'',tab:'1',sk:null};
+function nbLoad(k){const g=k==='n'?'NAHJ':'SAHIFA';if(window[g]){NB[k]=window[g];return Promise.resolve(true)}if(NB.p[k])return NB.p[k];NB.err[k]=false;
+ NB.p[k]=new Promise(res=>{const s=document.createElement('script');s.src=(k==='n'?'nahj.js':'sahifa.js')+'?v=1';s.async=true;
+  s.onload=()=>{NB[k]=window[g]||null;if(!NB[k])NB.err[k]=true;res(!!NB[k]);nbRe()};s.onerror=()=>{NB.err[k]=true;NB.p[k]=null;res(false);nbRe()};document.head.appendChild(s)});return NB.p[k]}
+function nbRe(){const h=location.hash;if(h==='#x-nahj'||h==='#x-sahifa'||h.startsWith('#x-mt-nj')||h.startsWith('#x-mt-sj'))route()}
+const NJSEC={'1':['الخطب','خطبة'],'2':['الكتب والرسائل','كتاب'],'3':['الحكم والمواعظ','حكمة']};
+const nbx=()=>{const x=st();if(!isO(x.nb))x.nb={ln:'',ls:''};return x.nb};
+const njClean=t=>String(t).replace(/^\s*وَ?قَالَ\s*\(عليه\s*السلام\)\s*:?\s*/,'').replace(/\s+/g,' ').trim();
+function njHead(s,n){const it=NB.n&&NB.n[s]&&NB.n[s].find(z=>z[0]===n);if(!it)return'';const f=it[1][0]||'';return s==='3'?njClean(f):f.replace(/^\s*و?من\s+/,'').replace(/\s*\(عليه\s*السلام\)/,' (ع)')}
+function njItem(s,n,q){const h=njHead(s,n);return`<a class="mfit" href="#x-mt-nj-${s}-${n}"><b>${NJSEC[s][1]} ${A(n)}</b><small>${esc(h.slice(0,s==='3'?140:110))}${h.length>(s==='3'?140:110)?'…':''}</small>${q?`<span class="sm mut">${esc(njSnip(s,n,q))}</span>`:''}</a>`}
+function njIdx(){if(NB.sk)return NB.sk;NB.sk={};for(const s in NB.n)for(const [n,ps] of NB.n[s])NB.sk[s+'-'+n]=normA(ps.join(' '));return NB.sk}
+function njSearch(q){const nq=normA(q.trim());if(!nq)return[];const m=nq.match(/^[0-9٠-٩]+$/);const ws=nq.split(/\s+/).filter(Boolean),I=njIdx(),out=[];
+ if(m){const n=+String(m[0]).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));for(const s of ['1','2','3'])if(NB.n[s].some(z=>z[0]===n))out.push(s+'-'+n);return out}
+ for(const k in I)if(ws.every(w=>I[k].includes(w)))out.push(k);return out.slice(0,120)}
+function njSnip(s,n,q){const t=njIdx()[s+'-'+n]||'',w=normA(q.trim()).split(/\s+/)[0]||'',i=t.indexOf(w);return i<0?'':'…'+t.slice(Math.max(0,i-40),i+80)+'…'}
+function vNahj(){if(!NB.n){nbLoad('n');return top('نهج البلاغة')+(NB.err.n?'<div class="card"><p>تعذّر فتح الكتاب.</p><button class="btn pri" data-nb="retry" data-k="n">حاول مجدداً</button></div>':'<div class="card"><p>جارٍ فتح نهج البلاغة…</p></div>')}
+ const o=nbx(),last=o.ln&&o.ln.split('-'),q=NB.q,t=NB.tab;
+ return top('نهج البلاغة')+`<p class="sm mut" style="margin:0 0 8px">ما جمعه الشريف الرضي من كلام أمير المؤمنين علي بن أبي طالب (ع): ${A(NB.n['1'].length)} خطبة، و${A(NB.n['2'].length)} كتاباً، و${A(NB.n['3'].length)} حكمة.</p>
+ ${last?`<a class="card mfcont" href="#x-mt-nj-${o.ln}"><small>تابع القراءة</small><b>${NJSEC[last[0]][1]} ${A(+last[1])}</b></a>`:''}
+ <input id="njq" type="search" placeholder="ابحث بكلمة أو برقم الخطبة: الدنيا، الشقشقية، ٣…" value="${esc(q)}" aria-label="ابحث في نهج البلاغة" autocomplete="off">
+ <div id="njres">${q.trim()?njRes(q):njHome(t)}</div>
+ <p class="sm mut" style="margin-top:14px">النص العربي من مكتبة «ثقلين» المفتوحة، وترقيم الخطب والكتب والحكم على الطبعة المتداولة (شرح محمد عبده وصبحي الصالح). في كل صفحة زر «اقرأ لي».</p>`}
+function njHome(t){return`<div class="vdtabs adtabs" role="tablist">${['1','2','3'].map(s=>`<button role="tab" class="${t===s?'on':''}" aria-selected="${t===s}" data-nb="tab" data-k="${s}"><b>${NJSEC[s][0]}</b></button>`).join('')}</div>${NB.n[t].map(([n])=>njItem(t,n)).join('')}`}
+function njRes(q){const L=njSearch(q);return L.length?`<p class="sm mut">${A(L.length)} نتيجة</p>`+L.map(k=>{const [s,n]=k.split('-');return njItem(s,+n,/^[0-9٠-٩]+$/.test(q.trim())?'':q)}).join(''):'<p class="mut center">لا نتائج. جرّب كلمة أخرى.</p>'}
+const sjTitle=(i)=>{const d=NB.s[i-1];return d?`الدعاء ${A(i)}`:''};
+const sjSub=(i)=>{const d=NB.s[i-1];return d?String(d[1]).replace(/^مِنْ دُعَائِهِ عَلَيْهِ السَّلَامُ\s*/,'').replace(/^من دعائه عليه السلام\s*/,'').replace(/^وَ?كَانَ مِنْ دُعَائِهِ عَلَيْهِ السَّلَامُ\s*/,'').trim():''};
+function vSahifa(){if(!NB.s){nbLoad('s');return top('الصحيفة السجادية')+(NB.err.s?'<div class="card"><p>تعذّر فتح الكتاب.</p><button class="btn pri" data-nb="retry" data-k="s">حاول مجدداً</button></div>':'<div class="card"><p>جارٍ فتح الصحيفة السجادية…</p></div>')}
+ const o=nbx();return top('الصحيفة السجادية')+`<p class="sm mut" style="margin:0 0 8px">أدعية الإمام علي بن الحسين زين العابدين (ع)، «زبور آل محمد»: ${A(NB.s.length)} دعاءً.</p>
+ ${o.ls?`<a class="card mfcont" href="#x-mt-sj-${o.ls}"><small>تابع القراءة</small><b>${esc(sjTitle(+o.ls))}: ${esc(sjSub(+o.ls).slice(0,60))}</b></a>`:''}
+ <input id="sjq" type="search" placeholder="ابحث: مكارم الأخلاق، الصباح، الوالدين…" aria-label="ابحث في الصحيفة" autocomplete="off">
+ <div id="sjres">${NB.s.map((d,j)=>sjItem(j+1)).join('')}</div>
+ <p class="sm mut" style="margin-top:14px">النص من نسخة ويكي مصدر العربية للصحيفة السجادية الكاملة.</p>`}
+function sjItem(i){return`<a class="mfit" href="#x-mt-sj-${i}"><b>${esc(sjTitle(i))}</b><small>${esc(sjSub(i))}</small></a>`}
+function nbPage(id){const isN=id.startsWith('nj-');let title,sub,paras,prev='',next='',home,src;
+ if(isN){if(!NB.n){nbLoad('n');return top('نهج البلاغة')+'<div class="card"><p>جارٍ فتح النص…</p></div>'}
+  const [,s,ns]=id.split('-'),n=+ns,L=NB.n[s]||[],i=L.findIndex(z=>z[0]===n);if(i<0)return vNahj();
+  const o=nbx();if(o.ln!==s+'-'+n){o.ln=s+'-'+n;save()}
+  title=`${NJSEC[s][1]} ${A(n)}`;sub='نهج البلاغة · '+NJSEC[s][0];paras=L[i][1].map((p,j)=>[(s!=='3'&&j===0&&/^\s*و?من\s/.test(p))?'n':'t',s==='3'&&j===0?njClean(p):p]);
+  if(i>0)prev=`nj-${s}-${L[i-1][0]}`;if(i<L.length-1)next=`nj-${s}-${L[i+1][0]}`;home='#x-nahj';src='نهج البلاغة للشريف الرضي'}
+ else{if(!NB.s){nbLoad('s');return top('الصحيفة السجادية')+'<div class="card"><p>جارٍ فتح النص…</p></div>'}
+  const i=+id.slice(3),d=NB.s[i-1];if(!d)return vSahifa();const o=nbx();if(o.ls!==String(i)){o.ls=String(i);save()}
+  title=sjTitle(i)+': '+sjSub(i);sub='الصحيفة السجادية';paras=d[2].map(p=>['t',p]);if(i>1)prev='sj-'+(i-1);if(i<NB.s.length)next='sj-'+(i+1);home='#x-sahifa';src='الصحيفة السجادية للإمام زين العابدين (ع)'}
+ NB.cur={id,title,paras};const fs=S.fs||22,on=RD.on&&RD.src===id;
+ return top(isN?'نهج البلاغة':'الصحيفة السجادية',home,isN?'نهج البلاغة':'الصحيفة')+`<h1 style="margin-top:4px">${esc(title)}</h1><p class="sm mut">${esc(sub)}</p>
+ <div class="mfbar"><button class="btn pri" data-nb="read" data-id="${id}">${on?'⏹ أوقف القراءة':'🔊 اقرأ لي'}</button>
+ <button class="btn sm" data-act="fs" data-d="-2" aria-label="تصغير الخط">أ−</button><button class="btn sm" data-act="fs" data-d="2" aria-label="تكبير الخط">أ+</button><button class="btn sm" data-nb="copy">نسخ</button></div>
+ <article class="reader mfread" style="font-size:${fs}px">${paras.map(([k,s],j)=>`<p data-pi="${j}"${k==='n'?' class="rnote"':''}>${esc(s)}</p>`).join('')}</article>
+ <div class="mfnav">${prev?`<a class="btn" href="#x-mt-${prev}">‹ السابق</a>`:'<span></span>'}<a class="btn ghost" href="${home}">الفهرس</a>${next?`<a class="btn" href="#x-mt-${next}">التالي ›</a>`:'<span></span>'}</div>
+ <p class="sm mut">المصدر: ${src}. القراءة الصوتية آلية بصوت الجهاز وقد تخطئ في النطق، والمعتمد هو النص المكتوب.</p>`}
+{const _mt=vMafT;vMafT=function(id){if(/^(nj|sj)-/.test(String(id)))return nbPage(String(id));return _mt.apply(this,arguments)}}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-nb]');if(!e)return;const k=e.dataset.nb;
+ if(k==='retry'){nbLoad(e.dataset.k);route();return}
+ if(k==='tab'){NB.tab=e.dataset.k;const box=document.getElementById('njres');if(box)box.innerHTML=njHome(NB.tab);return}
+ if(k==='read'){ev.preventDefault();const c=NB.cur;if(!c)return;if(RD.on&&RD.src===c.id){rdStop();return}RD.next=null;rdStart(c.id,c.title,c.paras,0).then(()=>route());return}
+ if(k==='copy'){const c=NB.cur;if(c){try{navigator.clipboard.writeText(c.title+'\n\n'+c.paras.map(p=>p[1]).join('\n\n')+'\n\n— '+(c.id.startsWith('nj')?'نهج البلاغة':'الصحيفة السجادية'));toast('نُسخ النص')}catch(_){toast('تعذّر النسخ')}}return}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='njq'){NB.q=t.value;clearTimeout(NB.tq);NB.tq=setTimeout(()=>{const b=document.getElementById('njres');if(b)b.innerHTML=NB.q.trim()?njRes(NB.q):njHome(NB.tab)},250)}
+ else if(t.id==='sjq'){const q=normA(t.value.trim()),b=document.getElementById('sjres');if(!b||!NB.s)return;b.innerHTML=NB.s.map((d,j)=>[j+1,d]).filter(([i,d])=>!q||normA(d[1]+' '+d[2].join(' ')).includes(q)).map(([i])=>sjItem(i)).join('')||'<p class="mut center">لا نتائج.</p>'}});
+
+/* ---------- حكمة اليوم من نهج البلاغة بلا إنترنت ---------- */
+let HK=null;
+function hkLoad(){if(window.HIKAM)return Promise.resolve(window.HIKAM);if(HK)return HK;HK=new Promise(res=>{const s=document.createElement('script');s.src='hikam.js?v=1';s.async=true;s.onload=()=>res(window.HIKAM||null);s.onerror=()=>{HK=null;res(null)};document.head.appendChild(s)});return HK}
+dailyHikma=async function(){const H=await hkLoad();if(!H||!H.length)return;const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);const [n,t]=H[d%H.length];DH={n,t};const el=$('#xhikma');if(el)el.outerHTML=hikmaCard()};
+hikmaCard=function(){if(!DH||!DH.t)return'<div id="xhikma"></div>';return`<a id="xhikma" class="card dcard" href="#x-mt-nj-3-${DH.n}"><div class="ch">${xi('nahj')}<div class="grow"><span class="sm mut">حكمة اليوم · نهج البلاغة (${A(DH.n)})</span><p class="hadith" style="font-size:19px;margin:4px 0 0">${esc(DH.t)}</p></div></div></a>`};
+
+/* ---------- تعلّم الوضوء والصلاة مصوّراً ---------- */
+const FG={
+ ground:'<path d="M8 113h104" class="fgg"/>',
+ stand:'<circle cx="60" cy="16" r="9"/><path d="M60 26v42M60 68l-6 42M60 68l6 42M60 34l-7 30M60 34l7 30"/>',
+ takbir:'<circle cx="60" cy="16" r="9"/><path d="M60 26v42M60 68l-6 42M60 68l6 42M60 36l-9-6-2-14M60 36l9-6 2-14"/>',
+ qunut:'<circle cx="60" cy="16" r="9"/><path d="M60 26v42M60 68l-6 42M60 68l6 42M60 36l12 6 6-12M60 36l10 10 8-10"/>',
+ ruku:'<circle cx="100" cy="62" r="8"/><path d="M48 66l44-2M48 66v44M48 66l4 44M90 66l-34 20M86 66l-26 22"/>',
+ sujud:'<circle cx="98" cy="104" r="8"/><path d="M26 112l22 0M48 112l-6-24M42 88l40 10M82 98l10 14M78 97l-2 15"/>',
+ julus:'<circle cx="60" cy="44" r="9"/><path d="M60 54l-4 40M56 94l26 2M82 96l-38 16M58 62l14 26M58 62l8 30"/>',
+ salam:'<circle cx="60" cy="44" r="9"/><path d="M52 41h-4M60 54l-4 40M56 94l26 2M82 96l-38 16M58 62l14 26M58 62l8 30"/>'};
+const WD={
+ niyya:'<path d="M60 100C30 80 18 60 18 44a20 20 0 0 1 42-10 20 20 0 0 1 42 10c0 16-12 36-42 56Z"/><path d="M48 56l9 9 17-19" class="fga"/>',
+ face:'<ellipse cx="60" cy="62" rx="32" ry="42"/><path d="M30 40c10-14 50-14 60 0" class="fgh"/><path d="M40 34h40v64c-6 8-34 8-40 0Z" class="fgf"/><circle cx="48" cy="56" r="3"/><circle cx="72" cy="56" r="3"/><path d="M52 80c5 4 11 4 16 0"/><path d="M104 30v60M98 82l6 10 6-10" class="fga"/>',
+ rarm:'<path d="M10 50h62c8 0 14-6 22-6h12c4 0 4 6 0 6h-6 8c4 0 4 6 0 6h-8 6c4 0 4 6 0 6H94c-8 0-14 8-22 8H10Z" class="fgf"/><circle cx="16" cy="60" r="5"/><path d="M14 92h84M90 86l10 6-10 6" class="fga"/><text x="8" y="36" class="fgt">المرفق</text><text x="112" y="36" class="fgt" text-anchor="end">الأصابع</text>',
+ head:'<path d="M52 26l8-12 8 12" class="fgh"/><circle cx="60" cy="64" r="40"/><path d="M60 24a40 40 0 0 1 34 20L60 64 26 44a40 40 0 0 1 34-20Z" class="fgf"/><path d="M40 104h40"/><text x="60" y="58" class="fgt" text-anchor="middle">مقدَّم الرأس</text>',
+ foot:'<path d="M14 92h58c10 0 14-8 14-18V34h18v46c0 10 2 12 2 18v6H14c-6 0-6-12 0-12Z"/><path d="M14 92h58c10 0 14-8 14-18v-6h-20c-14 0-30 8-52 14Z" class="fgf"/><path d="M20 76l58-22M70 50l10 4-6 9" class="fga"/><text x="8" y="114" class="fgt">رؤوس الأصابع</text><text x="112" y="26" class="fgt" text-anchor="end">المفصل</text>'};
+const LRN={
+ wudu:{t:'الوضوء',d:'الوضوء غَسلتان ومَسحتان: غسل الوجه واليدين، ومسح الرأس والقدمين، بالترتيب ومن غير فاصل طويل.',s:[
+  ['niyya','النية','تنوي الوضوء قربةً إلى الله تعالى. النية في القلب، ولا يجب التلفظ بها. ويُستحب قبله غسل الكفّين، والمضمضة والاستنشاق.',WD.niyya],
+  ['face','غسل الوجه','تغسل وجهك من منابت شعر الرأس إلى طرف الذقن طولاً، وما دارت عليه الإصبع الوسطى والإبهام عرضاً، وتبدأ من الأعلى إلى الأسفل.',WD.face],
+  ['rarm','غسل اليد اليمنى ثم اليسرى','تغسل اليد اليمنى من المرفق إلى أطراف الأصابع، من الأعلى إلى الأسفل، ثم اليد اليسرى كذلك.',WD.rarm],
+  ['head','مسح الرأس','تمسح مقدَّم رأسك (الربع الأمامي) ببلّة الوضوء الباقية في يدك، من غير ماء جديد. ويكفي المسح على الشعر النابت في المقدَّم.',WD.head],
+  ['foot','مسح القدمين','تمسح ظاهر القدم اليمنى من رؤوس الأصابع إلى المفصل باليد اليمنى، ثم القدم اليسرى باليد اليسرى، ببلّة الوضوء أيضاً.',WD.foot],
+  ['ord','الترتيب والموالاة','يجب الترتيب كما سبق، والموالاة: ألّا تؤخّر عضواً حتى يجفّ ما قبله. والغسلة الأولى واجبة، والثانية جائزة، والثالثة غير مشروعة.','<circle cx="102" cy="28" r="11" class="fgf"/><circle cx="102" cy="60" r="11" class="fgf"/><circle cx="102" cy="92" r="11" class="fgf"/><path d="M102 40v8M102 72v8" class="fga"/><text x="102" y="32" class="fgt fgn" text-anchor="middle">١</text><text x="102" y="64" class="fgt fgn" text-anchor="middle">٢</text><text x="102" y="96" class="fgt fgn" text-anchor="middle">٣</text><text x="86" y="32" class="fgt" text-anchor="end">الوجه</text><text x="86" y="64" class="fgt" text-anchor="end">اليمنى ثم اليسرى</text><text x="86" y="96" class="fgt" text-anchor="end">الرأس ثم القدمان</text>']]},
+ salah:{t:'الصلاة',d:'خطوات الصلاة الواجبة باختصار، من دليل «كيفية الصلاة اليومية» في التطبيق.',s:null}};
+const SLP=['stand','takbir','stand','ruku','sujud','qunut','stand','salam','julus'],LRTT=['الطهارة والقبلة والنية','تكبيرة الإحرام','القراءة','الركوع','السجود','القنوت والتشهد','الركعتان الثالثة والرابعة','التسليم','عدد الركعات'];
+function lrnSteps(k){const L=LRN[k];if(L.s)return L.s;const g=GUIDES.find(x=>x[0]==='salah');return(g?g[3]:[]).map((t,i)=>{const m=t.match(/^([^:：]{2,24})[:：]/);return['s'+i,LRTT[i]||(m?m[1]:'الخطوة '+A(i+1)),m?t.slice(m[0].length).trim():t,FG[SLP[i]||'stand']+FG.ground]})}
+const LR={k:'wudu',i:0};
+function vLearn(){const k=LR.k,L=LRN[k],S2=lrnSteps(k),i=Math.min(LR.i,S2.length-1),s=S2[i];
+ return top('تعلّم الوضوء والصلاة')+`<div class="vdtabs adtabs" role="tablist">${Object.entries(LRN).map(([kk,v])=>`<button role="tab" class="${k===kk?'on':''}" aria-selected="${k===kk}" data-lr="tab" data-k="${kk}"><b>${v.t}</b></button>`).join('')}</div>
+ <p class="mut">${esc(L.d)}</p>
+ <div class="card lrcard"><div class="lrhd"><span class="pill">${A(i+1)} / ${A(S2.length)}</span><b>${esc(s[1])}</b></div>
+ <svg class="lrfig" viewBox="0 0 120 120" role="img" aria-label="${esc(s[1])}">${s[3]}</svg>
+ <p class="lrtx">${esc(s[2])}</p>
+ <div class="row lrnav"><button class="btn" data-lr="p"${i===0?' disabled':''}>‹ السابق</button><button class="btn ghost" data-lr="say" aria-label="اقرأ الخطوة">🔊</button><button class="btn pri" data-lr="n"${i===S2.length-1?' disabled':''}>التالي ›</button></div>
+ <div class="lrdots">${S2.map((_,j)=>`<button data-lr="go" data-i="${j}" class="${j===i?'on':''}" aria-label="الخطوة ${A(j+1)}"></button>`).join('')}</div></div>
+ <details class="card"><summary>كل الخطوات في صفحة واحدة</summary><ol class="xsteps">${S2.map(z=>`<li><b>${esc(z[1])}:</b> ${esc(z[2])}</li>`).join('')}</ol></details>
+ ${k==='salah'?'<a class="card dcard" href="#x-g-salah"><div class="ch">'+xi('pray')+'<div class="grow"><h3 style="margin:0">الدليل المكتوب للصلاة</h3><span class="sm mut">مع عدد ركعات كل فريضة</span></div><span class="go">‹</span></div></a>':''}
+ ${note()}`}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-lr]');if(!e)return;const a=e.dataset.lr,n=lrnSteps(LR.k).length;
+ if(a==='tab'){LR.k=e.dataset.k;LR.i=0}else if(a==='p')LR.i=Math.max(0,LR.i-1);else if(a==='n')LR.i=Math.min(n-1,LR.i+1);else if(a==='go')LR.i=+e.dataset.i;
+ else if(a==='say'){const s=lrnSteps(LR.k)[LR.i];rdStart('learn',s[1],[['t',s[1]+'. '+s[2]]],0);return}route()});
+
+/* ---------- دورة العقائد ---------- */
+const AQD=[
+ ['tawhid','التوحيد','الله واحد أحد، لا شريك له في ذاته ولا في صفاته ولا في أفعاله ولا في عبادته. هو الخالق المدبّر، ليس كمثله شيء، لا يُحدّ بمكان ولا زمان، ولا تدركه الأبصار. وتوحيد العبادة أن لا نعبد إلا إياه، فلا نخضع خضوع العبادة لغيره.',
+  [[112,1],[112,2],[112,3],[112,4],[42,11],[21,22]],
+  [['ما معنى التوحيد في العبادة؟',['أن لا يُعبد إلا الله وحده','أن نصلي خمس مرات','أن نزور المراقد'],0],['أي آية تنفي أن يكون لله مثيل؟',['«ليس كمثله شيء»','«الرحمن على العرش استوى»','«اقرأ باسم ربك»'],0],['ما دليل الآية: «لو كان فيهما آلهة إلا الله لفسدتا»؟',['انتظام الكون يدل على وحدة مدبّره','أن الكون قديم','أن الآلهة متعددة'],0]]],
+ ['adl','العدل','الله عادل حكيم، لا يظلم أحداً ولا يفعل القبيح، ولا يكلّف نفساً إلا وسعها. والإنسان مختار في أفعاله، فهو مسؤول عنها ويُجزى بها: «لا جبر ولا تفويض، ولكن أمر بين أمرين» كما روي عن الإمام الصادق (ع).',
+  [[4,40],[18,49],[76,3]],
+  [['ماذا يعني أن الله عادل؟',['لا يظلم أحداً ويضع كل شيء في موضعه','أنه يعطي الجميع المال نفسه','أنه لا يحاسب أحداً'],0],['ما قول أهل البيت (ع) في أفعال الإنسان؟',['أمر بين أمرين: لا جبر ولا تفويض','الإنسان مجبور تماماً','الله لا علم له بأفعالنا'],0],['تكملة الآية: «إنا هديناه السبيل…»',['«إما شاكراً وإما كفوراً»','«وكان الله غفوراً رحيماً»','«فأين تذهبون»'],0]]],
+ ['nubuwwa','النبوة','أرسل الله الأنبياء لهداية الناس، وهم معصومون عن الذنب والخطأ في تبليغ الرسالة. وخاتمهم محمد (ص)، لا نبي بعده، ومعجزته الخالدة القرآن الكريم، وهو لا ينطق عن الهوى.',
+  [[33,40],[57,25],[53,3],[53,4]],
+  [['من خاتم الأنبياء؟',['محمد (ص)','عيسى (ع)','موسى (ع)'],0],['ما المعجزة الخالدة لنبينا (ص)؟',['القرآن الكريم','العصا','الناقة'],0],['لماذا يجب أن يكون النبي معصوماً؟',['ليثق الناس بما يبلّغه عن الله','لأنه غني','لأنه من قبيلة كبيرة'],0]]],
+ ['imama','الإمامة','الإمامة منصب إلهي يجعله الله لمن يشاء من عباده، كما قال لإبراهيم (ع): «إني جاعلك للناس إماماً». والإمام بعد النبي (ص) علي بن أبي طالب (ع) بنص النبي في غدير خم، ثم أحد عشر إماماً من ولده آخرهم المهدي المنتظر (عج). والأئمة معصومون، وهم أحد الثقلين اللذين أوصى بهما النبي (ص) مع القرآن.',
+  [[2,124],[5,55],[5,67],[33,33]],
+  [['كم عدد الأئمة المعصومين (ع)؟',['اثنا عشر إماماً','سبعة','أربعة'],0],['في أي مناسبة أعلن النبي (ص) ولاية علي (ع) أمام الحجيج؟',['غدير خم','فتح مكة','معركة بدر'],0],['ما «الثقلان» اللذان أوصى بهما النبي (ص)؟',['كتاب الله وعترته أهل بيته','الصلاة والصوم','مكة والمدينة'],0]]],
+ ['maad','المعاد','يبعث الله الناس بعد الموت بأرواحهم وأجسادهم ليوم الحساب، فيجزي كل نفس بما كسبت: من يعمل مثقال ذرة خيراً يره، ومن يعمل مثقال ذرة شراً يره. وبعد الموت حياة البرزخ إلى يوم القيامة.',
+  [[36,78],[36,79],[99,7],[99,8],[23,100]],
+  [['ما المقصود بالمعاد؟',['البعث بعد الموت للحساب والجزاء','الرجوع إلى البيت','تكرار الصلاة'],0],['بماذا أجاب القرآن من قال: «من يحيي العظام وهي رميم»؟',['«قل يحييها الذي أنشأها أول مرة»','«قل هو الله أحد»','«قل أعوذ برب الفلق»'],0],['ما اسم المرحلة بين الموت ويوم القيامة؟',['البرزخ','الصراط','الأعراف'],0]]]];
+const aqx=()=>{const x=st();if(!isO(x.aqd))x.aqd={done:{},name:''};if(!isO(x.aqd.done))x.aqd.done={};return x.aqd};
+const AQ={u:'',ans:{}};
+function aqShuffle(u,qi){const o=AQD.find(z=>z[0]===u)[4][qi][1].map((t,j)=>[t,j]);let s=(u.length*7+qi*13)%3;return o.map((_,j)=>o[(j+s)%o.length])}
+function vAqaed(){const o=aqx(),u=AQ.u&&AQD.find(z=>z[0]===AQ.u);const nd=AQD.filter(z=>o.done[z[0]]).length;
+ if(!u)return top('دورة العقائد')+`<p class="mut">أصول الدين خمسة: التوحيد، والعدل، والنبوة، والإمامة، والمعاد. في كل وحدة شرح قصير وآيات وثلاثة أسئلة، فإذا أتممت الوحدات الخمس نلت شهادة الإتمام.</p>
+ <div class="card center"><div class="sm mut">تقدّمك</div><div class="name-big">${A(nd)} / ${A(AQD.length)}</div><div class="bar big"><i style="width:${nd/AQD.length*100}%"></i></div></div>
+ ${AQD.map((z,i)=>`<button class="card dcard aqu" data-aq="open" data-u="${z[0]}"><div class="ch"><span class="pill">${A(i+1)}</span><div class="grow"><h3 style="margin:0">${z[1]}</h3><span class="sm mut">${o.done[z[0]]?'✓ أتممت هذه الوحدة':'شرح وآيات واختبار'}</span></div><span class="go">‹</span></div></button>`).join('')}
+ ${nd===AQD.length?aqCert():''}
+ <p class="sm mut">أصول الدين تُعرف بالدليل والاقتناع لا بالتقليد. هذه الدورة مدخل مبسّط، وللتوسّع: «عقائد الإمامية» للشيخ المظفّر.</p>`;
+ const qs=u[4],done=o.done[u[0]];
+ return top('دورة العقائد','#x-aqaed','الدورة')+`<h1 style="margin-top:4px">${u[1]}</h1><div class="card"><p style="line-height:2">${esc(u[2])}</p></div>
+ <div class="card"><h3>من القرآن الكريم</h3>${u[3].map(r=>ayahBlock(r)).join('')}</div>
+ <div class="card"><h3>اختبر نفسك</h3>${qs.map((q,qi)=>{const a=AQ.ans[qi];return`<div class="aqq"><p><b>${A(qi+1)}. ${esc(q[0])}</b></p>${aqShuffle(u[0],qi).map(([t,j])=>`<button class="chip${a===j?(j===q[2]?' ok':' bad'):''}" data-aq="ans" data-q="${qi}" data-j="${j}">${esc(t)}</button>`).join('')}</div>`}).join('')}
+ ${done?'<p class="ok">✓ أتممت هذه الوحدة</p>':'<p class="sm mut">أجب عن الأسئلة الثلاثة إجابة صحيحة لتُتمّ الوحدة.</p>'}</div>
+ <div class="row"><button class="btn ghost" data-aq="back">‹ الوحدات</button>${(()=>{const i=AQD.indexOf(u);return i<AQD.length-1?`<button class="btn pri" data-aq="open" data-u="${AQD[i+1][0]}">الوحدة التالية ›</button>`:''})()}</div>`}
+function aqCert(){const o=aqx();return`<div class="card aqcert" id="aqcert"><div class="aqc-in"><small>خادم العترة</small><h2>شهادة إتمام</h2><p>دورة أصول الدين</p><b class="aqn">${esc(o.name||'…')}</b><p class="sm">أتمّ دراسة أصول الدين الخمسة: التوحيد، والعدل، والنبوة، والإمامة، والمعاد، واجتاز اختباراتها.</p><small>${esc(new Date(o.at||Date.now()).toLocaleDateString('ar-IQ'))}</small></div>
+ <label for="aqname">اكتب اسمك على الشهادة</label><div class="row"><input id="aqname" value="${esc(o.name||'')}" style="flex:1"><button class="btn" data-aq="name">حفظ</button><button class="btn pri" data-aq="share">مشاركة</button></div></div>`}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-aq]');if(!e)return;const a=e.dataset.aq,o=aqx();
+ if(a==='open'){AQ.u=e.dataset.u;AQ.ans={};route();scrollTo(0,0);return}
+ if(a==='back'){AQ.u='';route();return}
+ if(a==='ans'){const u=AQD.find(z=>z[0]===AQ.u);AQ.ans[+e.dataset.q]=+e.dataset.j;if(u&&u[4].every((q,qi)=>AQ.ans[qi]===q[2])&&!o.done[u[0]]){o.done[u[0]]=1;if(AQD.every(z=>o.done[z[0]])&&!o.at)o.at=Date.now();save();toast('أحسنت! أتممت وحدة '+u[1])}route();return}
+ if(a==='name'){const v=(document.getElementById('aqname')||{}).value||'';o.name=v.trim().slice(0,60);save();route();return}
+ if(a==='share'){const v=((document.getElementById('aqname')||{}).value||o.name||'').trim();if(v&&v!==o.name){o.name=v.slice(0,60);save()}const t=`🎓 أتممتُ «دورة أصول الدين» في تطبيق خادم العترة${o.name?' — '+o.name:''}: التوحيد، العدل، النبوة، الإمامة، المعاد.`;
+  if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('نُسخ النص')}catch(_){}}return}});
+
+/* ---------- دليل الزواج ---------- */
+const ZW=[
+ ['حكم الزواج','الزواج مستحب مؤكد، ويجب على من يخاف الوقوع في الحرام بتركه.','4086','8661'],
+ ['صيغة العقد','لا بد من صيغة لفظية: إيجاب من الزوجة أو وكيلها، كأن تقول «زوّجتك نفسي على الصداق المعلوم»، وقبول من الزوج أو وكيله: «قبلت التزويج». وتكون بالعربية لمن يقدر عليها، ويكفي غيرها مما يؤدي المعنى لمن لا يحسنها.','11173','11173'],
+ ['القصد والرضا','يجب أن يقصد الطرفان معنى العقد، وأن يكون رضا الزوجين حقيقياً. ولا يجوز إكراه أحد على الزواج، ولو وقع العقد بإكراه ثم رضيا به بعدُ صحّ، والأحوط إعادته.','3946','3946'],
+ ['إذن ولي البكر','البكر البالغة الرشيدة إذا لم تكن مستقلة في شؤون حياتها تحتاج في زواجها إلى إذن أبيها أو جدّها لأبيها، وكذلك المستقلة على الأحوط لزوماً. ولو عُقد عليها دون إذنه ثم أذن بعد ذلك صحّ العقد.','22182','22182'],
+ ['متى يسقط إذن الولي؟','لا يُعتبر إذن الولي في الثيّب، ولا إذا منع البنت من الزواج بكفء ترغب فيه شرعاً وعرفاً.','4177','4177'],
+ ['الشهود','لا يُشترط الإشهاد في صحة عقد الزواج الدائم، وإن كان مستحباً لما فيه من الإعلان وحفظ الحقوق.','3830','3830'],
+ ['عقد المحكمة','التسجيل في المحكمة وحده لا يكفي، بل لا بد من إجراء الصيغة الشرعية بشروطها.','4180','4180'],
+ ['تعيين الزوجين','يجب أن يكون الزوج والزوجة معيّنين في العقد، فلا يصح «زوّجتك إحدى بناتي» بلا تعيين.','book/13/655','book']];
+function vZawaj(){return top('دليل الزواج')+`<p class="mut">أهم ما يحتاجه المقبلون على الزواج من أحكام العقد، مختصراً بعبارة ميسّرة من فتاوى سماحة السيد السيستاني (دام ظله)، مع رابط كل مسألة في موقع مكتبه.</p>
+ ${ayahBlock([30,21])}
+ ${ZW.map(([t,d,,u])=>`<div class="card"><h3>${t}</h3><p>${esc(d)}</p><a class="sm" href="${u==='book'?'https://www.sistani.org/arabic/book/13/655/':'https://www.sistani.org/'+u}" target="_blank" rel="noopener">المصدر: موقع مكتب السيد السيستاني ‹</a></div>`).join('')}
+ <div class="card"><h3>قبل العقد</h3><ol class="xsteps"><li>اسأل عن الدين والخُلُق قبل كل شيء، وتعارفا بالقدر الجائز بحضور الأهل.</li><li>اتفقا على المهر والشروط بوضوح، واكتباها.</li><li>اطلبا إجراء العقد عند من يحسن الصيغة من أهل العلم، ثم سجّلاه في المحكمة حفظاً للحقوق.</li><li>استعينا بالدعاء وصلاة الحاجة، فالتوفيق من الله.</li></ol></div>
+ <div class="sosbar" style="background:var(--card)">هذا تبسيط للتعليم وليس بديلاً من الرسالة العملية. في المسائل الخاصة (الزواج المؤقت، الطلاق، اختلاف الدين، الرضاع) ارجع إلى <a href="#x-marja">اسأل المرجع</a>.</div>`}
+
+/* ---------- حاسبة الميراث ---------- */
+const IR={r:''};
+function vIrth(){const g=k=>{const e=document.getElementById(k);return e?e.value:''};
+ return top('حاسبة الميراث')+`<p class="mut">تقسيم التركة في الحالة الأكثر شيوعاً: أن يترك الميت ولداً ذكراً واحداً على الأقل. يُقدَّم قبل القسمة: تجهيز الميت، ثم الديون، ثم الوصية في حدود الثلث.</p>
+ <div class="card"><label for="irv">صافي التركة (بعد الديون والوصية)</label><input id="irv" inputmode="decimal" placeholder="مثلاً ١٠٠٠٠٠٠٠٠">
+ <label for="irsp">الزوج أو الزوجة</label><select id="irsp"><option value="0">لا يوجد</option><option value="h">زوج (الميتة امرأة)</option><option value="w1">زوجة واحدة</option><option value="w2">زوجتان</option><option value="w3">ثلاث زوجات</option><option value="w4">أربع زوجات</option></select>
+ <label for="irp">الأبوان الأحياء</label><select id="irp"><option value="0">لا يوجد</option><option value="f">الأب فقط</option><option value="m">الأم فقط</option><option value="fm">الأب والأم</option></select>
+ <div class="row"><div style="flex:1"><label for="irs">عدد الأبناء الذكور</label><input id="irs" inputmode="numeric" value="1"></div><div style="flex:1"><label for="ird">عدد البنات</label><input id="ird" inputmode="numeric" value="0"></div></div>
+ <div class="row" style="margin-top:10px"><button class="btn pri" data-ir="calc">احسب</button></div>${IR.r}</div>
+ <div class="card"><h3>تنبيهات مهمة</h3><ul class="sm"><li>الزوجة لا ترث من عين الأرض، وإنما من قيمة البناء والأشجار ومن سائر المال المنقول؛ فإن كان في التركة أرض فالحساب يختلف.</li><li>للولد الأكبر «الحبوة» من مختصات أبيه (كخاتمه ومصحفه وثيابه) بشروط مذكورة في الرسالة.</li><li>إن لم يكن للميت ابن ذكر، أو كان ورثته من الإخوة والأجداد، فالقسمة تختلف: ارجع إلى مكتب المرجع أو وكيله.</li></ul>${note()}</div>`}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-ir]');if(!e)return;const v=+String((document.getElementById('irv')||{}).value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g,'');
+ const sp=document.getElementById('irsp').value,p=document.getElementById('irp').value,toN=id=>Math.max(0,Math.floor(+String(document.getElementById(id).value||0).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))||0));
+ const ns=toN('irs'),nd=toN('ird');
+ if(!v){IR.r='<p class="bad">اكتب مبلغ التركة.</p>';route();return}
+ if(ns<1){IR.r='<div class="res">هذه الحاسبة للحالة التي فيها ابن ذكر واحد على الأقل. إذا كان الأولاد بناتاً فقط، فالقسمة فيها ردّ وتفصيل؛ ارجع إلى مكتب المرجع أو وكيله.</div>';route();return}
+ const rows=[];let used=0;const add=(t,f)=>{const a=v*f;used+=a;rows.push([t,a,f])};
+ if(sp==='h')add('الزوج (الربع)',1/4);else if(sp[0]==='w'){const k=+sp[1];add(k>1?`الزوجات (الثمن بينهن، لكل واحدة ${money(v/8/k)})`:'الزوجة (الثمن)',1/8)}
+ if(p.includes('f'))add('الأب (السدس)',1/6);if(p.includes('m'))add('الأم (السدس)',1/6);
+ const rest=v-used,units=ns*2+nd,u=rest/units;
+ rows.push([`الأبناء ${A(ns)} (لكل ابن ${money(u*2)})`,u*2*ns,null]);if(nd)rows.push([`البنات ${A(nd)} (لكل بنت ${money(u)})`,u*nd,null]);
+ IR.r=`<div class="res"><table class="irt">${rows.map(([t,a])=>`<tr><td>${t}</td><td><b>${money(a)}</b></td></tr>`).join('')}</table><p class="sm">الباقي بعد فروض الزوج والأبوين يُقسم على الأولاد، للذكر مثل حظ الأنثيين.</p></div>`;route()});
+
+/* ---------- التحديات الروحية ---------- */
+const CHL=[['ashura','زيارة عاشوراء','أربعين يوماً','#x-maf','زيارة عاشوراء'],['ahd','دعاء العهد','أربعين صباحاً، فمن قرأه كان من أنصار القائم (عج) كما في الرواية','#x-maf','دعاء العهد'],['layl','صلاة الليل','أربعين ليلة ولو مختصرة','#x-g-layl',''],['juz','جزء من القرآن','كل يوم جزء، فتختم مرة وثلث','#x-khatma',''],['istighfar','الاستغفار سبعين مرة','«أستغفر الله ربي وأتوب إليه»','#x-misbaha','']];
+const chx=()=>{const x=st();if(!isO(x.chal))x.chal={};return x.chal};
+function chDays(c){return Object.keys(c.d||{}).length}
+function chToday(){const c=chx(),k=dkey();return Object.entries(c).filter(([id,o])=>isO(o)&&o.s&&!o.end&&!(o.d||{})[k]&&chDays(o)<40).map(([id])=>CHL.find(z=>z[0]===id)).filter(Boolean)}
+function vChal(){const c=chx(),k=dkey();
+ return top('التحديات الروحية')+`<p class="mut">روي عن النبي (ص): «من أخلص لله أربعين يوماً جرت ينابيع الحكمة من قلبه على لسانه». اختر عملاً والتزم به أربعين يوماً، وسجّل كل يوم ما أنجزت.</p>
+ ${CHL.map(([id,t,d,h,q])=>{const o=c[id];const on=isO(o)&&o.s;const n=on?chDays(o):0;const dn=on&&(o.d||{})[k];
+  return`<div class="card chc${on?' on':''}"><div class="ch">${xi('flag')}<div class="grow"><h3 style="margin:0">${t}</h3><span class="sm mut">${esc(d)}</span></div>${on?`<span class="pill">${A(n)}/٤٠</span>`:''}</div>
+  ${on?`<div class="chgrid">${Array.from({length:40},(_,j)=>`<i class="${j<n?'on':''}"></i>`).join('')}</div>
+  <div class="row">${n>=40?'<b class="ok">✓ أتممت الأربعين، تقبّل الله</b>':`<button class="btn ${dn?'':'pri'}" data-ch="day" data-k="${id}">${dn?'✓ أنجزته اليوم':'أنجزته اليوم'}</button>`}<a class="btn ghost" href="${h}"${q?` data-mfq="${esc(q)}"`:''}>افتح العمل</a><button class="btn ghost sm" data-ch="stop" data-k="${id}">إنهاء</button></div>`
+  :`<div class="row"><button class="btn pri" data-ch="start" data-k="${id}">ابدأ الأربعين</button><a class="btn ghost" href="${h}"${q?` data-mfq="${esc(q)}"`:''}>افتح العمل</a></div>`}</div>`}).join('')}
+ <p class="sm mut">إن فاتك يوم فلا تيأس، أكمل من حيث وقفت. سيذكّرك التطبيق في صفحة «اليوم» بما لم تنجزه.</p>`}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-ch]');if(!e)return;const a=e.dataset.ch,id=e.dataset.k,c=chx(),k=dkey();
+ if(a==='start'){c[id]={s:k,d:{}}}else if(a==='day'){const o=c[id];if(!o)return;o.d=o.d||{};if(o.d[k])delete o.d[k];else{o.d[k]=1;if(chDays(o)>=40)toast('أتممت الأربعين، تقبّل الله منك');else toast('أحسنت، تقبّل الله')}}
+ else if(a==='stop'){if(!confirm('إنهاء هذا التحدي ومسح تقدّمه؟'))return;delete c[id]}save();route()});
+{const _tc=todayCards;todayCards=function(){const h=_tc.apply(this,arguments);const L=chToday();if(!L.length)return h;
+ const card=`<a class="card dcard" href="#x-chal"><div class="ch">${xi('flag')}<div class="grow"><span class="sm mut">تحدّي الأربعين</span><h3 style="margin:0">لم تسجّل اليوم: ${esc(L.map(z=>z[1]).join('، '))}</h3></div><span class="go">‹</span></div></a>`;return card+h}}
+
+/* ---------- أحكام القضاء، وأعمال طريق الأربعين ---------- */
+{const _q=vQada;vQada=function(){return _q.apply(this,arguments)+`<details class="card"><summary>أهم أحكام القضاء</summary><ul class="sm" style="line-height:1.9">
+ <li>من فاتته فريضة يومية أو صلّاها باطلة وجب قضاؤها، عمداً كان الفوت أو نسياناً أو جهلاً. ولا قضاء على الحائض والنفساء لما فاتهما في أيام العذر.</li>
+ <li>وجوب القضاء موسّع، فلا تجب المبادرة ما لم يصل التأخير إلى حدّ التهاون.</li>
+ <li>لا يجب الترتيب بين الفوائت المتفرقة، إلا بين الظهرين والعشاءين من يوم واحد.</li>
+ <li>يجوز القضاء في أي وقت، ليلاً أو نهاراً، ويجوز تقديم الحاضرة عليه ما دام الوقت واسعاً.</li>
+ <li>ما فات في السفر يُقضى قصراً ولو في الوطن، وما فات في الحضر يُقضى تماماً ولو في السفر.</li>
+ <li>إذا شككت في عدد الفوائت يكفيك العدد المتيقَّن (الأقل).</li>
+ <li>يجوز التنفّل لمن عليه قضاء.</li>
+ <li>يجب على الولد الأكبر على الأحوط قضاء ما فات أباه لعذر، وله أن يستأجر من يقضي عنه.</li></ul>
+ <a class="sm" href="https://www.sistani.org/arabic/book/13/595/" target="_blank" rel="noopener">المصدر: المسائل المنتخبة، أحكام قضاء الصلاة ‹</a></details>`}}
+{const _a=vArb;vArb=function(){return _a.apply(this,arguments)+`<div class="card"><h3>أعمال الزائر في الطريق</h3><div class="vdchips"><a class="chip" href="#x-maf" data-mfq="زيارة الأربعين">زيارة الأربعين</a><a class="chip" href="#x-maf" data-mfq="زيارة عاشوراء">زيارة عاشوراء</a><a class="chip" href="#x-maf" data-mfq="الزيارة الجامعة">الزيارة الجامعة</a><a class="chip" href="#x-travel">صلاة المسافر</a><a class="chip" href="#x-shrines">دليل المراقد</a></div></div>`}}
+
+const VIEWS={nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
