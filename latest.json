@@ -1,30 +1,34 @@
 {
- "v": "4.7",
- "code": 37,
- "date": "2026-12-11",
+ "v": "4.8",
+ "code": 38,
+ "date": "2026-12-12",
  "notes": [
-  "إصلاح عمل التطبيق على أجهزة الآيفون القديمة"
+  "نهج البلاغة والصحيفة السجادية كاملين بلا إنترنت، مع البحث والقراءة الصوتية",
+  "تعلّم الوضوء والصلاة خطوة بخطوة بالرسوم",
+  "دورة العقائد: خمس وحدات مع اختبار وشهادة",
+  "دليل الزواج وحاسبة الميراث، وأحكام القضاء",
+  "التحديات الروحية: أربعون يوماً بعمل صالح"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.7.apk",
-   "sha256": "4878681906e0a51483265064a587b7ed0a8242f197c9ea8b8666c125d08ab2f6",
-   "size": 66768519
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.8.apk",
+   "sha256": "86049d6540c40c3241206d6fadd9ce75432db81bbee49648e13357aacd403556",
+   "size": 67226770
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.7.0.exe",
-   "sha256": "1da217e5836870d42b204467648a146706bd27a6778a830314f57f1fe2a08c18",
-   "size": 180679878
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.8.0.exe",
+   "sha256": "a68fefa030fbe724f3aed00909631a224cc1c07d6de57db5b6276bc30200f920",
+   "size": 180992039
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.7.0.AppImage",
-   "sha256": "b0751ae240d0f07a830784218ad826d4dd941b727ec8e414c4f723913547d380",
-   "size": 185256590
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.8.0.AppImage",
+   "sha256": "4aa3cff183cb1b6fa26e3e48d0382cd57bfc1b1b2caece59461731994c61c0fb",
+   "size": 185678269
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.7.0.deb",
-   "sha256": "a879696c844b3e968e29559129045082b34f9011b789c35b2b9b4ebe31837a23",
-   "size": 160948948
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.8.0.deb",
+   "sha256": "eb68dad0c7d410a749917b0e9bc41e26b32240dcae7399198190e63a4039a2ed",
+   "size": 161297332
   }
  }
 }
