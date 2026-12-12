@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p adraw
-          for a in 001 002 003 004 005 006; do curl -fsSL --retry 3 -o adraw/055$a.mp3 "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/055$a.mp3"; done
+          for a in 055001 055002 013028; do curl -fsSL --retry 3 -o adraw/$a.mp3 "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/$a.mp3"; done
           ls -la adraw
       - run: |
           git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
