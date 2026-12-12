@@ -1,34 +1,35 @@
 {
- "v": "4.9",
- "code": 39,
+ "v": "5.0",
+ "code": 40,
  "date": "2026-12-12",
  "notes": [
-  "تعلّم الغسل والتيمم خطوة بخطوة بالرسوم",
-  "دليل الطهارة: النجاسات والمطهّرات، وكم مرة تغسل",
-  "حاسبة القصر: هل أقصّر؟ من موقعك أو بمسافة الطريق",
-  "المقادير الشرعية: الفرسخ والكُرّ والصاع والمثقال",
-  "حاسبة الزكاة: الغلات والأنعام ومال التجارة"
+  "مختارات الأحاديث من أصول الكافي مبوّبة حسب الموضوع",
+  "رسالة الحقوق للإمام زين العابدين (ع) كاملة بلا إنترنت",
+  "تربية الأبناء والحقوق الزوجية",
+  "دروس التجويد بالأمثلة، وسجّل تلاوتك وقارنها بالقارئ",
+  "الخط الزمني للمعصومين، ومسيرة الإمام الحسين (ع) مرحلة مرحلة",
+  "مسابقة الأسبوع للعائلة، وصفحة الأسئلة الشائعة"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-4.9.apk",
-   "sha256": "f90db3631e6ee2e826abfac9e2f2a1b30ec433afccf7002041dfef4a28d4a8ec",
-   "size": 67259446
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-5.0.apk",
+   "sha256": "7440bda1febe925c0ff6cc232c6f7cf6065456eae9fc34d41de28ee41606deec",
+   "size": 67321653
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-4.9.0.exe",
-   "sha256": "6e4535559bd70abdc09736ecbfb9eb8d434d12cb84a6ab28aeb712ad98e50a02",
-   "size": 180997338
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-5.0.0.exe",
+   "sha256": "053b34dcc3a40a16c09a955def4a4b87aa244278cb2bbee7abec7f5fe90bd3a8",
+   "size": 181030934
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.9.0.AppImage",
-   "sha256": "c3ed243f44d5e2c4c2d9b3fe6fb2b4bf9102817bf83304c6337a7562c13353d1",
-   "size": 185690492
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.0.0.AppImage",
+   "sha256": "a07845495022a0f5fcaae458df5896516c93bd1d718f7e82b50442ea1cd59730",
+   "size": 185731390
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-4.9.0.deb",
-   "sha256": "ef71ed3336c767d2d37bd658315e125186fc956887541ddac7eb6733ab5e0a1c",
-   "size": 161303660
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.0.0.deb",
+   "sha256": "11e01612197a079452b614157736980ee6a9454d3632c473440b9ffd6a444569",
+   "size": 161332092
   }
  }
 }
