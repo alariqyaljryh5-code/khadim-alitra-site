@@ -680,6 +680,18 @@ body.rdon #xasc{display:none!important}
 .chgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}.chgrid i{aspect-ratio:1;border-radius:4px;background:var(--line,#ddd)}.chgrid i.on{background:var(--c1,#8a5bd8)}
 .irt{width:100%;border-collapse:collapse}.irt td{padding:6px 4px;border-bottom:1px solid var(--line,#ddd)}.irt td:last-child{text-align:end;white-space:nowrap}
 .lrfig .fgn{font-size:12px;font-weight:700}
+/* v5.0 */
+.sech{margin:18px 4px 8px;font-size:1.05em}
+.hdc .hadith{font-size:1.12em;line-height:2;margin:0}.hdft{align-items:center;margin-top:6px;gap:6px}
+.tjex{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line,#ddd)}.tjw{font-family:var(--qfont,inherit);font-size:1.35em}
+.zaxis{display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin:4px 0 6px;padding-inline-start:96px;padding-inline-end:70px}
+.zrow{display:flex;align-items:center;gap:8px;padding:4px 0;color:inherit;text-decoration:none}.zn{width:88px;flex:none;font-size:14px}.zy{width:64px;flex:none;text-align:end;opacity:.8}
+.zbar{position:relative;flex:1;height:12px;border-radius:6px;background:var(--line,#e4e4e4)}.zbar i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c1,#16a37a)}
+.tline{position:relative;margin:6px 0 12px;padding-inline-start:22px}.tline:before{content:'';position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line,#ddd)}
+.tli{position:relative;padding:8px 0}.tli>i{position:absolute;inset-inline-start:-20px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--c1,#16a37a);box-shadow:0 0 0 3px var(--bg,#fff)}
+.wkop{display:block;margin:6px 0;text-align:start;white-space:normal}
+.tjrec h3{display:flex;align-items:center;gap:6px}.tjrec h3 svg{width:20px;height:20px}
+.hdchips{display:flex;flex-wrap:wrap;gap:6px}.hdchips .chip{margin:0}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1333,7 +1345,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٤٫٩</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٠</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2386,7 +2398,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='4.9';
+const APPV='5.0';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2600,7 +2612,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=39,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=40,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -4869,7 +4881,201 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-zk]');if
 /* روابط من الحاسبات */
 {const _c=vCalc;vCalc=function(){return _c.apply(this,arguments)+`<div class="vdchips" style="margin-top:8px"><a class="chip" href="#x-zakat">حاسبة الزكاة</a><a class="chip" href="#x-maqadir">المقادير الشرعية</a><a class="chip" href="#x-travel">حاسبة القصر</a></div>`}}
 
-const VIEWS={tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+/* ===== v5.0: مختارات الأحاديث، رسالة الحقوق، تربية الأبناء، الحقوق الزوجية، التجويد، الخط الزمني للمعصومين، مسيرة الحسين (ع)، مسابقة الأسبوع، الأسئلة الشائعة ===== */
+Object.assign(XI,{
+ hadith:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>',
+ rights:'<path d="M12 3v18M6 21h12"/><circle cx="12" cy="6" r="2"/><path d="M4 10h16"/>',
+ child:'<circle cx="9" cy="6" r="2.5"/><circle cx="17" cy="9" r="2"/><path d="M5 21v-6a4 4 0 0 1 8 0v6M14 21v-4a3 3 0 0 1 6 0v4"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ time:'<path d="M12 3v18"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/><path d="M14 6h6M4 12h6M14 18h6"/>',
+ caravan:'<path d="M3 20h18"/><path d="M5 20l3-9 3 9M13 20l3-7 3 7"/><path d="M8 11V5l4 2-4 2"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7v.5M12 17h.01"/>'});
+Object.assign(ICX,{ahad:'hadith',huquq:'rights',tarbiya:'child',huqz:'ring',tajweed:'mic',zaman:'time',masira:'caravan',weekly:'trophy',faq:'help'});
+Object.assign(TINFO,{ahad:['مختارات الأحاديث','من أصول الكافي مبوّبة حسب الموضوع'],huquq:['رسالة الحقوق','للإمام زين العابدين (ع): خمسون حقاً'],tarbiya:['تربية الأبناء','روايات أهل البيت (ع) ونصائح لكل مرحلة'],
+ huqz:['الحقوق الزوجية','الحقوق المتبادلة بين الزوجين وأحكامها'],tajweed:['دروس التجويد','أحكام التلاوة بالأمثلة، وسجّل تلاوتك'],zaman:['الخط الزمني للمعصومين','أربعة عشر معصوماً على خط واحد'],
+ masira:['مسيرة الحسين (ع)','من المدينة إلى كربلاء والشام، مرحلة مرحلة'],weekly:['مسابقة الأسبوع','عشرة أسئلة جديدة كل أسبوع للعائلة'],faq:['الأسئلة الشائعة','كيف أستعمل التطبيق؟']});
+(function(){const add=(k,id,at)=>{const c=CATS.find(z=>z.k===k);if(c&&!c.items.includes(id)){at==null?c.items.push(id):c.items.splice(at,0,id);if(!CATMAP[id])CATMAP[id]=c}};
+ add('know','ahad',3);add('know','huquq',4);add('family','tarbiya',0);add('family','huqz');add('family','weekly');add('quran','tajweed',1);add('ahl','zaman',1);add('ahl','masira',2);add('season','masira');add('tools','faq',0)})();
+
+/* ---------- تحميل الأحاديث ---------- */
+let AHP=null;const AH={g:0,t:-1,q:''};
+function ahLoad(){if(window.AHAD)return Promise.resolve(true);if(AHP)return AHP;AHP=new Promise(res=>{const s=document.createElement('script');s.src='ahadith.js?v=1';s.async=true;s.onload=()=>{res(!!window.AHAD);const h=location.hash;if(/^#x-(ahad|huquq|tarbiya|huqz)/.test(h))route()};s.onerror=()=>{AHP=null;res(false)};document.head.appendChild(s)});return AHP}
+const ahWait=t=>top(t)+'<div class="card"><p>جارٍ فتح النصوص…</p></div>';
+function hdCard(t,ref,id){return`<div class="card hdc"><p class="hadith">${esc(t)}</p><div class="row hdft"><span class="sm mut grow">${esc(ref)}</span><button class="btn sm ghost" data-hd="copy" data-t="${esc(t+'\n— '+ref)}" aria-label="نسخ">نسخ</button></div></div>`}
+
+/* ---------- مختارات الأحاديث ---------- */
+function vAhad(){if(!window.AHAD){ahLoad();return ahWait('مختارات الأحاديث')}const G=AHAD.g,q=AH.q.trim();
+ if(AH.t>=0&&!q){const [name,ref,L]=G[AH.g][1][AH.t];return top('مختارات الأحاديث','#x-ahad','المختارات')+`<h1 style="margin-top:4px">${esc(name)}</h1><p class="sm mut">${esc(ref)}</p>${L.map(([n,t])=>hdCard(t,ref+'، الحديث '+A(n))).join('')}
+  <div class="row"><button class="btn ghost" data-hd="back">‹ الموضوعات</button></div><p class="sm mut">نقلنا متن الحديث كما في «الكافي» للشيخ الكليني، دون السند. ولا يعني إيراده الحكم بصحة سنده.</p>`}
+ return top('مختارات الأحاديث')+`<p class="mut">أحاديث أهل البيت (ع) من «أصول الكافي» للشيخ الكليني، مبوّبة حسب الموضوع، وتعمل بلا إنترنت.</p>
+ <input id="hdq" type="search" placeholder="ابحث في الأحاديث: الصبر، الجار، اللسان…" value="${esc(AH.q)}" aria-label="ابحث في الأحاديث" autocomplete="off">
+ <div id="hdres">${q?ahRes(q):ahHome()}</div>`}
+function ahHome(){return AHAD.g.map(([g,L],gi)=>`<h3 class="sech">${esc(g)}</h3><div class="hdchips">${L.map(([n,,h],ti)=>`<button class="chip" data-hd="open" data-g="${gi}" data-i="${ti}">${esc(n)} <small class="mut">${A(h.length)}</small></button>`).join('')}</div>`).join('')}
+function ahRes(q){const w=normA(q);const out=[];AHAD.g.forEach(([g,L])=>L.forEach(([name,ref,H])=>H.forEach(([n,t])=>{if(normA(t+' '+name).includes(w))out.push(hdCard(t,ref+'، الحديث '+A(n)))})));return out.length?`<p class="sm mut">${A(out.length)} حديثاً</p>`+out.slice(0,60).join(''):'<p class="mut center">لا نتائج.</p>'}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-hd]');if(!e)return;const a=e.dataset.hd;
+ if(a==='open'){AH.g=+e.dataset.g;AH.t=+e.dataset.i;route();scrollTo(0,0)}else if(a==='back'){AH.t=-1;route()}
+ else if(a==='copy'){try{navigator.clipboard.writeText(e.dataset.t);toast('نُسخ الحديث')}catch(_){toast('تعذّر النسخ')}}});
+document.addEventListener('input',ev=>{if(ev.target.id==='hdq'){AH.q=ev.target.value;clearTimeout(AH.tm);AH.tm=setTimeout(()=>{const b=document.getElementById('hdres');if(b&&window.AHAD)b.innerHTML=AH.q.trim()?ahRes(AH.q):ahHome()},250)}
+ else if(ev.target.id==='hqq'){const w=normA(ev.target.value.trim());document.querySelectorAll('.hqi').forEach(d=>{d.hidden=!!w&&!normA(d.textContent).includes(w)})}});
+
+/* ---------- رسالة الحقوق ---------- */
+function vHuquq(){if(!window.AHAD){ahLoad();return ahWait('رسالة الحقوق')}const R=AHAD.ris,on=RD.on&&RD.src==='huquq';
+ return top('رسالة الحقوق')+`<p class="mut">رسالة الإمام علي بن الحسين زين العابدين (ع) في الحقوق: حق الله، وحق النفس وجوارحها، وحقوق العبادات، وحقوق الناس من حولك.</p>
+ <div class="mfbar"><button class="btn pri" data-hq="read">${on?'⏹ أوقف القراءة':'🔊 اقرأ لي الرسالة'}</button></div>
+ <input id="hqq" type="search" placeholder="ابحث عن حق: الجار، الأم، المعلّم…" aria-label="ابحث في الحقوق" autocomplete="off">
+ <div class="mfread">${R.map(([t,x],i)=>`<details class="card hqi"${i===0?' open':''}><summary><b>${esc(t)}</b></summary><p class="hadith" data-pi="${i}">${esc(x)}</p></details>`).join('')}</div>
+ <p class="sm mut">النص من مكتبة «ثقلين» المفتوحة، وفي ألفاظ الرسالة اختلاف يسير بين نسخها.</p>`}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-hq]');if(!e||!window.AHAD)return;if(RD.on&&RD.src==='huquq'){rdStop();return}rdStart('huquq','رسالة الحقوق',AHAD.ris.map(([t,x])=>['t',x]),0).then(()=>route())});
+
+/* ---------- تربية الأبناء ---------- */
+const TRB=[['من الولادة إلى ٧ سنوات','سنوات اللعب والحب',['امنح طفلك الحب والأمان واللعب الكثير، فهي سنوات الحنان قبل التعليم.','قبّله وفرّحه، وأوفِ بما تعده به مهما كان صغيراً.','علّمه أسماء الله وأهل البيت (ع) والقصص القصيرة، بلا ضغط.','كن قدوته: يتعلّم الطفل مما يراك تفعله أكثر مما يسمعه منك.']],
+ ['من ٧ إلى ١٤ سنة','سنوات التعليم والتأديب',['علّمه القرآن والصلاة والوضوء خطوة بخطوة، وشجّعه بلطف.','ضع له قواعد واضحة قليلة، وكافئ الحسن أكثر مما تعاقب.','حدّد وقت الشاشات، وتابع ما يشاهده ومن يصاحبه.','علّمه السباحة والرياضة والمهارات النافعة.']],
+ ['من ١٤ إلى ٢١ سنة','سنوات الصحبة والمشورة',['صاحِب ابنك: استشره وأشركه في قرارات الأسرة.','علّمه الحلال والحرام قبل البلوغ، وحدّثه بصراحة واحترام.','امنحه ثقة ومسؤولية تتدرج مع نضجه.','كن قريباً لا رقيباً، فإن ابتعد عنك وجد غيرك.']]];
+function vTarbiya(){if(!window.AHAD){ahLoad();return ahWait('تربية الأبناء')}const ris=AHAD.ris.find(r=>r[0]==='حقّ الولد');
+ return top('تربية الأبناء')+`<p class="mut">ما ورد عن أهل البيت (ع) في الأولاد، مع نصائح عملية لكل مرحلة.</p>
+ ${ayahBlock([66,6])}
+ <h3 class="sech">ثلاث مراحل</h3><p class="sm mut">مستلهمة من الرواية: «الغلام يلعب سبع سنين، ويتعلم الكتاب سبع سنين، ويتعلم الحلال والحرام سبع سنين».</p>
+ ${TRB.map(([a,b,L])=>`<div class="card"><div class="ch"><span class="pill">${a}</span><h3 class="grow" style="margin:0">${b}</h3></div><ul class="sm" style="line-height:1.9;margin-top:8px">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+ <h3 class="sech">البلوغ والتكليف</h3><div class="card"><ul style="line-height:1.9"><li>تبلغ البنت بإكمال تسع سنين قمرية، وهي نحو ثماني سنوات ميلادية وثمانية أشهر وعشرين يوماً.</li><li>يبلغ الولد بإحدى العلامات: إكمال خمس عشرة سنة قمرية (نحو ١٤ سنة ميلادية و٧ أشهر)، أو نبات الشعر الخشن على العانة، أو خروج المني، أو نبات الشعر الخشن على الوجه وتحت الشفة.</li><li>ابدأ تعليمه الصلاة والصوم تدريجاً قبل البلوغ، ليصل إليه مستعداً.</li></ul>
+ <a class="sm" href="https://www.sistani.org/arabic/qa/3592/" target="_blank" rel="noopener">المصدر: استفتاءات مكتب السيد السيستاني في البلوغ ‹</a></div>
+ <h3 class="sech">من أحاديث أهل البيت (ع)</h3>${AHAD.par.map(([n,t,ref])=>hdCard(t,ref+'، الحديث '+A(n))).join('')}
+ ${ris?`<h3 class="sech">من رسالة الحقوق</h3>${hdCard(ris[1],'رسالة الحقوق للإمام زين العابدين (ع)')}`:''}
+ <div class="vdchips"><a class="chip" href="#x-learn">تعلّم الوضوء والصلاة</a><a class="chip" href="#x-kids">ركن الأطفال</a><a class="chip" href="#x-weekly">مسابقة الأسبوع</a><a class="chip" href="#x-names">أسماء المواليد</a></div>`}
+
+/* ---------- الحقوق الزوجية ---------- */
+const HQZ=[['على الزوج: النفقة','تجب على الزوج نفقة زوجته الدائمة: طعامها وكسوتها ومسكنها وما تحتاجه، بحسب شأنها نسبةً إلى حال زوجها. ولا تسقط إذا امتنعت لعذر كالحيض أو المرض.','book/16/879'],
+ ['على الزوج: المعاشرة بالمعروف','لا يجوز للزوج أن يهجر زوجته ويترك حقها الشرعي مدة طويلة، ولها أن تطالبه به.','qa/3447'],
+ ['على الزوجة: أمران فقط','لا يجب على الزوجة أن تطيع زوجها إلا في أمرين: حقّه في الاستمتاع، وألّا تخرج من البيت دون إذنه. وما عدا ذلك فلا تجب طاعته فيه.','qa/0446'],
+ ['الخروج لصلة الرحم','إذا منعها زوجها من صلة أرحامها، جاز لها الخروج إذا توقف صدق صلة الرحم عليه عرفاً.','qa/3447'],
+ ['عمل الزوجة','إذا تزوجها وهي عاملة، أو اشترطت العمل في العقد، فلها أن تعمل؛ وإلا فلا تخرج له دون رضاه.','qa/3447']];
+function vHuqz(){if(!window.AHAD){ahLoad();return ahWait('الحقوق الزوجية')}const ris=AHAD.ris.find(r=>r[0]==='حقّ الزوجة');
+ return top('الحقوق الزوجية')+`<p class="mut">ما لكلٍّ من الزوجين وما عليه، من فتاوى سماحة السيد السيستاني (دام ظله) وأحاديث أهل البيت (ع).</p>
+ ${ayahBlock([30,21])}${ayahBlock([4,19])}
+ <h3 class="sech">من الأحكام</h3>${HQZ.map(([t,d,u])=>`<div class="card"><h3>${t}</h3><p>${esc(d)}</p><a class="sm" href="https://www.sistani.org/arabic/${u}/" target="_blank" rel="noopener">المصدر: موقع مكتب السيد السيستاني ‹</a></div>`).join('')}
+ <h3 class="sech">من أحاديث أهل البيت (ع)</h3>${AHAD.mar.map(([n,t,ref])=>hdCard(t,ref+'، الحديث '+A(n))).join('')}
+ ${ris?hdCard(ris[1],'رسالة الحقوق للإمام زين العابدين (ع)'):''}
+ <div class="sosbar" style="background:var(--card)">البيت يقوم على المودة والرحمة قبل الحقوق. وفي الخلافات الكبيرة استعينا بحكَمٍ من أهلها وحكمٍ من أهله، أو <a href="#x-marja">اسأل المرجع</a>. <a href="#x-zawaj">دليل الزواج ‹</a></div>`}
+{const _z=vZawaj;vZawaj=function(){return _z.apply(this,arguments).replace('<div class="sosbar"','<a class="card dcard" href="#x-huqz"><div class="ch">'+xi('rights')+'<div class="grow"><h3 style="margin:0">الحقوق الزوجية</h3><span class="sm mut">ما لكلٍّ من الزوجين وما عليه</span></div><span class="go">‹</span></div></a><div class="sosbar"')}}
+
+/* ---------- التجويد ---------- */
+const TJ=[
+ ['nun','النون الساكنة والتنوين','للنون الساكنة والتنوين أربعة أحكام بحسب الحرف الذي بعدها.',[
+  ['الإظهار','تُنطق النون واضحة بلا غنّة زائدة إذا جاء بعدها أحد حروف الحلق الستة: ء هـ ع ح غ خ.',[['مَنْ آمَنَ',2,62],['يَنْهَوْنَ … وَيَنْأَوْنَ',6,26],['عَلِيمٌ حَكِيمٌ',4,26]]],
+  ['الإدغام بغنّة','تُدغم النون في الحرف التالي مع غنّة إذا كان من حروف «ينمو»: ي ن م و، في كلمتين.',[['مَنْ يَقُولُ',2,8],['مِنْ وَالٍ',13,11]]],
+  ['الإدغام بلا غنّة','تُدغم النون إدغاماً كاملاً بلا غنّة في اللام والراء.',[['مِنْ رَبِّهِمْ',2,5],['هُدًى لِلْمُتَّقِينَ',2,2]]],
+  ['الإقلاب','تُقلب النون ميماً مخفاة مع الغنّة إذا جاء بعدها حرف الباء.',[['أَنْبِئْهُمْ',2,33]]],
+  ['الإخفاء','تُنطق النون بين الإظهار والإدغام مع غنّة، قبل بقية الحروف الخمسة عشر.',[['مَنْ ذَا الَّذِي',2,255],['يُنْفِقُونَ',2,3]]]]],
+ ['mim','الميم الساكنة','لها ثلاثة أحكام.',[
+  ['الإخفاء الشفوي','تُخفى الميم الساكنة مع غنّة إذا جاء بعدها باء.',[['تَرْمِيهِمْ بِحِجَارَةٍ',105,4]]],
+  ['الإدغام الشفوي','تُدغم الميم الساكنة في ميم بعدها مع غنّة.',[['كَمْ مِنْ فِئَةٍ',2,249]]],
+  ['الإظهار الشفوي','تُظهر الميم الساكنة عند بقية الحروف.',[['أَلَمْ تَرَ',105,1]]]]],
+ ['ghunna','الغنّة','صوت يخرج من الأنف، وتظهر بوضوح في النون والميم المشدّدتين بمقدار حركتين.',[
+  ['النون والميم المشدّدتان','غُنّ في كل نون أو ميم مشدّدة.',[['الْجِنَّةِ وَالنَّاسِ',114,6]]]]],
+ ['qalqala','القلقلة','اضطراب الصوت عند النطق بأحد حروف «قطب جد» ساكناً، وتكون أوضح عند الوقف.',[
+  ['القلقلة الكبرى (عند الوقف)','تظهر بقوة إذا وقفت على الحرف.',[['أَحَدٌ',112,1],['الْفَلَقِ',113,1]]],
+  ['القلقلة الصغرى (وسط الكلام)','تظهر بخفة إذا كان الحرف ساكناً في وسط الكلمة أو مشدّداً موقوفاً عليه.',[['وَتَبَّ',111,1]]]]],
+ ['lam','اللام الشمسية والقمرية','لام «الـ» التعريف.',[
+  ['اللام الشمسية','تُدغم ولا تُنطق، ويُشدّد الحرف الذي بعدها.',[['وَالشَّمْسِ',91,1]]],
+  ['اللام القمرية','تُظهر وتُنطق ساكنة.',[['وَالْقَمَرِ',91,2]]]]],
+ ['madd','المدود','إطالة الصوت بحرف المد (ا و ي). ومقاديرها هنا برواية حفص عن عاصم من طريق الشاطبية.',[
+  ['المد الطبيعي','حركتان، ولا يقوم الحرف إلا به.',[['قَالَ',2,30]]],
+  ['المد المتصل','حرف المد وبعده همزة في الكلمة نفسها: أربع أو خمس حركات وجوباً.',[['جَاءَ',110,1]]],
+  ['المد المنفصل','حرف المد في آخر كلمة والهمزة في أول التي بعدها: أربع أو خمس حركات جوازاً.',[['إِنَّا أَعْطَيْنَاكَ',108,1]]],
+  ['المد اللازم','حرف المد وبعده سكون أصلي أو تشديد: ست حركات.',[['الضَّالِّينَ',1,7],['الم',2,1]]],
+  ['المد العارض للسكون','حرف المد وبعده حرف سكّنته للوقف: حركتان أو أربع أو ست.',[['الْعَالَمِينَ',1,2]]],
+  ['مد اللين','الواو أو الياء الساكنة بعد فتح، عند الوقف.',[['قُرَيْشٍ',106,1]]]]],
+ ['tafkhim','التفخيم والترقيق','التفخيم تسمين الحرف، والترقيق تنحيفه.',[
+  ['حروف الاستعلاء','تُفخّم دائماً حروف «خصّ ضغط قظ».',[['الصِّرَاطَ',1,6]]],
+  ['لام لفظ الجلالة','تُفخّم بعد الفتح والضم، وتُرقّق بعد الكسر.',[['بِسْمِ اللَّهِ',1,1]]],
+  ['الراء','تُفخّم إذا كانت مفتوحة أو مضمومة، وتُرقّق إذا كانت مكسورة.',[['رَبِّ',1,2]]]]]];
+const TJS={k:'nun',rec:null,url:'',on:false,au:null,t0:0};
+const tjUrl=(s,a)=>'https://everyayah.com/data/Husary_Muallim_128kbps/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
+function vTajweed(){const sec=TJ.find(z=>z[0]===TJS.k)||TJ[0];
+ return top('دروس التجويد')+`<p class="mut">أحكام التلاوة برواية حفص عن عاصم، مع مثال من القرآن لكل حكم. اضغط ▶ لتسمع المثال بصوت الشيخ محمود خليل الحصري (المصحف المعلّم)، ثم سجّل تلاوتك وقارن.</p>
+ <div class="vdtabs adtabs" role="tablist">${TJ.map(([k,t])=>`<button role="tab" class="${TJS.k===k?'on':''}" aria-selected="${TJS.k===k}" data-tj="tab" data-k="${k}"><b>${t}</b></button>`).join('')}</div>
+ <p>${esc(sec[2])}</p>
+ ${sec[3].map(([t,d,ex])=>`<div class="card tjr"><h3>${t}</h3><p>${esc(d)}</p>${ex.map(([w,s,a])=>`<div class="tjex"><button class="btn sm" data-tj="play" data-s="${s}" data-a="${a}" aria-label="استمع إلى المثال">▶</button><b class="tjw">${esc(w)}</b><span class="sm mut grow">${esc(Q()[s-1][0])} (${A(a)})</span></div>`).join('')}</div>`).join('')}
+ <div class="card tjrec"><h3>${xi('mic')} سجّل تلاوتك</h3><p class="sm mut">اقرأ أحد الأمثلة ثم استمع لنفسك وقارن بالقارئ. التسجيل يبقى على جهازك ولا يُرفع إلى أي مكان، ويُحذف عند مغادرة الصفحة.</p>
+ <div class="row"><button class="btn ${TJS.on?'':'pri'}" data-tj="rec">${TJS.on?'⏹ أوقف التسجيل':'⏺ ابدأ التسجيل'}</button>${TJS.url?'<button class="btn" data-tj="mine">▶ استمع لتلاوتك</button>':''}</div><div id="tjst" class="sm mut" aria-live="polite"></div></div>
+ <p class="sm mut">الاستماع يحتاج إلى إنترنت. للتعمق: تعلّم التجويد على يد معلّم متقن، فالتلقي أساس هذا العلم.</p>`}
+function tjStop(){if(TJS.au){try{TJS.au.pause()}catch(_){}TJS.au=null}}
+async function tjRec(){const st2=document.getElementById('tjst');
+ if(TJS.on&&TJS.rec){TJS.rec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('التسجيل غير مدعوم على هذا الجهاز');return}
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const r=new MediaRecorder(s);TJS.rec=r;
+  r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  r.onstop=()=>{s.getTracks().forEach(t=>t.stop());if(TJS.url)URL.revokeObjectURL(TJS.url);TJS.url=URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/webm'}));TJS.on=false;clearTimeout(TJS.lim);route()};
+  r.start();TJS.on=true;TJS.lim=setTimeout(()=>{if(TJS.on)r.stop()},60000);route()}
+ catch(e){toast('لم يُسمح باستعمال الميكروفون');if(st2)st2.textContent='اسمح للتطبيق باستعمال الميكروفون من إعدادات الجهاز.'}}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-tj]');if(!e)return;const a=e.dataset.tj;
+ if(a==='tab'){TJS.k=e.dataset.k;tjStop();route();return}
+ if(a==='play'){tjStop();if(!online()){toast('الاستماع يحتاج إلى إنترنت');return}const au=new Audio(tjUrl(e.dataset.s,e.dataset.a));TJS.au=au;au.play().catch(()=>toast('تعذّر التشغيل'));return}
+ if(a==='rec'){tjStop();tjRec();return}
+ if(a==='mine'&&TJS.url){tjStop();const au=new Audio(TJS.url);TJS.au=au;au.play().catch(()=>{})}});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#x-tajweed'){tjStop();if(TJS.on&&TJS.rec){try{TJS.rec.stop()}catch(_){}}if(TJS.url){URL.revokeObjectURL(TJS.url);TJS.url=''}}});
+
+/* ---------- الخط الزمني للمعصومين ---------- */
+const hy=s=>{const m=String(s).match(/([٠-٩0-9]+)هـ/);return m?+m[1].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)):null};
+function vZaman(){const M=MASUMIN,now=(hij()||{}).y||1448;const im=M.slice(2,14).map((m,i)=>{const s=i===0?11:hy(M[i+1][3]),e=i===11?now:hy(m[3]);return[m,s,e]});const lo=0,hi=270,pct=v=>((Math.min(v,hi)-lo)/(hi-lo)*100).toFixed(2);
+ return top('الخط الزمني للمعصومين')+`<p class="mut">الأربعة عشر معصوماً (ع) على خط واحد، مع فترة إمامة كل إمام بالسنة الهجرية.</p>
+ <div class="card"><h3>النبي (ص) والزهراء (ع)</h3><ul class="zmn"><li><b>${esc(M[0][0])}</b>: البعثة قبل الهجرة بثلاث عشرة سنة، والهجرة إلى المدينة سنة ١هـ، والوفاة ${esc(M[0][3])}.</li><li><b>${esc(M[1][0])}</b>: الولادة ${esc(M[1][2])}، والشهادة ${esc(M[1][3])}.</li></ul></div>
+ <div class="card"><h3>فترات الإمامة</h3><div class="zaxis"><span>١١هـ</span><span>١٠٠هـ</span><span>٢٠٠هـ</span><span>٢٦٠هـ</span></div>
+ ${im.map(([m,s,e],i)=>`<a class="zrow" href="#x-masumin"><span class="zn">${A(i+1)}. ${esc(m[1].split('،').pop().trim())}</span><span class="zbar"><i style="right:${pct(s)}%;width:${Math.max(1.2,pct(e)-pct(s))}%"></i></span><span class="zy sm">${A(s)}–${i===11?'…':A(e)}هـ</span></a>`).join('')}
+ <p class="sm mut">إمامة كل إمام تبدأ بشهادة الإمام الذي قبله. وإمامة صاحب الزمان (عج) مستمرة منذ ٢٦٠هـ.</p></div>
+ <div class="tline">${M.map(m=>`<div class="tli"><i></i><div><b>${esc(m[0])}</b><div class="sm mut">${esc(m[1])}</div><div class="sm">الولادة: ${esc(m[2])}</div><div class="sm">${/غيبة|الغيبة/.test(m[3])?'':'الشهادة: '}${esc(m[3])}</div><div class="sm mut">${esc(m[4])}</div></div></div>`).join('')}</div>
+ <p class="sm mut">التواريخ على المشهور، وفي بعضها روايات أخرى.</p>`}
+
+/* ---------- مسيرة الحسين (ع) ---------- */
+const MSR=[['من المدينة إلى مكة',[['٢٨ رجب ٦٠هـ','المدينة المنورة','خرج الإمام الحسين (ع) بأهل بيته من المدينة ليلاً، بعد أن طولب بالبيعة ليزيد فأبى.'],['٣ شعبان ٦٠هـ','مكة المكرمة','دخل مكة وأقام بها أكثر من أربعة أشهر، والناس يقصدونه.'],['شهر رمضان ٦٠هـ','مكة المكرمة','توالت عليه كتب أهل الكوفة يدعونه إليهم، فأرسل ابن عمه مسلم بن عقيل إليها.'],['شوال ٦٠هـ','الكوفة','وصل مسلم بن عقيل الكوفة وبايعه الآلاف، فكتب إلى الإمام بذلك.']]],
+ ['من مكة إلى كربلاء',[['٨ ذي الحجة ٦٠هـ','مكة المكرمة','خرج من مكة يوم التروية متوجهاً إلى العراق، صوناً لحرمة البيت الحرام أن تُهتك بقتله فيه.'],['٩ ذي الحجة ٦٠هـ','الكوفة','استشهد مسلم بن عقيل وهانئ بن عروة بعد أن تفرّق الناس عن مسلم.'],['في الطريق','الثعلبية وزُبالة','بلغه خبر استشهاد مسلم وهانئ، ثم خبر رسوله عبد الله بن يقطر، فأذن لمن معه بالانصراف، فتفرّق من تبعه طمعاً وبقي خُلّص أصحابه.'],['في الطريق','شَراف وذو حُسُم','لقيه الحر بن يزيد الرياحي بألف فارس ليمنعه من الرجوع، فسقاهم الإمام وخيولهم الماء.'],['٢ محرم ٦١هـ','كربلاء','نزل الإمام أرض كربلاء.']]],
+ ['في كربلاء',[['٣ محرم','كربلاء','وصل عمر بن سعد بأربعة آلاف مقاتل، ثم تتابعت الجيوش.'],['٧ محرم','كربلاء','حيل بين معسكر الإمام الحسين (ع) وماء الفرات.'],['٩ محرم','تاسوعاء','زحف الجيش عصراً، فاستمهلهم الإمام ليلة يصلي فيها ويدعو ويتلو القرآن.'],['ليلة العاشر','كربلاء','أذن لأصحابه بالانصراف، فأبوا إلا الشهادة معه، وباتوا بين راكع وساجد وقارئ للقرآن.'],['١٠ محرم صباحاً','عاشوراء','خطب الإمام في الجيش يذكّرهم بالله، والتحق به الحر بن يزيد تائباً.'],['ظهر عاشوراء','عاشوراء','صلّى الإمام بأصحابه صلاة الظهر، واستشهد الأصحاب واحداً بعد واحد.'],['عاشوراء','بنو هاشم','استشهد علي الأكبر، والقاسم بن الحسن، وأبو الفضل العباس، وعبد الله الرضيع، وسائر بني هاشم.'],['عصر عاشوراء','الشهادة','استشهد الإمام الحسين (ع)، ثم أُحرقت الخيام ونُهب الرحل.']]],
+ ['بعد عاشوراء',[['١١ محرم','إلى الكوفة','سِير بالعيال أسارى إلى الكوفة، ومعهم الإمام زين العابدين والسيدة زينب (ع).'],['في الكوفة','الكوفة','خطبت السيدة زينب (ع) في أهل الكوفة، وردّت على ابن زياد في مجلسه.'],['١٢–١٣ محرم','كربلاء','دُفنت الأجساد الطاهرة بحضور الإمام زين العابدين (ع) وبمعونة بني أسد.'],['١ صفر ٦١هـ','الشام','دخل الركب الشام على المشهور.'],['في الشام','دمشق','خطبت السيدة زينب (ع) في مجلس يزيد، وخطب الإمام زين العابدين (ع) في المسجد الأموي.'],['٢٠ صفر ٦١هـ','كربلاء','زار جابر بن عبد الله الأنصاري ومعه عطية العوفي قبر الإمام الحسين (ع)، فكان أول من زاره في الأربعين.'],['بعد ذلك','المدينة','رجع آل البيت (ع) إلى المدينة. وفي مرورهم بكربلاء وتاريخه خلاف بين المؤرخين.']]]];
+function vMasira(){return top('مسيرة الحسين (ع)')+`<p class="mut">رحلة الإمام الحسين (ع) من المدينة إلى كربلاء، وما جرى بعدها إلى رجوع الركب، مرحلة مرحلة.</p>
+ <div class="card hl center"><p class="hadith" style="margin:0">إِنِّي لَمْ أَخْرُجْ أَشِراً وَلَا بَطِراً، وَلَا مُفْسِداً وَلَا ظَالِماً، وَإِنَّمَا خَرَجْتُ لِطَلَبِ الْإِصْلَاحِ فِي أُمَّةِ جَدِّي (ص)</p><p class="sm mut">من وصيته لأخيه محمد بن الحنفية</p></div>
+ ${MSR.map(([t,L],i)=>`<h3 class="sech">${A(i+1)}. ${t}</h3><div class="tline">${L.map(([d,p,x])=>`<div class="tli"><i></i><div><b>${d}</b> <span class="sm mut">· ${p}</span><p style="margin:4px 0 0">${x}</p></div></div>`).join('')}</div>`).join('')}
+ <div class="vdchips"><a class="chip" href="#x-muharram">برنامج محرّم</a><a class="chip" href="#x-maf" data-mfq="زيارة عاشوراء">زيارة عاشوراء</a><a class="chip" href="#x-husain">القسم الحسيني</a><a class="chip" href="#x-arb">مسير الأربعين</a></div>
+ <p class="sm mut">المصادر: «الإرشاد» للشيخ المفيد، و«اللهوف» للسيد ابن طاووس. والتواريخ على المشهور، وفي بعضها اختلاف بين الروايات.</p>`}
+
+/* ---------- مسابقة الأسبوع ---------- */
+const WK={i:-1,rev:false,sc:{}};
+function wkNo(){const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()*100+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)}
+function wkRand(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+function wkSet(){const r=wkRand(wkNo()),pool=QB.filter(q=>q[1]<=3),out=[],used=new Set();while(out.length<10&&used.size<pool.length){const j=Math.floor(r()*pool.length);if(used.has(j))continue;used.add(j);const q=pool[j];const op=q.slice(3,7).map((t,k)=>[t,k===0]);for(let k=op.length-1;k>0;k--){const m=Math.floor(r()*(k+1));[op[k],op[m]]=[op[m],op[k]]}out.push([q[0],q[2],op])}return out}
+const wkx=()=>{const x=st();if(!isO(x.wk))x.wk={};return x.wk};
+function vWeekly(){const L=wkSet(),P=(st().fmn||[]).filter(Boolean),wn=wkNo(),hist=wkx();
+ if(WK.i<0){const last=hist[wn];return top('مسابقة الأسبوع')+`<p class="mut">عشرة أسئلة جديدة كل أسبوع للعائلة. يقرأ أحدكم السؤال بصوت عالٍ، ومن أجاب صواباً يُضغط على اسمه.</p>
+  <div class="card"><label for="wkp">أسماء المتسابقين (اسم في كل سطر)</label><textarea id="wkp" rows="4">${esc(P.join('\n'))}</textarea><div class="row" style="margin-top:10px"><button class="btn pri" data-wk="go">ابدأ مسابقة هذا الأسبوع</button></div></div>
+  ${last?`<div class="card"><h3>نتيجتكم هذا الأسبوع</h3>${wkTable(last)}</div>`:''}
+  ${Object.keys(hist).filter(k=>+k!==wn).sort().reverse().slice(0,4).map(k=>`<details class="card"><summary>أسبوع سابق</summary>${wkTable(hist[k])}</details>`).join('')}
+  <p class="sm mut">الأسئلة تتجدد تلقائياً كل أسبوع من بنك أسئلة التطبيق، وهي نفسها لكل الأسر في الأسبوع نفسه.</p>`}
+ if(WK.i>=L.length){return top('مسابقة الأسبوع')+`<div class="card center"><h2>🏆 انتهت المسابقة</h2>${wkTable(WK.sc)}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" data-wk="end">تم</button></div></div>`}
+ const [c,q,op]=L[WK.i];
+ return top('مسابقة الأسبوع')+`<div class="wtop"><span class="pill">${esc(QCAT[c]||'')}</span><span>${A(WK.i+1)} من ${A(L.length)}</span></div>
+ <div class="card"><h2 style="line-height:1.6">${esc(q)}</h2>${op.map(([t,ok])=>`<div class="chip wkop${WK.rev&&ok?' ok':''}">${esc(t)}</div>`).join('')}
+ ${WK.rev?`<p class="sm mut" style="margin-top:10px">من أجاب صواباً؟</p><div class="vdchips">${Object.keys(WK.sc).map(n=>`<button class="chip" data-wk="pt" data-n="${esc(n)}">+١ ${esc(n)} <b>${A(WK.sc[n])}</b></button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-wk="next">السؤال التالي ›</button></div>`
+ :`<div class="row" style="margin-top:12px"><button class="btn pri" data-wk="rev">أظهر الجواب</button></div>`}</div>`}
+function wkTable(sc){const L=Object.entries(sc||{}).sort((a,b)=>b[1]-a[1]);return L.length?`<table class="irt">${L.map(([n,v],i)=>`<tr><td>${i===0&&v>0?'🥇 ':''}${esc(n)}</td><td><b>${A(v)}</b></td></tr>`).join('')}</table>`:''}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-wk]');if(!e)return;const a=e.dataset.wk;
+ if(a==='go'){const P=String((document.getElementById('wkp')||{}).value||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8);if(!P.length){toast('اكتب اسماً واحداً على الأقل');return}st().fmn=P;save();WK.sc=Object.fromEntries(P.map(n=>[n,0]));WK.i=0;WK.rev=false}
+ else if(a==='rev')WK.rev=true;else if(a==='pt'){WK.sc[e.dataset.n]=(WK.sc[e.dataset.n]||0)+1}
+ else if(a==='next'){WK.i++;WK.rev=false;if(WK.i>=10){wkx()[wkNo()]=WK.sc;save()}}
+ else if(a==='end'){WK.i=-1}route()});
+
+/* ---------- الأسئلة الشائعة ---------- */
+const FAQ=[['هل يعمل التطبيق بلا إنترنت؟','نعم في معظمه: القرآن الكريم، ومفاتيح الجنان، ونهج البلاغة، والصحيفة السجادية، والأحاديث، والمواقيت والأذان، والأدلة الفقهية، والحاسبات. ويحتاج إلى إنترنت: تلاوات القرّاء (إلا ما نزّلته)، والمرئيات، والمساعد الذكي، والأخبار.','#x-dl','التنزيلات'],
+ ['كيف أضبط مدينتي ومواقيت الصلاة؟','من الإعدادات اختر مدينتك، أو استعمل «موقعي الحالي».','#x-settings','الإعدادات'],
+ ['لماذا لا يُرفع الأذان والتطبيق مغلق؟','على أندرويد: اسمح للتطبيق بالإشعارات والمنبّهات الدقيقة، واستثنه من توفير البطارية. وعلى الآيفون: تمنع قيود أبل تشغيل الأذان والتطبيق مغلق، فيعمل وهو مفتوح.','#x-settings','الإعدادات'],
+ ['على أي مرجع الأحكام؟','الأحكام الفقهية في التطبيق على فتاوى سماحة السيد علي السيستاني (دام ظله)، مع رابط المصدر في موقع مكتبه. وفي المسائل الخاصة ارجع إلى مكتبه أو وكلائه.','#x-marja','اسأل المرجع'],
+ ['أين تُحفظ بياناتي؟','على جهازك فقط: لا حساب ولا تسجيل. ويمكنك أخذ نسخة احتياطية ونقلها إلى جهاز آخر. وتقارير الأعطال مجهولة الهوية واختيارية، وتطفئها من صفحة التحديث.','#x-backup','النسخ الاحتياطي'],
+ ['كيف أكبّر الخط أو أفعّل الوضع الليلي؟','من صفحة الإعدادات تجد حجم الخط والوضع الليلي.','#x-settings','الإعدادات'],
+ ['كيف أحدّث التطبيق؟','يتحقق التطبيق من التحديثات تلقائياً، ويمكنك فحصها يدوياً من صفحة التحديث.','#x-update','التحديث'],
+ ['وجدت خطأً أو عندي اقتراح','يسعدنا ذلك: أرسله من صفحة الملاحظات، وسنراجعه في التحديث القادم.','#x-feedback','أرسل ملاحظة']];
+function vFaq(){return top('الأسئلة الشائعة')+`<input id="fqq" type="search" placeholder="ابحث في الأسئلة…" aria-label="ابحث في الأسئلة" autocomplete="off">${FAQ.map(([q,a,h,l])=>`<details class="card fqi"><summary><b>${q}</b></summary><p>${a}</p><a class="btn sm" href="${h}">${l} ‹</a></details>`).join('')}
+ <p class="sm mut center">خادم العترة · تصميم م. مسلم هاني صادق</p>`}
+document.addEventListener('input',ev=>{if(ev.target.id==='fqq'){const w=normA(ev.target.value.trim());document.querySelectorAll('.fqi').forEach(d=>{d.hidden=!!w&&!normA(d.textContent).includes(w)})}});
+
+const VIEWS={ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}

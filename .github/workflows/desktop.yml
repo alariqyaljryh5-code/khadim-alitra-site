@@ -2,7 +2,7 @@ name: Build desktop apps
 on:
   push:
     branches: [main]
-    paths: ['desktop/**', 'app/index.html', 'app/adhan/**', 'app/book/**', 'app/mafatih.js', 'app/nahj.js', 'app/sahifa.js', '.github/workflows/desktop.yml']
+    paths: ['desktop/**', 'app/index.html', 'app/adhan/**', 'app/book/**', 'app/mafatih.js', 'app/nahj.js', 'app/sahifa.js', 'app/hikam.js', 'app/ahadith.js', '.github/workflows/desktop.yml']
   workflow_dispatch:
 permissions:
   contents: write
