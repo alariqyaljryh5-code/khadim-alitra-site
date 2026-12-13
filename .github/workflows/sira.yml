@@ -1,9 +1,10 @@
 name: Sira texts
-on: { workflow_dispatch: { inputs: { script: { default: probe_sira4.py } } } }
+on: { workflow_dispatch: { inputs: { script: { default: fetch_sira.py } } } }
 permissions: { contents: write }
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - run: pip install beautifulsoup4 lxml -q && python3 tools/${{ inputs.script }}
