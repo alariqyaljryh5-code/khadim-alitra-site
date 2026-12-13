@@ -1,0 +1,46 @@
+"""Builds tiktok.json from the TikTok accounts the app owner approved. Runs daily; keeps earlier entries.
+Each clip is sorted into the app's sections by its words, and clips with blocked words are left out."""
+import json, subprocess, os, time, re
+ACC=[  # handle, display name, default section(s)
+ ('imamhussainorg','العتبة الحسينية المقدسة',['ahl']),
+ ('aljawadaintv','قناة الجوادين: العتبة الكاظمية المقدسة',['ahl']),
+ ('h_320_h','أولياء النعم',['mawiza']),
+]
+KW={
+ 'quran':['قرآن','القرآن','تلاوة','سورة','آية','ختمة','مصحف','ترتيل'],
+ 'dua':['دعاء','زيارة','مناجاة','كميل','الندبة','العهد','الصحيفة','مفاتيح الجنان','ذكر','تسبيح','صلوات','المراسم العبادية'],
+ 'poem':['قصيدة','لطمية','رادود','شعر','مدح','مديح','نعي','موكب عزاء','موكب','مواليد','أنشودة','انشودة'],
+ 'fiqh':['حكم','أحكام','احكام','فتوى','استفتاء','الوضوء','الصلاة','الصوم','الخمس','الزكاة','الطهارة','الحلال','الحرام','مسألة'],
+ 'story':['قصة','حكاية','كرامة','معجزة','رؤيا','حادثة','واقعة'],
+ 'mawiza':['موعظة','نصيحة','أخلاق','اخلاق','توبة','النفس','الصبر','القدوة','النجاح','الشباب','الأسرة','الاسرة','تربية','محاضرة','الشيخ','السيد'],
+ 'ahl':['الإمام','الامام','الحسين','العباس','الزهراء','فاطمة','علي','المهدي','الظهور','أهل البيت','اهل البيت','العتبة','الضريح','ولادة','استشهاد','شهادة','الأربعين','الاربعين','كربلاء','محرم','عاشوراء'],
+}
+BLOCK=['رد على','الرد على','فضيحة','يفضح','ترند','تحدي','ريمكس','remix','مقلب','ضحك','سياسي','انتخابات','مصر','وهابي','الوهابية','النواصب','ناصبي','لعن','يلعن','سب ']
+def cats(t,dflt):
+    c=[k for k,ws in KW.items() if any(w in t for w in ws)]
+    if 'mawiza' in c and len(c)>1 and all(w not in t for w in ['موعظة','نصيحة','أخلاق','اخلاق','توبة']): c.remove('mawiza')
+    return c or dflt
+old={}
+if os.path.exists('tiktok.json'):
+    for v in json.load(open('tiktok.json',encoding='utf-8')).get('vids',[]): old[v['id']]=v
+now=int(time.time());N=int(os.environ.get('N','80'))
+for h,name,dflt in ACC:
+    try:
+        r=json.loads(subprocess.run(['yt-dlp','--no-warnings','-J','--flat-playlist','--playlist-items',f'1:{N}',f'https://www.tiktok.com/@{h}'],capture_output=True,text=True,timeout=900).stdout or 'null')
+    except Exception as e: print('ERR',h,e); continue
+    ents=(r or {}).get('entries') or []; add=0
+    for e in ents:
+        vid=str(e.get('id') or '');t=re.sub(r'\s+',' ',(e.get('title') or e.get('description') or '')).strip()
+        if not re.fullmatch(r'\d{8,25}',vid) or len(t)<6: continue
+        if any(b in t for b in BLOCK): continue
+        d=e.get('duration') or 0
+        if d and d>600: continue
+        t=re.sub(r'(\s*#\S+)+\s*$','',t).strip()[:160]
+        v=old.get(vid,{'at':now});v.update({'id':vid,'t':t,'a':h,'n':name,'c':cats(t,dflt),'ts':e.get('timestamp') or v.get('ts') or 0,'d':int(d or 0)})
+        old[vid]=v;add+=1
+    print(h,len(ents),add,flush=True)
+vids=sorted(old.values(),key=lambda v:-(v.get('ts') or v.get('at') or 0))[:900]
+out={'v':1,'at':now,'acc':[{'h':h,'n':n,'c':d} for h,n,d in ACC],'block':[],'vids':vids}
+json.dump(out,open('tiktok.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+from collections import Counter
+print(len(vids),Counter(c for v in vids for c in v['c']))
