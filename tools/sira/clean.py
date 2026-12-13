@@ -1,7 +1,7 @@
 import gzip,json,re,html,glob,os,collections
 os.makedirs('/tmp/sira/txt',exist_ok=True)
 tags=collections.Counter()
-for f in sorted(glob.glob('/tmp/sira/sira/raw/*_*.json.gz')+glob.glob('/tmp/sira3/sira/raw3/*_*.json.gz')+glob.glob('/tmp/sira4/sira/raw4/*_*.json.gz')):
+for f in sorted(glob.glob('/tmp/sira/sira/raw/*_*.json.gz')+glob.glob('/tmp/sira3/sira/raw3/*_*.json.gz')+glob.glob('/tmp/sira4/sira/raw4/*_*.json.gz')+glob.glob('/tmp/sira5/sira/raw5/*_*.json.gz')+glob.glob('/tmp/sira7/sira/raw7/*_*.json.gz')):
   b,v=re.findall(r'(\d+)_(\d+)',f)[0];d=json.load(gzip.open(f,'rt'));out={}
   for p,t in d.items():
     m=re.search(r'id="book-page-content".*?</ul>\s*</div>(.*?)</td>',t,re.S)

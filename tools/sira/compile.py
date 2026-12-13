@@ -13,6 +13,8 @@ BK={ # كتاب: (العنوان، المؤلف، الوفاة)
 '27045':('كمال الدين وتمام النعمة','الشيخ الصدوق','ت ٣٨١هـ'),
 '15220':('كتاب الغيبة','محمد بن إبراهيم النعماني','ت نحو ٣٦٠هـ'),
 '11008':('بحار الأنوار','العلامة محمد باقر المجلسي','ت ١١١١هـ'),
+'27035':('الإرشاد في معرفة حجج الله على العباد','الشيخ المفيد','ت ٤١٣هـ'),
+'22030':('قصص الأنبياء','قطب الدين الراوندي','ت ٥٧٣هـ'),
 '22029':('النور المبين في قصص الأنبياء والمرسلين','السيد نعمة الله الجزائري','ت ١١١٢هـ'),
 }
 M=['nabi','fatima','ali','hasan','husayn','sajjad','baqir','sadiq','kazim','rida','jawad','hadi','askari','mahdi']
@@ -28,7 +30,7 @@ A={
 '16057_1':[(2,None,'husayn'),(259,None,None)],
 '22029_1':[(26,None,'p-adam'),(71,None,'p-idris'),(79,None,'p-nuh'),(96,None,'p-hud'),(104,None,'p-salih'),(110,None,'p-ibrahim'),(153,None,'p-lut'),(162,None,'p-dhulqarnayn'),(182,None,'p-yusuf'),(227,None,'p-ayyub'),(242,None,'p-shuayb'),(247,None,'p-musa'),(367,None,'p-luqman'),(378,None,'p-dawud'),(405,None,'p-sulayman'),(435,None,'p-saba'),(444,None,'p-zakariya'),(453,None,'p-isa'),(476,None,'p-armiya'),(484,None,'p-yunus'),(495,None,'p-kahf'),(504,None,'p-ukhdud'),(510,None,'p-others'),(535,None,None)],
 }
-for extra in ['16001_2','16052_3','86808_1','86808_2','27045_1','27045_2','15220_1','11008_43','11008_46','11008_50']:
+for extra in ['16001_2','16052_3','86808_1','86808_2','27045_1','27045_2','15220_1','11008_43','11008_46','11008_50','11008_11','11008_12','11008_13','11008_14','27035_1','27035_2','22030_1']:
   f=f'/home/claude/sira/anch_{extra}.json'
   if os.path.exists(f):A[extra]=[tuple(x) for x in json.load(open(f))]
 def clean(l):
@@ -77,6 +79,26 @@ def seg_paras(d,a,ap,b,bp):
     if k=='h' or (len(l)<120 and re.match(r'^\W{0,3}(الباب|باب|الفصل|فصل|النور ال|ذكر |\* ?\()',l)):res.append(['h',l.strip('*() ')])
     else:res+= [['p',x] for x in chunk(l)]
   return res
+STARTS=('والإمام','والامام','وكان','وكانَ','كان','كانَ','فكان','وَكانَ','وكانت','ولمّا','ولما')
+def merge_lines(P):
+  out=[];cur='';i=0
+  def flush():
+    nonlocal cur
+    if cur.strip():out.extend(['p',x] for x in chunk(cur.strip()))
+    cur=''
+  while i<len(P):
+    k,l=P[i]
+    if k=='h' and l.startswith('فصل'):
+      flush();w=l.split(' ',1);out.append(['h','فصل']);cur=w[1] if len(w)>1 else '';i+=1;continue
+    if k=='h' or l.strip('ُ ')=='باب' or (i==0 and len(P)>1 and P[1][0]=='h'):
+      flush();h=[l];i+=1
+      while i<len(P) and len(h)<7 and not P[i][1].startswith(STARTS) and len(' '.join(h))<240:h.append(P[i][1]);i+=1
+      out.append(['h',' '.join(h)]);continue
+    cur=(cur+' '+l).strip();i+=1
+    if l.rstrip().endswith(('.','؟','!','».','.»')) and len(cur)>220:flush()
+  flush()
+  while out and out[-1][0]=='h' and len(out[-1][1])<14:out.pop()
+  return out
 PERS={}
 for bv,anch in A.items():
   f=f'{SRC}/p_{bv}.json'
@@ -86,6 +108,7 @@ for bv,anch in A.items():
     p,pat,who=anch[i];q,qpat,_=anch[i+1]
     if not who:continue
     paras=seg_paras(d,p,pat,q,qpat)
+    if b=='27035':paras=merge_lines(paras)
     PERS.setdefault(who,[]).append({'b':b,'v':bv.split('_')[1],'from':p,'to':q,'p':paras})
 json.dump(PERS,open('/home/claude/sira/out/_pers.json','w'),ensure_ascii=False)
 if __name__=='__main__':

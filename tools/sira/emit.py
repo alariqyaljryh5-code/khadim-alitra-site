@@ -3,7 +3,7 @@ os.chdir('/home/claude/sira')
 subprocess.run(['python3','mothers.py'],check=True,capture_output=True)
 from compile import BK
 P=json.load(open('out/_pers.json'));MO=json.load(open('out/_mothers.json'))
-ORD=['86423','15220','86808','27045','16047','16001','16020','86572','16052','11008','22029','16005','16057']
+ORD=['86423','15220','86808','27045','27035','16047','16001','16020','22030','86572','16052','11008','22029','16005','16057']
 AR=lambda n:''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] if c.isdigit() else c for c in str(n))
 T={'nabi':('رسول الله محمد (ص)','خاتم الأنبياء والمرسلين'),'fatima':('فاطمة الزهراء (ع)','سيدة نساء العالمين'),'ali':('أمير المؤمنين علي بن أبي طالب (ع)','الإمام الأول'),
 'hasan':('الإمام الحسن المجتبى (ع)','الإمام الثاني'),'husayn':('الإمام الحسين الشهيد (ع)','الإمام الثالث، سيد الشهداء'),'sajjad':('الإمام علي بن الحسين زين العابدين (ع)','الإمام الرابع'),
@@ -17,8 +17,9 @@ T={'nabi':('رسول الله محمد (ص)','خاتم الأنبياء والم
 GM=['nabi','fatima','ali','hasan','husayn','sajjad','baqir','sadiq','kazim','rida','jawad','hadi','askari','mahdi']
 def src(seg):
   b=seg['b'];t,au,d=BK[b]
-  if b in('86808','27045','16001','16052','11008') and seg['v'] not in('1',) and b!='11008':t=t+' — الجزء '+{'2':'الثاني','3':'الثالث'}.get(seg['v'],seg['v'])
-  elif b in('86808','27045') :t=t+' — الجزء الأول'
+  if b in('86808','27045','16001','16052','11008','27035') and seg['v'] not in('1',) and b!='11008':t=t+' — الجزء '+{'2':'الثاني','3':'الثالث'}.get(seg['v'],seg['v'])
+  elif b in('86808','27045','27035') :t=t+' — الجزء الأول'
+  if b=='11008':t=t+' — الجزء '+AR(seg['v'])
   return {'t':t,'au':au,'d':d,'ref':f"lib.eshia.ir/{b}/{seg['v']} ص {AR(seg['from'])}–{AR(seg['to']-1)}",'p':seg['p'],'_o':ORD.index(b)}
 items=[];os.makedirs('/home/claude/khadim-alitra-site/sira',exist_ok=True);tot=0
 def put(k,t,sub,g,S):
