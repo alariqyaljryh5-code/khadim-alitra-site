@@ -15,7 +15,7 @@ KW={
  'mawiza':['موعظة','نصيحة','أخلاق','اخلاق','توبة','النفس','الصبر','القدوة','النجاح','الشباب','الأسرة','الاسرة','تربية','محاضرة','الشيخ','السيد'],
  'ahl':['الإمام','الامام','الحسين','العباس','الزهراء','فاطمة','علي','المهدي','الظهور','أهل البيت','اهل البيت','العتبة','الضريح','ولادة','استشهاد','شهادة','الأربعين','الاربعين','كربلاء','محرم','عاشوراء'],
 }
-BLOCK=['رد على','الرد على','فضيحة','يفضح','ترند','تحدي','ريمكس','remix','مقلب','ضحك','سياسي','انتخابات','مصر','وهابي','الوهابية','النواصب','ناصبي','لعن','يلعن','سب ']
+BLOCK=['ستوريات','ستوري','حالات واتساب','حالات واتس','حالات','كرومات','شاشه سوداء','شاشة سوداء','بدون حقوق','💔','فراق','حزينه','الاحباب','الأحباب','حبيبي','اعلان','الإعلان','الاعلان','تصاميم','تصميم','رد على','الرد على','فضيحة','يفضح','ترند','تحدي','ريمكس','remix','مقلب','ضحك','سياسي','انتخابات','مصر','وهابي','الوهابية','النواصب','ناصبي','لعن','يلعن','سب ']
 def cats(t,dflt):
     c=[k for k,ws in KW.items() if any(w in t for w in ws)]
     if 'mawiza' in c and len(c)>1 and all(w not in t for w in ['موعظة','نصيحة','أخلاق','اخلاق','توبة']): c.remove('mawiza')
@@ -69,7 +69,7 @@ for tag,dflt in TAGS:
         add+=1
     tagrep[tag]=(len(ents),add);print('tag',tag,len(ents),add,flush=True)
 # مقاطع يوتيوب القصيرة (Shorts): بحث بأسماء القرّاء والمشايخ الموثوقين، تُعرض بمشغّل يوتيوب الرسمي.
-YQ=[('quran',['تلاوة خاشعة shorts','عبد الباسط عبد الصمد تلاوة shorts','المنشاوي تلاوة shorts','الحصري تلاوة shorts','ميثم التمار تلاوة','تلاوة قرآن مؤثرة shorts'],['تلاوة','سورة','قرآن','القرآن','آية','ترتيل']),
+YQ=[('quran',['سورة الرحمن تلاوة shorts','سورة يس تلاوة shorts','آيات مؤثرة تلاوة shorts','تلاوة هادئة قبل النوم shorts','سورة الملك تلاوة shorts','تلاوة خاشعة shorts','عبد الباسط عبد الصمد تلاوة shorts','المنشاوي تلاوة shorts','الحصري تلاوة shorts','ميثم التمار تلاوة','تلاوة قرآن مؤثرة shorts'],['تلاوة','سورة','قرآن','القرآن','آية','ترتيل']),
  ('dua',['دعاء كميل shorts','زيارة عاشوراء shorts','مناجاة اهل البيت shorts','دعاء الفرج shorts','دعاء العهد shorts'],['دعاء','زيارة','مناجاة','كميل','العهد','الفرج']),
  ('fiqh',['السيد السيستاني استفتاء shorts','حكم شرعي السيد السيستاني','استفتاءات السيد السيستاني'],['السيستاني']),
  ('mawiza',['الشيخ علي المياحي shorts','الشيخ زمان الحسناوي shorts','الشيخ احمد الوائلي shorts','السيد محمد الصافي موعظة','الشيخ عبد المهدي الكربلائي موعظة','الشيخ حازم الغراوي shorts','السيد اكرم الموسوي shorts'],['المياحي','الحسناوي','الوائلي','الصافي','الكربلائي','الغراوي','الموسوي']),
@@ -80,7 +80,7 @@ YMIN=int(os.environ.get('YMIN','10000'));yrep={}
 for cat,qs,must in YQ:
     add=0
     for q in qs:
-        try: r=json.loads(subprocess.run(['yt-dlp','--no-warnings','-J','--flat-playlist',f'ytsearch40:{q}'],capture_output=True,text=True,timeout=300).stdout or 'null')
+        try: r=json.loads(subprocess.run(['yt-dlp','--no-warnings','-J','--flat-playlist',f'ytsearch60:{q}'],capture_output=True,text=True,timeout=300).stdout or 'null')
         except Exception as e: print('ERR yt',q,e); continue
         for e in [e for e in ((r or {}).get('entries') or []) if isinstance(e,dict)]:
             vid=str(e.get('id') or '');t=re.sub(r'\s+',' ',e.get('title') or '').strip();d=e.get('duration') or 0
@@ -111,6 +111,7 @@ try:
 except Exception as e: print('pending ERR',e)
 json.dump(pend,open('tiktok_pending.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('pending',len(pend))
+old={k:v for k,v in old.items() if not any(b in (v.get('t') or '')+' '+(v.get('n') or '') for b in BLOCK)}
 vids=sorted(old.values(),key=lambda v:-(v.get('ts') or v.get('at') or 0))[:1500]
 out={'v':1,'tags':tagrep,'yt':yrep,'at':now,'acc':[{'h':h,'n':n,'c':d} for h,n,d in ACC],'block':[],'vids':vids}
 json.dump(out,open('tiktok.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
