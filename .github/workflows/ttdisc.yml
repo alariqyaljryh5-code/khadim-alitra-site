@@ -1,0 +1,15 @@
+name: Discover TikTok accounts
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U "yt-dlp[default]" curl_cffi
+      - run: python3 tools/tt_discover.py
+      - run: |
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q -B tt-raw
+          git add -f tt_discover.json && git commit -qm "tt discover" && git push -qf origin tt-raw
