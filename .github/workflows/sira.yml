@@ -1,0 +1,13 @@
+name: Sira texts
+on: { workflow_dispatch: { inputs: { script: { default: probe_sira.py } } } }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4 lxml -q && python3 tools/${{ inputs.script }}
+      - run: |
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q -B sira-raw
+          git add -f sira && git commit -qm "sira raw" && git push -qf origin sira-raw
