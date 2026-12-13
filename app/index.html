@@ -692,6 +692,13 @@ body.rdon #xasc{display:none!important}
 .wkop{display:block;margin:6px 0;text-align:start;white-space:normal}
 .tjrec h3{display:flex;align-items:center;gap:6px}.tjrec h3 svg{width:20px;height:20px}
 .hdchips{display:flex;flex-wrap:wrap;gap:6px}.hdchips .chip{margin:0}
+/* v5.1 */
+.ttgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ttc{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ttpv{position:relative;width:100%;aspect-ratio:9/16;border:0;background:linear-gradient(160deg,#0e4a3b,#0b1a16);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ttpl{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.9);color:#0b3d31;font-size:22px;display:flex;align-items:center;justify-content:center}
+.ttfr{grid-column:1/-1;width:100%;aspect-ratio:9/16;background:#000}.ttfr iframe{width:100%;height:100%;border:0}
+.ttm{padding:8px 10px;display:flex;flex-direction:column;gap:2px}.ttm b{font-size:.9em;line-height:1.5}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1345,7 +1352,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٠</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫١</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2398,7 +2405,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='5.0';
+const APPV='5.1';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2612,7 +2619,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=40,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=41,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -5075,7 +5082,44 @@ function vFaq(){return top('الأسئلة الشائعة')+`<input id="fqq" typ
  <p class="sm mut center">خادم العترة · تصميم م. مسلم هاني صادق</p>`}
 document.addEventListener('input',ev=>{if(ev.target.id==='fqq'){const w=normA(ev.target.value.trim());document.querySelectorAll('.fqi').forEach(d=>{d.hidden=!!w&&!normA(d.textContent).includes(w)})}});
 
-const VIEWS={ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+/* ===== v5.1: المقاطع القصيرة من تيك توك، مصنّفة على أقسام التطبيق ===== */
+Object.assign(XI,{tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.3 4.4 5 4.8"/>'});
+Object.assign(ICX,{tt:'tiktok'});
+Object.assign(TINFO,{tt:['المقاطع القصيرة','مقاطع تيك توك مختارة ومصنّفة حسب الأقسام']});
+(function(){const add=(k,id,at)=>{const c=CATS.find(z=>z.k===k);if(c&&!c.items.includes(id)){at==null?c.items.push(id):c.items.splice(at,0,id);if(!CATMAP[id])CATMAP[id]=c}};
+ add('media','tt',0);add('quran','tt');add('dua','tt');add('ahl','tt');add('story','tt');add('heart','tt')})();
+const TTC=[['all','الكل'],['quran','القرآن والتلاوة'],['dua','الأدعية والزيارات'],['ahl','أهل البيت (ع)'],['mawiza','مواعظ وأخلاق'],['fiqh','أحكام فقهية'],['story','قصص وعِبَر'],['poem','قصائد ولطميات']];
+const TTMAP={quran:'quran',dua:'dua',ahl:'ahl',story:'story',heart:'mawiza',know:'fiqh',ibada:'fiqh'};
+const TTBLOCK=['رد على','الرد على','فضيحة','يفضح','ترند','تحدي','ريمكس','remix','مقلب','ضحك'];
+const TTS={j:null,cat:'all',q:'',open:'',from:'',load:false,init:false};
+function ttData(){if(!TTS.init){TTS.init=true;(async()=>{let c=null;try{c=await KV.get('tiktok')}catch(_){}
+  if(c&&c.j&&!TTS.j){TTS.j=c.j;if(location.hash==='#x-tt')route()}
+  if(online()&&(!c||Date.now()-(c.t||0)>6*36e5)){TTS.load=true;let j=null;try{j=await getJSON(SITE+'tiktok.json?t='+Date.now(),20000)}catch(_){}TTS.load=false;
+   if(j&&Array.isArray(j.vids)){TTS.j=j;try{KV.set('tiktok',{t:Date.now(),j})}catch(_){}}if(location.hash==='#x-tt')route()}})()}
+ return TTS.j}
+function ttOk(v,blk){const t=normA((v.t||'')+' '+(v.a||''));return !blk.some(w=>t.includes(normA(w)))}
+function ttList(){const j=ttData();if(!j)return[];const blk=TTBLOCK.concat(j.block||[]),q=normA(TTS.q.trim());
+ return(j.vids||[]).filter(v=>v&&/^\d{8,25}$/.test(String(v.id))).filter(v=>ttOk(v,blk)).filter(v=>TTS.cat==='all'||v.c===TTS.cat||(Array.isArray(v.c)&&v.c.includes(TTS.cat))).filter(v=>!q||normA((v.t||'')+' '+(v.n||'')).includes(q))}
+function ttCard(v){const on=TTS.open===String(v.id);return`<div class="card ttc">${on?`<div class="ttfr"><iframe src="https://www.tiktok.com/player/v1/${esc(String(v.id))}?music_info=0&description=1&rel=0&native_context_menu=0" title="${esc(v.t||'مقطع')}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+ :`<button class="ttpv" data-tt="play" data-id="${esc(String(v.id))}" aria-label="شغّل: ${esc(v.t||'مقطع')}"><span class="ttpl">▶</span></button>`}
+ <div class="ttm"><b>${esc((v.t||'').slice(0,120))}</b><span class="sm mut">${esc(v.n||v.a||'')}</span></div></div>`}
+function vTt(){const j=ttData();
+ if(TTS.from){const k=TTS.from;TTS.from='';if(TTMAP[k])TTS.cat=TTMAP[k]}
+ const L=ttList(),acc=((j&&j.acc)||[]).filter(a=>TTS.cat==='all'||(a.c||[]).includes(TTS.cat));
+ return top('المقاطع القصيرة')+`<p class="mut">مقاطع قصيرة مختارة من حسابات رسمية وموثوقة على تيك توك، مصنّفة حسب أقسام التطبيق. يُشغَّل المقطع بمشغّل تيك توك الرسمي عند الضغط عليه فقط.</p>
+ <div class="vdtabs adtabs" role="tablist">${TTC.map(([k,t])=>`<button role="tab" class="${TTS.cat===k?'on':''}" aria-selected="${TTS.cat===k}" data-tt="cat" data-k="${k}"><b>${t}</b></button>`).join('')}</div>
+ <input id="ttq" type="search" placeholder="ابحث في المقاطع…" value="${esc(TTS.q)}" aria-label="ابحث في المقاطع" autocomplete="off">
+ ${!online()?'<div class="card"><p>المقاطع تحتاج إلى إنترنت.</p></div>':''}
+ ${!j?`<div class="card"><p>${TTS.load?'جارٍ جلب المقاطع…':'لا توجد مقاطع بعد.'}</p></div>`:''}
+ <div id="ttres">${j?(L.length?`<div class="ttgrid">${L.slice(0,60).map(ttCard).join('')}</div>`:'<p class="mut center">لا مقاطع في هذا القسم بعد.</p>'):''}</div>
+ ${acc.length?`<h3 class="sech">حسابات موصى بها</h3><div class="hdchips">${acc.map(a=>`<a class="chip" href="https://www.tiktok.com/@${esc(a.h)}" target="_blank" rel="noopener">${esc(a.n||('@'+a.h))}</a>`).join('')}</div>`:''}
+ <p class="sm mut">المقاطع لأصحابها على تيك توك، ونختارها ونصنّفها ونستبعد ما لا يناسب. لاقتراح مقطع أو حساب، أو للإبلاغ عن مقطع غير لائق: <a href="#x-sug">اقترح على المطوّر</a>.</p>`}
+window.addEventListener('hashchange',e=>{const m=String(e.oldURL||'').match(/#x-c-([a-z]+)/);if(location.hash==='#x-tt'&&m)TTS.from=m[1];});
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-tt]');if(!e)return;const a=e.dataset.tt;
+ if(a==='cat'){TTS.cat=e.dataset.k;TTS.open=''}else if(a==='play'){if(!online()){toast('المقاطع تحتاج إلى إنترنت');return}TTS.open=e.dataset.id}route()});
+document.addEventListener('input',ev=>{if(ev.target.id==='ttq'){TTS.q=ev.target.value;clearTimeout(TTS.tm);TTS.tm=setTimeout(()=>{const b=document.getElementById('ttres');const L=ttList();if(b)b.innerHTML=L.length?`<div class="ttgrid">${L.slice(0,60).map(ttCard).join('')}</div>`:'<p class="mut center">لا نتائج.</p>'},250)}});
+
+const VIEWS={tt:vTt,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
