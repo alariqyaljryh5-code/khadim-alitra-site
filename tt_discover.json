@@ -1,0 +1,132 @@
+{
+ "imamhussainorg": {
+  "src": [
+   "https://imamhussain.org",
+   "https://imamhussain.org/arabic"
+  ],
+  "n": 12,
+  "name": "imamhussainorg",
+  "sample": [
+   "موكبُ عزاءِ أهالي كربلاء في رحابِ العتبةِ العسكريةِ المقدّسة... إحياء...",
+   "في رحابِ العتبةِ العسكريةِ المقدّسة... قلوبٌ تترقّبُ الظهور، وألسنٌ ت...",
+   "عند ضريح الإمام الهادي (عليه السلام).. جموعُ المحبّين تُجدّد العزاء و...",
+   "عظم الله اجوركم  باستشهاد كَلِمَةُ التَّقْوَىٰ، وَبَابُ الْهُدَىٰ، وَ...",
+   "الآن من صحن الإمامين العسكريين (عليهما السلام) نعي سماحة الشيخ زمان ا...",
+   "الان .. تبخير حرم العسكريين (عليهما السلام) بذكرى شهادة الإمام أبي ال..."
+  ],
+  "keys": [
+   "__x_forwarded_for_ip",
+   "_type",
+   "artists",
+   "channel",
+   "channel_id",
+   "channel_url",
+   "comment_count",
+   "description",
+   "duration",
+   "formats",
+   "http_headers",
+   "id",
+   "ie_key",
+   "like_count",
+   "repost_count",
+   "save_count",
+   "subtitles",
+   "thumbnails",
+   "timestamp",
+   "title",
+   "track",
+   "uploader",
+   "uploader_id",
+   "uploader_url",
+   "url",
+   "view_count"
+  ]
+ },
+ "h_320_h": {
+  "src": [
+   "yt:أولياء النعم  | الشيخ فاضل الصفار"
+  ],
+  "n": 12,
+  "name": "h_320_h",
+  "sample": [
+   "ما هي قصة و حقيقة السيدة شريفة بنت الحسن؟! | الشيخ سلام العسكري لمشاه...",
+   "إسقاط القدوة في المجتمع ! | الشيخ سلام العسكري",
+   "حقيقة مدفن رأس الحسين في مصر | الشيخ عبدالكريم الحائري",
+   "النجاح في العلن يبدأ من السر | الشيخ سلام العسكري",
+   "رؤيا عجيبة في ليلة الاستشهاد | الشيخ عبدالكريم الحائري",
+   "الرؤية الصادقة ليست للصالحين فقط | الشيخ سلام العسكري"
+  ],
+  "keys": [
+   "__x_forwarded_for_ip",
+   "_type",
+   "artists",
+   "channel",
+   "channel_id",
+   "channel_url",
+   "comment_count",
+   "description",
+   "duration",
+   "formats",
+   "http_headers",
+   "id",
+   "ie_key",
+   "like_count",
+   "repost_count",
+   "save_count",
+   "subtitles",
+   "thumbnails",
+   "timestamp",
+   "title",
+   "track",
+   "uploader",
+   "uploader_id",
+   "uploader_url",
+   "url",
+   "view_count"
+  ]
+ },
+ "aljawadaintv": {
+  "src": [
+   "yt:قناة الجوادين العتبة الكاظمية المقدسة البث المباشر | قناة كربلاء الفضائية"
+  ],
+  "n": 12,
+  "name": "aljawadaintv",
+  "sample": [
+   "المراسم العبادية من رحاب العتبة الكاظمية المقدسة #قناة_الجوادين #العت...",
+   "من باقر علوم الأولين إلى هادي الأمة.. العتبة الكاظمية المقدسة تحتفي ب...",
+   "الأمانة العامة للعتبة الكاظمية المقدسة تحتفي بذكرى ولادة الإمامين اله...",
+   "العتبة الكاظمية المقدسة تقدّم كعكة الميلاد ابتهاجاً بذكرى ولادتي الإم...",
+   "جانب من نشاطات شعبة الهندسة الكهربائية في مهرجان مراد للثقافة والفنون...",
+   "الأمين العام للعتبة الكاظمية المقدسة يشارك في مراسم استبدال راية مرقد..."
+  ],
+  "keys": [
+   "__x_forwarded_for_ip",
+   "_type",
+   "artists",
+   "channel",
+   "channel_id",
+   "channel_url",
+   "comment_count",
+   "description",
+   "duration",
+   "formats",
+   "http_headers",
+   "id",
+   "ie_key",
+   "like_count",
+   "repost_count",
+   "save_count",
+   "subtitles",
+   "thumbnails",
+   "timestamp",
+   "title",
+   "track",
+   "uploader",
+   "uploader_id",
+   "uploader_url",
+   "url",
+   "view_count"
+  ]
+ }
+}
