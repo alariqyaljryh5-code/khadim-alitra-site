@@ -1,5 +1,5 @@
 name: Sira texts
-on: { workflow_dispatch: { inputs: { script: { default: probe_sira.py } } } }
+on: { workflow_dispatch: { inputs: { script: { default: probe_sira2.py } } } }
 permissions: { contents: write }
 jobs:
   fetch:
