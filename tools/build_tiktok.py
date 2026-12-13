@@ -50,7 +50,7 @@ for tag,dflt in TAGS:
     try:
         r=json.loads(subprocess.run(['yt-dlp','--no-warnings','-J','--flat-playlist','--playlist-items','1:60',f'https://www.tiktok.com/tag/{tag}'],capture_output=True,text=True,timeout=600).stdout or 'null')
     except Exception as e: print('ERR tag',tag,e); continue
-    ents=(r or {}).get('entries') or [];add=0
+    ents=[e for e in ((r or {}).get('entries') or []) if isinstance(e,dict)];add=0
     for e in ents:
         vid=str(e.get('id') or '');t=re.sub(r'\s+',' ',(e.get('title') or e.get('description') or '')).strip()
         if not re.fullmatch(r'\d{8,25}',vid) or len(t)<6 or vid in old: continue
