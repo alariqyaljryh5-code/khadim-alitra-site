@@ -1,5 +1,5 @@
 name: Sira texts
-on: { workflow_dispatch: { inputs: { script: { default: fetch_sira.py } } } }
+on: { workflow_dispatch: { inputs: { script: { default: fetch_sira2.py } } } }
 permissions: { contents: write }
 jobs:
   fetch:
@@ -10,5 +10,5 @@ jobs:
       - run: pip install beautifulsoup4 lxml -q && python3 tools/${{ inputs.script }}
       - run: |
           git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
-          git checkout -q -B sira-raw
-          git add -f sira && git commit -qm "sira raw" && git push -qf origin sira-raw
+          git checkout -q -B sira-raw2
+          git add -f sira && git commit -qm "sira raw" && git push -qf origin sira-raw2
