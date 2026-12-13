@@ -1,32 +1,32 @@
 {
- "v": "5.1",
- "code": 41,
+ "v": "5.2",
+ "code": 42,
  "date": "2026-12-13",
  "notes": [
-  "قسم المقاطع القصيرة: مقاطع تيك توك من حسابات رسمية وموثوقة",
-  "مصنّفة على أقسام التطبيق: القرآن، الأدعية، أهل البيت، المواعظ، القصص، القصائد",
-  "تتحدث يومياً، وتُشغَّل بمشغّل تيك توك الرسمي عند الضغط فقط"
+  "المقاطع القصيرة صارت من تيك توك ويوتيوب معاً: أكثر من ٣٣٠ مقطعاً",
+  "مقاطع يوتيوب القصيرة لقرّاء ومشايخ ورواديد موثوقين",
+  "زر «اقترح مقطعاً» لترسل لنا رابط مقطع نافع"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-5.1.apk",
-   "sha256": "4d70b75c48ed20e07e37fe33816c6e99dc61a76ecd06d60d0ff5f4da31028ce3",
-   "size": 67327849
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-5.2.apk",
+   "sha256": "5716f5875c43ba46267daf1ff11396d5ba5b6f4aaa239c03617cd8721fb7d362",
+   "size": 67329181
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-5.1.0.exe",
-   "sha256": "b76ae8e4bf5a0d782b8a13f776c35c8197dd0d812fe984d6b3df23cf85d49144",
-   "size": 181031834
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-5.2.0.exe",
+   "sha256": "f015956407cc892512b77940c248f548255384133c15d4de3ecbc48b042ff3a0",
+   "size": 181031956
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.1.0.AppImage",
-   "sha256": "631c4a1dd738fdc1000b07313968e1393eb1cb3fe257afed64873ab90922c013",
-   "size": 185735458
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.2.0.AppImage",
+   "sha256": "78c99b37d18a5b899667b4e8e183a7fedf07bce73880dddf9bd315229a136184",
+   "size": 185735506
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.1.0.deb",
-   "sha256": "cc985f545bb2a9abba1fb3010d66cba4b7111a92aade6ff3f0dcc40ceee6050f",
-   "size": 161334072
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.2.0.deb",
+   "sha256": "26522bcbb48013b3872ae015cd2e032f563a664fcd45015ea75799e9ae1f3498",
+   "size": 161334412
   }
  }
 }
