@@ -1,0 +1,386 @@
+id="responsiveMenuBar">
+                    
+
+<div class="rightsectionlinks">
+	<ul>
+		<li><a href="https://www.eshia.ir/" target="_blank" title="لینک به مدرسه فقاهت">مدرسه فقاهت</a></li>
+		<li><hr></li>
+		<li>کتابخانه مدرسه فقاهت</li>
+		<li><a href="https://pdf.lib.eshia.ir/" target="_blank" title="لینک به کتابخانه تصویری مدرسه فقاهت">کتابخانه تصویری (اصلی)</a></li>
+		<li><a href="https://lib.efatwa.ir" target="_blank" title="لینک به کتابخانه مدرسه فقاهت-بخش اهل تسنن">کتابخانه اهل تسنن</a></li>
+		<li><a href="https://pdf.lib.efatwa.ir/" target="_blank" title="لینک به کتابخانه تصویری مدرسه فقاهت -اهل تسنن">کتابخانه تصویری (اهل تسنن)</a></li>
+		<li><hr></li>
+		<li><a href="https://fa.wikifeqh.ir/" target="_blank" title="دانشنامه فقه و اصول و علوم حوزوی">ویکی فقه</a></li>
+		<li><a href="https://www.wikiporsesh.ir/" target="_blank" title="دانشنامه پرسش دینی">ویکی پرسش</a></li>
+		<li><hr></li>
+		<li>
+			<div id="link-sharing-li-res" onclick="sharing('-res')">اشتراک‌گذاری</div>
+			<ul id="link-sharing-ul-res">
+				
+				<li><a href="https://eitaa.com/share/url?url=https%3A%2F%2Flib.eshia.ir%2F16020%2F1%2F1" title="اشتراک گذاری در ایتا" target="_blank" rel="noopener noreferrer">ایتا</a></li>
+				<li><a href="https://telegram.me/share/url?url=https%3A%2F%2Flib.eshia.ir%2F16020%2F1%2F1" title="اشتراک گذاری در تلگرام" target="_blank" rel="noopener noreferrer">تلگرام</a></li>
+				<li>
+					<a href="https://api.whatsapp.com/send?text=https%3A%2F%2Flib.eshia.ir%2F16020%2F1%2F1" title="اشتراک گذاری در واتساپ" target="_blank" rel="noopener noreferrer" data-action="share/whatsapp/share">واتساپ</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</div>
+                </div>
+
+                
+
+
+
+
+        
+
+
+<div id="contents">
+    <!-- LiterAG «پرسش از کتاب» — PHP page.blade.php:4-41 -->
+    <button style="display:none" type="button" id="literag-open-btn" aria-label="پرسش از کتاب">
+        <span class="lg-icon">✨</span>
+        <span class="lg-label">پرسش از کتاب</span>
+    </button>
+    <div id="literag-modal">
+        <div class="lg-container">
+            <div class="lg-title">پرسش از محتوای این کتاب با هوش مصنوعی</div>
+            <label class="lg-span-lbl">
+                <span class="lg-span">سوال شما:</span>
+                <textarea id="lg-question" rows="3" placeholder="سوال خود را بنویسید..."></textarea>
+            </label>
+            <div class="radio-container">
+                <label class="lg-radio-title">محدوده کتاب برای دریافت پاسخ:</label>
+                <label class="lg-radio"><input type="radio" name="lg-scope" value="all" checked><span>همه جلدها</span></label>
+                <label class="lg-radio"><input type="radio" name="lg-scope" value="volume"><span>همین جلد</span></label>
+                <label class="lg-radio"><input type="radio" name="lg-scope" value="page"><span>همین صفحه</span></label>
+            </div>
+            <div class="submit-container">
+                <button type="button" id="lg-cancel">انصراف</button>
+                <button type="button" id="lg-submit">ارسال</button>
+            </div>
+            <div id="lg-status"></div>
+        </div>
+    </div>
+    <div id="contents_cover" class="Page_showPage">
+        <table class="content_headers" align="center" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <table class="Tools-Table" align="right">
+                        <tr>
+                            <td class="Tools-guide" onclick="show_guide_txt();">
+                                <div>هوش مصنوعی</div>
+                                <div class="Tools-guide-txt" id="Tools-guide-id">برای استفاده از کلیدهای میانبر، پس از انتخاب متن از کلیدهای زیر استفاده کنید:<br><span class="notify-message">چنانچه بخشی از متن انتخاب نشود به صورت پیش فرض همه متن انتخاب می شود</span><br>هوش مصنوعی:<br><span class="select-all-pc" id="search6-all">ترجمه نوع دوم: Alt+Ctrl+t</span><br><span class="select-all-pc" id="search5-all">خلاصه سازی: Alt+s</span><br><span class="select-all-pc" id="search3-all">خلاصه سازی نوع دوم: Alt+Ctrl+s</span><br><span class="select-all-pc" id="search2-all">اعراب گذاری: Alt+d</span><br><span class="select-all-pc literag-inline"><span class="lg-label">پرسش از کتاب</span></span><br><span class="select-all-pc">---------------------</span><br>جستجو:<br>جستجو در همه گروه‌ها: Alt+a<br>جستجو در گروه قرآن: Alt+q<br>جستجو در گروه لغات: Alt+l<br>جستجو در گروه رجال: Alt+r<br></div>
+                            </td>
+                            <td class="Tools-guide-mobile" onclick="show_guide_txt_mob();">
+                                <div class="Tools-guide-txt-mob" id="Tools-guide-id-mob">
+                                    <span class="lg-icon">✨</span> پس از انتخاب متن می توانید از امکانات هوش مصنوعی، مانند:<br> مترجم، خلاصه ساز و اعراب گذاری استفاده کنید.<br><span class="notify-message">چنانچه بخشی از متن انتخاب نشود <br>به صورت پیش فرض همه متن انتخاب می شود</span>
+                                    <div class="tools-all-nocontent">
+                                        <ul id="menue-all-select" class="tools-all-select">
+                                            <li><button class="trans-all-select" id="search6-all-mob">ترجمه 2</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select" id="search5-all-mob">خلاصه ساز</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select" id="search3-all-mob">خلاصه ساز 2</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select" id="search2-all-mob">اعراب گذاری</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select literag-menu-item" onclick="event.stopPropagation(); var b=document.getElementById('literag-open-btn'); if(b) b.click();">
+                                                <span class="lg-label">پرسش از کتاب</span>
+                                            </button></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="Tools-pdf">
+                                <a href="#" disabled="disabled" title="سرویس pdf موقتا در دسترس نمی باشد">فرمت PDF</a>
+                            </td>
+                            <td class="Tools-certificate">
+                                <a href="/16020/1/" title="شناسنامه کتاب">شناسنامه</a>
+                            </td>
+                            <td class="Tools-index">
+                                <a href="/16020/1/0" title="نمایش فهرست">فهرست</a>
+                            </td>
+                            <td class="Tools-serach">
+                                <form action="#" id="search-query-form" data-search-book="16020" onsubmit="do_search(this.querySelector('input').value, this.dataset.searchBook); return false;">
+                                    <table class="Tools-serach-table">
+                                        <tr>
+                                            <td class="Tools-serach-input-td">
+                                                <input id="searchContentInput1" value="جستجو در این کتاب..." data-search-placeholder="جستجو در این کتاب..." class="empty-search-item" autocomplete="off"
+                                                       onfocus="if(this.value === this.dataset.searchPlaceholder) { this.value=''; this.classList.remove('empty-search-item'); }"
+                                                       onblur="if(this.value === '') { this.value=this.dataset.searchPlaceholder; this.classList.add('empty-search-item'); }" />
+                                            </td>
+                                            <td class="Tools-serach-submit-td">
+                                                <input type="submit" value="" class="dofindButton">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <!-- Desktop navigation form -->
+                    <form method="post" class="frmQuickAccess" action="/16020/1/1">
+                        
+                        <table align="center" class="BookAccessPanel">
+                            <tr>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به صفحه" />
+                                                <input name="PageNumber" class="PageSelector" value="1" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/2" title="نمایش صفحه‌بعدی">صفحه‌بعدی»</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/79" title="نمایش صفحه‌آخر">&nbsp;&nbsp;&nbsp;صفحه‌آخر»»&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvaE3jRZuh46GLEaDJSPQ0-rUOjK_PWT6LkMZjJXgAAJXGlT9V7ShbEowm1OQ4iMUmU-7xxdNq4mUyZEX0HUH_F9C6JBRG0QxWPTgyXi8T2J0N3toZUjXJbbHjEhZsUjeyY" /></form>
+
+                    <!-- Responsive navigation form -->
+                    <form method="post" class="frmQuickAccess" action="/16020/1/1">
+                        
+                        <table align="center" class="BookAccessPanelResponsive">
+                            <tr>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به" />
+                                                <input name="PageNumber" class="PageSelector" value="1" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/2" title="نمایش صفحه‌بعدی">بعدی»</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/79" title="نمایش صفحه‌آخر">&nbsp;&nbsp;&nbsp;آخر»»&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvaE3jRZuh46GLEaDJSPQ0-rUOjK_PWT6LkMZjJXgAAJXGlT9V7ShbEowm1OQ4iMUmU-7xxdNq4mUyZEX0HUH_F9C6JBRG0QxWPTgyXi8T2J0N3toZUjXJbbHjEhZsUjeyY" /></form>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="Book_Title">
+                    <span class="current_book_name"><font color="#eebb41">نام کتاب :</font>&nbsp;تاج المواليد -المجموعة&nbsp;
+                            <span class="current_book_Page"><font color="#eebb41">&nbsp;&nbsp;&nbsp;جلد :</font>&nbsp;1&nbsp;</span>
+                            <span class="current_book_Page"><font color="#eebb41">صفحه :</font>&nbsp;1</span>
+                            &nbsp;
+                        <font color="#eebb41">نویسنده :</font>&nbsp;<a href="/الشيخ_الطبرسي">الشيخ الطبرسي</a>
+                    </span>
+                    
+                </td>
+            </tr>
+
+            <tr>
+                <td id="book-page-content" class="book-page-show" onclick="hideMenue()">
+                    <div class="sticky-menue">
+                        <ul id="quick-menue" class="tools">
+                            <li id="quick-search"><button class="trans1" id="search4">جستجوی سریع</button></li>
+                            <li><button class="trans1" id="search6">ترجمه 2</button></li>
+                            <li><button class="trans1" id="search5">خلاصه ساز</button></li>
+                            <li><button class="trans1" id="search3">خلاصه ساز 2</button></li>
+                            <li><button class="trans1" id="search2">اعراب گذاری</button></li>
+                        </ul>
+                    </div>
+                     
+124 اخباره (ع) ابا هاشم بخروجه من الحبس 124 اخباره لبعض اصحابه بموت ولده 125 الامام (ع) لا يحتلم 125 مراعاته لحال اخيه جعفر 126 ارائته لبعض اصحابه الرياض والبساتين وهو في خان الصعاليك 127 ام الامام العسكري حجت سنة 259 بامره وقبض بعد خروجها 127 وقت وفاته وموضع دفنه وايام عمره 127 كانت ولادة نرجس في بيت حكيمة بنت الجواد (ع) 128 وقت ولادة الحجة (ع) في النصف من شعبان 128 كرامة ظهرت عند ولادته (ع).. في احوال الحجة (ع) <br>
+[ 1 ]<br>
+تاج المواليد في مواليد الائمة ووفياتهم تأليف العلامة الطبرسي عليه الرحمة المتوفى سنه 548 <br>
+<br><br>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="Book_Title">
+                    <span class="current_book_name">
+                        <font color="#eebb41">نام کتاب :</font>&nbsp;تاج المواليد -المجموعة
+                            &nbsp;
+                            <span class="current_book_Page"><font color="#eebb41">&nbsp;&nbsp;&nbsp;جلد :</font>&nbsp;1&nbsp;</span>
+                            <span class="current_book_Page"><font color="#eebb41">صفحه :</font>&nbsp;1</span>
+                            &nbsp;
+                        <font color="#eebb41">
+                            نویسنده :</font>
+                        &nbsp;<a href="/الشيخ_الطبرسي">الشيخ الطبرسي</a>
+                    </span>
+
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <!-- Another copy of the navigation forms (same as above) – to keep original layout -->
+                    <form method="post" class="frmQuickAccess" action="/16020/1/1">
+                        
+                        <table align="center" class="BookAccessPanel">
+                            <tr>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به صفحه" />
+                                                <input name="PageNumber" class="PageSelector" value="1" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/2" title="نمایش صفحه‌بعدی">صفحه‌بعدی»</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/79" title="نمایش صفحه‌آخر">&nbsp;&nbsp;&nbsp;صفحه‌آخر»»&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvaE3jRZuh46GLEaDJSPQ0-rUOjK_PWT6LkMZjJXgAAJXGlT9V7ShbEowm1OQ4iMUmU-7xxdNq4mUyZEX0HUH_F9C6JBRG0QxWPTgyXi8T2J0N3toZUjXJbbHjEhZsUjeyY" /></form>
+
+                    <form method="post" class="frmQuickAccess" action="/16020/1/1">
+                        
+                        <table align="center" class="BookAccessPanelResponsive">
+                            <tr>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به" />
+                                                <input name="PageNumber" class="PageSelector" value="1" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/2" title="نمایش صفحه‌بعدی">بعدی»</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/16020/1/79" title="نمایش صفحه‌آخر">&nbsp;&nbsp;&nbsp;آخر»»&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvaE3jRZuh46GLEaDJSPQ0-rUOjK_PWT6LkMZjJXgAAJXGlT9V7ShbEowm1OQ4iMUmU-7xxdNq4mUyZEX0HUH_F9C6JBRG0QxWPTgyXi8T2J0N3toZUjXJbbHjEhZsUjeyY" /></form>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <table class="Tools-Table" align="right">
+                        <tr>
+                            <td class="Tools-pdf">
+                                <a href="#" disabled="disabled" title="سرویس pdf موقتا در دسترس نمی باشد">فرمت PDF</a>
+                            </td>
+                            <td class="Tools-certificate">
+                                <a href="/16020/1/" title="شناسنامه کتاب">شناسنامه</a>
+                            </td>
+                            <td class="Tools-index">
+                                <a href="/16020/1/0" title="نمایش فهرست">فهرست</a>
+                            </td>
+                            <td class="Tools-serach">
+                                <form action="#" id="search-query-form" data-search-book="16020" onsubmit="do_search(this.querySelector('input').value, this.dataset.searchBook); return false;">
+                                    <table class="Tools-serach-table">
+                                        <tr>
+                                            <td class="Tools-serach-input-td">
+                                                <input id="searchContentInput2" value="جستجو در این کتاب..." data-search-placeholder="جستجو در این کتاب..." class="empty-search-item" autocomplete="off"
+                                                       onfocus="if(this.value === this.dataset.searchPlaceholder) { this.value=''; this.classList.remove('empty-search-item'); }"
+                                                       onblur="if(this.value === '') { this.value=this.dataset.searchPlaceholder; this.classList.add('empty-search-item'); }" />
+                                            </td>
+                                            <td class="Tools-serach-submit-td">
+                                                <input type="submit" value="" class="dofindButton">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="sitelink">
+                <span>
+
+
+                    کتابخانه <a href="https://www.eshia.ir/" title="مدرسه فقاهت">مدرسه فقاهت</a> کتابخانه‌ای رایگان برای مستند کردن مقاله‌ها است
+
+                </span>
+                <br>
+                <span><a href="https://www.eshia.ir/">www.eShia.ir</a></span>
+            </td>
+            <td class="rightsection_end"></td>
+        </tr>
+    </table>
+
+    
+    
+
+    
+    
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,979 @@
+id="responsiveMenuBar">
+                    
+
+<div class="rightsectionlinks">
+	<ul>
+		<li><a href="https://www.eshia.ir/" target="_blank" title="لینک به مدرسه فقاهت">مدرسه فقاهت</a></li>
+		<li><hr></li>
+		<li>کتابخانه مدرسه فقاهت</li>
+		<li><a href="https://pdf.lib.eshia.ir/" target="_blank" title="لینک به کتابخانه تصویری مدرسه فقاهت">کتابخانه تصویری (اصلی)</a></li>
+		<li><a href="https://lib.efatwa.ir" target="_blank" title="لینک به کتابخانه مدرسه فقاهت-بخش اهل تسنن">کتابخانه اهل تسنن</a></li>
+		<li><a href="https://pdf.lib.efatwa.ir/" target="_blank" title="لینک به کتابخانه تصویری مدرسه فقاهت -اهل تسنن">کتابخانه تصویری (اهل تسنن)</a></li>
+		<li><hr></li>
+		<li><a href="https://fa.wikifeqh.ir/" target="_blank" title="دانشنامه فقه و اصول و علوم حوزوی">ویکی فقه</a></li>
+		<li><a href="https://www.wikiporsesh.ir/" target="_blank" title="دانشنامه پرسش دینی">ویکی پرسش</a></li>
+		<li><hr></li>
+		<li>
+			<div id="link-sharing-li-res" onclick="sharing('-res')">اشتراک‌گذاری</div>
+			<ul id="link-sharing-ul-res">
+				
+				<li><a href="https://eitaa.com/share/url?url=https%3A%2F%2Flib.eshia.ir%2F86423%2F1%2F280" title="اشتراک گذاری در ایتا" target="_blank" rel="noopener noreferrer">ایتا</a></li>
+				<li><a href="https://telegram.me/share/url?url=https%3A%2F%2Flib.eshia.ir%2F86423%2F1%2F280" title="اشتراک گذاری در تلگرام" target="_blank" rel="noopener noreferrer">تلگرام</a></li>
+				<li>
+					<a href="https://api.whatsapp.com/send?text=https%3A%2F%2Flib.eshia.ir%2F86423%2F1%2F280" title="اشتراک گذاری در واتساپ" target="_blank" rel="noopener noreferrer" data-action="share/whatsapp/share">واتساپ</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</div>
+                </div>
+
+                
+
+
+
+
+        
+
+
+<div id="contents">
+    <!-- LiterAG «پرسش از کتاب» — PHP page.blade.php:4-41 -->
+    <button style="display:none" type="button" id="literag-open-btn" aria-label="پرسش از کتاب">
+        <span class="lg-icon">✨</span>
+        <span class="lg-label">پرسش از کتاب</span>
+    </button>
+    <div id="literag-modal">
+        <div class="lg-container">
+            <div class="lg-title">پرسش از محتوای این کتاب با هوش مصنوعی</div>
+            <label class="lg-span-lbl">
+                <span class="lg-span">سوال شما:</span>
+                <textarea id="lg-question" rows="3" placeholder="سوال خود را بنویسید..."></textarea>
+            </label>
+            <div class="radio-container">
+                <label class="lg-radio-title">محدوده کتاب برای دریافت پاسخ:</label>
+                <label class="lg-radio"><input type="radio" name="lg-scope" value="all" checked><span>همه جلدها</span></label>
+                <label class="lg-radio"><input type="radio" name="lg-scope" value="volume"><span>همین جلد</span></label>
+                <label class="lg-radio"><input type="radio" name="lg-scope" value="page"><span>همین صفحه</span></label>
+            </div>
+            <div class="submit-container">
+                <button type="button" id="lg-cancel">انصراف</button>
+                <button type="button" id="lg-submit">ارسال</button>
+            </div>
+            <div id="lg-status"></div>
+        </div>
+    </div>
+    <div id="contents_cover" class="Page_showPage">
+        <table class="content_headers" align="center" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <table class="Tools-Table" align="right">
+                        <tr>
+                            <td class="Tools-guide" onclick="show_guide_txt();">
+                                <div>هوش مصنوعی</div>
+                                <div class="Tools-guide-txt" id="Tools-guide-id">برای استفاده از کلیدهای میانبر، پس از انتخاب متن از کلیدهای زیر استفاده کنید:<br><span class="notify-message">چنانچه بخشی از متن انتخاب نشود به صورت پیش فرض همه متن انتخاب می شود</span><br>هوش مصنوعی:<br><span class="select-all-pc" id="search6-all">ترجمه نوع دوم: Alt+Ctrl+t</span><br><span class="select-all-pc" id="search5-all">خلاصه سازی: Alt+s</span><br><span class="select-all-pc" id="search3-all">خلاصه سازی نوع دوم: Alt+Ctrl+s</span><br><span class="select-all-pc" id="search2-all">اعراب گذاری: Alt+d</span><br><span class="select-all-pc literag-inline"><span class="lg-label">پرسش از کتاب</span></span><br><span class="select-all-pc">---------------------</span><br>جستجو:<br>جستجو در همه گروه‌ها: Alt+a<br>جستجو در گروه قرآن: Alt+q<br>جستجو در گروه لغات: Alt+l<br>جستجو در گروه رجال: Alt+r<br></div>
+                            </td>
+                            <td class="Tools-guide-mobile" onclick="show_guide_txt_mob();">
+                                <div class="Tools-guide-txt-mob" id="Tools-guide-id-mob">
+                                    <span class="lg-icon">✨</span> پس از انتخاب متن می توانید از امکانات هوش مصنوعی، مانند:<br> مترجم، خلاصه ساز و اعراب گذاری استفاده کنید.<br><span class="notify-message">چنانچه بخشی از متن انتخاب نشود <br>به صورت پیش فرض همه متن انتخاب می شود</span>
+                                    <div class="tools-all-nocontent">
+                                        <ul id="menue-all-select" class="tools-all-select">
+                                            <li><button class="trans-all-select" id="search6-all-mob">ترجمه 2</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select" id="search5-all-mob">خلاصه ساز</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select" id="search3-all-mob">خلاصه ساز 2</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select" id="search2-all-mob">اعراب گذاری</button></li>
+                                            <div class="panel_break_mob_tools _panel_break_mob"></div>
+                                            <li><button class="trans-all-select literag-menu-item" onclick="event.stopPropagation(); var b=document.getElementById('literag-open-btn'); if(b) b.click();">
+                                                <span class="lg-label">پرسش از کتاب</span>
+                                            </button></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="Tools-pdf">
+                                <a href="#" disabled="disabled" title="سرویس pdf موقتا در دسترس نمی باشد">فرمت PDF</a>
+                            </td>
+                            <td class="Tools-certificate">
+                                <a href="/86423/1/3" title="شناسنامه کتاب">شناسنامه</a>
+                            </td>
+                            <td class="Tools-index">
+                                <a href="/86423/1/280" title="نمایش فهرست">فهرست</a>
+                            </td>
+                            <td class="Tools-serach">
+                                <form action="#" id="search-query-form" data-search-book="86423" onsubmit="do_search(this.querySelector('input').value, this.dataset.searchBook); return false;">
+                                    <table class="Tools-serach-table">
+                                        <tr>
+                                            <td class="Tools-serach-input-td">
+                                                <input id="searchContentInput1" value="جستجو در این کتاب..." data-search-placeholder="جستجو در این کتاب..." class="empty-search-item" autocomplete="off"
+                                                       onfocus="if(this.value === this.dataset.searchPlaceholder) { this.value=''; this.classList.remove('empty-search-item'); }"
+                                                       onblur="if(this.value === '') { this.value=this.dataset.searchPlaceholder; this.classList.add('empty-search-item'); }" />
+                                            </td>
+                                            <td class="Tools-serach-submit-td">
+                                                <input type="submit" value="" class="dofindButton">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <!-- Desktop navigation form -->
+                    <form method="post" class="frmQuickAccess" action="/86423/1/280">
+                        
+                        <table align="center" class="BookAccessPanel">
+                            <tr>
+                                <td align="center">
+                                        <a href="/86423/1/3" title="نمایش صفحه‌اول">&nbsp;&nbsp;&nbsp;««صفحه‌اول&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/86423/1/279" title="نمایش صفحه‌قبلی">«صفحه‌قبلی</a>
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به صفحه" />
+                                                <input name="PageNumber" class="PageSelector" value="280" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvbT9OYmpAbwbI6vLaK8_IbtevNq0z0zsDsb9nery9a7ipvugSip_D3xrmy84E-8cIOfJFKx9Ima98Jhh7rhPQjPte2cRGH2ybyvxALsptBKB0Oylk5lh6oKbIEQyBfUDhE" /></form>
+
+                    <!-- Responsive navigation form -->
+                    <form method="post" class="frmQuickAccess" action="/86423/1/280">
+                        
+                        <table align="center" class="BookAccessPanelResponsive">
+                            <tr>
+                                <td align="center">
+                                        <a href="/86423/1/3" title="نمایش صفحه‌اول">&nbsp;&nbsp;&nbsp;««اول&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/86423/1/279" title="نمایش صفحه‌قبلی">«قبلی</a>
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به" />
+                                                <input name="PageNumber" class="PageSelector" value="280" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvbT9OYmpAbwbI6vLaK8_IbtevNq0z0zsDsb9nery9a7ipvugSip_D3xrmy84E-8cIOfJFKx9Ima98Jhh7rhPQjPte2cRGH2ybyvxALsptBKB0Oylk5lh6oKbIEQyBfUDhE" /></form>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="Book_Title">
+                    <span class="current_book_name"><font color="#eebb41">نام کتاب :</font>&nbsp;اثبات الوصية&nbsp;
+                            <span class="current_book_Page"><font color="#eebb41">&nbsp;&nbsp;&nbsp;جلد :</font>&nbsp;1&nbsp;</span>
+                            <span class="current_book_Page"><font color="#eebb41">صفحه :</font>&nbsp;280</span>
+                            &nbsp;
+                        <font color="#eebb41">نویسنده :</font>&nbsp;<a href="/المسعودي،_علي_بن_الحسين">المسعودي، علي بن الحسين</a>
+                    </span>
+                    
+                </td>
+            </tr>
+
+            <tr>
+                <td id="book-page-content" class="book-page-show" onclick="hideMenue()">
+                    <div class="sticky-menue">
+                        <ul id="quick-menue" class="tools">
+                            <li id="quick-search"><button class="trans1" id="search4">جستجوی سریع</button></li>
+                            <li><button class="trans1" id="search6">ترجمه 2</button></li>
+                            <li><button class="trans1" id="search5">خلاصه ساز</button></li>
+                            <li><button class="trans1" id="search3">خلاصه ساز 2</button></li>
+                            <li><button class="trans1" id="search2">اعراب گذاری</button></li>
+                        </ul>
+                    </div>
+                    <table class="fehresttable">
+
+<tbody><tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/5">كلمة الناشر</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">5</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/7">ترجمة المؤلف‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">7</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/8">عقيدته‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">8</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/10">مؤلفاته‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">10</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/11">كتاب اثبات الوصية</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">11</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/13">القسم الاول اتصال الحجج و الأنبياء من أبينا آدم الى سيدنا محمد <span class="Alaem">(ص)</span></a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">13</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/15">مقدمة في بدء الخليقة</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">15</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/16">جند العقل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">16</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/16">جند الجهل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">16</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/17">بدء الخليقة</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">17</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/20">هبوط آدم <span class="Alaem">(ع)</span></a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">20</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/24">فلما أفضى الأمر الى هبة اللّه <span class="Alaem">(عليه السّلام)</span>- و هو شيث بالعبرانية-</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">24</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/25">قام ريسان (ابن نزلة الحورية) و اسمه أنوش <span class="Alaem">(عليه السّلام)</span> بأمر اللّه <span class="Alaem">(جل و علا)</span></a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">25</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/25">فقام قينان بامر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">25</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/25">فلما قبض اللّه تبارك و تعالى قينان <span class="Alaem">(عليه السّلام)</span> قام الحيلث بن قينان <span class="Alaem">(عليه السّلام)</span> بامر اللّه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">25</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/26">فقام غنميشا بامر اللّه عز و جل على منهاج آبائه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">26</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/26">فلما قبضه اللّه جل و علا قام بالامر بعده إدريس و هو هرمس و هو اخنوخ <span class="Alaem">(عليه السّلام)</span> بامر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">26</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/29">و قام برد بن أخنوخ <span class="Alaem">(عليه السّلام)</span> بأمر اللّه عز و جل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">29</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/29">فقام أخنوخ بن برد بن أخنوخ <span class="Alaem">(عليهم السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">29</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/29">فلما قضى و توفي قام بالأمر ابنه متوشلخ بن أخنوخ <span class="Alaem">(عليهما السّلام)</span> بأمر اللّه عز و جل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">29</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/29">و قام لمك و هو ارفخشد بن متوشلخ <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">29</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/29">فلما مضى لمك <span class="Alaem">(عليه السّلام)</span> قام نوح بن ارفخشد بأمر اللّه تبارك و تعالى‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">29</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/33">و قام سام بن نوح <span class="Alaem">(عليهما السّلام)</span> بأمر اللّه عز و جل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">33</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/33">و قام ارفخشد <span class="Alaem">(عليه السّلام)</span> بأمر اللّه تعالى‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">33</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/36">فقام شالح <span class="Alaem">(عليه السّلام)</span> بأمر اللّه عز و جل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">36</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/37">و قام هود بن شالح بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">37</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/38">و قام فالغ بن هود <span class="Alaem">(عليهما السّلام)</span> بأمر اللّه جل جلاله بعد أبيه هود</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">38</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/38">فقام يروغ بن فالغ <span class="Alaem">(عليهما السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">38</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/38">فقام نوشا بن أمين <span class="Alaem">(عليه السّلام)</span> بالأمر لما اختاره اللّه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">38</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/39">و قام صاروغ بن يروغ <span class="Alaem">(عليه السّلام)</span> مقام آبائه <span class="Alaem">(صلوات اللّه عليهم)</span></a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">39</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/39">و قام تاجور بن صاروغ <span class="Alaem">(عليه السّلام)</span> و ولده بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">39</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/39">و قام تارخ و هو ابو ابراهيم الخليل <span class="Alaem">(صلّى اللّه عليهما)</span> بالأمر</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">39</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/39">و إبراهيم <span class="Alaem">(صلّى اللّه عليه)</span> اختاره اللّه جل و علا لنبوّته‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">39</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/45">فقام إسماعيل بن إبراهيم بالنبوة و الأمر مقامه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">45</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/46">و قام اسحاق بن إبراهيم بالأمر و النبوّة بعد أخيه إسماعيل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">46</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/46">و قام يعقوب <span class="Alaem">(عليه السّلام)</span> بالأمر بعده‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">46</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/48">و قام يوسف <span class="Alaem">(عليه السّلام)</span> مقامه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">48</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/50">قام ببرز بن لاوي بن يعقوب <span class="Alaem">(عليهم السّلام)</span> بأمر اللّه جلّ و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">50</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/50">و قام أحرب بن ببرز بن لاوي <span class="Alaem">(عليهم السّلام)</span> بأمر اللّه عزّ و جل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">50</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/50">و قام ميتاح بن أحرب <span class="Alaem">(عليهما السّلام)</span> بأمر اللّه جل ذكره‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">50</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/50">و قام عاق بن ميتاح <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">50</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/50">و قام خيام بن عاق <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و تعالى‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">50</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/51">و قام مادوم بن خيام <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">51</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/51">فقام شعيب بالأمر بعد مادوم‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">51</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/64">يوشع بن نون بن افرائيم بن يوسف <span class="Alaem">(عليهم السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">64</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/66">فقام فينحاس ابنه <span class="Alaem">(صلّى اللّه عليه)</span> بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">66</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/66">فقام بشير بن فينحاس <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عز مقام آبائه <span class="Alaem">(عليهم السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">66</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/66">فقام جبرئيل بن بشير <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">66</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/66">و قام ابلث بن جبرئيل بن بشير <span class="Alaem">(عليه السّلام)</span> بأمر اللّه عز و جل على سبيل آبائه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">66</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/67">فقام أحمر بن ابلث مقام أبيه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">67</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/67">و قام محتان بن أحمر <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و تعالى مقام أبيه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">67</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/67">و قام عوق <span class="Alaem">(صلّى اللّه عليه)</span> بأمر اللّه عز و جل مقام آبائه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">67</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/67">و قام طالوت <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">67</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/69">فقام داود <span class="Alaem">(صلّى اللّه عليه)</span> بأمر اللّه بعد طالوت‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">69</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/72">فقام سليمان <span class="Alaem">(صلوات اللّه عليه)</span> بأمر اللّه جل ذكره‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">72</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/76">و قام آصف بن برخيا بأمر اللّه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">76</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/76">و قام صفورا بن آصف <span class="Alaem">(عليهما السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">76</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/76">و قام مبنه بن صفورا <span class="Alaem">(عليهما السّلام)</span> بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">76</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/77">و قام هندو بن مبنه <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">77</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/77">فقام أسفرا بن هندوا بأمر اللّه جل و تعالى‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">77</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/77">فقام رامين بن اسفر <span class="Alaem">(عليه السّلام)</span> بأمر اللّه عز و جل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">77</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/77">و قام اسحاق بن رامين بأمر اللّه جل جلاله مقام آبائه <span class="Alaem">(عليهم السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">77</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/77">و قام ايم بن اسحاق بأمر اللّه جل و عز مقام آبائه <span class="Alaem">(عليهم السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">77</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/78">فقام زكريا <span class="Alaem">(عليه السّلام)</span> بأمر اللّه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">78</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/78">فقام اليسابغ <span class="Alaem">(عليه السّلام)</span> بما أوصاه به زكريا <span class="Alaem">(عليه السّلام)</span> من أمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">78</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/78">و قام روبيل بن اليسابغ بأمر اللّه جل و عز و تدبير ما استودعه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">78</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/79">بعث اللّه عز و جل المسيح عيسى بن مريم <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">79</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/84">و قام شمعون <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">84</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/85">و قام يحيى بن زكريا <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و تعالى‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">85</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/86">و قام منذر بن شمعون بأمر اللّه جل‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">86</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/87">و قام دانيال <span class="Alaem">(عليه السّلام)</span> بالأمر بعده‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">87</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/88">و قام مكيخا ابن دانيال بأمر اللّه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">88</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/88">فقام انشوا بن مكيخا بأمر اللّه تعالى‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">88</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/88">و قام رشيخا بن انشوا بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">88</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/89">و قام نسطورس بن رشيخا بأمر اللّه جل و تعالى‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">89</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/89">و قام مرعيد بن نسطورس بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">89</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/89">و قام بحيرا <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">89</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/89">فقام منذر بن شمعون بأمر اللّه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">89</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/89">و قام سلمة بن منذر <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">89</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/90">و قام برزة بن سلمة <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">90</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/90">و قام أبي بن برزة <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و تقدّس‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">90</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/90">و قام دوس بن أبي <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و علا</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">90</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/90">و قام أسيد بن دوس <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عزّ</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">90</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/90">و قام هوف <span class="Alaem">(عليه السّلام)</span> بأمر اللّه جل و عز</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">90</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/90">و قام يحيى بن هوف- عليه‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">90</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/91">القسم الثاني اتصال الحجج و الاوصياء من سيدنا محمد <span class="Alaem">(ص)</span> حتى ولادة المهدي‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">91</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/93">مولد سيّدنا محمّد صلّى الله عليه و آله و سلّم‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">93</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/115">الوحي‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">115</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/117">حديث الدار</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">117</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/119">تآمر قريش، و معجزاته <span class="Alaem">(ص)</span></a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">119</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/119">المعراج‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">119</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/122">الهجرة و المبيت‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">122</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/123">الدعوة</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">123</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/123">حجة الوداع‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">123</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/124">الوصية</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">124</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/125">وفاة الرسول <span class="Alaem">(ص)</span></a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">125</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/127">خطبة أمير المؤمنين <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">127</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/133">مولد الامام علي <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">133</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/134">ايمان علي <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">134</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/134">كفالة ابي طالب للنبي <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">134</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/138">مولد علي <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">138</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/144">علي ربيب الرسول‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">144</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/145">في الحوادث التي اعقبت وفاة النبي <span class="Alaem">(ص)</span></a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">145</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/151">معجزات علي‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">151</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/153">رد الشمس للامام على <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">153</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/154">كراماته الاخرى <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">154</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/155">شهادة الامام علي <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">155</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/157">الحسن السبط <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">157</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/163">الحسين الشهيد <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">163</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/168">علي السجاد <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">168</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/176">محمد الباقر <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">176</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/183">جعفر الصادق <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">183</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/189">موسى الكاظم <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">189</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/201">علي الرضا <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">201</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/216">محمد الجواد <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">216</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/228">علي الهادي <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">228</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/242">الحسن العسكري <span class="Alaem">(عليه السّلام)</span>‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">242</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/257">قيام صاحب الزمان و هو الخلف الزكيّ بقيّة الله في أرضه و حجّته على خلقه المنتظر لفرج أوليائه من عباده <span class="Alaem">(عليه السّلام)</span> و رحمته و تحياته.</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">257</div> </td>
+ </tr>
+<tr>
+<td class="tdfehrest2">
+ <div class="fehrest1"><a href="/86423/1/275">الفهرست‌</a></div></td>
+ <td class="tdfehrest2"><div class="tdfehrest-shomare-safhe">275</div> </td>
+ </tr>
+</tbody></table>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="Book_Title">
+                    <span class="current_book_name">
+                        <font color="#eebb41">نام کتاب :</font>&nbsp;اثبات الوصية
+                            &nbsp;
+                            <span class="current_book_Page"><font color="#eebb41">&nbsp;&nbsp;&nbsp;جلد :</font>&nbsp;1&nbsp;</span>
+                            <span class="current_book_Page"><font color="#eebb41">صفحه :</font>&nbsp;280</span>
+                            &nbsp;
+                        <font color="#eebb41">
+                            نویسنده :</font>
+                        &nbsp;<a href="/المسعودي،_علي_بن_الحسين">المسعودي، علي بن الحسين</a>
+                    </span>
+
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <!-- Another copy of the navigation forms (same as above) – to keep original layout -->
+                    <form method="post" class="frmQuickAccess" action="/86423/1/280">
+                        
+                        <table align="center" class="BookAccessPanel">
+                            <tr>
+                                <td align="center">
+                                        <a href="/86423/1/3" title="نمایش صفحه‌اول">&nbsp;&nbsp;&nbsp;««صفحه‌اول&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/86423/1/279" title="نمایش صفحه‌قبلی">«صفحه‌قبلی</a>
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به صفحه" />
+                                                <input name="PageNumber" class="PageSelector" value="280" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvbT9OYmpAbwbI6vLaK8_IbtevNq0z0zsDsb9nery9a7ipvugSip_D3xrmy84E-8cIOfJFKx9Ima98Jhh7rhPQjPte2cRGH2ybyvxALsptBKB0Oylk5lh6oKbIEQyBfUDhE" /></form>
+
+                    <form method="post" class="frmQuickAccess" action="/86423/1/280">
+                        
+                        <table align="center" class="BookAccessPanelResponsive">
+                            <tr>
+                                <td align="center">
+                                        <a href="/86423/1/3" title="نمایش صفحه‌اول">&nbsp;&nbsp;&nbsp;««اول&nbsp;&nbsp;&nbsp;</a>
+                                </td>
+                                <td align="center">
+                                        <a href="/86423/1/279" title="نمایش صفحه‌قبلی">«قبلی</a>
+                                </td>
+                                <td align="center">
+                                    <table align="center" class="BookAccessPanel2">
+                                        <tr>
+                                            <td>
+                                                <span class="page-volumeIndex">&nbsp;&nbsp;&nbsp;جلد :</span>
+                                                <select name="VolumeRaw" class="VolumeSelector" id="VolumeRaw"><option selected="selected" value="1">1</option>
+</select>
+                                            </td>
+                                            <td>
+                                                <input class="book-search-submit" type="submit" value="برو به" />
+                                                <input name="PageNumber" class="PageSelector" value="280" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center">
+                                </td>
+                                <td align="center"></td>
+                            </tr>
+                        </table>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8MSuc-kbSDdAn3e063t3cvbT9OYmpAbwbI6vLaK8_IbtevNq0z0zsDsb9nery9a7ipvugSip_D3xrmy84E-8cIOfJFKx9Ima98Jhh7rhPQjPte2cRGH2ybyvxALsptBKB0Oylk5lh6oKbIEQyBfUDhE" /></form>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <table class="Tools-Table" align="right">
+                        <tr>
+                            <td class="Tools-pdf">
+                                <a href="#" disabled="disabled" title="سرویس pdf موقتا در دسترس نمی باشد">فرمت PDF</a>
+                            </td>
+                            <td class="Tools-certificate">
+                                <a href="/86423/1/3" title="شناسنامه کتاب">شناسنامه</a>
+                            </td>
+                            <td class="Tools-index">
+                                <a href="/86423/1/280" title="نمایش فهرست">فهرست</a>
+                            </td>
+                            <td class="Tools-serach">
+                                <form action="#" id="search-query-form" data-search-book="86423" onsubmit="do_search(this.querySelector('input').value, this.dataset.searchBook); return false;">
+                                    <table class="Tools-serach-table">
+                                        <tr>
+                                            <td class="Tools-serach-input-td">
+                                                <input id="searchContentInput2" value="جستجو در این کتاب..." data-search-placeholder="جستجو در این کتاب..." class="empty-search-item" autocomplete="off"
+                                                       onfocus="if(this.value === this.dataset.searchPlaceholder) { this.value=''; this.classList.remove('empty-search-item'); }"
+                                                       onblur="if(this.value === '') { this.value=this.dataset.searchPlaceholder; this.classList.add('empty-search-item'); }" />
+                                            </td>
+                                            <td class="Tools-serach-submit-td">
+                                                <input type="submit" value="" class="dofindButton">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="sitelink">
+                <span>
+
+
+                    کتابخانه <a href="https://www.eshia.ir/" title="مدرسه فقاهت">مدرسه فقاهت</a> کتابخانه‌ای رایگان برای مستند کردن مقاله‌ها است
+
+                </span>
+                <br>
+                <span><a href="https://www.eshia.ir/">www.eShia.ir</a></span>
+            </td>
+            <td class="rightsection_end"></td>
+        </tr>
+    </table>
+
+    
+    
+
+    
+    
+
+
+
+
+
+</body>
+</html>
