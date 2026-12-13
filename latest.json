@@ -1,33 +1,33 @@
 {
- "v": "5.3",
- "code": 43,
- "date": "2026-12-13",
+ "v": "5.4",
+ "code": 44,
+ "date": "2026-12-14",
  "notes": [
-  "مظهر فخم جديد: لون جوهري لكل قسم مع زخرفة ذهبية، ولون بطاقة اليوم يتبع وقت الصلاة",
-  "زر خفض الصوت يوقف الأذان فوراً",
-  "زر الرجوع يعود خطوة خطوة إلى الرئيسية، والخروج بضغطتين أو من زر «الخروج»",
-  "تنزيل القرآن أسرع بأربعة أضعاف ولا يتوقف، ويكمل في الخلفية مع إشعار تقدّم"
+  "مكتبة السيرة: سيرة كل معصوم من الولادة إلى الشهادة من ١٣ كتاباً معتبراً",
+  "قصص الأنبياء من آدم إلى عيسى (ع) كلٌّ على حدة",
+  "فصل أمهات المعصومين (ع) موثّق بالمصادر",
+  "قراءة بلا إنترنت بعد التنزيل، مع البحث داخل الكتاب وحفظ موضع القراءة"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-5.3.apk",
-   "sha256": "16ebc82d617b58ecef78965f4b49e97d684acd3d6745184c3a87a4689731d7f7",
-   "size": 67344129
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-5.4.apk",
+   "sha256": "81822ef7e864e44614607fc639a96981536b8e2eb1c2c96b8a57cdb69bd0c9b4",
+   "size": 67410997
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-5.3.0.exe",
-   "sha256": "e8ca5c34e8b33bac501a51f3d0e1f8dadc1b1ebee97a77d94d3a78b198bc4763",
-   "size": 181033433
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-5.4.0.exe",
+   "sha256": "568272c560b7bb8b178bbdb5355c66042f8f6a10294867184993af8326077e84",
+   "size": 181079104
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.3.0.AppImage",
-   "sha256": "cd039425cf6e91981d4ff8350bb1489dfe476c124299a2ee5bfd43f19ecfc3e9",
-   "size": 185731450
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.4.0.AppImage",
+   "sha256": "7adfbb23009c38732e3b41ee5b4a8c3a6e564330bd01774160f424bc366ab23f",
+   "size": 185776423
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.3.0.deb",
-   "sha256": "455a1ece29aba0f6f03674105dfc28cd532be50e59a3dceaec0dbe0e48f5ca70",
-   "size": 161337696
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-5.4.0.deb",
+   "sha256": "ba7d94183b8411468da4dcb748f154ec8ebb0100050696caf51a9c3604a1794d",
+   "size": 161383684
   }
  }
 }
