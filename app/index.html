@@ -700,6 +700,50 @@ body.rdon #xasc{display:none!important}
 .ttfr{grid-column:1/-1;width:100%;aspect-ratio:9/16;background:#000}.ttfr iframe{width:100%;height:100%;border:0}
 .ttm{padding:8px 10px;display:flex;flex-direction:column;gap:2px}.ttm b{font-size:.9em;line-height:1.5}
 
+/* ===== v5.3: المظهر الفخم — خلفية عاجية/ليلية بزخرفة نجمية ذهبية، ولون جوهري خاص بكل صفحة ===== */
+:root{--g1:#e9c46a;--g2:#b8862b;--j1:#0f7a5f;--j2:#0b3d31;
+ --bg:light-dark(#fbf8f1,#06130f);--card:light-dark(#ffffff,#0d1d18);
+ --gl:light-dark(rgba(184,134,43,.26),rgba(226,187,99,.20));
+ --jt:light-dark(var(--j1),color-mix(in srgb,var(--j1) 50%,#ffffff));
+ --tt1:light-dark(var(--j2),#fff3c9);--tt2:light-dark(var(--g2),var(--g1));
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-opacity='.10' stroke-width='1'%3E%3Crect x='30' y='30' width='36' height='36'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Cpath d='M0 0l30 30M96 0L66 30M0 96l30-30M96 96L66 66'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-pg=home]{--j1:#0f7a5f;--j2:#0b3d31}
+body[data-pg=ibada]{--j1:#128c6e;--j2:#0a4a3a}
+body[data-pg=quran]{--j1:#1f8aa3;--j2:#0d4f60}
+body[data-pg=dua]{--j1:#b9852a;--j2:#6e4a0e}
+body[data-pg=ahl]{--j1:#b03a3a;--j2:#5e1616}
+body[data-pg=media]{--j1:#3157c9;--j2:#16296b}
+body[data-pg=story]{--j1:#c46a2d;--j2:#6b3010}
+body[data-pg=know]{--j1:#4561c9;--j2:#1c2a6b}
+body[data-pg=family]{--j1:#c94f86;--j2:#6e2148}
+body[data-pg=heart]{--j1:#8a5bd8;--j2:#3f2380}
+body[data-pg=season]{--j1:#a8323e;--j2:#5a1420}
+body[data-pg=tools]{--j1:#3f7f8a;--j2:#1d3a40}
+body{background:
+ radial-gradient(900px 440px at 90% -140px,color-mix(in srgb,var(--j1) 24%,transparent),transparent 70%),
+ radial-gradient(760px 420px at -10% 108%,color-mix(in srgb,var(--g1) 18%,transparent),transparent 70%),
+ var(--pat),var(--bg);background-size:auto,auto,96px 96px,auto;background-attachment:fixed;transition:background-color .4s}
+.top{background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--g1),transparent) 1}
+.top h1,#view>h1,.card h2{background:linear-gradient(90deg,var(--tt1),color-mix(in srgb,var(--tt1) 55%,var(--jt)) 55%,var(--tt2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border:1px solid var(--gl);background:linear-gradient(180deg,color-mix(in srgb,var(--card) 94%,var(--j1)),var(--card) 140px)}
+.card>h3:first-child::before{background:linear-gradient(180deg,var(--j1),var(--g2))}
+.ic{background:linear-gradient(150deg,color-mix(in srgb,var(--j1) 20%,var(--card)),color-mix(in srgb,var(--g1) 14%,var(--card)));box-shadow:inset 0 0 0 1px var(--gl);color:var(--jt)}
+.btn.pri{background:linear-gradient(135deg,var(--j1),var(--j2));color:#fff;border:1px solid color-mix(in srgb,var(--g1) 45%,transparent);box-shadow:0 10px 22px -12px var(--j1),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.ghost{border-color:color-mix(in srgb,var(--g2) 45%,var(--line));color:var(--jt)}
+.chip.on,.vdtabs button.on,.adtabs button.on{background:linear-gradient(180deg,#f6dc94,#c99a3c);color:#2a1d05;border-color:transparent;box-shadow:0 6px 16px -8px rgba(185,133,42,.7)}
+.vdtabs{background:color-mix(in srgb,var(--j1) 9%,transparent);box-shadow:inset 0 0 0 1px var(--gl)}
+.tabs .in{border:1px solid var(--gl);background:color-mix(in srgb,var(--card) 86%,transparent)}
+.tab.on{color:var(--jt)}.tab.on::after{content:"";position:absolute;bottom:4px;inset-inline:30%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.tab{position:relative}
+.pill{background:color-mix(in srgb,var(--g1) 20%,transparent);color:var(--tt2);border:1px solid var(--gl)}
+.hero{background:linear-gradient(150deg,var(--h1,#0e5a46),var(--h2,#0a2e25) 70%);border:1px solid rgba(233,196,106,.5)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--pat);background-size:96px 96px;opacity:.9;z-index:-1;pointer-events:none}
+body[data-tod=fajr]{--h1:#2c4b8c;--h2:#121f45}body[data-tod=day]{--h1:#0f7a5f;--h2:#0b3d31}
+body[data-tod=asr]{--h1:#a66a1c;--h2:#4f300a}body[data-tod=maghrib]{--h1:#a8323e;--h2:#3d1020}body[data-tod=night]{--h1:#1c2a6b;--h2:#080f2e}
+a.dcard:hover,.xt:hover{border-color:color-mix(in srgb,var(--g1) 60%,transparent)}
+@media (prefers-reduced-motion:no-preference){.hero{background-size:140% 140%;animation:luxdrift 18s ease-in-out infinite alternate}}
+@keyframes luxdrift{from{background-position:0% 0%}to{background-position:100% 100%}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b4a3a">
@@ -1112,7 +1156,7 @@ function adhanCard(){
   <details style="margin-top:12px"><summary class="sm">أضف صوت أذان آخر من جهازك</summary>
   <label for="adhwho" class="sm mut">اسم المؤذن</label><input id="adhwho" list="mzl" placeholder="اسم المؤذن" value=""><datalist id="mzl">${MUEZZINS.map(m=>`<option value="${esc(m)}">`).join('')}</datalist>
   <div class="lnk"><label class="btn pri filebtn">اختر ملف الأذان<input type="file" accept="audio/*,.mp3,.m4a,.ogg,.opus" data-imp="adhan" data-ref="adhan" data-whosel="adhwho" aria-label="اختر ملف الأذان"></label></div></details>
-  <p class="sm mut" style="margin:10px 0 0">${NATIVE?'يُرفع الأذان في وقته حتى والتطبيق مغلق والهاتف مقفل، ويظهر معه إشعار فيه زر «إيقاف الأذان». اسمح للتطبيق بالإشعارات، واستثنه من «توفير البطارية» في إعدادات الهاتف ليبقى الأذان دقيقاً.':'يُرفع الأذان ما دام التطبيق مفتوحاً على الشاشة؛ فإن كان مغلقاً أو الهاتف مقفلاً فلن يُسمع. وقد يطلب المتصفح لمسة منك قبل التشغيل أول مرة. (في نسخة أندرويد يعمل الأذان والتطبيق مغلق.)'}</p></div>`;
+  <p class="sm mut" style="margin:10px 0 0">${NATIVE?'يُرفع الأذان في وقته حتى والتطبيق مغلق والهاتف مقفل، ويظهر معه إشعار فيه زر «إيقاف الأذان»، ويكفي الضغط على زر خفض الصوت لإيقافه فوراً. اسمح للتطبيق بالإشعارات، واستثنه من «توفير البطارية» في إعدادات الهاتف ليبقى الأذان دقيقاً.':'يُرفع الأذان ما دام التطبيق مفتوحاً على الشاشة؛ فإن كان مغلقاً أو الهاتف مقفلاً فلن يُسمع. وقد يطلب المتصفح لمسة منك قبل التشغيل أول مرة. (في نسخة أندرويد يعمل الأذان والتطبيق مغلق.)'}</p></div>`;
 }
 async function adhanFire(k){
   try{let src='';if(isB(S.adhId)){src=adhUrl(S.adhId);try{if(window.caches&&location.protocol.startsWith('http')){const c=await caches.open('khadim-adhan'),r=await c.match(src);if(r)src=URL.createObjectURL(await r.blob())}}catch(e){}}
@@ -1352,7 +1396,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٢</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٣</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2405,7 +2449,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='5.2';
+const APPV='5.3';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2619,7 +2663,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=42,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=43,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -5124,7 +5168,70 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-tt]');if
  if(a==='cat'){TTS.cat=e.dataset.k;TTS.open=''}else if(a==='play'){if(!online()){toast('المقاطع تحتاج إلى إنترنت');return}TTS.open=e.dataset.id}route()});
 document.addEventListener('input',ev=>{if(ev.target.id==='ttq'){TTS.q=ev.target.value;clearTimeout(TTS.tm);TTS.tm=setTimeout(()=>{const b=document.getElementById('ttres');const L=ttList();if(b)b.innerHTML=L.length?`<div class="ttgrid">${L.slice(0,60).map(ttCard).join('')}</div>`:'<p class="mut center">لا نتائج.</p>'},250)}});
 
-const VIEWS={tt:vTt,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+/* ---------- زر خفض الصوت يوقف الأذان (الحاسوب؛ وعلى أندرويد يتولاه التطبيق الأصلي) ---------- */
+document.addEventListener('keydown',ev=>{if(ev.key!=='AudioVolumeDown'&&ev.key!=='VolumeDown')return;
+ try{if(typeof AU!=='undefined'&&!AU.paused&&AUid===S.adhId&&/^حان وقت/.test(($('#pti')||{}).textContent||'')){AU.pause();AU.currentTime=0;syncPlayer();toast('أُوقف الأذان')}}catch(_){}});
+window.__kaAdhanStopped=()=>toast('أُوقف الأذان');
+
+/* ---------- زر الرجوع في الهاتف: صفحة إلى الوراء، ثم الرئيسية، والخروج بضغطتين ---------- */
+const NAV={st:[],back:false};
+(function(){const cur=()=>location.hash||'#today';NAV.st=[cur()];
+ window.addEventListener('hashchange',()=>{const h=cur();if(NAV.back){NAV.back=false;return}if(NAV.st[NAV.st.length-1]!==h)NAV.st.push(h);if(NAV.st.length>60)NAV.st.splice(0,NAV.st.length-60)});
+ const parent=h=>{h=h.slice(1);if(!h||h==='today')return'';
+  if(h.startsWith('dua-'))return'#duas';if(h.startsWith('sura-'))return'#quran';
+  if(h.startsWith('x-c-')||h==='x-hub')return'#more';
+  if(h.startsWith('x-')){const k=h.slice(2).replace(/^(mt|g|c)-.*/,m=>m);const base=k.split('-')[0];const c=CATMAP[k]||CATMAP[base];
+   if(/^mt-(nj)/.test(k))return'#x-nahj';if(/^mt-(sj)/.test(k))return'#x-sahifa';if(/^mt-/.test(k))return'#x-maf';if(/^g-/.test(k))return'#x-guides';
+   return c?'#x-c-'+c.k:'#more'}
+  return'#today'};
+ window.__kaBack=function(){try{
+  const ov=document.getElementById('ov');if(ov&&ov.classList.contains('show')&&!ov._onb){ov.className='ov';ov.innerHTML='';return'h'}
+  const open=document.querySelector('dialog[open]');if(open){open.close();return'h'}
+  const h=cur();if(h==='#today'||h==='#'||h===''){NAV.st=['#today'];return'home'}
+  NAV.st.pop();let to=NAV.st[NAV.st.length-1];if(!to||to===h)to=parent(h)||'#today';if(!NAV.st.length||NAV.st[NAV.st.length-1]!==to)NAV.st.push(to);
+  NAV.back=true;location.hash=to;return'h'}catch(e){return'home'}};
+})();
+Object.assign(XI,{exit:'<path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/>'});
+if(window.KA&&typeof KA.exitApp==='function'){ICX.exit='exit';TINFO.exit=['خروج من التطبيق','إغلاق التطبيق نهائياً'];(function(){const c=CATS.find(z=>z.k==='tools');if(c&&!c.items.includes('exit')){c.items.push('exit');CATMAP.exit=c}})()}
+function vExit(){return top('خروج من التطبيق')+`<div class="card center"><p>هل تريد إغلاق التطبيق؟ يبقى الأذان والتذكيرات تعمل في أوقاتها.</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" data-exit="1">نعم، اخرج</button><a class="btn ghost" href="#today">لا، ابقَ</a></div></div>`}
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-exit]')){try{KA.exitApp()}catch(_){}}});
+
+/* ---------- تنزيل أسرع وأمتن: أربعة ملفات معاً، وكشف التوقف خلال ٢٠ ثانية، واستمرار في الخلفية على أندرويد ---------- */
+const DLPAR=4,DLIDLE=20000;
+fetchBlob=async function(u,ms=900000){const c=new AbortController();let idle=null,all=null;
+ const kick=()=>{clearTimeout(idle);idle=setTimeout(()=>c.abort(),DLIDLE)};
+ try{all=setTimeout(()=>c.abort(),ms);kick();
+  const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);
+  let b;if(r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;kick();if(DJ.stop){try{rd.cancel()}catch(_){}throw new Error('stopped')}}
+   b=new Blob(parts,{type:r.headers.get('content-type')||'audio/mpeg'})}else b=await r.blob();
+  if(b.size<20000)throw new Error('small');return b}
+ finally{clearTimeout(idle);clearTimeout(all)}};
+function dlNative(on){try{if(window.KA&&KA.dlState)KA.dlState(!!on,String(DJ.label||''),DJ.i|0,DJ.n|0)}catch(_){}}
+runJob=async function(label,items,fn){if(DJ.on){toast('يوجد تنزيل جارٍ، انتظر انتهاءه أو أوقفه');return}if(!items.length){toast('كل ما في هذه الحزمة منزّل على جهازك');return}if(!netOk())return;
+ try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+ let wl=null;try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(_){}
+ Object.assign(DJ,{on:true,stop:false,label,i:0,n:items.length,ok:0,err:0,cur:'',msg:'',quota:false});djShow();dlNative(true);
+ const q=items.slice(),cur=new Set();const upd=()=>{DJ.cur=[...cur].join('، ');djShow();dlNative(true)};
+ const worker=async()=>{while(q.length&&!DJ.stop){if(!navigator.onLine){await sleep(3000);if(!navigator.onLine){DJ.stop=true;break}}
+   if(st().wifi&&metered()){DJ.stop=true;break}const it=q.shift();cur.add(it.t||'');upd();let ok=false;
+   for(let k=0;k<4&&!ok&&!DJ.stop;k++){try{await fn(it);ok=true}catch(e){if(e&&(e.name==='QuotaExceededError'||/quota/i.test(e.message||''))){DJ.stop=true;DJ.quota=true;break}if(!DJ.stop)await sleep(1200*(k+1))}}
+   cur.delete(it.t||'');if(ok)DJ.ok++;else if(!DJ.stop)DJ.err++;DJ.i++;upd()}};
+ await Promise.all(Array.from({length:Math.min(DLPAR,items.length)},worker));
+ try{if(wl)wl.release()}catch(_){}
+ DJ.on=false;DJ.cur='';dlNative(false);
+ DJ.msg=DJ.quota?'امتلأت مساحة التخزين المسموح بها. احذف بعض الحزم ثم أكمل.':DJ.stop?`توقّف التنزيل بعد ${A(DJ.ok)} ملف. اضغط الزر نفسه للمتابعة من حيث توقّف.`:`اكتمل: ${A(DJ.ok)} ملف${DJ.err?`، وتعذّر ${A(DJ.err)} (اضغط الزر نفسه لإكمالها)`:''}.`;
+ try{await loadAM()}catch(e){}toast(DJ.msg);if(location.hash==='#x-dl'||location.hash.startsWith('#sura-'))route();else djShow()};
+window.__kaDlStop=()=>{DJ.stop=true;djShow()};
+
+/* ---------- لون الصفحة الجوهري ولون بطاقة اليوم حسب وقت الصلاة ---------- */
+function luxPg(){try{const h=(location.hash||'#today').slice(1),B=document.body;let k='home';
+ const tab={quran:'quran',duas:'dua',heart:'heart',return:'heart',family:'family',more:'tools',today:'home'};
+ if(tab[h])k=tab[h];else if(h.startsWith('sura-'))k='quran';else if(h.startsWith('dua-'))k='dua';
+ else if(h.startsWith('x-c-'))k=h.slice(4);else if(h.startsWith('x-')){const v=h.slice(2),b=v.split('-')[0];const c=CATMAP[v]||CATMAP[b]||(/^mt-(nj|sj)/.test(v)?CATMAP.nahj:/^mt-/.test(v)?CATMAP.maf:null);k=c?c.k:'tools'}
+ B.dataset.pg=k;const hr=new Date().getHours();B.dataset.tod=hr<6?'fajr':hr<12?'day':hr<16?'asr':hr<19?'maghrib':'night'}catch(_){}}
+window.addEventListener('hashchange',luxPg);setTimeout(luxPg,0);setInterval(()=>{try{const hr=new Date().getHours();document.body.dataset.tod=hr<6?'fajr':hr<12?'day':hr<16?'asr':hr<19?'maghrib':'night'}catch(_){}},600000);
+
+const VIEWS={tt:vTt,exit:vExit,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
