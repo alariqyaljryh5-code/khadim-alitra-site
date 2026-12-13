@@ -14,5 +14,5 @@ jobs:
       - run: python3 tools/build_tiktok.py
       - run: |
           git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
-          git add tiktok.json && git commit -qm "Update TikTok clips" || exit 0
+          git add tiktok.json tiktok_pending.json && git commit -qm "Update TikTok clips" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

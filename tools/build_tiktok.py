@@ -22,7 +22,7 @@ def cats(t,dflt):
     return c or dflt
 old={}
 if os.path.exists('tiktok.json'):
-    for v in json.load(open('tiktok.json',encoding='utf-8')).get('vids',[]): old[v['id']]=v
+    for v in json.load(open('tiktok.json',encoding='utf-8')).get('vids',[]): old[('yt:'+v['id']) if v.get('p')=='yt' else v['id']]=v
 now=int(time.time());N=int(os.environ.get('N','80'))
 for h,name,dflt in ACC:
     try:
@@ -68,8 +68,51 @@ for tag,dflt in TAGS:
         old[vid]={'id':vid,'t':t,'a':up,'n':'@'+up if up else '','c':c,'ts':e.get('timestamp') or 0,'d':int(d or 0),'at':now,'src':'tag','vw':e.get('view_count') or 0}
         add+=1
     tagrep[tag]=(len(ents),add);print('tag',tag,len(ents),add,flush=True)
-vids=sorted(old.values(),key=lambda v:-(v.get('ts') or v.get('at') or 0))[:900]
-out={'v':1,'tags':tagrep,'at':now,'acc':[{'h':h,'n':n,'c':d} for h,n,d in ACC],'block':[],'vids':vids}
+# مقاطع يوتيوب القصيرة (Shorts): بحث بأسماء القرّاء والمشايخ الموثوقين، تُعرض بمشغّل يوتيوب الرسمي.
+YQ=[('quran',['تلاوة خاشعة shorts','عبد الباسط عبد الصمد تلاوة shorts','المنشاوي تلاوة shorts','الحصري تلاوة shorts','ميثم التمار تلاوة','تلاوة قرآن مؤثرة shorts'],['تلاوة','سورة','قرآن','القرآن','آية','ترتيل']),
+ ('dua',['دعاء كميل shorts','زيارة عاشوراء shorts','مناجاة اهل البيت shorts','دعاء الفرج shorts','دعاء العهد shorts'],['دعاء','زيارة','مناجاة','كميل','العهد','الفرج']),
+ ('fiqh',['السيد السيستاني استفتاء shorts','حكم شرعي السيد السيستاني','استفتاءات السيد السيستاني'],['السيستاني']),
+ ('mawiza',['الشيخ علي المياحي shorts','الشيخ زمان الحسناوي shorts','الشيخ احمد الوائلي shorts','السيد محمد الصافي موعظة','الشيخ عبد المهدي الكربلائي موعظة','الشيخ حازم الغراوي shorts','السيد اكرم الموسوي shorts'],['المياحي','الحسناوي','الوائلي','الصافي','الكربلائي','الغراوي','الموسوي']),
+ ('poem',['باسم الكربلائي shorts','محمد الحلفي shorts','عمار الكناني shorts','قصيدة حسينية shorts'],['الكربلائي','الحلفي','الكناني','قصيدة','لطمية']),
+ ('story',['قصص اهل البيت shorts','قصة مؤثرة اهل البيت'],['قصة','قصص']),
+ ('ahl',['الامام الحسين shorts','العتبة الحسينية shorts','العتبة العباسية shorts','الامام علي shorts'],['الحسين','العباس','علي','الزهراء','العتبة','المهدي'])]
+YMIN=int(os.environ.get('YMIN','10000'));yrep={}
+for cat,qs,must in YQ:
+    add=0
+    for q in qs:
+        try: r=json.loads(subprocess.run(['yt-dlp','--no-warnings','-J','--flat-playlist',f'ytsearch40:{q}'],capture_output=True,text=True,timeout=300).stdout or 'null')
+        except Exception as e: print('ERR yt',q,e); continue
+        for e in [e for e in ((r or {}).get('entries') or []) if isinstance(e,dict)]:
+            vid=str(e.get('id') or '');t=re.sub(r'\s+',' ',e.get('title') or '').strip();d=e.get('duration') or 0
+            key='yt:'+vid
+            if len(vid)!=11 or key in old or not t: continue
+            if not (8<=d<=180) or (e.get('view_count') or 0)<YMIN: continue
+            if not any(m in t for m in must) or any(b in t for b in BLOCK): continue
+            c=cats(t,[cat])
+            if cat not in c: c=[cat]+c
+            if 'fiqh' in c and 'السيستاني' not in t: c=[x for x in c if x!='fiqh']
+            ch=(e.get('channel') or e.get('uploader') or '')[:60]
+            old[key]={'id':vid,'p':'yt','t':t[:160],'a':ch,'n':ch,'c':c,'ts':e.get('timestamp') or 0,'d':int(d),'at':now,'vw':e.get('view_count') or 0}
+            add+=1
+    yrep[cat]=add;print('yt',cat,add,flush=True)
+# اقتراحات المستخدمين من داخل التطبيق: تُجمع للمراجعة فقط ولا تُنشر تلقائياً.
+pend={}
+if os.path.exists('tiktok_pending.json'):
+    try: pend=json.load(open('tiktok_pending.json',encoding='utf-8'))
+    except Exception: pend={}
+try:
+    import urllib.request
+    raw=urllib.request.urlopen('https://ntfy.sh/khadim-alitra-clip-9d41c7e2a6/json?poll=1&since=14d',timeout=30).read().decode('utf-8','ignore')
+    for ln in raw.splitlines():
+        try: m=json.loads(ln)
+        except Exception: continue
+        for u in re.findall(r'https?://\S+',m.get('message') or ''):
+            if re.search(r'(tiktok\.com|youtube\.com|youtu\.be)',u) and u not in pend: pend[u]={'at':m.get('time'),'note':(m.get('message') or '')[:200]}
+except Exception as e: print('pending ERR',e)
+json.dump(pend,open('tiktok_pending.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+print('pending',len(pend))
+vids=sorted(old.values(),key=lambda v:-(v.get('ts') or v.get('at') or 0))[:1500]
+out={'v':1,'tags':tagrep,'yt':yrep,'at':now,'acc':[{'h':h,'n':n,'c':d} for h,n,d in ACC],'block':[],'vids':vids}
 json.dump(out,open('tiktok.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 from collections import Counter
 print(len(vids),Counter(c for v in vids for c in v['c']))
