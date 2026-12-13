@@ -1,0 +1,26 @@
+import urllib.request,os,re,gzip,json,time,concurrent.futures as cf
+os.makedirs('sira/raw7',exist_ok=True)
+def get(u,tries=4):
+  for k in range(tries):
+    try:return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 KhadimAlitra (noreply@anthropic.com)'}),timeout=60).read().decode('utf-8','replace')
+    except Exception:time.sleep(3*(k+1))
+  return ''
+def body(t):
+  t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S);i=t.find('id="responsiveMenuBar"');return t[i:] if i>0 else t
+JOBS=[(22030,1),(27035,1),(27035,2)]
+meta={}
+for b,v in JOBS:
+  last=0
+  for probe in (1,2,5,10,20):
+    t1=get('https://lib.eshia.ir/%d/%d/%d'%(b,v,probe))
+    L=[int(x) for x in re.findall(r'href="/%d/%d/(\d+)"'%(b,v),t1)]
+    if L:last=max(L);break
+  if last<5:last=700
+  pages={};empty=0
+  def one(p):
+    time.sleep(0.25);return p,body(get('https://lib.eshia.ir/%d/%d/%d'%(b,v,p)))
+  with cf.ThreadPoolExecutor(3) as ex:
+    for p,h in ex.map(one,range(0,last+1)):pages[p]=h
+  meta['%d_%d'%(b,v)]=last
+  with gzip.open('sira/raw7/%d_%d.json.gz'%(b,v),'wt') as f:json.dump(pages,f,ensure_ascii=False)
+  json.dump(meta,open('sira/raw7/meta.json','w'))
