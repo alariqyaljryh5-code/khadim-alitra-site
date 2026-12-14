@@ -748,6 +748,24 @@ a.dcard:hover,.xt:hover{border-color:color-mix(in srgb,var(--g1) 60%,transparent
 .srprog{height:5px;border-radius:5px;background:color-mix(in srgb,var(--g1) 18%,transparent);overflow:hidden;margin:6px 0 2px}.srprog i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2))}
 .srread .srh{font-family:inherit;font-size:1.05em;color:var(--tt2);margin:18px 0 6px;text-align:center}
 .srsrc summary{cursor:pointer;line-height:1.6}.srsrc .mfit small{color:var(--ink)}
+/* v5.5 المصمّم الذكي */
+body.aibg{background:linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent),color-mix(in srgb,var(--bg) 84%,transparent)),var(--aibg) center/cover fixed!important}
+.aiq,.aicode{width:100%;box-sizing:border-box;border:1px solid var(--gl);border-radius:14px;padding:10px 12px;background:var(--card);color:inherit;font:inherit;resize:vertical}
+.aicode{flex:1;letter-spacing:2px;text-align:center}
+.btn.wide{width:100%;justify-content:center;font-size:1.05em;padding:13px}
+.aibusy{color:var(--tt2);font-weight:700;text-align:center;animation:aipulse 1.4s ease-in-out infinite}.aimsg{color:var(--warn,#b45309);text-align:center}
+@keyframes aipulse{50%{opacity:.45}}
+.aires img{width:100%;border-radius:16px;display:block;background:color-mix(in srgb,var(--j1) 12%,var(--card));box-shadow:0 14px 30px -18px #000}
+.aires .row{flex-wrap:wrap;gap:6px;margin-top:8px}
+.aigal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.aith{padding:0;border:1px solid var(--gl);border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:var(--card)}.aith img{width:100%;height:100%;object-fit:cover;display:block}
+.aichat{max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.aim{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--j1) 8%,var(--card));border:1px solid var(--gl);max-width:88%;align-self:flex-start;line-height:1.8}
+.aim.me{align-self:flex-end;background:linear-gradient(135deg,var(--j1),var(--j2));color:#fff;border-color:transparent}
+.aisend .row{gap:8px;margin-top:8px}.aiul{line-height:2;padding-inline-start:20px}
+.aiplus{background:linear-gradient(160deg,color-mix(in srgb,var(--g1) 22%,var(--card)),var(--card) 70%)}
+.plcard{font-size:1.5em;font-weight:800;letter-spacing:3px;text-align:center;margin:8px 0;padding:10px;border-radius:14px;background:linear-gradient(135deg,#f6dc94,#c99a3c);color:#2a1d05}
+.plreq{display:flex;justify-content:space-between;align-items:center;gap:10px}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1401,7 +1419,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٤</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٥</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2454,7 +2472,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='5.4';
+const APPV='5.5';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2668,7 +2686,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=44,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=45,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -5311,8 +5329,173 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-sr]');if
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='srq'){SRB.q=t.value;clearTimeout(SRB.tq);SRB.tq=setTimeout(()=>{const I=SRB.idx,b=$('#srres');if(!I||!b)return;const q=SRB.q.trim();
   b.innerHTML=I.items.filter(z=>q?normA(z.t+' '+(z.sub||'')).includes(normA(q)):z.g===SRB.tab).map(srItem).join('')||'<p class="mut center">لا نتائج.</p>'},200)}
  else if(t.id==='srin'){clearTimeout(SRB.ti);SRB.ti=setTimeout(()=>{const b=$('#srinres');if(b)b.innerHTML=srSearch(t.dataset.k,t.value)},300)}});
+ /* ===== v5.5: المصمّم الذكي — توليد صور وخلفيات ومساعد محادثة بالذكاء الاصطناعي، مع «بلس» ===== */
+Object.assign(XI,{ai:'<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4Z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9Z"/><path d="M5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6Z"/>'});
+Object.assign(ICX,{ai:'ai'});
+Object.assign(TINFO,{ai:['المصمّم الذكي','صمّم صوراً وخلفيات بالكلام، واسأل المساعد الذكي']});
+(function(){const add=(k,id,at)=>{const c=CATS.find(z=>z.k===k);if(c&&!c.items.includes(id)){at==null?c.items.push(id):c.items.splice(at,0,id);if(!CATMAP[id])CATMAP[id]=c}};add('tools','ai',0);add('media','ai')})();
+const AIIMG='https://image.pollinations.ai/prompt/',AITXT='https://text.pollinations.ai/openai?referrer=khadim-alitra',AIGAP=45000;
+const AIPH='55c3b267e8479b18367e63f16ab862c6a8e99998dd098c15eeaf851cf5569f55';
+const AIS={tab:'d',busy:false,next:0,chat:[],gal:null,cur:null,err:'',bg:false};
+const AIST=[['gold','زخرفة ذهبية','ornate islamic geometric arabesque pattern, gold leaf on deep emerald green, luxurious, intricate, symmetrical'],
+ ['mosque','قباب ومآذن','majestic mosque domes and minarets, golden hour sky, cinematic light, architectural photography'],
+ ['shrine','العتبات المقدسة','holy shrine with golden dome at night, glowing lights, reverent peaceful atmosphere, distant silhouettes only'],
+ ['night','ليل وهلال','crescent moon over a calm desert night sky full of stars, deep blue and gold tones'],
+ ['nature','طبيعة','serene natural landscape, soft morning light, peaceful, highly detailed'],
+ ['water','ألوان مائية','soft watercolor painting, pastel tones, delicate brush strokes'],
+ ['lux','فخامة','luxury royal texture, deep velvet with gold filigree ornaments, rich jewel colors, elegant'],
+ ['min','بسيط أنيق','minimalist elegant design, clean composition, soft gradient, lots of space']];
+const AISZ=[['phone','خلفية هاتف',768,1344],['sq','منشور مربّع',1024,1024],['wide','غلاف عريض',1344,768],['story','قصة',720,1280]];
+const AISZP=[['hdp','خلفية HD (بلس)',1088,1920],['hdw','غلاف HD (بلس)',1920,1088]];
+/* SHA-256 صغير يعمل حتى بلا crypto.subtle */
+function aiSha(s){const K=[],H=[];let n=2,c=0;const f=x=>(x-(x|0))*4294967296|0;while(c<64){let p=1;for(let d=2;d*d<=n;d++)if(n%d===0){p=0;break}if(p){if(c<8)H[c]=f(Math.pow(n,1/2));K[c++]=f(Math.cbrt(n))}n++}
+ const b=unescape(encodeURIComponent(s)),l=b.length,w=[];for(let i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>2]|=0x80<<(24-(l%4)*8);w[((l+8>>6)+1)*16-1]=l*8;
+ const r=(x,y)=>x>>>y|x<<(32-y);for(let j=0;j<w.length;j+=16){const W=[],a=H.slice();for(let i=0;i<64;i++){if(i<16)W[i]=w[j+i]|0;else{const s0=r(W[i-15],7)^r(W[i-15],18)^W[i-15]>>>3,s1=r(W[i-2],17)^r(W[i-2],19)^W[i-2]>>>10;W[i]=W[i-16]+s0+W[i-7]+s1|0}
+  const t1=a[7]+(r(a[4],6)^r(a[4],11)^r(a[4],25))+(a[4]&a[5]^~a[4]&a[6])+K[i]+W[i]|0,t2=(r(a[0],2)^r(a[0],13)^r(a[0],22))+(a[0]&a[1]^a[0]&a[2]^a[1]&a[2])|0;a.unshift(t1+t2|0);a[4]=a[4]+t1|0;a.pop()}
+  for(let i=0;i<8;i++)H[i]=H[i]+a[i]|0}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const aix=()=>{const x=st();if(!isO(x.ai))x.ai={st:'gold',sz:'phone',plus:false};return x.ai};
+const aiPlus=()=>{const x=aix();return !!x.plus||(+x.until||0)>Date.now()};
+const AIHOLY=['النبي','نبي','الرسول','رسول','محمد','احمد','أحمد','علي','فاطمة','فاطمه','الزهراء','الحسن','الحسين','حسين','العباس','زينب','المهدي','القائم','الحجة','الإمام','الامام','امام','إمام','الأئمة','الائمة','المعصوم','المعصومين','عيسى','المسيح','موسى','إبراهيم','ابراهيم','مريم','نوح','يوسف','آدم','ادم','جبرائيل','جبرئيل','ملاك','ملائكة','الله','الإله','صحابي','prophet','imam','jesus','muhammad','mohammed','ali','hussain','husayn','fatima','god','allah','angel','mary','moses'];
+const AIPLACE=/حرم|ضريح|مرقد|قبة|قبه|عتبة|عتبات|مقام|راية|رايه|اسم|خط|كتابة|مسجد|shrine|dome|mosque|calligraphy|name/i;
+const AIBAD=/عار[يٍ]|عارية|سكسي|اباحي|إباحي|جنس|خمر|خمور|مثير|عري|nud|naked|sexy|bikini|porn|nsfw|lingerie|alcohol|wine|gore|blood/i;
+function aiCheck(t){const tok=t.toLowerCase().split(/[^a-zء-ي]+/).filter(Boolean).map(w=>w.replace(/^[وبلف](?=ال)/,''));
+ if(AIBAD.test(t))return 'هذا الطلب لا يناسب التطبيق. جرّب وصفاً آخر.';
+ if(tok.some(w=>AIHOLY.includes(w))&&!AIPLACE.test(t))return 'لا نرسم صور الأنبياء والأئمة (عليهم السلام) ولا الملائكة احتراماً لهم. يمكنك طلب الضريح أو القبة أو الراية أو اسم الإمام بخط جميل، مثل: «قبة الإمام الحسين ليلاً».';
+ return ''}
+async function aiGal(){if(AIS.gal)return AIS.gal;try{AIS.gal=(await KV.get('ai:g'))||[]}catch(_){AIS.gal=[]}return AIS.gal}
+async function aiPrompt(ar,style){const sys='You convert an Arabic request into one concise English prompt for an image generator (max 70 words). Keep the user intent. Never depict faces or bodies of prophets, imams, holy figures or angels; if asked, depict symbolic light, shrines or calligraphy instead. No text or letters in the image unless explicitly requested. Output the prompt only.';
+ try{const r=await fetch(AITXT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',private:true,messages:[{role:'system',content:sys},{role:'user',content:ar+(style?'\nStyle: '+style:'')}]}),signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined});
+  if(r.ok){const j=await r.json();const p=(((j.choices||[])[0]||{}).message||{}).content;if(p&&p.length>8)return p.trim().replace(/^["']|["']$/g,'').slice(0,600)}}catch(_){}
+ return ar+(style?', '+style:'')}
+function aiSize(){const k=aix().sz;return AISZ.concat(AISZP).find(z=>z[0]===k)||AISZ[0]}
+async function aiMake(){if(AIS.busy)return;const ta=$('#aiq'),ar=((ta&&ta.value)||'').trim(),S=AIST.find(z=>z[0]===aix().st);
+ if(!ar&&!S){toast('اكتب وصف الصورة');return}const bad=aiCheck(ar);if(bad){aiMsg(bad);return}
+ if(!online()){aiMsg('التصميم يحتاج اتصالاً بالإنترنت.');return}
+ const wait=AIS.next-Date.now();if(wait>0){aiMsg('الخدمة المجانية تسمح بصورة كل ٤٥ ثانية. انتظر '+A(Math.ceil(wait/1000))+' ثانية.');return}
+ AIS.busy=true;aiMsg('');aiBusy('يفهم طلبك…');
+ try{const p=await aiPrompt(ar||S[1],S?S[2]:''),z=aiSize(),seed=Math.floor(Math.random()*1e9);
+  aiBusy('يرسم التصميم… (قد يستغرق ٢٠ ثانية)');
+  const u=AIIMG+encodeURIComponent(p+', high quality, no watermark')+'?width='+z[2]+'&height='+z[3]+'&nologo=true&safe=true&private=true&referrer=khadim-alitra&seed='+seed;
+  let r=await fetch(u),tries=0;
+  while(r.status===402&&tries<2){let s=25;try{const j=await r.json();const m=/(\d+)s/.exec(((j.error||{}).message)||'');if(m)s=+m[1]+1}catch(_){}aiBusy('ننتظر دورنا في الخدمة المجانية… '+A(s)+' ث');await new Promise(o=>setTimeout(o,s*1000));r=await fetch(u);tries++}
+  if(!r.ok)throw new Error('http '+r.status);const bl=await r.blob();if(!/^image\//.test(bl.type))throw new Error('type');
+  const id='i'+Date.now().toString(36),g=await aiGal(),it={id,ar:ar||S[1],p,w:z[2],h:z[3],t:Date.now()};
+  await KV.set('ai:img:'+id,bl);g.unshift(it);const max=aiPlus()?120:30;for(const o of g.splice(max))try{KV.del('ai:img:'+o.id)}catch(_){}
+  await KV.set('ai:g',g);AIS.next=Date.now()+AIGAP;AIS.cur=id;AIS.busy=false;route()}
+ catch(e){AIS.busy=false;aiBusy('');aiMsg('تعذّر التصميم الآن، الخدمة المجانية مزدحمة. حاول بعد قليل.')}}
+function aiBusy(t){const e=$('#aibusy');if(e){e.textContent=t;e.hidden=!t}const b=$('[data-ai=make]');if(b)b.disabled=!!t}
+function aiMsg(t){const e=$('#aimsg');if(e){e.textContent=t;e.hidden=!t}}
+async function aiBlob(id){try{return await KV.get('ai:img:'+id)}catch(_){return null}}
+const AIURL={};async function aiFill(){for(const im of document.querySelectorAll('img[data-aiimg]')){const id=im.dataset.aiimg;if(!AIURL[id]){const b=await aiBlob(id);if(b)AIURL[id]=URL.createObjectURL(b)}if(AIURL[id])im.src=AIURL[id]}}
+async function aiApplyBg(){let b=null;try{b=await KV.get('ai:bg')}catch(_){}const B=document.body;if(b){B.style.setProperty('--aibg','url('+URL.createObjectURL(b)+')');B.classList.add('aibg');AIS.bg=true}else{B.classList.remove('aibg');B.style.removeProperty('--aibg');AIS.bg=false}}
+setTimeout(aiApplyBg,50);
+function aiB64(b){return new Promise(o=>{const r=new FileReader();r.onload=()=>o(String(r.result).split(',')[1]);r.readAsDataURL(b)})}
+function vAi(){const x=aix(),T=[['d','صمّم'],['c','اسأل المساعد'],['g','معرضي'],['p','بلس']].concat(x.plus?[['o','لوحة المالك']]:[]);
+ let h=top('المصمّم الذكي')+`<div class="vdtabs">${T.map(t=>`<button data-ai="tab" data-v="${t[0]}" class="${AIS.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
+ if(AIS.tab==='d'){const cur=AIS.cur&&(AIS.gal||[]).find(z=>z.id===AIS.cur);
+  h+=`<div class="card"><h3>صِف ما تريد</h3><textarea id="aiq" rows="3" class="aiq" placeholder="مثال: خلفية لمحرم بلون أسود وأحمر مع قبة ذهبية">${''}</textarea>
+  <div class="hint">النمط</div><div class="hdchips">${AIST.map(s=>`<button class="chip ${x.st===s[0]?'on':''}" data-ai="st" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <div class="hint">المقاس</div><div class="hdchips">${AISZ.concat(aiPlus()?AISZP:[]).map(s=>`<button class="chip ${x.sz===s[0]?'on':''}" data-ai="sz" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <button class="btn pri wide" data-ai="make" style="margin-top:12px">✨ صمّم الآن</button><p id="aibusy" class="aibusy" hidden></p><p id="aimsg" class="aimsg" hidden></p>
+  <p class="hint">مجاني: صورة كل ٤٥ ثانية. لا نرسم صور الأنبياء والأئمة (ع) احتراماً لهم.</p></div>`;
+  if(cur)h+=aiCard(cur,true)}
+ else if(AIS.tab==='g'){const g=AIS.gal||[];
+  h+=g.length?`<div class="aigal">${g.map(z=>`<button class="aith" data-ai="open" data-v="${z.id}"><img data-aiimg="${z.id}" alt=""></button>`).join('')}</div>`:`<div class="card center"><p>لم تصمّم شيئاً بعد.</p><button class="btn pri" data-ai="tab" data-v="d">ابدأ التصميم</button></div>`;
+  if(AIS.bg)h+=`<div class="card center"><button class="btn ghost" data-ai="nobg">إزالة خلفية التطبيق المخصّصة</button></div>`}
+ else if(AIS.tab==='c'){h+=`<div class="card aichat" id="aichat">${AIS.chat.length?AIS.chat.map(m=>`<div class="aim ${m.role==='user'?'me':''}">${brMd(m.content)}</div>`).join(''):'<p class="hint">اسألني عن أي شيء: فكرة منشور، تلخيص، شرح، تنظيم يومك… وللمسائل الشرعية أرشدك إلى مكتب السيد السيستاني.</p>'}<p id="aibusy" class="aibusy" hidden></p></div>
+  <div class="card aisend"><textarea id="aicq" rows="2" class="aiq" placeholder="اكتب سؤالك…"></textarea><div class="row"><button class="btn pri" data-ai="send">إرسال</button>${AIS.chat.length?'<button class="btn ghost" data-ai="clr">محادثة جديدة</button>':''}</div>
+  <p class="hint">الذكاء الاصطناعي قد يخطئ. الفتوى تؤخذ من مكتب السيد السيستاني (دام ظله) وليس من المساعد.</p></div>`}
+ else if(AIS.tab==='o'&&x.plus)h+=plusOwnerView();
+ else h+=plusView();
+ setTimeout(()=>{aiGal().then(g=>{if(!AIS._g){AIS._g=1;if(g.length&&(AIS.tab==='g'||AIS.cur))route()}aiFill()});const c=$('#aichat');if(c)c.scrollTop=c.scrollHeight},0);return h}
+function aiCard(z,big){return `<div class="card aires"><img data-aiimg="${z.id}" alt="" style="aspect-ratio:${z.w}/${z.h}"><p class="hint">${esc(z.ar)}</p>
+ <div class="row"><button class="btn pri" data-ai="save" data-v="${z.id}">حفظ في الهاتف</button><button class="btn ghost" data-ai="bg" data-v="${z.id}">اجعلها خلفية التطبيق</button><button class="btn ghost" data-ai="again" data-v="${z.id}">نسخة أخرى</button><button class="btn ghost" data-ai="del" data-v="${z.id}">حذف</button></div></div>`}
+async function aiSend(){if(AIS.busy)return;const ta=$('#aicq'),q=((ta&&ta.value)||'').trim();if(!q)return;if(!online()){toast('المساعد يحتاج اتصالاً بالإنترنت');return}
+ AIS.chat.push({role:'user',content:q});if(typeof BRRISK!=='undefined'&&BRRISK.test(q)){AIS.chat.push({role:'assistant',content:'حياتك غالية عند الله وعند من يحبّونك. أرجوك تواصل الآن مع شخص تثق به من أهلك أو أصدقائك، أو اتصل برقم الطوارئ في بلدك إن كنت في خطر.'});route();return}AIS.busy=true;route();aiBusy('يكتب…');
+ const sys='أنت «مساعد خادم العترة» داخل تطبيق إسلامي شيعي يتبع مرجعية السيد علي السيستاني. أجب بالعربية بإيجاز ووضوح وأدب. في المسائل الفقهية لا تُفتِ من عندك؛ اذكر ما تعرفه بحذر وانصح بمراجعة استفتاءات مكتب السيد السيستاني (sistani.org). لا تنسب حديثاً أو رواية إلا إذا كنت متأكداً، ولا تخترع مصادر. احترم الأنبياء والأئمة وأهل البيت (عليهم السلام) ولا تسئ لأي مذهب.';
+ const keep=aiPlus()?30:10;let a='';
+ try{const r=await fetch(AITXT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',private:true,messages:[{role:'system',content:sys}].concat(AIS.chat.slice(-keep))}),signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined});
+  if(r.ok){const j=await r.json();a=((((j.choices||[])[0]||{}).message||{}).content||'').trim()}}catch(_){}
+ AIS.chat.push({role:'assistant',content:a||'تعذّر الرد الآن، الخدمة المجانية مزدحمة. حاول بعد قليل.'});AIS.busy=false;route()}
+document.addEventListener('click',async ev=>{const e=ev.target.closest('[data-ai]');if(!e)return;const a=e.dataset.ai,v=e.dataset.v,x=aix();
+ if(a==='tab'){AIS.tab=v;route()}
+ else if(a==='st'||a==='sz'){const q=($('#aiq')||{}).value||'';x[a]=v;save();route();const t=$('#aiq');if(t)t.value=q}
+ else if(a==='make')aiMake();
+ else if(a==='send')aiSend();
+ else if(a==='clr'){AIS.chat=[];route()}
+ else if(a==='open'){AIS.cur=v;AIS.tab='d';route();scrollTo(0,9e3)}
+ else if(a==='again'){const z=(AIS.gal||[]).find(o=>o.id===v);AIS.tab='d';route();const t=$('#aiq');if(t&&z)t.value=z.ar;aiMake()}
+ else if(a==='save'){const b=await aiBlob(v);if(!b)return;const n='khadim-alitra-'+v+'.jpg';
+  if(typeof KA!=='undefined'&&KA.saveImage){KA.saveImage(n,await aiB64(b));toast('اختر مكان حفظ الصورة')}else{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=n;document.body.appendChild(l);l.click();l.remove()}}
+ else if(a==='bg'){const b=await aiBlob(v);if(!b)return;await KV.set('ai:bg',b);await aiApplyBg();toast('صارت خلفية التطبيق')}
+ else if(a==='nobg'){await KV.del('ai:bg');await aiApplyBg();route();toast('عادت الخلفية الأصلية')}
+ else if(a==='del'){const g=await aiGal(),i=g.findIndex(o=>o.id===v);if(i>=0){g.splice(i,1);await KV.set('ai:g',g);try{await KV.del('ai:img:'+v)}catch(_){}}if(AIS.cur===v)AIS.cur=null;route()}
+ else if(a==='code'){const c=(($('#aicode')||{}).value||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(aiSha('khadim-alitra-plus:'+c)===AIPH){x.plus=true;x.oc=c;save();toast('تم تفعيل بلس');route()}else aiMsg('الكود غير صحيح.')}
+ else if(a==='off'){x.plus=false;delete x.oc;save();route()}});
 
-const VIEWS={sira:vSira,tt:vTt,exit:vExit,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+/* ---------- اشتراك بلس: ١٠٠٠ دينار شهرياً بالتحويل إلى البطاقة، ويُفعَّل بعد موافقة المالك الموقّعة ---------- */
+const PLUSCARD='3228116699',PLUSPRICE=1000,PLUSDAYS=31,PLUSNT='https://ntfy.sh/',PLUSREQ='khadim-alitra-plusreq-dd8990b06f',PLUSOK='khadim-alitra-plusok-b34af7d7a3';
+const PLS={chk:0,own:null,busy:false};
+const PLUSK={salt:'bb9uWrA+8EzuW20I8xDsPQ==',iv:'ai9IZ+ohG7JDWD/+',ct:'Uv3d3QycJMzUfDBKzJg60fkddNBtTiAXZGkJV1PnBYGY66iHYYeLX1i+Dq9hFwNEZKRtfQ+uK177jV/uVHXC40sN0fKFfGny7H2o/kilcxm6bUZNMQqpcovLQIadGRZTgFqzAFBtL44IqDQMk3NlIDGnie1dxYhq5G+QkM3CwHE+o4VnF2K7snwCA9wcO4AnGOCBgtnXXHDF9A=='};
+const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function plusSign(code,msg){const C=crypto.subtle,E=new TextEncoder();
+ const base=await C.importKey('raw',E.encode(code),'PBKDF2',false,['deriveKey']);
+ const ak=await C.deriveKey({name:'PBKDF2',salt:b64u(PLUSK.salt),iterations:210000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pk8=await C.decrypt({name:'AES-GCM',iv:b64u(PLUSK.iv)},ak,b64u(PLUSK.ct));
+ const sk=await C.importKey('pkcs8',pk8,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+ const sig=new Uint8Array(await C.sign({name:'ECDSA',hash:'SHA-256'},sk,E.encode(msg)));return btoa(String.fromCharCode(...sig))}
+function plusId(){const x=aix();if(!/^[0-9A-F]{16}$/.test(x.id||'')){let r='';try{r=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('')}catch(_){for(let i=0;i<16;i++)r+=Math.floor(Math.random()*16).toString(16)}x.id=r.toUpperCase();save()}return x.id}
+const plusH=id=>aiSha('khadim-alitra-sub:'+id);
+const plusFmt=id=>id.replace(/(.{4})(?=.)/g,'$1-');
+const plusDate=t=>{try{return new Date(t).toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'})}catch(_){return ''}};
+async function plusCheck(force){const x=aix();if(!online()||(!force&&Date.now()-PLS.chk<36e5))return;PLS.chk=Date.now();
+ let j=null;try{j=await getJSON(SITE+'plus.json?t='+Math.floor(Date.now()/(force?1e3:36e5)),15000)}catch(_){}
+ if(!j||!isO(j.s))return false;const u=+j.s[plusH(plusId())]||0;const was=aiPlus();
+ if(u>(+x.until||0)){x.until=u;save();if(!was&&aiPlus())toast('تم تفعيل اشتراك بلس، جزاك الله خيراً')}
+ if(location.hash==='#x-ai')route();return u>Date.now()}
+setTimeout(()=>{const x=aix();if(x.req||x.until)plusCheck()},4000);
+function plusView(){const x=aix(),id=plusId(),sub=(+x.until||0)>Date.now(),pend=x.req&&Date.now()-x.req<7*864e5&&!sub;
+ return `<div class="card aiplus"><h3>خادم العترة بلس ${aiPlus()?'<span class="pill">مفعّل</span>':''}</h3>
+ <ul class="aiul"><li>مقاسات عالية الدقة HD للخلفيات والأغلفة</li><li>معرض يتسع لـ١٢٠ تصميماً بدل ٣٠</li><li>ذاكرة محادثة أطول مع المساعد</li><li>ودعمك يعين على استمرار التطبيق وتطويره</li></ul>
+ ${x.plus?'<p class="hint">مفعّل بكود المالك على هذا الجهاز.</p><button class="btn ghost" data-ai="off">إلغاء التفعيل على هذا الجهاز</button>':sub?`<p>اشتراكك فعّال حتى <b>${plusDate(x.until)}</b>.</p><p class="hint">للتجديد حوّل المبلغ مرة أخرى قبل الانتهاء وأرسل الطلب من الأسفل.</p>`:''}</div>
+ ${x.plus?'':`<div class="card"><h3>الاشتراك: ${A(PLUSPRICE)} دينار شهرياً</h3>
+ <ol class="aiul"><li>حوّل <b>${A(PLUSPRICE)} دينار</b> من تطبيق مصرفك أو محفظتك إلى البطاقة:<div class="plcard" dir="ltr">${PLUSCARD}</div><button class="btn ghost sm" data-ai="cpcard">نسخ رقم البطاقة</button></li>
+ <li>اكتب آخر ٤ أرقام من البطاقة التي حوّلت منها:<input id="pl4" class="aicode" inputmode="numeric" maxlength="4" placeholder="١٢٣٤" dir="ltr"></li>
+ <li>اضغط «أرسلت التحويل». يُفعَّل بلس تلقائياً بعد تأكيد وصول المبلغ، وغالباً خلال يوم.</li></ol>
+ <button class="btn pri wide" data-ai="plreq">أرسلت التحويل</button><p id="aimsg" class="aimsg" hidden></p>
+ ${pend?`<p class="hint">أُرسل طلبك ${plusDate(x.req)} وهو قيد المراجعة.</p><button class="btn ghost" data-ai="plchk">تحقّق الآن</button>`:''}
+ <p class="hint">رقم اشتراكك: <b dir="ltr">${plusFmt(id)}</b>. احتفظ به؛ إن مسحت بيانات التطبيق أرسله للمطوّر ليعيد التفعيل.</p></div>
+ <div class="card"><h3>لديك كود تفعيل؟</h3><div class="row"><input id="aicode" class="aicode" placeholder="كود التفعيل" autocomplete="off" dir="ltr"><button class="btn pri" data-ai="code">تفعيل</button></div></div>`}`}
+async function plusOwnLoad(){if(PLS.busy)return;PLS.busy=true;const R={};let act={};
+ try{const j=await getJSON(SITE+'plus_pending.json?t='+Date.now(),15000);if(j&&isO(j.r))Object.assign(R,j.r)}catch(_){}
+ try{const j=await getJSON(SITE+'plus.json?t='+Date.now(),15000);if(j&&isO(j.s))act=j.s}catch(_){}
+ try{const t=await (await fetch(PLUSNT+PLUSREQ+'/json?poll=1&since=12h')).text();for(const l of t.split('\n')){try{const m=JSON.parse(l);if(m.event!=='message')continue;const d=JSON.parse(m.message);if(/^[0-9A-F]{16}$/.test(d.id)&&/^\d{4}$/.test(d.l4))R[d.id]={l4:d.l4,t:+d.t||m.time*1e3,h:plusH(d.id)}}catch(_){}}}catch(_){}
+ const x=aix(),done=x.ok||{};for(const k of Object.keys(R)){const h=R[k].h||plusH(k);R[k].h=h;if((+act[h]||0)>Date.now()||done[h])delete R[k]}
+ PLS.own={r:R,act,n:Object.values(act).filter(u=>u>Date.now()).length};PLS.busy=false;if(location.hash==='#x-ai')route()}
+function plusOwnerView(){if(!PLS.own){plusOwnLoad();return '<div class="card center"><p class="aibusy">يحمّل الطلبات…</p></div>'}
+ const L=Object.entries(PLS.own.r).sort((a,b)=>b[1].t-a[1].t);
+ return `<div class="card"><h3>لوحة المالك</h3><p>المشتركون الفعّالون: <b>${A(PLS.own.n)}</b> · طلبات تنتظر: <b>${A(L.length)}</b></p>
+ <p class="hint">قارن آخر ٤ أرقام ووقت الطلب مع حركات بطاقتك ${PLUSCARD}، ثم اقبل الطلب. يُفعَّل عند المشترك خلال ساعة تقريباً.</p><button class="btn ghost sm" data-ai="plrel">تحديث</button></div>
+ ${L.map(([id,r])=>`<div class="card plreq"><div><b dir="ltr">…${esc(r.l4)}</b> · ${plusDate(r.t)} ${new Date(r.t).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'})}<div class="hint" dir="ltr">${plusFmt(id)}</div></div><button class="btn pri sm" data-ai="plok" data-v="${id}">قبول شهر</button></div>`).join('')||'<div class="card center"><p class="hint">لا توجد طلبات الآن.</p></div>'}
+ <div class="card"><h3>تفعيل يدوي برقم اشتراك</h3><div class="row"><input id="plman" class="aicode" placeholder="XXXX-XXXX-XXXX-XXXX" dir="ltr"><button class="btn pri" data-ai="plman">قبول شهر</button></div></div>`}
+async function plusApprove(id){const x=aix();if(!x.oc){toast('أدخل كود المالك مرة أخرى');return}
+ const h=plusH(id),cur=+((PLS.own&&PLS.own.act[h])||0),u=Math.floor(Math.max(Date.now(),cur)+PLUSDAYS*864e5);let s='';
+ try{s=await plusSign(x.oc,h+'|'+u)}catch(_){toast('تعذّر التوقيع على هذا الجهاز');return}
+ try{const r=await fetch(PLUSNT+PLUSOK,{method:'POST',body:JSON.stringify({h,u,s})});if(!r.ok)throw 0;x.ok=x.ok||{};x.ok[h]=u;save();if(PLS.own){delete PLS.own.r[id]}toast('قُبل، يُفعَّل عند المشترك خلال ساعة');route()}
+ catch(_){toast('تعذّر الإرسال، تحقّق من الإنترنت')}}
+document.addEventListener('click',async ev=>{const e=ev.target.closest('[data-ai]');if(!e)return;const a=e.dataset.ai,x=aix();
+ if(a==='cpcard'){try{await navigator.clipboard.writeText(PLUSCARD);toast('نُسخ رقم البطاقة')}catch(_){toast(PLUSCARD)}}
+ else if(a==='plreq'){const l4=(($('#pl4')||{}).value||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));if(!/^\d{4}$/.test(l4)){aiMsg('اكتب آخر ٤ أرقام من بطاقتك.');return}
+  if(!online()){aiMsg('يحتاج اتصالاً بالإنترنت.');return}if(x.req&&Date.now()-x.req<6e5){aiMsg('أُرسل طلبك قبل قليل، انتظر المراجعة.');return}
+  try{const r=await fetch(PLUSNT+PLUSREQ,{method:'POST',body:JSON.stringify({id:plusId(),l4,t:Date.now(),v:APPV})});if(!r.ok)throw 0;x.req=Date.now();save();toast('أُرسل طلبك، جزاك الله خيراً');route()}catch(_){aiMsg('تعذّر الإرسال، حاول بعد قليل.')}}
+ else if(a==='plchk'){const ok=await plusCheck(true);if(!ok)toast('لم يُفعَّل بعد، الطلب قيد المراجعة')}
+ else if(a==='plrel'){PLS.own=null;route()}
+ else if(a==='plok')plusApprove(e.dataset.v);
+ else if(a==='plman'){const id=((($('#plman')||{}).value)||'').toUpperCase().replace(/[^0-9A-F]/g,'');if(id.length!==16){toast('رقم الاشتراك ١٦ خانة');return}plusApprove(id)}});
+
+const VIEWS={ai:vAi,sira:vSira,tt:vTt,exit:vExit,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
