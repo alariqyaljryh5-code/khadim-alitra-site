@@ -1,0 +1,41 @@
+{
+ "name": "خادم العترة",
+ "identifier": "com.khadim.alitra.source",
+ "subtitle": "رفيقك اليومي على نهج أهل البيت (ع)",
+ "description": "المصدر الرسمي لتطبيق خادم العترة على الآيفون.",
+ "iconURL": "https://alariqyaljryh5-code.github.io/khadim-alitra-site/app/icons/icon-512.png",
+ "website": "https://alariqyaljryh5-code.github.io/khadim-alitra-site/",
+ "tintColor": "#0b4a3a",
+ "apps": [
+  {
+   "name": "خادم العترة",
+   "bundleIdentifier": "com.khadim.alitra",
+   "developerName": "م. مسلم هاني صادق",
+   "subtitle": "مواقيت الصلاة والأذان والقرآن والأدعية",
+   "localizedDescription": "مواقيت الصلاة على الطريقة الجعفرية مع إشعار الأذان، والقرآن الكريم، ومفاتيح الجنان، ونهج البلاغة والصحيفة السجادية، ومكتبة السيرة، والمصمّم الذكي، وغيرها.",
+   "iconURL": "https://alariqyaljryh5-code.github.io/khadim-alitra-site/app/icons/icon-512.png",
+   "tintColor": "#0b4a3a",
+   "category": "lifestyle",
+   "versions": [
+    {
+     "version": "5.8",
+     "buildVersion": "48",
+     "date": "2026-12-14",
+     "localizedDescription": "الإصدار 5.8",
+     "downloadURL": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/ios/khadim-alitra.ipa",
+     "size": 2704722,
+     "minOSVersion": "15.0"
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {
+     "NSLocationWhenInUseUsageDescription": "لحساب مواقيت الصلاة والقبلة",
+     "NSMicrophoneUsageDescription": "لتسجيل التلاوة في التجويد",
+     "NSPhotoLibraryAddUsageDescription": "لحفظ التصاميم"
+    }
+   }
+  }
+ ],
+ "news": []
+}
