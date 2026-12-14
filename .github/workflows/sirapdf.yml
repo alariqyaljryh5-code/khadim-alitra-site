@@ -1,0 +1,38 @@
+name: Sira PDF books
+on:
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy: { matrix: { shard: [0,1,2,3,4,5] }, fail-fast: false }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 >/dev/null
+      - run: pip install -q weasyprint hijridate
+      - run: python3 tools/pdf/sira_pdf.py dist
+        env: { NSHARD: '6', SHARD: '${{ matrix.shard }}' }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view sira-pdf >/dev/null 2>&1 || gh release create sira-pdf --title "كتب مكتبة السيرة" --notes "كتب PDF لكل قصة في مكتبة السيرة — تطبيق خادم العترة" || true
+          for f in dist/*.pdf; do for i in 1 2 3; do gh release upload sira-pdf "$f" --clobber && break; sleep 10; done; done
+      - uses: actions/upload-artifact@v4
+        with: { name: 'pdf-${{ matrix.shard }}', path: 'dist/pdf-*.json' }
+  manifest:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts, merge-multiple: true }
+      - run: |
+          python3 -c "
+          import json,glob
+          m={}
+          for f in glob.glob('parts/pdf-*.json'):m.update(json.load(open(f)))
+          json.dump({'base':'https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/sira-pdf/','b':m},open('sira/pdf.json','w'),ensure_ascii=False,separators=(',',':'))
+          print(len(m))"
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git add sira/pdf.json && git commit -qm "Sira PDF manifest" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
