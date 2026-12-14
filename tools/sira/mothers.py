@@ -19,8 +19,13 @@ for k,name,sub,pat in MO:
   rx=re.compile(pat);secs=[]
   for who in OWN[k]:
     for s in P.get(who,[]):
-      paras=s['p'];hits=[]
+      paras=s['p'];hits=[];inb=False
       for i,(t,l) in enumerate(paras):
+        if t=='h':
+          if re.match(r'^\W*(باب|أبواب|ابواب)',l) or len(l)<90:inb=bool(rx.search(l))
+          if inb:hits.append('■ '+l)
+          continue
+        if inb:hits.append(l);continue
         if t!='p' or not rx.search(l):continue
         if len(l)>1200:   # فقرة طويلة: نافذة جمل حول الذكر
           S=re.split(r'(?<=[.!؟])\s+',l);idx=[j for j,x in enumerate(S) if rx.search(x)]
@@ -33,7 +38,7 @@ for k,name,sub,pat in MO:
         key=h[:80]
         if key in seen:continue
         seen.add(key);H.append(h)
-      if H:secs.append({'b':s['b'],'v':s['v'],'from':s['from'],'to':s['to'],'who':who,'p':[['p',x] for x in H]})
+      if H:secs.append({'b':s['b'],'v':s['v'],'from':s['from'],'to':s['to'],'who':who,'p':[(['h',x[2:]] if x.startswith('■ ') else ['p',x]) for x in H]})
   out[k]={'t':name,'sub':sub,'secs':secs}
   print(k,len(secs),sum(len(x[1]) for s in secs for x in s['p'])//1500,'صفحة')
 json.dump(out,open('/home/claude/sira/out/_mothers.json','w'),ensure_ascii=False)
