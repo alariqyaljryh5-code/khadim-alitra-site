@@ -766,6 +766,9 @@ body.aibg{background:linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent
 .aiplus{background:linear-gradient(160deg,color-mix(in srgb,var(--g1) 22%,var(--card)),var(--card) 70%)}
 .plcard{font-size:1.5em;font-weight:800;letter-spacing:3px;text-align:center;margin:8px 0;padding:10px;border-radius:14px;background:linear-gradient(135deg,#f6dc94,#c99a3c);color:#2a1d05}
 .plreq{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.aimode{margin-bottom:8px}.aimode .chip{font-weight:700}
+.aied .aiq{margin-bottom:6px}.aidet{margin-top:12px}.aidet summary{cursor:pointer;color:var(--jt);font-weight:700}
+.aichk{display:flex;gap:8px;align-items:center;margin:10px 0}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1419,7 +1422,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٥</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٥٫٦</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2472,7 +2475,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='5.5';
+const APPV='5.6';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -2676,7 +2679,7 @@ async function brSend(t){t=String(t||'').trim();if(!t||BR.busy)return;const x=st
  const msgs=[{role:'system',content:BRSYS},...x.br.slice(-12).map(c=>({role:c.r,content:c.c}))];
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),60000);
  try{const r=await fetch('https://text.pollinations.ai/openai?referrer=khadim-alitra',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:msgs,private:true}),signal:c.signal});
-  if(r.status===429)throw new Error('rate');if(!r.ok)throw new Error('http');const raw=await r.text();let a='';try{const j=JSON.parse(raw);a=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||''}catch(e){a=raw}
+  if(r.status===429||r.status===402)throw new Error('rate');if(!r.ok)throw new Error('http');const raw=await r.text();let a='';try{const j=JSON.parse(raw);a=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||''}catch(e){a=raw}
   a=String(a).trim();if(!a)throw new Error('empty');x.br.push({r:'assistant',c:a.slice(0,6000)});x.br=x.br.slice(-40);save()}
  catch(e){BR.err=!online()?'الأخ الروحي يحتاج اتصالاً بالإنترنت.':e.message==='rate'?'كثرت الرسائل في وقت قصير، انتظر ربع دقيقة ثم أرسل مجدداً.':'تعذّر الوصول إلى الخدمة الآن، حاول بعد قليل.'}
  finally{clearTimeout(tm);BR.busy=false;if(location.hash==='#x-brother'){route();brScroll()}}}
@@ -2686,7 +2689,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=45,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=46,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -5359,33 +5362,100 @@ const aiPlus=()=>{const x=aix();return !!x.plus||(+x.until||0)>Date.now()};
 const AIHOLY=['النبي','نبي','الرسول','رسول','محمد','احمد','أحمد','علي','فاطمة','فاطمه','الزهراء','الحسن','الحسين','حسين','العباس','زينب','المهدي','القائم','الحجة','الإمام','الامام','امام','إمام','الأئمة','الائمة','المعصوم','المعصومين','عيسى','المسيح','موسى','إبراهيم','ابراهيم','مريم','نوح','يوسف','آدم','ادم','جبرائيل','جبرئيل','ملاك','ملائكة','الله','الإله','صحابي','prophet','imam','jesus','muhammad','mohammed','ali','hussain','husayn','fatima','god','allah','angel','mary','moses'];
 const AIPLACE=/حرم|ضريح|مرقد|قبة|قبه|عتبة|عتبات|مقام|راية|رايه|اسم|خط|كتابة|مسجد|shrine|dome|mosque|calligraphy|name/i;
 const AIBAD=/عار[يٍ]|عارية|سكسي|اباحي|إباحي|جنس|خمر|خمور|مثير|عري|nud|naked|sexy|bikini|porn|nsfw|lingerie|alcohol|wine|gore|blood/i;
-function aiCheck(t){const tok=t.toLowerCase().split(/[^a-zء-ي]+/).filter(Boolean).map(w=>w.replace(/^[وبلف](?=ال)/,''));
+const AIDEP=/وجه|ملامح|جسد|يبتسم|يقف|واقف|جالس|يمشي|ارسم|portrait|face|body|drawing of|(صور[ةه]|رسم)\s+(ل|ال|لل)?(نبي|النبي|رسول|الرسول|إمام|امام|الإمام|الامام|الحسين|الحسن|علي|فاطمة|الزهراء|العباس|المهدي|المسيح|عيسى|موسى|مريم|ملاك)/i;
+function aiCheck(t,post){const tok=t.toLowerCase().split(/[^a-zء-ي]+/).filter(Boolean).map(w=>w.replace(/^[وبلف](?=ال)/,''));
  if(AIBAD.test(t))return 'هذا الطلب لا يناسب التطبيق. جرّب وصفاً آخر.';
- if(tok.some(w=>AIHOLY.includes(w))&&!AIPLACE.test(t))return 'لا نرسم صور الأنبياء والأئمة (عليهم السلام) ولا الملائكة احتراماً لهم. يمكنك طلب الضريح أو القبة أو الراية أو اسم الإمام بخط جميل، مثل: «قبة الإمام الحسين ليلاً».';
+ if(tok.some(w=>AIHOLY.includes(w))&&(post?AIDEP.test(t):!AIPLACE.test(t)))return 'لا نرسم صور الأنبياء والأئمة (عليهم السلام) ولا الملائكة احتراماً لهم. يمكنك طلب الضريح أو القبة أو الراية أو اسم الإمام بخط جميل، مثل: «قبة الإمام الحسين ليلاً».';
  return ''}
+async function aiTxt(body,ms){for(let k=0;k<3;k++){const r=await fetch(AITXT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({model:'openai',private:true},body)),signal:AbortSignal.timeout?AbortSignal.timeout(ms||45000):undefined});
+  if(r.status===402||r.status===429){let s=15;try{const j=await r.json();const m=/(\d+)\s*s/.exec(((j.error||{}).message)||j.message||'');if(m)s=Math.min(+m[1]+1,60)}catch(_){}aiBusy('ننتظر دورنا في الخدمة المجانية… '+A(s)+' ث');await new Promise(o=>setTimeout(o,s*1000));continue}
+  if(!r.ok)return '';try{const j=await r.json();return ((((j.choices||[])[0]||{}).message||{}).content||'').trim()}catch(_){return ''}}return ''}
 async function aiGal(){if(AIS.gal)return AIS.gal;try{AIS.gal=(await KV.get('ai:g'))||[]}catch(_){AIS.gal=[]}return AIS.gal}
 async function aiPrompt(ar,style){const sys='You convert an Arabic request into one concise English prompt for an image generator (max 70 words). Keep the user intent. Never depict faces or bodies of prophets, imams, holy figures or angels; if asked, depict symbolic light, shrines or calligraphy instead. No text or letters in the image unless explicitly requested. Output the prompt only.';
- try{const r=await fetch(AITXT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',private:true,messages:[{role:'system',content:sys},{role:'user',content:ar+(style?'\nStyle: '+style:'')}]}),signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined});
-  if(r.ok){const j=await r.json();const p=(((j.choices||[])[0]||{}).message||{}).content;if(p&&p.length>8)return p.trim().replace(/^["']|["']$/g,'').slice(0,600)}}catch(_){}
+ try{const p=await aiTxt({messages:[{role:'system',content:sys},{role:'user',content:ar+(style?'\nStyle: '+style:'')}]},30000);if(p&&p.length>8)return p.replace(/^["']|["']$/g,'').slice(0,600)}catch(_){}
  return ar+(style?', '+style:'')}
 function aiSize(){const k=aix().sz;return AISZ.concat(AISZP).find(z=>z[0]===k)||AISZ[0]}
-async function aiMake(){if(AIS.busy)return;const ta=$('#aiq'),ar=((ta&&ta.value)||'').trim(),S=AIST.find(z=>z[0]===aix().st);
- if(!ar&&!S){toast('اكتب وصف الصورة');return}const bad=aiCheck(ar);if(bad){aiMsg(bad);return}
+async function aiImg(p,z){const seed=Math.floor(Math.random()*1e9);
+ const u=AIIMG+encodeURIComponent(p+', high quality, no watermark, no text, no letters')+'?width='+z[2]+'&height='+z[3]+'&nologo=true&safe=true&private=true&referrer=khadim-alitra&seed='+seed;
+ let r=await fetch(u),tries=0;
+ while(r.status===402&&tries<2){let s=25;try{const j=await r.json();const m=/(\d+)s/.exec(((j.error||{}).message)||'');if(m)s=+m[1]+1}catch(_){}aiBusy('ننتظر دورنا في الخدمة المجانية… '+A(s)+' ث');await new Promise(o=>setTimeout(o,s*1000));r=await fetch(u);tries++}
+ if(!r.ok)throw new Error('http '+r.status);const bl=await r.blob();if(!/^image\//.test(bl.type))throw new Error('type');AIS.next=Date.now()+AIGAP;return bl}
+async function aiStore(it,bl){const g=await aiGal();it.id=it.id||('i'+Date.now().toString(36)+Math.floor(Math.random()*99));it.t=Date.now();
+ await KV.set('ai:img:'+it.id,bl);if(AIURL[it.id]){URL.revokeObjectURL(AIURL[it.id]);delete AIURL[it.id]}
+ const i=g.findIndex(o=>o.id===it.id);if(i>=0)g.splice(i,1);g.unshift(it);const keep=new Set(g.filter(o=>o.post).map(o=>o.post.base));
+ const max=aiPlus()?120:30;for(const o of g.splice(max))if(!keep.has(o.id))try{KV.del('ai:img:'+o.id)}catch(_){}
+ await KV.set('ai:g',g);return it.id}
+async function aiMake(){if(AIS.busy)return;const x=aix(),ta=$('#aiq'),ar=((ta&&ta.value)||'').trim(),S=AIST.find(z=>z[0]===x.st);
+ if(!ar&&!S){toast('اكتب وصف التصميم');return}const bad=aiCheck(ar,x.mode!=='img');if(bad){aiMsg(bad);return}
  if(!online()){aiMsg('التصميم يحتاج اتصالاً بالإنترنت.');return}
  const wait=AIS.next-Date.now();if(wait>0){aiMsg('الخدمة المجانية تسمح بصورة كل ٤٥ ثانية. انتظر '+A(Math.ceil(wait/1000))+' ثانية.');return}
- AIS.busy=true;aiMsg('');aiBusy('يفهم طلبك…');
- try{const p=await aiPrompt(ar||S[1],S?S[2]:''),z=aiSize(),seed=Math.floor(Math.random()*1e9);
-  aiBusy('يرسم التصميم… (قد يستغرق ٢٠ ثانية)');
-  const u=AIIMG+encodeURIComponent(p+', high quality, no watermark')+'?width='+z[2]+'&height='+z[3]+'&nologo=true&safe=true&private=true&referrer=khadim-alitra&seed='+seed;
-  let r=await fetch(u),tries=0;
-  while(r.status===402&&tries<2){let s=25;try{const j=await r.json();const m=/(\d+)s/.exec(((j.error||{}).message)||'');if(m)s=+m[1]+1}catch(_){}aiBusy('ننتظر دورنا في الخدمة المجانية… '+A(s)+' ث');await new Promise(o=>setTimeout(o,s*1000));r=await fetch(u);tries++}
-  if(!r.ok)throw new Error('http '+r.status);const bl=await r.blob();if(!/^image\//.test(bl.type))throw new Error('type');
-  const id='i'+Date.now().toString(36),g=await aiGal(),it={id,ar:ar||S[1],p,w:z[2],h:z[3],t:Date.now()};
-  await KV.set('ai:img:'+id,bl);g.unshift(it);const max=aiPlus()?120:30;for(const o of g.splice(max))try{KV.del('ai:img:'+o.id)}catch(_){}
-  await KV.set('ai:g',g);AIS.next=Date.now()+AIGAP;AIS.cur=id;AIS.busy=false;route()}
+ AIS.busy=true;aiMsg('');aiBusy('يفهم طلبك ويخطط التصميم…');const z=aiSize();
+ try{if(x.mode!=='img'){const pl=await aiPlan(ar||S[1],S?S[2]:'',null,'');aiBusy('يرسم الخلفية… (قد يستغرق ٢٠ ثانية)');
+   const bl=await aiImg(pl.prompt,z),base=await aiStore({ar:ar||S[1],p:pl.prompt,w:z[2],h:z[3],bg:1},bl);
+   aiBusy('يكتب النص ويُخرج التصميم…');AIS.cur=await aiPoster({ar:ar||S[1],w:z[2],h:z[3],post:Object.assign(pl,{base})})}
+  else{const p=await aiPrompt(ar||S[1],S?S[2]:'');aiBusy('يرسم التصميم… (قد يستغرق ٢٠ ثانية)');const bl=await aiImg(p,z);AIS.cur=await aiStore({ar:ar||S[1],p,w:z[2],h:z[3]},bl)}
+  AIS.busy=false;route()}
  catch(e){AIS.busy=false;aiBusy('');aiMsg('تعذّر التصميم الآن، الخدمة المجانية مزدحمة. حاول بعد قليل.')}}
-function aiBusy(t){const e=$('#aibusy');if(e){e.textContent=t;e.hidden=!t}const b=$('[data-ai=make]');if(b)b.disabled=!!t}
-function aiMsg(t){const e=$('#aimsg');if(e){e.textContent=t;e.hidden=!t}}
+/* ---------- v5.6: مصمّم يفهم الطلب ويخطّط ويكتب العربية بخط سليم فوق الخلفية، ويعدّل بالكلام ---------- */
+const AILAY=[['center','وسط'],['top','أعلى'],['bottom','أسفل'],['frame','إطار مزخرف']],AICOL=[['gold','ذهبي'],['white','أبيض'],['dark','داكن']];
+const AIPLAN='أنت مصمّم جرافيك محترف لتطبيق إسلامي شيعي اسمه «خادم العترة». حوّل طلب المستخدم إلى خطة تصميم بصيغة JSON فقط، دون أي كلام آخر:\n{"prompt":"English prompt for the BACKGROUND image only (max 60 words): rich, beautiful, cinematic, no text, no letters, no people faces; keep a calm empty area for text at the chosen layout position","title":"عنوان عربي قصير وقوي، ٦ كلمات كحد أقصى","sub":"سطر عربي مكمّل، ١٦ كلمة كحد أقصى، أو فارغ","lay":"center|top|bottom|frame","col":"gold|white|dark","newimg":true}\nقواعد: لا تخترع حديثاً ولا آية ولا تنسب قولاً لأحد؛ إن كتب المستخدم نصاً بعينه فاستعمله حرفياً. استعمل الألقاب: النبي (صلى الله عليه وآله)، الإمام (عليه السلام)، السيدة الزهراء (عليها السلام). لا ترسم الأنبياء والأئمة والملائكة أبداً، بل الرموز: القباب والأضرحة والرايات والنور والزخارف. للأحزان والشهادة: ألوان داكنة وأسود وأحمر قاتم. للمواليد والأفراح: ألوان زاهية وذهبي وأخضر. إن لم يطلب المستخدم كتابة فاقترح عنواناً مناسباً. عند التعديل: غيّر ما طُلب فقط، واجعل newimg=false إن لم يتطلب التعديل تغيير الخلفية.';
+function aiJSON(t){try{const m=String(t).match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}catch(_){return null}}
+async function aiPlan(ar,style,prev,instr){const msgs=[{role:'system',content:AIPLAN}];
+ if(prev){msgs.push({role:'user',content:'الطلب الأصلي: '+ar});msgs.push({role:'assistant',content:JSON.stringify({prompt:prev.prompt,title:prev.title,sub:prev.sub,lay:prev.lay,col:prev.col,newimg:false})});msgs.push({role:'user',content:'عدّل التصميم: '+instr})}
+ else msgs.push({role:'user',content:ar+(style?'\nالنمط المفضّل للخلفية: '+style:'')});
+ let j=null;try{j=aiJSON(await aiTxt({messages:msgs},40000))}catch(_){}
+ const P=prev||{};j=j||{};const ok=(v,L)=>L.some(o=>o[0]===v);
+ const out={prompt:String(j.prompt||P.prompt||(ar+(style?', '+style:''))).slice(0,600),title:String(j.title!=null?j.title:(P.title!=null?P.title:ar)).slice(0,80),sub:String(j.sub!=null?j.sub:(P.sub||'')).slice(0,160),
+  lay:ok(j.lay,AILAY)?j.lay:(P.lay||'center'),col:ok(j.col,AICOL)?j.col:(P.col||'gold'),newimg:prev?j.newimg===true:true};
+ if(aiCheck(out.title+' '+out.sub).startsWith('هذا'))out.sub='';return out}
+function aiWrap(c,t,maxW){const w=String(t).replace(/\([^)]{1,30}\)/g,m=>m.replace(/\s+/g,'\u00a0')).split(/[ \t\n]+/).filter(Boolean),L=[];let l='';for(const x of w){const n=l?l+' '+x:x;if(c.measureText(n).width>maxW&&l){L.push(l);l=x}else l=n}if(l)L.push(l);return L}
+async function aiCompose(base,P,W,H){const bl=await aiBlob(base);if(!bl)throw new Error('base');
+ try{await Promise.all([document.fonts.load('700 40px Amiri'),document.fonts.load('400 40px Amiri')])}catch(_){}
+ const img=await new Promise((o,e)=>{const i=new Image();i.onload=()=>o(i);i.onerror=e;i.src=URL.createObjectURL(bl)});
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const sc=Math.max(W/img.width,H/img.height);c.drawImage(img,(W-img.width*sc)/2,(H-img.height*sc)/2,img.width*sc,img.height*sc);
+ const dark=P.col==='dark',U=Math.min(W,H),lay=P.lay;
+ const shade=(y0,y1,a0,a1)=>{const g=c.createLinearGradient(0,y0,0,y1),cl=dark?'255,250,240':'8,14,12';g.addColorStop(0,`rgba(${cl},${a0})`);g.addColorStop(1,`rgba(${cl},${a1})`);c.fillStyle=g;c.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0))};
+ if(lay==='top')shade(H*.55,0,0,.7);else if(lay==='bottom')shade(H*.45,H,0,.75);
+ else{const g=c.createRadialGradient(W/2,H/2,U*.05,W/2,H/2,U*.75),cl=dark?'255,250,240':'8,14,12';g.addColorStop(0,`rgba(${cl},.62)`);g.addColorStop(1,`rgba(${cl},.12)`);c.fillStyle=g;c.fillRect(0,0,W,H)}
+ if(lay==='frame'){const m=U*.045,gg=c.createLinearGradient(0,0,W,H);gg.addColorStop(0,'#f6dc94');gg.addColorStop(.5,'#c99a3c');gg.addColorStop(1,'#f6dc94');c.strokeStyle=gg;
+  c.lineWidth=U*.008;c.strokeRect(m,m,W-2*m,H-2*m);c.lineWidth=U*.003;c.strokeRect(m*1.5,m*1.5,W-3*m,H-3*m);
+  for(const[x,y]of[[m,m],[W-m,m],[m,H-m],[W-m,H-m]]){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=gg;const r=U*.022;c.fillRect(-r/2,-r/2,r,r);c.restore()}}
+ c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
+ const fill=sz=>{if(P.col==='gold'){const g=c.createLinearGradient(0,-sz/2,0,sz/2);g.addColorStop(0,'#fff1c1');g.addColorStop(.5,'#e9c46a');g.addColorStop(1,'#b8862b');return g}return dark?'#1d140a':'#ffffff'};
+ const maxW=W*(lay==='frame'?.78:.86);let ts=U*.1;c.font=`700 ${ts}px Amiri`;let TL=aiWrap(c,P.title||'',maxW);
+ while((TL.length>3||TL.some(l=>c.measureText(l).width>maxW))&&ts>U*.045){ts*=.92;c.font=`700 ${ts}px Amiri`;TL=aiWrap(c,P.title||'',maxW)}
+ const ss=Math.max(ts*.42,U*.036);c.font=`400 ${ss}px Amiri`;const SL=P.sub?aiWrap(c,P.sub,maxW*.95).slice(0,4):[];
+ const lh=ts*1.35,sh=ss*1.6,orn=P.title?U*.05:0,tot=TL.length*lh+(SL.length?orn+SL.length*sh:0);
+ let y=lay==='top'?H*.08+tot/2+U*.04:lay==='bottom'?H*.86-tot/2:H/2;y-=tot/2;
+ c.shadowColor=dark?'rgba(255,255,255,.6)':'rgba(0,0,0,.65)';c.shadowBlur=U*.02;
+ c.font=`700 ${ts}px Amiri`;for(const l of TL){c.save();c.translate(W/2,y+lh/2);c.fillStyle=fill(ts);c.fillText(l,0,0);c.restore();y+=lh}
+ if(SL.length){const oy=y+orn/2;c.shadowBlur=0;c.strokeStyle=P.col==='gold'?'#e9c46a':dark?'#3a2a12':'rgba(255,255,255,.85)';c.lineWidth=U*.003;
+  c.beginPath();c.moveTo(W/2-U*.16,oy);c.lineTo(W/2-U*.03,oy);c.moveTo(W/2+U*.03,oy);c.lineTo(W/2+U*.16,oy);c.stroke();
+  c.save();c.translate(W/2,oy);c.rotate(Math.PI/4);c.fillStyle=c.strokeStyle;c.fillRect(-U*.009,-U*.009,U*.018,U*.018);c.restore();y+=orn;
+  c.shadowBlur=U*.015;c.font=`400 ${ss}px Amiri`;c.fillStyle=dark?'#2a1d0a':'#fbf6e8';for(const l of SL){c.fillText(l,W/2,y+sh/2);y+=sh}}
+ if(aix().sign!==false){c.shadowBlur=U*.01;c.font=`700 ${U*.026}px Amiri`;c.fillStyle=dark?'rgba(30,20,8,.75)':'rgba(255,240,200,.85)';c.fillText('خادم العترة',W/2,H-(lay==='frame'?U*.085:U*.04))}
+ URL.revokeObjectURL(img.src);return await new Promise(o=>cv.toBlob(o,'image/jpeg',.93))}
+async function aiPoster(it){const P=it.post,bl=await aiCompose(P.base,P,it.w,it.h);return aiStore(Object.assign({},it,{p:P.prompt,post:{base:P.base,prompt:P.prompt,title:P.title,sub:P.sub,lay:P.lay,col:P.col}}),bl)}
+function aiEditor(z){const P=z.post;if(!P)return `<div class="card"><button class="btn ghost" data-ai="addtxt" data-v="${z.id}">✍️ أضف كتابة عربية على هذه الصورة</button></div>`;
+ return `<div class="card aied"><h3>عدّل بالكلام</h3><textarea id="airf" rows="2" class="aiq" placeholder="مثال: اجعل العنوان «ذكرى ولادة الإمام الرضا»، والألوان أغمق، وأضف هلالاً في السماء"></textarea>
+ <button class="btn pri wide" data-ai="refine" data-v="${z.id}">✨ عدّل التصميم</button><p class="aibusy" hidden></p><p class="aimsg" hidden></p>
+ <details class="aidet"><summary>تعديل يدوي للنص والتنسيق</summary>
+ <label class="hint">العنوان</label><input id="aitt" class="aiq" value="${esc(P.title||'')}"><label class="hint">السطر الثاني</label><textarea id="aits" rows="2" class="aiq">${esc(P.sub||'')}</textarea>
+ <div class="hint">مكان الكتابة</div><div class="hdchips">${AILAY.map(o=>`<button class="chip ${P.lay===o[0]?'on':''}" data-ai="lay" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+ <div class="hint">لون الكتابة</div><div class="hdchips">${AICOL.map(o=>`<button class="chip ${P.col===o[0]?'on':''}" data-ai="col" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+ <label class="aichk"><input type="checkbox" id="aisign" ${aix().sign!==false?'checked':''}> توقيع «خادم العترة» أسفل التصميم</label>
+ <button class="btn ghost wide" data-ai="apply" data-v="${z.id}">تطبيق</button></details></div>`}
+async function aiRefine(id){if(AIS.busy)return;const g=await aiGal(),z=g.find(o=>o.id===id);if(!z||!z.post)return;const ins=(($('#airf')||{}).value||'').trim();if(!ins){toast('اكتب التعديل المطلوب');return}
+ const bad=aiCheck(ins,true);if(bad){aiMsg(bad);return}if(!online()){aiMsg('يحتاج اتصالاً بالإنترنت.');return}
+ AIS.busy=true;aiMsg('');aiBusy('يفهم التعديل…');
+ try{const pl=await aiPlan(z.ar,'',z.post,ins);let base=z.post.base;
+  if(pl.newimg){const wait=AIS.next-Date.now();if(wait>0){aiBusy('ننتظر دورنا لرسم خلفية جديدة… '+A(Math.ceil(wait/1000))+' ث');await new Promise(o=>setTimeout(o,wait))}
+   aiBusy('يرسم الخلفية الجديدة…');const bl=await aiImg(pl.prompt,[0,0,z.w,z.h]);base=await aiStore({ar:z.ar,p:pl.prompt,w:z.w,h:z.h,bg:1},bl)}
+  aiBusy('يُخرج التصميم…');AIS.cur=await aiPoster({ar:z.ar,w:z.w,h:z.h,post:Object.assign(pl,{base})});AIS.busy=false;route()}
+ catch(e){AIS.busy=false;aiBusy('');aiMsg('تعذّر التعديل الآن، حاول بعد قليل.')}}
+function aiBusy(t){for(const e of document.querySelectorAll('.aibusy')){e.textContent=t;e.hidden=!t}for(const b of document.querySelectorAll('[data-ai=make],[data-ai=refine]'))b.disabled=!!t}
+function aiMsg(t){for(const e of document.querySelectorAll('.aimsg')){e.textContent=t;e.hidden=!t}}
 async function aiBlob(id){try{return await KV.get('ai:img:'+id)}catch(_){return null}}
 const AIURL={};async function aiFill(){for(const im of document.querySelectorAll('img[data-aiimg]')){const id=im.dataset.aiimg;if(!AIURL[id]){const b=await aiBlob(id);if(b)AIURL[id]=URL.createObjectURL(b)}if(AIURL[id])im.src=AIURL[id]}}
 async function aiApplyBg(){let b=null;try{b=await KV.get('ai:bg')}catch(_){}const B=document.body;if(b){B.style.setProperty('--aibg','url('+URL.createObjectURL(b)+')');B.classList.add('aibg');AIS.bg=true}else{B.classList.remove('aibg');B.style.removeProperty('--aibg');AIS.bg=false}}
@@ -5394,13 +5464,13 @@ function aiB64(b){return new Promise(o=>{const r=new FileReader();r.onload=()=>o
 function vAi(){const x=aix(),T=[['d','صمّم'],['c','اسأل المساعد'],['g','معرضي'],['p','بلس']].concat(x.plus?[['o','لوحة المالك']]:[]);
  let h=top('المصمّم الذكي')+`<div class="vdtabs">${T.map(t=>`<button data-ai="tab" data-v="${t[0]}" class="${AIS.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
  if(AIS.tab==='d'){const cur=AIS.cur&&(AIS.gal||[]).find(z=>z.id===AIS.cur);
-  h+=`<div class="card"><h3>صِف ما تريد</h3><textarea id="aiq" rows="3" class="aiq" placeholder="مثال: خلفية لمحرم بلون أسود وأحمر مع قبة ذهبية">${''}</textarea>
+  h+=`<div class="card"><h3>صِف ما تريد</h3><div class="hdchips aimode">${[['post','✍️ تصميم بكتابة عربية'],['img','🖼️ صورة فقط']].map(o=>`<button class="chip ${(x.mode||'post')===o[0]?'on':''}" data-ai="mode" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><textarea id="aiq" rows="3" class="aiq" placeholder="${(x.mode||'post')==='img'?'مثال: خلفية لمحرم بلون أسود وأحمر مع قبة ذهبية':'مثال: منشور لذكرى مولد الإمام الرضا (ع) بألوان زاهية'}">${''}</textarea>
   <div class="hint">النمط</div><div class="hdchips">${AIST.map(s=>`<button class="chip ${x.st===s[0]?'on':''}" data-ai="st" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
   <div class="hint">المقاس</div><div class="hdchips">${AISZ.concat(aiPlus()?AISZP:[]).map(s=>`<button class="chip ${x.sz===s[0]?'on':''}" data-ai="sz" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
   <button class="btn pri wide" data-ai="make" style="margin-top:12px">✨ صمّم الآن</button><p id="aibusy" class="aibusy" hidden></p><p id="aimsg" class="aimsg" hidden></p>
   <p class="hint">مجاني: صورة كل ٤٥ ثانية. لا نرسم صور الأنبياء والأئمة (ع) احتراماً لهم.</p></div>`;
-  if(cur)h+=aiCard(cur,true)}
- else if(AIS.tab==='g'){const g=AIS.gal||[];
+  if(cur){h+=aiCard(cur,true)+aiEditor(cur)}}
+ else if(AIS.tab==='g'){const g=(AIS.gal||[]).filter(z=>!z.bg);
   h+=g.length?`<div class="aigal">${g.map(z=>`<button class="aith" data-ai="open" data-v="${z.id}"><img data-aiimg="${z.id}" alt=""></button>`).join('')}</div>`:`<div class="card center"><p>لم تصمّم شيئاً بعد.</p><button class="btn pri" data-ai="tab" data-v="d">ابدأ التصميم</button></div>`;
   if(AIS.bg)h+=`<div class="card center"><button class="btn ghost" data-ai="nobg">إزالة خلفية التطبيق المخصّصة</button></div>`}
  else if(AIS.tab==='c'){h+=`<div class="card aichat" id="aichat">${AIS.chat.length?AIS.chat.map(m=>`<div class="aim ${m.role==='user'?'me':''}">${brMd(m.content)}</div>`).join(''):'<p class="hint">اسألني عن أي شيء: فكرة منشور، تلخيص، شرح، تنظيم يومك… وللمسائل الشرعية أرشدك إلى مكتب السيد السيستاني.</p>'}<p id="aibusy" class="aibusy" hidden></p></div>
@@ -5415,11 +5485,17 @@ async function aiSend(){if(AIS.busy)return;const ta=$('#aicq'),q=((ta&&ta.value)
  AIS.chat.push({role:'user',content:q});if(typeof BRRISK!=='undefined'&&BRRISK.test(q)){AIS.chat.push({role:'assistant',content:'حياتك غالية عند الله وعند من يحبّونك. أرجوك تواصل الآن مع شخص تثق به من أهلك أو أصدقائك، أو اتصل برقم الطوارئ في بلدك إن كنت في خطر.'});route();return}AIS.busy=true;route();aiBusy('يكتب…');
  const sys='أنت «مساعد خادم العترة» داخل تطبيق إسلامي شيعي يتبع مرجعية السيد علي السيستاني. أجب بالعربية بإيجاز ووضوح وأدب. في المسائل الفقهية لا تُفتِ من عندك؛ اذكر ما تعرفه بحذر وانصح بمراجعة استفتاءات مكتب السيد السيستاني (sistani.org). لا تنسب حديثاً أو رواية إلا إذا كنت متأكداً، ولا تخترع مصادر. احترم الأنبياء والأئمة وأهل البيت (عليهم السلام) ولا تسئ لأي مذهب.';
  const keep=aiPlus()?30:10;let a='';
- try{const r=await fetch(AITXT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',private:true,messages:[{role:'system',content:sys}].concat(AIS.chat.slice(-keep))}),signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined});
-  if(r.ok){const j=await r.json();a=((((j.choices||[])[0]||{}).message||{}).content||'').trim()}}catch(_){}
+ try{a=await aiTxt({messages:[{role:'system',content:sys}].concat(AIS.chat.slice(-keep))},60000)}catch(_){}
  AIS.chat.push({role:'assistant',content:a||'تعذّر الرد الآن، الخدمة المجانية مزدحمة. حاول بعد قليل.'});AIS.busy=false;route()}
 document.addEventListener('click',async ev=>{const e=ev.target.closest('[data-ai]');if(!e)return;const a=e.dataset.ai,v=e.dataset.v,x=aix();
  if(a==='tab'){AIS.tab=v;route()}
+ else if(a==='mode'){const q=($('#aiq')||{}).value||'';x.mode=v;save();route();const t=$('#aiq');if(t)t.value=q}
+ else if(a==='refine')aiRefine(v);
+ else if(a==='lay'||a==='col'){const cur=(AIS.gal||[]).find(o=>o.id===AIS.cur);if(cur&&cur.post){cur.post[a]=v;for(const b of document.querySelectorAll('[data-ai='+a+']'))b.classList.toggle('on',b.dataset.v===v)}}
+ else if(a==='apply'||a==='addtxt'){const g=await aiGal(),z=g.find(o=>o.id===v);if(!z)return;const sg=$('#aisign');if(sg){x.sign=sg.checked;save()}
+  const P=z.post?Object.assign({},z.post,{title:(($('#aitt')||{}).value||'').trim(),sub:(($('#aits')||{}).value||'').trim()}):{base:z.id,prompt:z.p,title:'',sub:'',lay:'center',col:'gold'};
+  if(a==='addtxt')P.title='اكتب عنوانك هنا';const bad=aiCheck(P.title+' '+P.sub);if(bad&&bad.startsWith('هذا')){aiMsg(bad);return}
+  try{AIS.cur=await aiPoster({ar:z.ar,w:z.w,h:z.h,post:P});route();if(a==='addtxt')setTimeout(()=>{const d=$('.aidet');if(d)d.open=true;const t=$('#aitt');if(t){t.focus();t.select()}},50)}catch(_){toast('تعذّر إخراج التصميم')}}
  else if(a==='st'||a==='sz'){const q=($('#aiq')||{}).value||'';x[a]=v;save();route();const t=$('#aiq');if(t)t.value=q}
  else if(a==='make')aiMake();
  else if(a==='send')aiSend();
