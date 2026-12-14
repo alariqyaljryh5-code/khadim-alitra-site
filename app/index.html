@@ -5467,7 +5467,7 @@ document.addEventListener('click',async ev=>{const e=ev.target.closest('[data-ai
  else if(a==='open'){AIS.cur=v;AIS.tab='d';route();scrollTo(0,9e3)}
  else if(a==='again'){const z=(AIS.gal||[]).find(o=>o.id===v);AIS.tab='d';route();const t=$('#aiq');if(t&&z)t.value=z.ar;aiMake()}
  else if(a==='save'){const b=await aiBlob(v);if(!b)return;const n='khadim-alitra-'+v+'.jpg';
-  if(typeof KA!=='undefined'&&KA.saveImage){KA.saveImage(n,await aiB64(b));toast('اختر مكان حفظ الصورة')}else{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=n;document.body.appendChild(l);l.click();l.remove()}}
+  if(typeof IOSN!=='undefined'&&IOSN){KAIOS.post({t:'saveImage',b64:await aiB64(b)})}else if(typeof KA!=='undefined'&&KA.saveImage){KA.saveImage(n,await aiB64(b));toast('اختر مكان حفظ الصورة')}else{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=n;document.body.appendChild(l);l.click();l.remove()}}
  else if(a==='bg'){const b=await aiBlob(v);if(!b)return;await KV.set('ai:bg',b);await aiApplyBg();toast('صارت خلفية التطبيق')}
  else if(a==='nobg'){await KV.del('ai:bg');await aiApplyBg();route();toast('عادت الخلفية الأصلية')}
  else if(a==='del'){const g=await aiGal(),i=g.findIndex(o=>o.id===v);if(i>=0){g.splice(i,1);await KV.set('ai:g',g);try{await KV.del('ai:img:'+v)}catch(_){}}if(AIS.cur===v)AIS.cur=null;route()}
@@ -5666,6 +5666,13 @@ document.addEventListener('click',async ev=>{const e=ev.target.closest('[data-ai
  else if(a==='alt'){const z=(AIS.gal||[]).find(o=>o.id===AIS.cur),P=(AIS.alts||[])[+v];if(!z||!P)return;AIS.cur=await aiPoster({ar:z.ar,w:z.w,h:z.h,post:P},z.id);AIS.alts=null;route()}
  else if(a==='newpat'){const z=(AIS.gal||[]).find(o=>o.id===v);if(!z||!z.post)return;const P=Object.assign({},z.post,{bg:'pat',seed:Math.floor(Math.random()*1e9)});AIS.cur=await aiPoster({ar:z.ar,w:z.w,h:z.h,post:P},z.id);route()}
  else if(a==='bgk'){const q=($('#aiq')||{}).value||'';aix().bgk=v;save();route();const t=$('#aiq');if(t)t.value=q}});
+ /* ===== v5.8: جسر نسخة الآيفون الأصلية (IPA): إشعارات الأذان المحلية وحفظ الصور ===== */
+const IOSN=!!(window.KAIOS&&window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.kaios);
+function iosSync(){if(!IOSN)return;try{const plan=[],now=Date.now();
+ for(let d=0;d<16&&plan.length<70;d++){const day=new Date(now+d*864e5),t=times(day);for(const k of PRAYERS){if(S.adhP[k]&&t[k].getTime()>now+6e4)plan.push([t[k].getTime(),PN[k]])}}
+ plan.sort((a,b)=>a[0]-b[0]);KAIOS.post({t:'schedule',plan:plan.slice(0,60),on:!!(S.adhOn)})}catch(e){}}
+if(IOSN){setTimeout(iosSync,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')iosSync()});setInterval(iosSync,5*6e4);
+ window.__kaSaved=()=>toast('حُفظت الصورة في معرض الصور');document.documentElement.classList.add('ios-native')}
 
 const VIEWS={ai:vAi,sira:vSira,tt:vTt,exit:vExit,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
@@ -5833,7 +5840,7 @@ if(!S.onb)onboarding();
 </style>
 <script>
 (function(){
-  if(window.KA&&window.KA.isNative)return;
+  if((window.KA&&window.KA.isNative)||window.KAIOS)return;
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
     addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
   }

@@ -1,0 +1,41 @@
+name: KhadimAlitra
+options:
+  bundleIdPrefix: com.khadim
+  deploymentTarget: { iOS: "15.0" }
+  developmentLanguage: ar
+targets:
+  KhadimAlitra:
+    type: application
+    platform: iOS
+    sources:
+      - path: KhadimAlitra
+    info:
+      path: KhadimAlitra/Info.plist
+      properties:
+        CFBundleDisplayName: خادم العترة
+        CFBundleName: KhadimAlitra
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: ar
+        CFBundleLocalizations: [ar]
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIBackgroundModes: [audio]
+        WKAppBoundDomains: [alariqyaljryh5-code.github.io]
+        NSLocationWhenInUseUsageDescription: يستعمل التطبيق موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.
+        NSMicrophoneUsageDescription: يستعمل التطبيق الميكروفون لتسجيل تلاوتك في قسم التجويد فقط، ولا يُرسل التسجيل إلى أي مكان.
+        NSPhotoLibraryAddUsageDescription: لحفظ التصاميم والصور التي تصنعها في التطبيق في معرض صورك.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khadim.alitra
+        MARKETING_VERSION: "5.8"
+        CURRENT_PROJECT_VERSION: "48"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

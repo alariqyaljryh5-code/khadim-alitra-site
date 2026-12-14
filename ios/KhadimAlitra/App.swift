@@ -1,0 +1,196 @@
+// خادم العترة — نسخة الآيفون: غلاف WKWebView للنسخة الكاملة من التطبيق، مع إشعارات الأذان المحلية.
+import UIKit
+import WebKit
+import UserNotifications
+import AVFoundation
+import Photos
+
+let APP_URL = URL(string: "https://alariqyaljryh5-code.github.io/khadim-alitra-site/app/?ios=1")!
+let APP_HOST = "alariqyaljryh5-code.github.io"
+
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
+        UNUserNotificationCenter.current().delegate = self
+        let w = UIWindow(frame: UIScreen.main.bounds)
+        w.rootViewController = WebVC()
+        w.makeKeyAndVisible()
+        window = w
+        return true
+    }
+
+    // عرض الإشعار مع صوته حتى لو كان التطبيق مفتوحاً
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound, .list])
+    }
+}
+
+final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+    var web: WKWebView!
+    var offline: UIView?
+
+    static let bg = UIColor { t in
+        t.userInterfaceStyle == .dark ? UIColor(red: 6/255, green: 19/255, blue: 15/255, alpha: 1)
+                                      : UIColor(red: 251/255, green: 248/255, blue: 241/255, alpha: 1)
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = WebVC.bg
+        let cfg = WKWebViewConfiguration()
+        if #available(iOS 14.0, *) { cfg.limitsNavigationsToAppBoundDomains = true }
+        cfg.allowsInlineMediaPlayback = true
+        cfg.mediaTypesRequiringUserActionForPlayback = []
+        cfg.websiteDataStore = .default()
+        let ucc = WKUserContentController()
+        ucc.add(self, name: "kaios")
+        let js = "window.KAIOS={v:'1',post:function(m){try{window.webkit.messageHandlers.kaios.postMessage(m)}catch(e){}}};"
+        ucc.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        cfg.userContentController = ucc
+        cfg.applicationNameForUserAgent = "KhadimAlitraIOS/1"
+
+        web = WKWebView(frame: .zero, configuration: cfg)
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        web.isOpaque = false
+        web.backgroundColor = WebVC.bg
+        web.scrollView.backgroundColor = WebVC.bg
+        web.allowsBackForwardNavigationGestures = true
+        if #available(iOS 16.4, *) { web.isInspectable = false }
+        web.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(web)
+        NSLayoutConstraint.activate([
+            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            web.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            web.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+        ])
+        web.load(URLRequest(url: APP_URL))
+    }
+
+    // ---------- التنقل: ما خرج عن التطبيق يُفتح في Safari ----------
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = navigationAction.request.url else { return decisionHandler(.cancel) }
+        let s = url.scheme?.lowercased() ?? ""
+        if s == "about" || s == "blob" || s == "data" { return decisionHandler(.allow) }
+        if (s == "https" || s == "http") && url.host == APP_HOST && url.path.contains("/khadim-alitra-site/app") {
+            return decisionHandler(.allow)
+        }
+        UIApplication.shared.open(url)
+        decisionHandler(.cancel)
+    }
+
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = navigationAction.request.url { UIApplication.shared.open(url) }
+        return nil
+    }
+
+    @available(iOS 15.0, *)
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
+                 decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        decisionHandler(origin.host == APP_HOST ? .grant : .deny)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: "حسناً", style: .default) { _ in completionHandler() })
+        present(a, animated: true)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: "إلغاء", style: .cancel) { _ in completionHandler(false) })
+        a.addAction(UIAlertAction(title: "نعم", style: .default) { _ in completionHandler(true) })
+        present(a, animated: true)
+    }
+
+    // ---------- أول تشغيل بلا إنترنت ----------
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { showOffline() }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { offline?.removeFromSuperview(); offline = nil }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
+
+    func showOffline() {
+        guard offline == nil else { return }
+        let v = UIView(); v.backgroundColor = WebVC.bg; v.translatesAutoresizingMaskIntoConstraints = false
+        let l = UILabel(); l.numberOfLines = 0; l.textAlignment = .center
+        l.text = "خادم العترة\n\nيحتاج التطبيق اتصالاً بالإنترنت في أول تشغيل فقط،\nثم يعمل بعدها بلا إنترنت."
+        l.font = .systemFont(ofSize: 17); l.textColor = .label
+        let b = UIButton(type: .system); b.setTitle("إعادة المحاولة", for: .normal)
+        b.titleLabel?.font = .boldSystemFont(ofSize: 18)
+        b.addTarget(self, action: #selector(retry), for: .touchUpInside)
+        let st = UIStackView(arrangedSubviews: [l, b]); st.axis = .vertical; st.spacing = 18
+        st.translatesAutoresizingMaskIntoConstraints = false
+        v.addSubview(st); view.addSubview(v)
+        NSLayoutConstraint.activate([
+            v.leadingAnchor.constraint(equalTo: view.leadingAnchor), v.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            v.topAnchor.constraint(equalTo: view.topAnchor), v.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            st.centerXAnchor.constraint(equalTo: v.centerXAnchor), st.centerYAnchor.constraint(equalTo: v.centerYAnchor),
+            st.leadingAnchor.constraint(greaterThanOrEqualTo: v.leadingAnchor, constant: 24),
+        ])
+        offline = v
+    }
+    @objc func retry() { offline?.removeFromSuperview(); offline = nil; web.load(URLRequest(url: APP_URL)) }
+
+    // ---------- الجسر مع صفحة التطبيق ----------
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let m = message.body as? [String: Any], let t = m["t"] as? String else { return }
+        switch t {
+        case "schedule": schedule(m)
+        case "share":
+            if let s = m["text"] as? String {
+                let a = UIActivityViewController(activityItems: [s], applicationActivities: nil)
+                a.popoverPresentationController?.sourceView = view
+                present(a, animated: true)
+            }
+        case "saveImage":
+            if let b = m["b64"] as? String, let d = Data(base64Encoded: b), let img = UIImage(data: d) {
+                PHPhotoLibrary.requestAuthorization(for: .addOnly) { st in
+                    guard st == .authorized || st == .limited else { return }
+                    UIImageWriteToSavedPhotosAlbum(img, nil, nil, nil)
+                    DispatchQueue.main.async { self.web.evaluateJavaScript("window.__kaSaved&&__kaSaved()") }
+                }
+            }
+        case "open":
+            if let s = m["url"] as? String, let u = URL(string: s) { UIApplication.shared.open(u) }
+        default: break
+        }
+    }
+
+    /// يجدول إشعارات الأذان القادمة (يسمح iOS بـ٦٤ إشعاراً معلّقاً، فنجدول أقرب ٦٠).
+    func schedule(_ m: [String: Any]) {
+        let plan = (m["plan"] as? [[Any]]) ?? []
+        let on = (m["on"] as? Bool) ?? true
+        let c = UNUserNotificationCenter.current()
+        c.requestAuthorization(options: [.alert, .sound, .badge]) { ok, _ in
+            c.getPendingNotificationRequests { reqs in
+                c.removePendingNotificationRequests(withIdentifiers: reqs.map { $0.identifier }.filter { $0.hasPrefix("adhan-") })
+                guard ok else { return }
+                let now = Date().timeIntervalSince1970
+                var n = 0
+                for p in plan {
+                    guard n < 60, p.count >= 2, let ms = (p[0] as? NSNumber)?.doubleValue, let name = p[1] as? String else { continue }
+                    let at = ms / 1000
+                    if at <= now + 5 { continue }
+                    let ct = UNMutableNotificationContent()
+                    ct.title = "حان وقت صلاة \(name)"
+                    ct.body = "الله أكبر — حيّ على الصلاة"
+                    ct.sound = on ? UNNotificationSound(named: UNNotificationSoundName("adhan.caf")) : .default
+                    let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: Date(timeIntervalSince1970: at))
+                    let req = UNNotificationRequest(identifier: "adhan-\(Int(at))", content: ct,
+                                                    trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false))
+                    c.add(req, withCompletionHandler: nil)
+                    n += 1
+                }
+            }
+        }
+    }
+}

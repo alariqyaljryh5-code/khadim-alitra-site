@@ -1,0 +1,38 @@
+name: Build iPhone app (IPA)
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ['ios/**', 'version.txt']
+permissions: { contents: write }
+concurrency: { group: ios-build, cancel-in-progress: true }
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Version
+        run: |
+          V=$(cat version.txt | tr -d '[:space:]'); C=$(python3 -c "import json;print(json.load(open('latest.json'))['code'])")
+          sed -i '' "s/MARKETING_VERSION: \".*\"/MARKETING_VERSION: \"$V\"/;s/CURRENT_PROJECT_VERSION: \".*\"/CURRENT_PROJECT_VERSION: \"$C\"/" ios/project.yml
+          echo "V=$V" >> $GITHUB_ENV; echo "C=$C" >> $GITHUB_ENV
+      - name: Build
+        working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild -project KhadimAlitra.xcodeproj -scheme KhadimAlitra -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" SYMROOT=$PWD/build build | tail -25
+          rm -rf Payload && mkdir Payload && cp -R build/Release-iphoneos/KhadimAlitra.app Payload/
+          zip -qry KhadimAlitra.ipa Payload && ls -la KhadimAlitra.ipa
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view ios >/dev/null 2>&1 || gh release create ios --title "خادم العترة للآيفون" --notes "ملف IPA للتثبيت على الآيفون عبر AltStore أو SideStore أو Sideloadly"
+          cp ios/KhadimAlitra.ipa khadim-alitra.ipa
+          gh release upload ios khadim-alitra.ipa --clobber
+          S=$(stat -f%z khadim-alitra.ipa)
+          python3 tools/altsource.py "$V" "$C" "$S"
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git add altstore.json && git commit -qm "iOS $V" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
