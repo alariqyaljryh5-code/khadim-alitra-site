@@ -159,6 +159,16 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
                     DispatchQueue.main.async { self.web.evaluateJavaScript("window.__kaSaved&&__kaSaved()") }
                 }
             }
+        case "shareFile":
+            if let b = m["b64"] as? String, let d = Data(base64Encoded: b) {
+                let name = ((m["name"] as? String) ?? "file").replacingOccurrences(of: "/", with: "-")
+                let u = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+                if (try? d.write(to: u)) != nil {
+                    let a = UIActivityViewController(activityItems: [u], applicationActivities: nil)
+                    a.popoverPresentationController?.sourceView = view
+                    present(a, animated: true)
+                }
+            }
         case "open":
             if let s = m["url"] as? String, let u = URL(string: s) { UIApplication.shared.open(u) }
         default: break
