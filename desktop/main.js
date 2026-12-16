@@ -52,6 +52,18 @@ function onAdhan(name) {
 }
 function stopAdhan() { if (win) win.webContents.executeJavaScript('try{window.__AU&&window.__AU.pause()}catch(e){}').catch(() => {}); }
 
+/* طلب شبكة بلا قيود CORS للبحث المباشر ومحرّكات الذكاء (https فقط) */
+async function kaHttp(raw) {
+  let q; try { q = JSON.parse(raw); } catch (e) { return; }
+  let st = 0, txt = '';
+  try {
+    if (!/^https:\/\//.test(q.url)) throw new Error('https only');
+    const r = await net.fetch(q.url, { method: q.method === 'POST' ? 'POST' : 'GET', headers: Object.assign({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36', 'Accept-Language': 'ar,en;q=0.8' }, q.headers || {}), body: q.method === 'POST' ? q.body : undefined });
+    st = r.status; txt = (await r.text()).slice(0, 3000000);
+  } catch (e) { txt = String(e && e.message); }
+  if (win) win.webContents.executeJavaScript('window.__kaHttp&&window.__kaHttp(' + JSON.stringify(q.id) + ',' + st + ',' + JSON.stringify(txt) + ')').catch(() => {});
+}
+
 function create() {
   win = new BrowserWindow({
     width: 470, height: 880, minWidth: 380, minHeight: 600, title: NAME, icon: ICON,
@@ -68,6 +80,7 @@ function create() {
     if (typeof msg === 'string' && msg.startsWith('KA_ADHAN:')) onAdhan(msg.slice(9));
     if (typeof msg === 'string' && msg.startsWith('KA_UPDATE:')) doUpdate();
     if (typeof msg === 'string' && msg === 'KA_UPDCHECK') checkUpdate(true);
+    if (typeof msg === 'string' && msg.startsWith('KA_HTTP:')) kaHttp(msg.slice(8));
     if (typeof msg === 'string' && (msg === 'KA_BETA:1' || msg === 'KA_BETA:0')) { try { if (msg.endsWith('1')) fs.writeFileSync(flagFile('beta'), '1'); else if (fs.existsSync(flagFile('beta'))) fs.unlinkSync(flagFile('beta')); } catch (er) {} }
   });
   win.on('page-title-updated', e => e.preventDefault());

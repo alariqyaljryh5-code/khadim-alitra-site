@@ -159,6 +159,26 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
                     DispatchQueue.main.async { self.web.evaluateJavaScript("window.__kaSaved&&__kaSaved()") }
                 }
             }
+        case "http":
+            let id = (m["id"] as? String) ?? ""
+            guard let us = m["url"] as? String, us.hasPrefix("https://"), let u = URL(string: us) else { break }
+            var rq = URLRequest(url: u, timeoutInterval: 90)
+            rq.httpMethod = (m["method"] as? String) == "POST" ? "POST" : "GET"
+            rq.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1", forHTTPHeaderField: "User-Agent")
+            rq.setValue("ar,en;q=0.8", forHTTPHeaderField: "Accept-Language")
+            if let h = m["headers"] as? [String: String] { for (k, v) in h { rq.setValue(v, forHTTPHeaderField: k) } }
+            if let b = m["body"] as? String { rq.httpBody = b.data(using: .utf8) }
+            URLSession.shared.dataTask(with: rq) { d, r, _ in
+                let st = (r as? HTTPURLResponse)?.statusCode ?? 0
+                let data = (d ?? Data()).prefix(3_000_000)
+                let txt = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
+                let q = { (x: String) -> String in
+                    let j = try? JSONSerialization.data(withJSONObject: [x], options: [])
+                    let s = j.flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\"]"
+                    return String(s.dropFirst().dropLast())
+                }
+                DispatchQueue.main.async { self.web.evaluateJavaScript("window.__kaHttp&&window.__kaHttp(\(q(id)),\(st),\(q(txt)))") }
+            }.resume()
         case "shareFile":
             if let b = m["b64"] as? String, let d = Data(base64Encoded: b) {
                 let name = ((m["name"] as? String) ?? "file").replacingOccurrences(of: "/", with: "-")
