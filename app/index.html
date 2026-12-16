@@ -5873,14 +5873,15 @@ async function llmModels(P){const u=P.k==='custom'?P.url.replace(/\/chat\/comple
  if(P.k==='openrouter')ids=ids.filter(z=>/:free$/.test(z));if(P.k==='gemini')ids=ids.filter(z=>/gemini/.test(z)&&!/embed|image|tts|live|audio|aqa/.test(z));if(P.k==='groq')ids=ids.filter(z=>!/whisper|tts|guard|embed/.test(z));return ids.sort()}
 function llmBest(P,ids){for(const re of LLMP[P.k].pick||[]){const c=ids.filter(z=>re.test(z)).sort().reverse();if(c.length)return c.find(z=>!/preview|exp/.test(z))||c[0]}return ids[0]||''}
 /* ---------- حلقة الوصل: حساب OpenRouter (الدخول بحساب Google) واختيار أفضل نموذج مجاني لكل طلب ---------- */
-const ORPREF={text:[/deepseek.*(chat|v3|v4)/,/deepseek/,/qwen3.*(235|480|max)/,/qwen/,/llama-4-maverick/,/gemini/,/kimi|glm|gpt-oss/,/gemma-3-27b|gemma-4/,/mistral-(small|medium)/,/llama-3\.3-70b/,/./],
- vision:[/gemini.*flash/,/llama-4-maverick/,/qwen.*vl/,/gemma-(3-27b|4)/,/mistral-small/,/kimi.*vl/,/./],code:[/qwen.*coder/,/deepseek/,/devstral|codestral/,/kimi|glm/,/./]};
+const ORPREF={text:[/deepseek/,/glm-(5|latest)/,/nemotron-3-ultra/,/qwen3/,/kimi/,/gpt-oss-120b/,/muse/,/gemma-4-31b/,/llama-4-maverick/,/gemini/,/gemma/,/mistral-(small|medium)/,/nemotron/,/llama/,/./],
+ vision:[/gemini/,/gemma-4-31b/,/nemotron.*vl/,/muse/,/gemma/,/llama-4/,/qwen.*vl/,/./],code:[/coder/,/glm/,/deepseek/,/kimi/,/nemotron-3-ultra/,/qwen3/,/./]};
+const ORBAD=/toolcall|lfm|[-_ ]1(\.\d)?b|nano|lightning|flint|tiny|embed|guard|moderation/i;
 async function orModels(force){const now=Date.now();if(!force&&LLM.orm&&now-LLM.orm.t<86400e3)return LLM.orm.list;
  if(!LLM.orm){try{LLM.orm=await KV.get('llm:orm')}catch(_){}if(!force&&LLM.orm&&now-LLM.orm.t<86400e3)return LLM.orm.list}
  let j;try{const r=await fetch('https://openrouter.ai/api/v1/models');j=await r.json()}catch(e){if(!kaNativeNet())return(LLM.orm||{}).list||[];const r=await kaHttp('https://openrouter.ai/api/v1/models');j=JSON.parse(r.text)}
  const list=(j.data||[]).filter(m=>/:free$/.test(m.id)||(m.pricing&&+m.pricing.prompt===0&&+m.pricing.completion===0)).map(m=>({id:m.id,v:((m.architecture||{}).input_modalities||[]).includes('image')||/image/.test((m.architecture||{}).modality||''),c:m.context_length||8000})).filter(m=>!/embed|guard|moderation/.test(m.id));
  LLM.orm={t:now,list};try{await KV.set('llm:orm',LLM.orm)}catch(_){}return list}
-function orRank(list,kind){const out=[];for(const re of ORPREF[kind])for(const m of list.filter(m=>re.test(m.id)&&(kind!=='vision'||m.v)).sort((a,b)=>b.c-a.c))if(!out.includes(m.id))out.push(m.id);return out}
+function orRank(list,kind){const out=[];list=list.filter(m=>!ORBAD.test(m.id));for(const re of ORPREF[kind])for(const m of list.filter(m=>re.test(m.id)&&(kind!=='vision'||m.v)).sort((a,b)=>b.c-a.c))if(!out.includes(m.id))out.push(m.id);return out}
 function orHasImg(messages){return messages.some(m=>Array.isArray(m.content)&&m.content.some(p=>p.type==='image_url'))}
 
 /* المحرّك المختار، ثم يصلح نفسه: يختار نموذجاً متاحاً إن تغيّرت الأسماء، ويرجع إلى المجاني إن تعطّل المفتاح */
