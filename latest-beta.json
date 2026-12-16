@@ -1,33 +1,32 @@
 {
- "v": "6.3",
- "code": 53,
+ "v": "6.4",
+ "code": 54,
  "date": "2026-12-16",
  "notes": [
-  "جديد: «الدخول بحساب Google» لتفعيل المساعد مجاناً دون نسخ أي مفتاح",
-  "حلقة الوصل: يختار المساعد لكل سؤال أفضل نموذج مجاني (للصور نموذج يرى الصور، وللبرمجة نموذج برمجة) وينتقل لغيره عند الازدحام",
-  "قراءة أدق للنص العربي من الصور",
-  "إصلاح أعطال الخدمة المجانية بلا حساب"
+  "إصلاح الدخول بحساب Google: يعود الهاتف بالرمز تلقائياً دون الاعتماد على المتصفح",
+  "طريقة بديلة مضمونة: نسخ رمز الدخول ولصقه",
+  "عادت الخدمة المجانية بلا حساب للعمل"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.3.apk",
-   "sha256": "f6031de7362c07761e931189c8f01768795ee1cb5fd766dd30d212e4e44dae3b",
-   "size": 69009758
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.4.apk",
+   "sha256": "52e356189252bd45875f982335fe519574ca6ca925e6f55149c86b04951da899",
+   "size": 69014198
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.3.0.exe",
-   "sha256": "f345beb428b8e3b6b18f1e54b4ab17856bf021bcfc5f47390dfc2c244e13c13a",
-   "size": 189135284
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.4.0.exe",
+   "sha256": "a0ac967e3c1957e74832afb4c42da2993ab9ec64130253a5f95da71a27784df7",
+   "size": 189135594
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.3.0.AppImage",
-   "sha256": "4dd55e70e5b4aac5f73ca8ee93737a6cead73d7c08629c32fd8f9265e5e5a004",
-   "size": 194888165
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.4.0.AppImage",
+   "sha256": "81916e4ce00f48d03aa12c6b5bab024d08f9d90109cd9f84038d16020d7e2a38",
+   "size": 194888315
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.3.0.deb",
-   "sha256": "8b5975974aa975948a38a22c7c0df5abb1b8f99195ba04b2fa9d11fe04910eb7",
-   "size": 169297156
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.4.0.deb",
+   "sha256": "b4f2cd3510bb46a78ce69c6f8e7b4e7e08fbfac007d1400f8f9ed685a58f0b1a",
+   "size": 169297036
   }
  }
 }
