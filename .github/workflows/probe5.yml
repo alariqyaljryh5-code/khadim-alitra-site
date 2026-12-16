@@ -1,0 +1,9 @@
+name: Probe 5
+on: { workflow_dispatch: { inputs: { script: { default: probe_ai10.py } } } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 tools/${{ inputs.script }}
