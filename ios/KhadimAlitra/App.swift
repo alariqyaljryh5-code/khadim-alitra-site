@@ -1,6 +1,7 @@
 // خادم العترة — نسخة الآيفون: غلاف WKWebView للنسخة الكاملة من التطبيق، مع إشعارات الأذان المحلية.
 import UIKit
 import WebKit
+import AuthenticationServices
 import UserNotifications
 import AVFoundation
 import Photos
@@ -29,8 +30,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     }
 }
 
-final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, ASWebAuthenticationPresentationContextProviding {
     var web: WKWebView!
+    var authSession: ASWebAuthenticationSession?
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor { view.window ?? ASPresentationAnchor() }
     var offline: UIView?
 
     static let bg = UIColor { t in
@@ -159,6 +162,19 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
                     DispatchQueue.main.async { self.web.evaluateJavaScript("window.__kaSaved&&__kaSaved()") }
                 }
             }
+        case "auth":
+            guard let us = m["url"] as? String, us.hasPrefix("https://openrouter.ai/"), let u = URL(string: us) else { break }
+            let ses = ASWebAuthenticationSession(url: u, callbackURLScheme: "khadimalitra") { cb, _ in
+                guard let cb = cb, let c = URLComponents(url: cb, resolvingAgainstBaseURL: false) else { return }
+                let code = c.queryItems?.first(where: { $0.name == "code" })?.value ?? ""
+                let st = c.queryItems?.first(where: { $0.name == "state" })?.value ?? ""
+                let ok = code.range(of: "^[A-Za-z0-9._~-]{4,400}$", options: .regularExpression) != nil && st.range(of: "^[A-Za-z0-9_-]{0,100}$", options: .regularExpression) != nil
+                if ok { DispatchQueue.main.async { self.web.evaluateJavaScript("window.__kaAuth&&window.__kaAuth('\(code)','\(st)')") } }
+            }
+            ses.presentationContextProvider = self
+            ses.prefersEphemeralWebBrowserSession = false
+            authSession = ses
+            ses.start()
         case "http":
             let id = (m["id"] as? String) ?? ""
             guard let us = m["url"] as? String, us.hasPrefix("https://"), let u = URL(string: us) else { break }

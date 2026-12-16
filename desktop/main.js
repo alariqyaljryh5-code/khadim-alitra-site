@@ -64,6 +64,30 @@ async function kaHttp(raw) {
   if (win) win.webContents.executeJavaScript('window.__kaHttp&&window.__kaHttp(' + JSON.stringify(q.id) + ',' + st + ',' + JSON.stringify(txt) + ')').catch(() => {});
 }
 
+/* تسجيل الدخول (OpenRouter عبر Google): يُفتح في المتصفح، ويعود الرمز إلى خادم محلي مؤقت */
+let authSrv = null;
+function kaAuth(raw) {
+  let q; try { q = JSON.parse(raw); } catch (e) { return; }
+  if (!/^[\w-]{20,200}$/.test(q.challenge || '') || !/^[\w-]{1,100}$/.test(q.state || '')) return;
+  try { if (authSrv) authSrv.close(); } catch (e) {}
+  const http = require('http');
+  authSrv = http.createServer((req, res) => {
+    const u = new URL(req.url, 'http://localhost');
+    if (u.pathname !== '/cb') { res.writeHead(404); res.end(); return; }
+    const code = u.searchParams.get('code') || '', st = u.searchParams.get('state') || '';
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;text-align:center;padding:40px;direction:rtl"><h2>تمّ تسجيل الدخول ✓</h2><p>ارجع إلى تطبيق خادم العترة، ويمكنك إغلاق هذه الصفحة.</p></body>');
+    if (/^[\w.~-]{4,400}$/.test(code) && win) { win.webContents.executeJavaScript('window.__kaAuth&&window.__kaAuth(' + JSON.stringify(code) + ',' + JSON.stringify(st) + ')').catch(() => {}); if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+    setTimeout(() => { try { authSrv.close(); } catch (e) {} authSrv = null; }, 500);
+  });
+  authSrv.listen(0, '127.0.0.1', () => {
+    const port = authSrv.address().port;
+    const url = 'https://openrouter.ai/auth?callback_url=' + encodeURIComponent('http://localhost:' + port + '/cb') + '&code_challenge=' + q.challenge + '&code_challenge_method=S256&state=' + q.state;
+    shell.openExternal(url);
+  });
+  setTimeout(() => { try { if (authSrv) authSrv.close(); } catch (e) {} authSrv = null; }, 15 * 60 * 1000);
+}
+
 function create() {
   win = new BrowserWindow({
     width: 470, height: 880, minWidth: 380, minHeight: 600, title: NAME, icon: ICON,
@@ -81,6 +105,7 @@ function create() {
     if (typeof msg === 'string' && msg.startsWith('KA_UPDATE:')) doUpdate();
     if (typeof msg === 'string' && msg === 'KA_UPDCHECK') checkUpdate(true);
     if (typeof msg === 'string' && msg.startsWith('KA_HTTP:')) kaHttp(msg.slice(8));
+    if (typeof msg === 'string' && msg.startsWith('KA_AUTH:')) kaAuth(msg.slice(8));
     if (typeof msg === 'string' && (msg === 'KA_BETA:1' || msg === 'KA_BETA:0')) { try { if (msg.endsWith('1')) fs.writeFileSync(flagFile('beta'), '1'); else if (fs.existsSync(flagFile('beta'))) fs.unlinkSync(flagFile('beta')); } catch (er) {} }
   });
   win.on('page-title-updated', e => e.preventDefault());

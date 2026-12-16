@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خادم العترة — تسجيل الدخول</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;background:#0b4a3a;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}main{padding:24px;max-width:420px}a{display:inline-block;margin-top:16px;background:#d8b86a;color:#0b2a22;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none}p{line-height:1.8;opacity:.9}</style></head>
+<body><main><h2 id="h">جارٍ الرجوع إلى التطبيق…</h2><p id="p">تمّ تسجيل الدخول. إن لم يُفتح التطبيق تلقائياً اضغط الزر.</p><a id="go" href="#">افتح خادم العترة</a></main>
+<script>
+(function(){var q=new URLSearchParams(location.search),c=q.get('code')||'',s=q.get('state')||'',app=q.get('app')||'web';
+ if(!/^[\w.~-]{4,400}$/.test(c)){document.getElementById('h').textContent='لم يكتمل تسجيل الدخول';document.getElementById('p').textContent='ارجع إلى التطبيق وحاول مرة أخرى.';document.getElementById('go').href='./index.html#x-aih';return}
+ var e=encodeURIComponent,u;
+ if(app==='android')u='intent://auth?code='+e(c)+'&state='+e(s)+'#Intent;scheme=khadimalitra;package=com.khadim.alitra;end';
+ else if(app==='ios')u='khadimalitra://auth?code='+e(c)+'&state='+e(s);
+ else u='./index.html?orcode='+e(c)+'&orstate='+e(s)+'#x-aih';
+ document.getElementById('go').href=u;location.replace(u)})();
+</script></body></html>
