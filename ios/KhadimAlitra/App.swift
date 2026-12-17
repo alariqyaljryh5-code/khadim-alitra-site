@@ -2,6 +2,8 @@
 import UIKit
 import WebKit
 import AuthenticationServices
+import Speech
+import AVFoundation
 import UserNotifications
 import AVFoundation
 import Photos
@@ -34,6 +36,54 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
     var web: WKWebView!
     var authSession: ASWebAuthenticationSession?
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor { view.window ?? ASPresentationAnchor() }
+
+    // التعرّف على الكلام بالعربية (للتلاوة والإدخال الصوتي): يستمع حتى يسكت المتكلّم ثانيتين أو ٢٠ ثانية كحدّ أقصى
+    let voiceEngine = AVAudioEngine()
+    var voiceTask: SFSpeechRecognitionTask?
+    var voiceReq: SFSpeechAudioBufferRecognitionRequest?
+    var voiceTimer: Timer?
+    func voiceDone(_ id: String, _ text: String) {
+        voiceTimer?.invalidate(); voiceTimer = nil
+        if voiceEngine.isRunning { voiceEngine.stop(); voiceEngine.inputNode.removeTap(onBus: 0) }
+        voiceReq?.endAudio(); voiceTask?.cancel(); voiceTask = nil; voiceReq = nil
+        let j = (try? JSONSerialization.data(withJSONObject: [id, text], options: [])).flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\",\"\"]"
+        web.evaluateJavaScript("(function(a){window.__kaVoice&&window.__kaVoice(a[0],a[1])})(\(j))")
+    }
+    func startVoice(id: String) {
+        SFSpeechRecognizer.requestAuthorization { st in
+            DispatchQueue.main.async {
+                guard st == .authorized, let rec = SFSpeechRecognizer(locale: Locale(identifier: "ar-SA")), rec.isAvailable else { self.voiceDone(id, ""); return }
+                AVAudioSession.sharedInstance().requestRecordPermission { ok in
+                    DispatchQueue.main.async {
+                        guard ok else { self.voiceDone(id, ""); return }
+                        do {
+                            let ses = AVAudioSession.sharedInstance()
+                            try ses.setCategory(.record, mode: .measurement, options: .duckOthers)
+                            try ses.setActive(true, options: .notifyOthersOnDeactivation)
+                            let req = SFSpeechAudioBufferRecognitionRequest(); req.shouldReportPartialResults = true
+                            self.voiceReq = req
+                            let node = self.voiceEngine.inputNode
+                            node.installTap(onBus: 0, bufferSize: 1024, format: node.outputFormat(forBus: 0)) { b, _ in req.append(b) }
+                            self.voiceEngine.prepare(); try self.voiceEngine.start()
+                            var last = ""
+                            let reset = {
+                                self.voiceTimer?.invalidate()
+                                self.voiceTimer = Timer.scheduledTimer(withTimeInterval: 2.2, repeats: false) { _ in self.voiceDone(id, last) }
+                            }
+                            reset()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 20) { if self.voiceReq === req { self.voiceDone(id, last) } }
+                            self.voiceTask = rec.recognitionTask(with: req) { r, e in
+                                DispatchQueue.main.async {
+                                    if let r = r { last = r.bestTranscription.formattedString; if r.isFinal { self.voiceDone(id, last); return }; reset() }
+                                    if e != nil && self.voiceReq === req { self.voiceDone(id, last) }
+                                }
+                            }
+                        } catch { self.voiceDone(id, "") }
+                    }
+                }
+            }
+        }
+    }
     var offline: UIView?
 
     static let bg = UIColor { t in
@@ -162,6 +212,9 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
                     DispatchQueue.main.async { self.web.evaluateJavaScript("window.__kaSaved&&__kaSaved()") }
                 }
             }
+        case "voice":
+            let id = (m["id"] as? String) ?? ""
+            startVoice(id: id)
         case "auth":
             guard let us = m["url"] as? String, us.hasPrefix("https://openrouter.ai/"), let u = URL(string: us) else { break }
             let ses = ASWebAuthenticationSession(url: u, callbackURLScheme: "khadimalitra") { cb, _ in

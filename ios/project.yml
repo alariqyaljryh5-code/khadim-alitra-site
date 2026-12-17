@@ -25,7 +25,8 @@ targets:
         UIBackgroundModes: [audio]
         WKAppBoundDomains: [alariqyaljryh5-code.github.io]
         NSLocationWhenInUseUsageDescription: يستعمل التطبيق موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.
-        NSMicrophoneUsageDescription: يستعمل التطبيق الميكروفون لتسجيل تلاوتك في قسم التجويد فقط، ولا يُرسل التسجيل إلى أي مكان.
+        NSMicrophoneUsageDescription: يستعمل التطبيق الميكروفون لسماع تلاوتك في معلّم القراءة وتسجيلها في دروس التجويد، وللإدخال الصوتي.
+        NSSpeechRecognitionUsageDescription: يحوّل التطبيق تلاوتك وكلامك إلى نص ليصحّح قراءتك في معلّم القرآن وليكتب ما تقوله بدل الكتابة.
         NSPhotoLibraryAddUsageDescription: لحفظ التصاميم والصور التي تصنعها في التطبيق في معرض صورك.
         ITSAppUsesNonExemptEncryption: false
     settings:
