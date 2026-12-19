@@ -61,12 +61,26 @@ WL = [
     ('alijawad7787_yahoo_201605', 'poem', 'basim', None, 3), ('almaaqal2012_gmail_201705', 'poem', 'basim', None, 3),
     ('mx1_2013_yahoo_1434', 'poem', 'basim', None, 6),
     ('fatemiyah-2', 'poem', 'fatimiya', None, 6), ('fatemiyah-3', 'poem', 'fatimiya', None, 6),
-    ('Matambinrajab_gmail_1', 'poem', 'nai', None, 1), ('Matambinrajab_gmail_2', 'poem', 'nai', None, 1),
-    ('alooi94_gmail', 'poem', 'nai', None, 1), ('baba7baba7_yahoo_201809', 'poem', 'nai', None, 2),
-    ('baba7baba7_yahoo_201808', 'poem', 'nai', None, 2), ('baba7baba7_yahoo_20180815', 'poem', 'nai', None, 2), ('Saaie', 'poem', 'nai', None, 3),
     # المحاضرات والنصائح
     ('20210101_20210101_1318', 'lect', 'waeli', None, 1), ('20210103_20210103_1033', 'lect', 'waeli', None, 1),
     ('mp-3-160-k_20260129', 'lect', 'waeli', None, 1), ('1-mp-3-128-k_202208', 'lect', 'waeli', None, 3), ('zoomiraq_gmail', 'lect', 'waeli', None, 1),
+    # النعي (٦٫٩): كل تسجيل بعنوانه وقارئه ومكان الإلقاء ووقته كما في وصف التسجيل
+    ('baba7baba7_yahoo_201809', 'nai', 'mushaiqri', None, 1, 'ندبة زينب لأخيها الحسين (ع)', 'الشيخ محمد المشيقري', {'tm': 'مقدمة المجلس وختامه'}),
+    ('baba7baba7_yahoo_20180813', 'nai', 'mushaiqri', None, 1, 'عكب الخدر يحسين', 'الشيخ محمد المشيقري'),
+    ('baba7baba7_yahoo_201808', 'nai', 'mushaiqri', None, 1, 'نعي شهادة الإمام الجواد (ع)', 'الشيخ محمد المشيقري', {'tm': 'شهادة الإمام الجواد (ع)'}),
+    ('baba7baba7_yahoo_20180815', 'nai', 'bayabi', None, 1, 'ما للعوالم نكست أعلامها', 'الشيخ علي البيابي', {'tm': 'شهادة الإمام الباقر (ع)'}),
+    ('alooi94_gmail', 'nai', 'saie', None, 1, 'نعي وفاة السيدة زينب (ع)', 'ملا أحمد الساعي', {'pl': 'حسينية فاطمة الزهراء (ع)، جبلة حبشي', 'tm': 'وفاة السيدة زينب (ع)، ٢٠١٥'}),
+    ('1439143_201709', 'nai', 'saie', None, 1, 'نعي ختام مجلس ليلة الثاني من محرم', 'الشيخ أحمد الساعي', {'pl': 'مأتم بن رجب', 'tm': 'ليلة ٢ محرم ١٤٣٩ هـ'}),
+    ('Saaie', 'nai', 'msaie', None, 1, 'نعي حسيني', 'الشيخ محمود الساعي', {'pl': 'حسينية فاطمة الزهراء (ع)، جبلة حبشي', 'tm': 'محرم ١٤٣٧ هـ'}),
+    ('Karani2015', 'nai', 'karani', None, 1, 'نعي حسيني', 'الشيخ عبد الأمير الكراني', {'pl': 'حسينية فاطمة الزهراء (ع)', 'tm': 'محرم ١٤٣٧ هـ'}),
+    ('1439143_20170924', 'nai', 'dumistani', None, 1, 'نعي اليوم الثالث من محرم', 'ملا جواد الدمستاني', {'pl': 'مأتم بن رجب', 'tm': '٣ محرم ١٤٣٩ هـ'}),
+    ('Matambinrajab_gmail_1439', 'nai', 'dumistani', None, 1, 'نعي اليوم السابع من محرم', 'ملا جواد الدمستاني', {'pl': 'مأتم بن رجب', 'tm': '٧ محرم ١٤٣٩ هـ'}),
+    ('Matambinrajab_gmail_1', 'nai', 'ummbanin', None, 1, 'نعي بداية مجلس السيدة أم البنين (ع)', '', {'tm': 'مجلس السيدة أم البنين (ع)'}),
+    ('Matambinrajab_gmail_2', 'nai', 'ummbanin', None, 1, 'نعي ختام مجلس السيدة أم البنين (ع)', '', {'tm': 'مجلس السيدة أم البنين (ع)'}),
+    ('14341_201304', 'nai', 'afluj', None, 1, 'نعي وفاة السيدة أم البنين (ع)', 'ملا عثمان العفلوج', {'tm': 'وفاة أم البنين (ع)، ١٤٣٤ هـ'}),
+    ('madadyaali7_gmail_20160910_0856', 'nai', 'husaini', None, 1, 'رحلوا', 'السيد سلام الحسيني', {'pl': 'موكب دموع الزهراء، السماوة'}),
+    ('mp-3-160-k_202407', 'nai', 'kabi', None, 1, 'مقتل الإمام الحسين (ع)', 'الشيخ عبد الزهراء الكعبي', {'tm': 'يُقرأ صباح العاشر من محرم'}),
+    ('mseersbayaalmohammad', 'nai', 'kabi', None, 1, 'مسير سبايا آل محمد (الأربعين)', 'الشيخ عبد الزهراء الكعبي'),
     # إضافات ٦٫٧: مجموعات مراجعة يدوياً (الكلمة تطابق اسم الملف، والعنوان العربي يُكتب هنا)
     ('duas_arabic_audio_mp3', 'dua', 'ahd', ['Dua_e_Ahad'], 1, 'دعاء العهد'),
     ('duas_arabic_audio_mp3', 'dua', 'alqama', ['Dua_e_Alqamah'], 1, 'دعاء علقمة'),
@@ -124,7 +138,7 @@ WL = [
     ('doua25', 'ziy', 'arbaeen', None, 1, 'زيارة الأربعين', 'الحاج أباذر الحلواجي'), ('ziyara-22', 'ziy', 'jamia', None, 1, 'الزيارة الجامعة الكبيرة', 'الحاج أباذر الحلواجي'),
     ('ziyara-24', 'ziy', 'ghadir', None, 1, 'زيارة أمير المؤمنين يوم الغدير', 'يوسف أحمد'), ('l-.-2024-mp-3-160-k', 'ziy', 'ashura', None, 1, 'زيارة عاشوراء', 'الحاج علي الكعبي'),
     ('latom94', 'poem', 'sindi', None, 30), ('20200816_20200816_1233', 'poem', 'hamzas', None, 12), ('azabahrain', 'poem', 'wadai', ['الوداعي'], 11),
-    ('20200827_20200827_1959', 'poem', 'azza', None, 40), ('madadyaali7_gmail_20160910_0856', 'poem', 'nai', None, 1), ('1439143_201709', 'poem', 'nai', None, 1),
+    ('20200827_20200827_1959', 'poem', 'azza', None, 40),
     ('fatimacity530_gmail_11', 'lect', 'jamiash', None, 30), ('muhajer_khataba1', 'lect', 'muhajir', None, 7, None, 'الشيخ عبد الحميد المهاجر'),
     ('na_300', 'lect', 'haji', None, 1, None, 'الشيخ محمد الحاجي'), ('na_436', 'lect', 'haji', None, 1, None, 'الشيخ محمد الحاجي'), ('na_13', 'lect', 'haji', None, 1, None, 'الشيخ محمد الحاجي'),
 ]
@@ -140,7 +154,9 @@ NAMES = {'kumayl': 'دعاء كميل', 'tawassul': 'دعاء التوسل', 'sa
          'kazim': 'زيارة الإمام الكاظم', 'mahdi': 'زيارة الإمام المهدي', 'hadi': 'زيارة الإمام الهادي', 'rida': 'زيارة الإمام الرضا', 'nabi': 'زيارة النبي (ص)',
          'nahiya': 'زيارة الناحية المقدسة', 'ziyayyam': 'زيارات أيام الأسبوع', 'ghadir': 'زيارة الغدير',
          'sindi': 'السيد مرتضى السندي', 'hamzas': 'حمزة الصغير', 'wadai': 'السيد هاني الوداعي', 'azza': 'عزاء محرم',
-         'jamiash': 'شرح الزيارة الجامعة الكبيرة', 'muhajir': 'الشيخ عبد الحميد المهاجر', 'haji': 'الشيخ محمد الحاجي'}
+         'jamiash': 'شرح الزيارة الجامعة الكبيرة',
+         'mushaiqri': 'الشيخ محمد المشيقري', 'bayabi': 'الشيخ علي البيابي', 'saie': 'الشيخ أحمد الساعي', 'msaie': 'الشيخ محمود الساعي', 'karani': 'الشيخ عبد الأمير الكراني',
+         'dumistani': 'ملا جواد الدمستاني', 'ummbanin': 'مجلس أم البنين', 'afluj': 'ملا عثمان العفلوج', 'husaini': 'السيد سلام الحسيني', 'kabi': 'الشيخ عبد الزهراء الكعبي', 'muhajir': 'الشيخ عبد الحميد المهاجر', 'haji': 'الشيخ محمد الحاجي'}
 ALLOW_FMT = ('VBR MP3', '128Kbps MP3', '64Kbps MP3', '192Kbps MP3', '320Kbps MP3', '160Kbps MP3', 'MP3')
 def dur(x):
     try: return float(x or 0)
@@ -153,7 +169,7 @@ def junk(t):
             or re.search(r'[\u00c0-\u00ff]{2}', t) or (not re.search(r'[\u0600-\u06ff]', t) and len(t) < 6))
 now = int(time.time()); items = []; seen = set(); report = []
 for ent in WL:
-    ident, cat, key, words, mx = ent[:5]; tover = ent[5] if len(ent) > 5 else None; wover = ent[6] if len(ent) > 6 else None
+    ident, cat, key, words, mx = ent[:5]; tover = ent[5] if len(ent) > 5 else None; wover = ent[6] if len(ent) > 6 else None; xtra = ent[7] if len(ent) > 7 else {}
     m = get(f'https://archive.org/metadata/{urllib.parse.quote(ident)}')
     md = m.get('metadata') or {}
     it = md.get('title') if isinstance(md.get('title'), str) else ident
@@ -180,7 +196,9 @@ for ent in WL:
         if u in seen: continue
         seen.add(u); n += 1
         if tover: t = tover
-        items.append({'u': u, 't': t[:120], 'it': (tover or it)[:120], 'w': (wover or who)[:60], 'd': int(d), 'c': cat, 'k': key, 'id': ident, 'at': now})
+        it_ = {'u': u, 't': t[:120], 'it': (tover or it)[:120], 'w': (wover if wover is not None else who)[:60], 'd': int(d), 'c': cat, 'k': key, 'id': ident, 'at': now}
+        it_.update({k2: v2 for k2, v2 in xtra.items() if v2})
+        items.append(it_)
     report.append(f'{cat}/{key} {ident}: {n} | {it[:70]}')
 json.dump({'v': 2, 'at': now, 'names': NAMES, 'items': items}, open('audio.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('\n'.join(report)); print('total', len(items))
