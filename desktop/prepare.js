@@ -6,6 +6,8 @@ rep('يُرفع الأذان ما دام التطبيق مفتوحاً على ا
     'في نسخة الحاسوب يبقى التطبيق يعمل بجوار الساعة بعد إغلاق نافذته، فيُرفع الأذان في وقته ويظهر إشعار. لإيقافه تماماً اختر «خروج» من أيقونته بجوار الساعة.');
 rep('في نسخة المتصفح يعمل الأذان ما دامت الصفحة مفتوحة فقط.',
     'في نسخة الحاسوب يعمل الأذان بعد إغلاق النافذة ما دام التطبيق بجوار الساعة، ويبدأ تلقائياً مع تشغيل الحاسوب.');
+rep('في المتصفح والحاسوب يعمل المنبّه ما دام التطبيق مفتوحاً. للمنبّه والتطبيق مغلق استعمل نسخة أندرويد أو الآيفون.',
+    'في نسخة الحاسوب يرنّ المنبّه ما دام التطبيق بجوار الساعة، حتى بعد إغلاق نافذته، وتظهر النافذة في المقدّمة حين يرنّ.');
 fs.mkdirSync(path.join(__dirname, 'app'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, 'app', 'index.html'), h);
 const src = path.join(__dirname, '..', 'app', 'adhan'), dst = path.join(__dirname, 'app', 'adhan');
@@ -15,5 +17,6 @@ if (fs.existsSync(bsrc)) fs.cpSync(bsrc, bdst, { recursive: true });
 console.log('app/index.html ready', h.length);
 const msrc = path.join(__dirname, '..', 'app', 'mafatih.js');
 if (fs.existsSync(msrc)) fs.copyFileSync(msrc, path.join(__dirname, 'app', 'mafatih.js'));
+fs.cpSync(path.join(__dirname, '..', 'app', 'alarm'), path.join(__dirname, 'app', 'alarm'), { recursive: true });
 fs.cpSync(path.join(__dirname, '..', 'app', 'ai'), path.join(__dirname, 'app', 'ai'), { recursive: true });
 for (const f of ['nahj.js', 'sahifa.js', 'hikam.js', 'ahadith.js']) { const s2 = path.join(__dirname, '..', 'app', f); if (fs.existsSync(s2)) fs.copyFileSync(s2, path.join(__dirname, 'app', f)); }

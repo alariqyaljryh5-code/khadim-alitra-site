@@ -50,6 +50,12 @@ function onAdhan(name) {
   } catch (e) {}
   if (tray) tray.setToolTip(NAME + ' — حان وقت صلاة ' + name);
 }
+/* المنبّه: تظهر النافذة في المقدّمة حتى يُطفأ */
+function onAlarm(title) {
+  showWin();
+  try { win.setAlwaysOnTop(true, 'screen-saver'); setTimeout(() => { try { win.setAlwaysOnTop(false); } catch (e) {} }, 60000); } catch (e) {}
+  try { const n = new Notification({ title: title || 'المنبّه', body: NAME + ' — المنبّه يرنّ', icon: ICON, silent: true }); n.on('click', showWin); n.show(); } catch (e) {}
+}
 function stopAdhan() { if (win) win.webContents.executeJavaScript('try{window.__AU&&window.__AU.pause()}catch(e){}').catch(() => {}); }
 
 /* طلب شبكة بلا قيود CORS للبحث المباشر ومحرّكات الذكاء (https فقط) */
@@ -102,6 +108,7 @@ function create() {
   win.webContents.on('console-message', (e, level, message) => {
     const msg = typeof message === 'string' ? message : (e && e.message);
     if (typeof msg === 'string' && msg.startsWith('KA_ADHAN:')) onAdhan(msg.slice(9));
+    if (typeof msg === 'string' && msg.startsWith('KA_ALARM:')) onAlarm(msg.slice(9));
     if (typeof msg === 'string' && msg.startsWith('KA_UPDATE:')) doUpdate();
     if (typeof msg === 'string' && msg === 'KA_UPDCHECK') checkUpdate(true);
     if (typeof msg === 'string' && msg.startsWith('KA_HTTP:')) kaHttp(msg.slice(8));

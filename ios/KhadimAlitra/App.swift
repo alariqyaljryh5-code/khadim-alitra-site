@@ -30,6 +30,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner, .sound, .list])
     }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        let info = response.notification.request.content.userInfo
+        if let id = info["alm"] as? String {
+            WebVC.cancelAlarm(id)
+            if let vc = window?.rootViewController as? WebVC {
+                DispatchQueue.main.asyncAfter(deadline: .now() + (vc.web.isLoading ? 2.5 : 0.3)) { vc.almTap(id) }
+            }
+        }
+        completionHandler()
+    }
 }
 
 final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, ASWebAuthenticationPresentationContextProviding {
@@ -198,6 +209,8 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
         guard let m = message.body as? [String: Any], let t = m["t"] as? String else { return }
         switch t {
         case "schedule": schedule(m)
+        case "alarms": alarms(m)
+        case "alarmCancel": if let id = m["id"] as? String { WebVC.cancelAlarm(id) }
         case "share":
             if let s = m["text"] as? String {
                 let a = UIActivityViewController(activityItems: [s], applicationActivities: nil)
@@ -276,7 +289,7 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
                 let now = Date().timeIntervalSince1970
                 var n = 0
                 for p in plan {
-                    guard n < 60, p.count >= 2, let ms = (p[0] as? NSNumber)?.doubleValue, let name = p[1] as? String else { continue }
+                    guard n < 40, p.count >= 2, let ms = (p[0] as? NSNumber)?.doubleValue, let name = p[1] as? String else { continue }
                     let at = ms / 1000
                     if at <= now + 5 { continue }
                     let ct = UNMutableNotificationContent()
@@ -292,4 +305,68 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
             }
         }
     }
+    /// المنبّه في الآيفون: سلسلة إشعارات كل نصف دقيقة يعلو صوتها حتى يُفتح التطبيق، والتشغيل المجدول إشعار يبدأ التلاوة عند الضغط.
+    func alarms(_ m: [String: Any]) {
+        let plan = (m["plan"] as? [[Any]]) ?? []
+        let c = UNUserNotificationCenter.current()
+        c.requestAuthorization(options: [.alert, .sound, .badge]) { ok, _ in
+            c.getPendingNotificationRequests { reqs in
+                c.removePendingNotificationRequests(withIdentifiers: reqs.map { $0.identifier }.filter { $0.hasPrefix("alm-") })
+                guard ok else { return }
+                let now = Date().timeIntervalSince1970
+                var budget = 22
+                for p in plan {
+                    guard budget > 0, p.count >= 5, let ms = (p[0] as? NSNumber)?.doubleValue, let id = p[1] as? String,
+                          let kind = p[2] as? String, let title = p[3] as? String else { continue }
+                    let cfg = (p[4] as? [String: Any]) ?? [:]
+                    let at = ms / 1000
+                    if at <= now + 5 { continue }
+                    if kind == "play" {
+                        let ct = UNMutableNotificationContent()
+                        ct.title = "حان وقت: \(title)"
+                        ct.body = "اضغط للاستماع" + ((cfg["sub"] as? String).map { $0.isEmpty ? "" : " · \($0)" } ?? "")
+                        ct.sound = .default
+                        ct.userInfo = ["alm": id, "kind": kind]
+                        if #available(iOS 15.0, *) { ct.interruptionLevel = .timeSensitive }
+                        c.add(UNNotificationRequest(identifier: "alm-\(id)-\(Int(at))", content: ct, trigger: WebVC.trig(at)), withCompletionHandler: nil)
+                        budget -= 1
+                        continue
+                    }
+                    let snd = (cfg["sound"] as? String) ?? "chimes"
+                    let ramp = (cfg["ramp"] as? NSNumber)?.intValue ?? 60
+                    let steps = min(budget, 5)
+                    for i in 0..<steps {
+                        let ct = UNMutableNotificationContent()
+                        ct.title = i == 0 ? title : "\(title) ⏰"
+                        ct.body = ((cfg["msg"] as? String).flatMap { $0.isEmpty ? nil : $0 }) ?? "اضغط لإيقاف المنبّه"
+                        let file = snd == "adhan" ? "adhan.caf" : "alm_\(snd)_\(i == 0 && ramp > 0 ? 1 : 2).caf"
+                        ct.sound = UNNotificationSound(named: UNNotificationSoundName(file))
+                        ct.threadIdentifier = "alm-\(id)"
+                        ct.userInfo = ["alm": id, "kind": kind]
+                        if #available(iOS 15.0, *) { ct.interruptionLevel = .timeSensitive }
+                        c.add(UNNotificationRequest(identifier: "alm-\(id)-\(Int(at))-\(i)", content: ct, trigger: WebVC.trig(at + Double(i) * 30)), withCompletionHandler: nil)
+                    }
+                    budget -= steps
+                }
+            }
+        }
+    }
+
+    static func trig(_ at: Double) -> UNCalendarNotificationTrigger {
+        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: Date(timeIntervalSince1970: at))
+        return UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+    }
+
+    /// يوقف بقية سلسلة المنبّه (حين يُفتح التطبيق أو يُضغط الإشعار).
+    static func cancelAlarm(_ id: String) {
+        let c = UNUserNotificationCenter.current(), pre = "alm-\(id)-"
+        c.getPendingNotificationRequests { r in c.removePendingNotificationRequests(withIdentifiers: r.map { $0.identifier }.filter { $0.hasPrefix(pre) }) }
+        c.getDeliveredNotifications { r in c.removeDeliveredNotifications(withIdentifiers: r.map { $0.request.identifier }.filter { $0.hasPrefix(pre) }) }
+    }
+
+    func almTap(_ id: String) {
+        let js = "window.__almTap&&window.__almTap(\"\(id.replacingOccurrences(of: "\"", with: ""))\")"
+        web.evaluateJavaScript(js, completionHandler: nil)
+    }
+
 }
