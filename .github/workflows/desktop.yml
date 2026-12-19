@@ -2,7 +2,7 @@ name: Build desktop apps
 on:
   push:
     branches: [main]
-    paths: ['desktop/**', 'app/index.html', 'app/adhan/**', 'app/book/**', 'app/mafatih.js', 'app/nahj.js', 'app/sahifa.js', 'app/hikam.js', 'app/ahadith.js', 'app/ai/**', 'app/alarm/**', 'app/qsd/**', 'app/qasaid.js', '.github/workflows/desktop.yml']
+    paths: ['desktop/**', 'app/index.html', 'app/adhan/**', 'app/book/**', 'app/mafatih.js', 'app/nahj.js', 'app/sahifa.js', 'app/hikam.js', 'app/ahadith.js', 'app/ai/**', 'app/alarm/**', 'app/qsd/**', 'app/qasaid.js', 'app/kids/**', 'app/kids.js', '.github/workflows/desktop.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,28 +27,9 @@ jobs:
       - run: node prepare.js
       - run: npx electron-builder ${{ matrix.flag }} --publish never
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: out-${{ matrix.os }}
-          path: |
-            desktop/dist/*.exe
-            desktop/dist/*.AppImage
-            desktop/dist/*.deb
-          if-no-files-found: ignore
-  release:
-    needs: build
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: out, merge-multiple: true }
-      - run: ls -la out
-      - name: Publish release
+      - name: Publish to the desktop release
+        shell: bash
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          if gh release view desktop >/dev/null 2>&1; then
-            gh release upload desktop out/* --clobber
-          else
-            gh release create desktop out/* --title "خادم العترة للحاسوب 1.2" --notes "نسخة ويندوز (KhadimAlitra-Setup.exe) ولينكس (KhadimAlitra.deb و KhadimAlitra.AppImage)." --latest
-          fi
+          shopt -s nullglob; F=(dist/*.exe dist/*.AppImage dist/*.deb); ls -la "${F[@]}"
+          gh release upload desktop "${F[@]}" --clobber
