@@ -1,0 +1,18 @@
+name: Kids stories voice
+on:
+  workflow_dispatch:
+    inputs: { script: { default: 'sample.py' } }
+permissions: { contents: write }
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg rubberband-cli >/dev/null
+      - run: pip install -q piper-tts && pip install -q chatterbox-tts || true
+      - run: python3 tools/kids/${{ inputs.script }}
+      - run: |
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q --orphan kids-out && git rm -rq --cached . >/dev/null
+          git add -f kids && git commit -qm "kids audio" && git push -qf origin kids-out
