@@ -59,7 +59,7 @@ WL = [
     ('fatemiyeh-basem', 'poem', 'basim', None, 12), ('alsadiq', 'poem', 'basim', None, 8), ('wahay_alqawafi', 'poem', 'basim', None, 12),
     ('BasimKarbalai_1443', 'poem', 'basim', None, 12), ('MindsFood14_gmail_50', 'poem', 'basim', None, 10),
     ('alijawad7787_yahoo_201605', 'poem', 'basim', None, 3), ('almaaqal2012_gmail_201705', 'poem', 'basim', None, 3),
-    ('31436', 'poem', 'basim', None, 2), ('mx1_2013_yahoo_1434', 'poem', 'basim', None, 6),
+    ('mx1_2013_yahoo_1434', 'poem', 'basim', None, 6),
     ('fatemiyah-2', 'poem', 'fatimiya', None, 6), ('fatemiyah-3', 'poem', 'fatimiya', None, 6),
     ('Matambinrajab_gmail_1', 'poem', 'nai', None, 1), ('Matambinrajab_gmail_2', 'poem', 'nai', None, 1),
     ('alooi94_gmail', 'poem', 'nai', None, 1), ('baba7baba7_yahoo_201809', 'poem', 'nai', None, 2),
@@ -67,13 +67,80 @@ WL = [
     # المحاضرات والنصائح
     ('20210101_20210101_1318', 'lect', 'waeli', None, 1), ('20210103_20210103_1033', 'lect', 'waeli', None, 1),
     ('mp-3-160-k_20260129', 'lect', 'waeli', None, 1), ('1-mp-3-128-k_202208', 'lect', 'waeli', None, 3), ('zoomiraq_gmail', 'lect', 'waeli', None, 1),
+    # إضافات ٦٫٧: مجموعات مراجعة يدوياً (الكلمة تطابق اسم الملف، والعنوان العربي يُكتب هنا)
+    ('duas_arabic_audio_mp3', 'dua', 'ahd', ['Dua_e_Ahad'], 1, 'دعاء العهد'),
+    ('duas_arabic_audio_mp3', 'dua', 'alqama', ['Dua_e_Alqamah'], 1, 'دعاء علقمة'),
+    ('duas_arabic_audio_mp3', 'dua', 'bahaa', ['Dua_e_Bahaa'], 1, 'دعاء البهاء (دعاء السحر)'),
+    ('duas_arabic_audio_mp3', 'dua', 'faraj', ['Dua_e_Faraj'], 1, 'دعاء الفرج'),
+    ('duas_arabic_audio_mp3', 'dua', 'hazin', ['Dua_e_Hazeen'], 1, 'دعاء الحزين'),
+    ('duas_arabic_audio_mp3', 'dua', 'iftitah', ['Dua_e_Iftitah'], 1, 'دعاء الافتتاح'),
+    ('duas_arabic_audio_mp3', 'dua', 'ihtijab', ['Dua_e_Ihtijab'], 1, 'دعاء الاحتجاب'),
+    ('duas_arabic_audio_mp3', 'dua', 'jawshan', ['Dua_e_Jawshan Kabeer'], 1, 'دعاء الجوشن الكبير'),
+    ('duas_arabic_audio_mp3', 'dua', 'jawshans', ['Dua_e_Jawshan Sagheer'], 1, 'دعاء الجوشن الصغير'),
+    ('duas_arabic_audio_mp3', 'dua', 'kumayl', ['Dua_e_Kumail'], 1, 'دعاء كميل'),
+    ('duas_arabic_audio_mp3', 'dua', 'makarim', ['Dua_e_Makarimul'], 1, 'دعاء مكارم الأخلاق'),
+    ('duas_arabic_audio_mp3', 'dua', 'mashlool', ['Dua_e_Mashlool'], 1, 'دعاء المشلول'),
+    ('duas_arabic_audio_mp3', 'dua', 'mujir', ['Dua_e_Mujeer'], 1, 'دعاء المجير'),
+    ('duas_arabic_audio_mp3', 'dua', 'nudba', ['Dua_e_Nudbah'], 1, 'دعاء الندبة'),
+    ('duas_arabic_audio_mp3', 'dua', 'samat', ['Dua_e_Samaat'], 1, 'دعاء السمات'),
+    ('duas_arabic_audio_mp3', 'dua', 'tawassul', ['Dua_e_Tawassul'], 1, 'دعاء التوسل'),
+    ('duas_arabic_audio_mp3', 'dua', 'ayyam', ['Dua_e_Youm [1] Ahad'], 1, 'دعاء يوم الأحد'),
+    ('duas_arabic_audio_mp3', 'dua', 'ayyam', ['Dua_e_Youm [2] Sani'], 1, 'دعاء يوم الاثنين'),
+    ('duas_arabic_audio_mp3', 'dua', 'ayyam', ['Dua_e_Youm [3] Salis'], 1, 'دعاء يوم الثلاثاء'),
+    ('duas_arabic_audio_mp3', 'dua', 'ayyam', ['Dua_e_Youm [4] Arbah'], 1, 'دعاء يوم الأربعاء'),
+    ('duas_arabic_audio_mp3', 'dua', 'ayyam', ['Dua_e_Youm [5] Khamis'], 1, 'دعاء يوم الخميس'),
+    ('duas_arabic_audio_mp3', 'dua', 'ayyam', ['Dua_e_Youm [6] Jummah'], 1, 'دعاء يوم الجمعة'),
+    ('duas_arabic_audio_mp3', 'dua', 'ayyam', ['Dua_e_Youm [7] Sabi'], 1, 'دعاء يوم السبت'),
+    ('ziyaraat_arabic_audio', 'ziy', 'alyasin', ['Ziyarat_e_Aal_e_Yaseen'], 1, 'زيارة آل يس'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ashura', ['Ziyarat_e_Aashura'], 1, 'زيارة عاشوراء'),
+    ('ziyaraat_arabic_audio', 'ziy', 'abbas', ['Ziyarat_e_Abbas'], 1, 'زيارة أبي الفضل العباس'),
+    ('ziyaraat_arabic_audio', 'ziy', 'baqi', ['Ziyarat_e_Aiema Baqi'], 1, 'زيارة أئمة البقيع'),
+    ('ziyaraat_arabic_audio', 'ziy', 'aminallah', ['Ziyarat_e_Aminallah'], 1, 'زيارة أمين الله'),
+    ('ziyaraat_arabic_audio', 'ziy', 'arafaz', ['Ziyarat_e_Arafah'], 1, 'زيارة الإمام الحسين يوم عرفة'),
+    ('ziyaraat_arabic_audio', 'ziy', 'zahra', ['Ziyarat_e_Fatima Zehra'], 1, 'زيارة السيدة الزهراء'),
+    ('ziyaraat_arabic_audio', 'ziy', 'hamza', ['Ziyarat_e_Hazrat Hamza'], 1, 'زيارة حمزة سيد الشهداء'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ali', ['Ziyarat_e_Imam Ali'], 1, 'زيارة أمير المؤمنين'),
+    ('ziyaraat_arabic_audio', 'ziy', 'kazim', ['Ziyarat_e_Imam Kazim'], 1, 'زيارة الإمام الكاظم'),
+    ('ziyaraat_arabic_audio', 'ziy', 'mahdi', ['Ziyarat_e_Imam Mehdi'], 1, 'زيارة الإمام المهدي'),
+    ('ziyaraat_arabic_audio', 'ziy', 'hadi', ['Ziyarat_e_Imam Naqi'], 1, 'زيارة الإمام الهادي'),
+    ('ziyaraat_arabic_audio', 'ziy', 'rida', ['Ziyarat_e_Imam Riza'], 1, 'زيارة الإمام الرضا'),
+    ('ziyaraat_arabic_audio', 'ziy', 'jawad', ['Ziyarat_e_Imam Taqi'], 1, 'زيارة الإمام الجواد'),
+    ('ziyaraat_arabic_audio', 'ziy', 'jamia', ['Ziyarat_e_Jamia Kabeera'], 1, 'الزيارة الجامعة الكبيرة'),
+    ('ziyaraat_arabic_audio', 'ziy', 'nabi', ['Ziyarat_e_Muhammad Mustafa'], 1, 'زيارة النبي محمد (ص)'),
+    ('ziyaraat_arabic_audio', 'ziy', 'nahiya', ['Ziyarat_e_Nahiya'], 1, 'زيارة الناحية المقدسة'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ummalbanin', ['Ziyarat_e_Umm Al-Baneen'], 1, 'زيارة أم البنين'),
+    ('ziyaraat_arabic_audio', 'ziy', 'warith', ['Ziyarat_e_Warisa'], 1, 'زيارة وارث'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ziyayyam', ['Ziyarat_e_Youm [1] Ahad'], 1, 'زيارة يوم الأحد'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ziyayyam', ['Ziyarat_e_Youm [2] Sani'], 1, 'زيارة يوم الاثنين'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ziyayyam', ['Ziyarat_e_Youm [3] Salis'], 1, 'زيارة يوم الثلاثاء'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ziyayyam', ['Ziyarat_e_Youm [4] Arbah'], 1, 'زيارة يوم الأربعاء'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ziyayyam', ['Ziyarat_e_Youm [5] Khamis'], 1, 'زيارة يوم الخميس'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ziyayyam', ['Ziyarat_e_Youm [6] Jummah'], 1, 'زيارة يوم الجمعة'),
+    ('ziyaraat_arabic_audio', 'ziy', 'ziyayyam', ['Ziyarat_e_Youm [7] Sabi'], 1, 'زيارة يوم السبت'),
+    ('doua16', 'dua', 'abuhamza', None, 1, 'دعاء أبي حمزة الثمالي'), ('doua18', 'dua', 'jawshan', None, 1, 'دعاء الجوشن الكبير'), ('doua19', 'dua', 'jawshans', None, 1, 'دعاء الجوشن الصغير'),
+    ('doua21', 'dua', 'jibrail', None, 1, 'دعاء جبرائيل', 'الحاج أباذر الحلواجي'), ('doua37', 'dua', 'qadah', None, 1, 'دعاء القدح', 'ميثم التمار'),
+    ('jalalrashid192_gmail_02', 'dua', 'iftitah', None, 1, 'دعاء الافتتاح', 'طه آل معيبد'), ('elrohani-falak_live_201405', 'dua', 'hazin', None, 1, 'دعاء الحزين', 'ميثم التمار'),
+    ('20230117_20230117_1420', 'dua', 'kisa', None, 1, 'حديث الكساء', 'الحاج أباذر الحلواجي'),
+    ('doua25', 'ziy', 'arbaeen', None, 1, 'زيارة الأربعين', 'الحاج أباذر الحلواجي'), ('ziyara-22', 'ziy', 'jamia', None, 1, 'الزيارة الجامعة الكبيرة', 'الحاج أباذر الحلواجي'),
+    ('ziyara-24', 'ziy', 'ghadir', None, 1, 'زيارة أمير المؤمنين يوم الغدير', 'يوسف أحمد'), ('l-.-2024-mp-3-160-k', 'ziy', 'ashura', None, 1, 'زيارة عاشوراء', 'الحاج علي الكعبي'),
+    ('latom94', 'poem', 'sindi', None, 30), ('20200816_20200816_1233', 'poem', 'hamzas', None, 12), ('azabahrain', 'poem', 'wadai', ['الوداعي'], 11),
+    ('20200827_20200827_1959', 'poem', 'azza', None, 40), ('madadyaali7_gmail_20160910_0856', 'poem', 'nai', None, 1), ('1439143_201709', 'poem', 'nai', None, 1),
+    ('fatimacity530_gmail_11', 'lect', 'jamiash', None, 30), ('muhajer_khataba1', 'lect', 'muhajir', None, 7, None, 'الشيخ عبد الحميد المهاجر'),
+    ('na_300', 'lect', 'haji', None, 1, None, 'الشيخ محمد الحاجي'), ('na_436', 'lect', 'haji', None, 1, None, 'الشيخ محمد الحاجي'), ('na_13', 'lect', 'haji', None, 1, None, 'الشيخ محمد الحاجي'),
 ]
 NAMES = {'kumayl': 'دعاء كميل', 'tawassul': 'دعاء التوسل', 'sabah': 'دعاء الصباح', 'ahd': 'دعاء العهد', 'nudba': 'دعاء الندبة',
          'iftitah': 'دعاء الافتتاح', 'abuhamza': 'دعاء أبي حمزة الثمالي', 'arafa': 'دعاء عرفة', 'jawshan': 'دعاء الجوشن الكبير', 'mujir': 'دعاء المجير',
          'ashura': 'زيارة عاشوراء', 'warith': 'زيارة وارث', 'arbaeen': 'زيارة الأربعين', 'jamia': 'الزيارة الجامعة الكبيرة', 'hussain': 'زيارة الإمام الحسين',
          'abbas': 'زيارة أبي الفضل العباس', 'zainab': 'زيارة السيدة زينب', 'zahra': 'زيارة السيدة الزهراء', 'ummalbanin': 'زيارة أم البنين',
          'jawad': 'زيارة الإمام الجواد', 'baqi': 'زيارة أئمة البقيع',
-         'basim': 'باسم الكربلائي', 'fatimiya': 'فاطميات', 'nai': 'نعي ومجالس', 'waeli': 'الشيخ أحمد الوائلي', 'munajat': 'المناجاة الخمس عشرة (الصحيفة السجادية)', 'makarim': 'دعاء مكارم الأخلاق', 'shabaniya': 'المناجاة الشعبانية', 'kufa': 'مناجاة أمير المؤمنين في مسجد الكوفة', 'kisa': 'حديث الكساء'}
+         'basim': 'باسم الكربلائي', 'fatimiya': 'فاطميات', 'nai': 'نعي ومجالس', 'waeli': 'الشيخ أحمد الوائلي', 'munajat': 'المناجاة الخمس عشرة (الصحيفة السجادية)', 'makarim': 'دعاء مكارم الأخلاق', 'shabaniya': 'المناجاة الشعبانية', 'kufa': 'مناجاة أمير المؤمنين في مسجد الكوفة', 'kisa': 'حديث الكساء',
+         'alqama': 'دعاء علقمة', 'bahaa': 'دعاء البهاء', 'faraj': 'دعاء الفرج', 'hazin': 'دعاء الحزين', 'ihtijab': 'دعاء الاحتجاب', 'jawshans': 'دعاء الجوشن الصغير',
+         'mashlool': 'دعاء المشلول', 'samat': 'دعاء السمات', 'ayyam': 'أدعية أيام الأسبوع', 'jibrail': 'دعاء جبرائيل', 'qadah': 'دعاء القدح',
+         'alyasin': 'زيارة آل يس', 'aminallah': 'زيارة أمين الله', 'arafaz': 'زيارة الحسين يوم عرفة', 'hamza': 'زيارة حمزة سيد الشهداء', 'ali': 'زيارة أمير المؤمنين',
+         'kazim': 'زيارة الإمام الكاظم', 'mahdi': 'زيارة الإمام المهدي', 'hadi': 'زيارة الإمام الهادي', 'rida': 'زيارة الإمام الرضا', 'nabi': 'زيارة النبي (ص)',
+         'nahiya': 'زيارة الناحية المقدسة', 'ziyayyam': 'زيارات أيام الأسبوع', 'ghadir': 'زيارة الغدير',
+         'sindi': 'السيد مرتضى السندي', 'hamzas': 'حمزة الصغير', 'wadai': 'السيد هاني الوداعي', 'azza': 'عزاء محرم',
+         'jamiash': 'شرح الزيارة الجامعة الكبيرة', 'muhajir': 'الشيخ عبد الحميد المهاجر', 'haji': 'الشيخ محمد الحاجي'}
 ALLOW_FMT = ('VBR MP3', '128Kbps MP3', '64Kbps MP3', '192Kbps MP3', '320Kbps MP3', '160Kbps MP3', 'MP3')
 def dur(x):
     try: return float(x or 0)
@@ -85,7 +152,8 @@ def junk(t):
     return (len(t) < 3 or re.search(r'www\.|\.com|\.net|\.ir\b|multimedia|shia source', t, re.I) or re.fullmatch(r'[\d\s\-_.]+', t)
             or re.search(r'[\u00c0-\u00ff]{2}', t) or (not re.search(r'[\u0600-\u06ff]', t) and len(t) < 6))
 now = int(time.time()); items = []; seen = set(); report = []
-for ident, cat, key, words, mx in WL:
+for ent in WL:
+    ident, cat, key, words, mx = ent[:5]; tover = ent[5] if len(ent) > 5 else None; wover = ent[6] if len(ent) > 6 else None
     m = get(f'https://archive.org/metadata/{urllib.parse.quote(ident)}')
     md = m.get('metadata') or {}
     it = md.get('title') if isinstance(md.get('title'), str) else ident
@@ -111,7 +179,8 @@ for ident, cat, key, words, mx in WL:
         u = f'https://archive.org/download/{ident}/' + urllib.parse.quote(f['name'])
         if u in seen: continue
         seen.add(u); n += 1
-        items.append({'u': u, 't': t[:120], 'it': it[:120], 'w': who[:60], 'd': int(d), 'c': cat, 'k': key, 'id': ident, 'at': now})
+        if tover: t = tover
+        items.append({'u': u, 't': t[:120], 'it': (tover or it)[:120], 'w': (wover or who)[:60], 'd': int(d), 'c': cat, 'k': key, 'id': ident, 'at': now})
     report.append(f'{cat}/{key} {ident}: {n} | {it[:70]}')
 json.dump({'v': 2, 'at': now, 'names': NAMES, 'items': items}, open('audio.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('\n'.join(report)); print('total', len(items))
