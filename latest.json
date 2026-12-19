@@ -1,32 +1,31 @@
 {
- "v": "6.9",
- "code": 59,
+ "v": "6.10",
+ "code": 60,
  "date": "2026-12-19",
  "notes": [
-  "قسم النعي: تسجيلات مع الناعي ومكان المجلس ووقته، ومقتل الإمام الحسين (ع)",
-  "القصائد المكتوبة حسب الشاعر: من ألقاها أول مرة وأين ومتى، ونبذة ومقطع صوتي",
-  "وضع المجلس لعرض القصيدة بخط كبير"
+  "تبويب «النعي» في المرئيات: أكثر من ١٣٠٠ مقطع نعي حسيني ومقتل، يُحدَّث يومياً",
+  "بطاقة «فيديوهات النعي» في قسم النعي"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.9.apk",
-   "sha256": "63fbc669421477099602af34ae593fce2918c2736b4e6fe01f53ed4b2929748d",
-   "size": 71943469
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.10.apk",
+   "sha256": "99093a3375a555b07c52e241099bc5078f1d86df33f75f8a3c79fce602c417b6",
+   "size": 71944773
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.9.0.exe",
-   "sha256": "acac5eac17b84c440004b1897e0004410164775fd1af1842675f504fc0d30732",
-   "size": 191796167
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.10.0.exe",
+   "sha256": "42865d02f1342f9b65740c14d6f461babeb6977ce865fdcf980a4f61c873b7db",
+   "size": 191796369
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.9.0.AppImage",
-   "sha256": "77faea06fa5536421c07eabcbc2bfa75d88bdcd2156831a4cb74e79e5c03ccf9",
-   "size": 197593486
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.10.0.AppImage",
+   "sha256": "1fe7459ed710083aa2c73250b0039212cb629b67c218dba248a0e3f23f805254",
+   "size": 197593456
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.9.0.deb",
-   "sha256": "d5cd4a5b25b5d920a2f15de69b8b5171066da790dbf4d75860cdc4101dab17db",
-   "size": 172161348
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.10.0.deb",
+   "sha256": "df111a29cec43aff2ec6c79be57efe3c0ec4d10895d25420c30f7803bd5cd070",
+   "size": 172161472
   }
  }
 }
