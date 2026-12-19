@@ -97,8 +97,14 @@ NAI = [
  ('nwaeli', 'مسلم الوائلي', ['مسلم الوائلي'], ['مسلم الوائلي']),
 ]
 NAIW = ['نعي', 'نعاوي', 'نعاوة', 'مقتل']
-NAIBAD = ['نعي فقيد', 'ينعى', 'تنعى', 'وفاة الفنان', 'نعي الفقيد', 'نعي المرحوم', 'نعي المرحومة']
+NAIBAD = ['مسلسل', 'فيلم', 'مشهد', 'تمثيل', 'اخبار', 'أخبار', 'القصة الكاملة', 'غدر أهل العراق', 'خان اهل العراق', 'خان أهل العراق', 'كشك', 'تفجير', 'نعي فقيد', 'ينعى', 'تنعى', 'وفاة الفنان', 'نعي الفقيد', 'نعي المرحوم', 'نعي المرحومة']
 NAIIM = ['الإمام', 'الامام', 'أمير المؤمنين', 'امير المؤمنين', 'الزهراء', 'فاطمة', 'أهل البيت', 'اهل البيت', 'المهدي', 'رسول الله', 'الحسين', 'العباس', 'الأكبر', 'الاكبر', 'القاسم', 'الرضيع', 'زينب', 'رقية', 'ام البنين', 'أم البنين', 'الكاظم', 'الرضا', 'الجواد', 'الهادي', 'العسكري', 'السجاد', 'الباقر', 'الصادق', 'المجتبى', 'الحسن', 'مسلم بن عقيل', 'كربلاء', 'الطف', 'عاشوراء', 'محرم', 'حسيني']
+def naiok(t):
+    if any(w in t for w in NAIBAD): return False
+    im = any(w in t for w in NAIIM)
+    if any(w in t for w in ('المرحوم', 'المرحومة', 'الفقيد', 'الفقيدة', 'للفاكد')) and not im: return False
+    if not any(w in t for w in ('نعي', 'نعاوي', 'نعاوة')) and not im: return False
+    return True
 def addn(e, key, must):
     global cnt
     vid, t, d = e.get('id'), (e.get('title') or '').strip(), e.get('duration') or 0
@@ -106,6 +112,7 @@ def addn(e, key, must):
     if not any(w in t for w in NAIW) or any(w in t for w in NAIBAD) or any(w in t for w in MADW): return
     if must and not any(m in t for m in must): return
     if not must and not any(w in t for w in NAIIM): return
+    if not naiok(t): return
     if ('nai', vid) in new: return
     new[('nai', vid)] = {'id': vid, 't': t[:140], 'd': int(d), 's': key, 'c': (e.get('channel') or e.get('uploader') or '')[:60], 'v': e.get('view_count') or 0, 'at': now}
     cnt += 1
@@ -160,6 +167,7 @@ for key in list(new):
     if v.get('s') in MUST and not any(m in v['t'] for m in MUST[v['s']]): del new[key]
     elif any(x in v['t'] for x in ('عدنان إبراهيم', 'عدنان ابراهيم')): del new[key]
     elif any(x in v['t'] for x in ('ردا على', 'رداً على', 'رد على', 'الرد على', 'اللا شيخ', 'يقلل أدبه', 'احذروا', 'أحذروا', 'فضيحة', 'كذب')): del new[key]
+    elif key[0] == 'nai' and not naiok(v['t']): del new[key]
     elif key[0] == 'amr' and not any(x in v['t'] for x in ('المنكر', 'الأمر بالمعروف', 'الامر بالمعروف', 'يأمرون بالمعروف', 'وأمر بالمعروف', 'وامر بالمعروف')): del new[key]
 # فحص التوفر: تُحذف المقاطع المحذوفة أو الخاصة أو الممنوع تضمينها (تفشل داخل التطبيق). يُفحص كل يوم جزء، الأقدم فحصاً أولاً.
 import urllib.request, urllib.error, concurrent.futures as cf
