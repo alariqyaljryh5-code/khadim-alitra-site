@@ -1,33 +1,32 @@
 {
- "v": "6.6",
- "code": 56,
- "date": "2026-12-17",
+ "v": "6.7",
+ "code": 57,
+ "date": "2026-12-19",
  "notes": [
-  "جديد: «المعلّم الذكي» يسمع تلاوتك بصوتك، ويُظهر الكلمات الصحيحة والفائتة، ويشرح أخطاءك بالذكاء الاصطناعي",
-  "«مدرسة القرآن»: تعليم القراءة، والتجويد، والترتيل، بدروس وأمثلة صوتية ومحاضرات من دور القرآن في العتبات المقدسة",
-  "قسم رموز المصحف: علامات الوقف والسكتات والضبط والأجزاء وسجود التلاوة وأحكام المصحف",
-  "تلوين أحكام التجويد في الآيات، والإدخال الصوتي في تطبيق الآيفون"
+  "مشغّل صوتي كامل الشاشة: السرعة والتكرار والعشوائي وقائمة التشغيل والمفضلة، ويكمل من حيث توقفت",
+  "مشغّل المرئيات: ملء الشاشة مع «التالي»، وتابع المشاهدة، وشاهد لاحقاً، والبحث",
+  "مكتبة الصوتيات صارت ٣٢٣ تسجيلاً: أدعية وزيارات ولطميات ومحاضرات جديدة"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.6.apk",
-   "sha256": "60b3e835a6f49236fc859db4e9fb7e00181749d0cab2b0ab9534e7d1895b4e9a",
-   "size": 69325766
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.7.apk",
+   "sha256": "9b415a5d5f69f53842ed63c4a966348c0e884d5c3c818e7d466db58c124c4167",
+   "size": 69372970
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.6.0.exe",
-   "sha256": "51a1c8be33e73bf87de42c9c068f6ddfe260cfb466e690a6c6a5592c447d2f37",
-   "size": 189355976
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.7.0.exe",
+   "sha256": "63bb1dd4483c4a398db7c11a5204fe2853564ea0e1a1a1f42da2f0b67d0aad05",
+   "size": 189365429
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.6.0.AppImage",
-   "sha256": "747f0c0aaa1c6d144f5063daa07b8f2d4dd3d6c10d68571504230e54c977ee50",
-   "size": 195126006
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.7.0.AppImage",
+   "sha256": "7e1774935cff8fdd3647e158e7b72fc3fb4b25e7b98b5850749e35264daccf70",
+   "size": 195142716
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.6.0.deb",
-   "sha256": "43e6dc9985c8b05b49280b37cc83cb2ea527e8e0738d1121e3f8b95579776cde",
-   "size": 169524212
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.7.0.deb",
+   "sha256": "6258b5211df1c08b9a5326633acf332ae83ac7fc8d95f5bb1bf9a96c7c54db6f",
+   "size": 169089336
   }
  }
 }
