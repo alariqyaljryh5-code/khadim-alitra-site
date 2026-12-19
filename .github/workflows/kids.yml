@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg rubberband-cli >/dev/null
-      - run: pip install -q piper-tts && pip install -q chatterbox-tts || true
+      - run: pip install -q piper-tts && pip install -q chatterbox-tts soundfile || true
       - run: python3 tools/kids/${{ inputs.script }}
       - run: |
           git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"

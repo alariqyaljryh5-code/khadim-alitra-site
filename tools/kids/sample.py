@@ -8,11 +8,11 @@ subprocess.run(['python3', '-m', 'piper', '-m', 'ar.onnx', '-f', 'kids/piper.wav
 # child-like reference from Piper: raise formants and pitch
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'kids/piper.wav', '-af', 'asetrate=22050*1.22,aresample=24000,atempo=0.86,rubberband=pitch=1.32:formant=preserved', 'kids/piper_child.wav'])
 try:
-    import torch, torchaudio
+    import torch, numpy as np, soundfile as sf
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     m = ChatterboxMultilingualTTS.from_pretrained(device='cpu')
     for name, kw in [('cb_default', {}), ('cb_default_lively', {'exaggeration': 0.7, 'cfg_weight': 0.4}), ('cb_childref', {'audio_prompt_path': 'kids/piper_child.wav', 'exaggeration': 0.6})]:
         try:
-            w = m.generate(T, language_id='ar', **kw); torchaudio.save(f'kids/{name}.wav', w, m.sr); print('ok', name, flush=True)
+            w = m.generate(T, language_id='ar', **kw); sf.write(f'kids/{name}.wav', w.squeeze().cpu().numpy(), m.sr); print('ok', name, flush=True)
         except Exception as e: print('fail', name, e, flush=True)
 except Exception as e: print('chatterbox unavailable', e)
