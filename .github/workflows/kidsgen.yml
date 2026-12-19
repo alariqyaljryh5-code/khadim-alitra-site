@@ -1,0 +1,28 @@
+name: Kids stories narration
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { matrix: { shard: [0, 1, 2, 3, 4, 5, 6] }, fail-fast: false }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q chatterbox-tts soundfile
+      - run: python3 tools/kids/gen.py
+        env: { SHARD: '${{ matrix.shard }}', NSHARD: '7' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'kids-${{ matrix.shard }}', path: kids/ }
+  collect:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dl, pattern: 'kids-*', merge-multiple: true }
+      - run: |
+          mkdir -p kids && cp dl/* kids/ && ls kids
+          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+          git checkout -q --orphan kids-out && git rm -rq --cached . >/dev/null
+          git add -f kids && git commit -qm "kids stories audio" && git push -qf origin kids-out
