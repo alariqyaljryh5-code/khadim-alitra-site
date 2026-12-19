@@ -14,6 +14,9 @@ let APP_HOST = "alariqyaljryh5-code.github.io"
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var window: UIWindow?
+    static var mask: UIInterfaceOrientationMask = .allButUpsideDown
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { AppDelegate.mask }
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
@@ -202,6 +205,20 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
         ])
         offline = v
     }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { AppDelegate.mask }
+
+    /// المشغّل الموسّع: تدوير الشاشة للعرض، ثم إعادتها للطول عند التصغير
+    func orient(_ land: Bool) {
+        AppDelegate.mask = land ? .landscape : .allButUpsideDown
+        if #available(iOS 16.0, *) {
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+            view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: land ? .landscapeRight : .portrait)) { _ in }
+        } else {
+            UIDevice.current.setValue((land ? UIInterfaceOrientation.landscapeRight : UIInterfaceOrientation.portrait).rawValue, forKey: "orientation")
+            UIViewController.attemptRotationToDeviceOrientation()
+        }
+    }
+
     @objc func retry() { offline?.removeFromSuperview(); offline = nil; web.load(URLRequest(url: APP_URL)) }
 
     // ---------- الجسر مع صفحة التطبيق ----------
@@ -210,6 +227,8 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
         switch t {
         case "schedule": schedule(m)
         case "alarms": alarms(m)
+        case "orient": orient((m["v"] as? String) == "land")
+        case "keepOn": UIApplication.shared.isIdleTimerDisabled = (m["on"] as? Bool) ?? false
         case "alarmCancel": if let id = m["id"] as? String { WebVC.cancelAlarm(id) }
         case "share":
             if let s = m["text"] as? String {
