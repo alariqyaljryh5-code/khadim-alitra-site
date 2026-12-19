@@ -1,31 +1,31 @@
 {
- "v": "6.11",
- "code": 61,
+ "v": "6.12",
+ "code": 62,
  "date": "2026-12-19",
  "notes": [
-  "القصائد المكتوبة صارت ٤٩ قصيدة لعشرين شاعراً، منها مراثي السيد حيدر الحلي والشريف الرضي ولامية أبي طالب",
-  "البحث في القصائد بكلمة من بيت أو عنوان أو شاعر"
+  "حكايات من نور: ١٤ قصة مسموعة للأطفال عن النبي وأهل البيت (ع) في ركن الأطفال",
+  "تتلوّن الفقرة التي يقرؤها الراوي، ونجمة للطفل عند إكمال القصة"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.11.apk",
-   "sha256": "1577c8a4a1a88fc1894a40afc002f0e0a9fbe22ea5bf03fb2f9a6cdb7afc775b",
-   "size": 76104752
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.12.apk",
+   "sha256": "8626933366497cb76ef38d54539d7f6a106f14ca42ca908cc7017fcfe44fef15",
+   "size": 88422025
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.11.0.exe",
-   "sha256": "531f4bfc35762c4fa836f60763695d8e8f375e286e3d9de3745e7a161e824288",
-   "size": 195560179
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.12.0.exe",
+   "sha256": "41f3d6d2dad4bee8a6ef1b3cebab66f771a86dbf9ed4e0c66d55992c27b5e7d1",
+   "size": 207756459
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.11.0.AppImage",
-   "sha256": "4dc32f841bb7377f08a869cae2f142284f6538a86c6936511780b572625a9ad3",
-   "size": 201530437
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.12.0.AppImage",
+   "sha256": "ab98ab87dd766e169613fa2609f438235773aa814fbab6fb1dbdec6392bc0af1",
+   "size": 213745050
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.11.0.deb",
-   "sha256": "e7d6a8ed5ce4d1637e1cd9bea6b2cb73c4348a25374fc4b77ec08a38f378d4d3",
-   "size": 175320960
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.12.0.deb",
+   "sha256": "96ad63182f00a8965a8220d1db4e405891e0249c53aa3c72cb34e5bd0d2ab226",
+   "size": 188187448
   }
  }
 }
