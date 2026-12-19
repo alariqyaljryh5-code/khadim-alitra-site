@@ -17,6 +17,8 @@ if (fs.existsSync(bsrc)) fs.cpSync(bsrc, bdst, { recursive: true });
 console.log('app/index.html ready', h.length);
 const msrc = path.join(__dirname, '..', 'app', 'mafatih.js');
 if (fs.existsSync(msrc)) fs.copyFileSync(msrc, path.join(__dirname, 'app', 'mafatih.js'));
+fs.cpSync(path.join(__dirname, '..', 'app', 'qsd'), path.join(__dirname, 'app', 'qsd'), { recursive: true });
+fs.copyFileSync(path.join(__dirname, '..', 'app', 'qasaid.js'), path.join(__dirname, 'app', 'qasaid.js'));
 fs.cpSync(path.join(__dirname, '..', 'app', 'alarm'), path.join(__dirname, 'app', 'alarm'), { recursive: true });
 fs.cpSync(path.join(__dirname, '..', 'app', 'ai'), path.join(__dirname, 'app', 'ai'), { recursive: true });
 for (const f of ['nahj.js', 'sahifa.js', 'hikam.js', 'ahadith.js']) { const s2 = path.join(__dirname, '..', 'app', f); if (fs.existsSync(s2)) fs.copyFileSync(s2, path.join(__dirname, 'app', f)); }
