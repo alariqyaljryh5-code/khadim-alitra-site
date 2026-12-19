@@ -127,6 +127,27 @@ for key in list(new):
     elif any(x in v['t'] for x in ('عدنان إبراهيم', 'عدنان ابراهيم')): del new[key]
     elif any(x in v['t'] for x in ('ردا على', 'رداً على', 'رد على', 'الرد على', 'اللا شيخ', 'يقلل أدبه', 'احذروا', 'أحذروا', 'فضيحة', 'كذب')): del new[key]
     elif key[0] == 'amr' and not any(x in v['t'] for x in ('المنكر', 'الأمر بالمعروف', 'الامر بالمعروف', 'يأمرون بالمعروف', 'وأمر بالمعروف', 'وامر بالمعروف')): del new[key]
+# فحص التوفر: تُحذف المقاطع المحذوفة أو الخاصة أو الممنوع تضمينها (تفشل داخل التطبيق). يُفحص كل يوم جزء، الأقدم فحصاً أولاً.
+import urllib.request, urllib.error, concurrent.futures as cf
+CHK = int(os.environ.get('CHK', '2500'))
+def alive(vid):
+    u = 'https://www.youtube.com/oembed?format=json&url=' + urllib.parse.quote('https://www.youtube.com/watch?v=' + vid)
+    for i in range(2):
+        try:
+            urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20); return True
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 404): return False
+            time.sleep(2)
+        except Exception: time.sleep(2)
+    return None
+import urllib.parse
+todo = sorted(new, key=lambda k: new[k].get('ck', 0))[:CHK]
+gone = 0
+with cf.ThreadPoolExecutor(16) as ex:
+    for key, ok in zip(todo, ex.map(lambda k: alive(k[1]), todo)):
+        if ok is False: del new[key]; gone += 1
+        elif ok: new[key]['ck'] = now
+print('checked', len(todo), 'removed', gone, flush=True)
 res = {'v': 1, 'at': now, 'who': dict([(k, n) for k, n, _, _ in S] + [('ibrahimi', 'الشيخ جعفر الإبراهيمي')]), 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': [], 'sp': [], 'si': [], 'su': [], 'sb': [], 'mw': [], 'amr': []}
 for (sec, _), v in new.items(): res[sec].append(v)
 for sec in SECS:
