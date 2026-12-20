@@ -1,7 +1,7 @@
 {
   "name": "khadim-alitra",
   "productName": "Khadim Alitra",
-  "version": "6.14.0",
+  "version": "6.15.0",
   "khadimCode": 37,
   "description": "خادم العترة: مواقيت الصلاة الجعفرية والقرآن والأدعية والزيارات",
   "main": "main.js",
