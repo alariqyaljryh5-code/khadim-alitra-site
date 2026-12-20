@@ -27,7 +27,7 @@ def search(q, n):
         return (json.loads(out) or {}).get('entries') or []
     except Exception as e:
         print('ERR', q, e); return []
-SECS = ('tips', 'lect', 'lat', 'mad', 'sp', 'si', 'su', 'sb', 'mw', 'amr', 'nai')
+SECS = ('tips', 'lect', 'lat', 'mad', 'sp', 'si', 'su', 'sb', 'mw', 'amr', 'nai', 'jum')
 old = {}
 if os.path.exists('videos.json'):
     for sec in SECS:
@@ -124,6 +124,21 @@ for key, name, must, names in NAI:
 for q in ('نعي حسيني', 'نعي الامام الحسين', 'نعي العباس', 'نعي علي الاكبر', 'نعي القاسم', 'نعي الطفل الرضيع', 'نعي السيدة زينب', 'نعي السيدة الزهراء', 'نعي ام البنين', 'نعي الامام علي', 'نعي الامام الكاظم', 'نعي الامام الحسن', 'نعي مسلم بن عقيل', 'نعاوي حسينية', 'مقتل الامام الحسين'):
     for e in search(q, N): addn(e, '', [])
 print('generic nai', cnt, flush=True)
+# خطب الجمعة من كربلاء المقدسة: يُشترط «خطبة» و«الجمعة» في العنوان مع كربلاء أو الصحن الحسيني أو العتبة
+JUMQ = ['خطبة الجمعة الصحن الحسيني الشريف', 'خطبة صلاة الجمعة كربلاء المقدسة', 'الخطبة الأولى صلاة الجمعة الصحن الحسيني', 'خطبة الجمعة العتبة الحسينية المقدسة', 'خطبة الجمعة كربلاء اليوم', 'صلاة الجمعة الصحن الحسيني الشريف']
+def addj(e):
+    global cnt
+    vid, t, d = e.get('id'), (e.get('title') or '').strip(), e.get('duration') or 0
+    if not vid or len(vid) != 11 or not (300 <= d <= 5400): return
+    if 'خطبة' not in t and 'خطبه' not in t: return
+    if 'الجمعة' not in t and 'الجمعه' not in t: return
+    if not any(w in t for w in ['كربلاء', 'الحسيني', 'الحسينية', 'العتبة']): return
+    if ('jum', vid) in new: return
+    new[('jum', vid)] = {'id': vid, 't': t[:140], 'd': int(d), 's': '', 'c': (e.get('channel') or e.get('uploader') or '')[:60], 'v': e.get('view_count') or 0, 'at': now}
+    cnt += 1
+for q in JUMQ:
+    for e in search(q, N): addj(e)
+print('jum', cnt, flush=True)
 # القصص والمواعظ: من خطباء الشيعة فقط (يُشترط اسم الخطيب في العنوان)
 SPK = [(k, m, names[0]) for k, _, m, names in S if k not in ('sistani', 'modarresi')] + [('ibrahimi', ['جعفر الإبراهيمي', 'جعفر الابراهيمي'], 'الشيخ جعفر الابراهيمي')]
 PROPH = ['آدم', 'ادم', 'إدريس', 'ادريس', 'نوح', 'هود', 'صالح', 'إبراهيم', 'ابراهيم', 'لوط', 'إسماعيل', 'اسماعيل', 'إسحاق', 'يعقوب', 'يوسف', 'أيوب', 'ايوب', 'شعيب', 'موسى', 'هارون', 'ذي الكفل', 'داود', 'سليمان', 'إلياس', 'الياس', 'اليسع', 'يونس', 'زكريا', 'يحيى', 'عيسى', 'المسيح', 'الأنبياء', 'الانبياء', 'نبي الله', 'النبي']
@@ -190,7 +205,7 @@ with cf.ThreadPoolExecutor(16) as ex:
         if ok is False: del new[key]; gone += 1
         elif ok: new[key]['ck'] = now
 print('checked', len(todo), 'removed', gone, flush=True)
-res = {'v': 1, 'at': now, 'who': dict([(k, n) for k, n, _, _ in S] + [('ibrahimi', 'الشيخ جعفر الإبراهيمي')] + [(k, n) for k, n, _, _ in NAI]), 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': [], 'sp': [], 'si': [], 'su': [], 'sb': [], 'mw': [], 'amr': [], 'nai': []}
+res = {'v': 1, 'at': now, 'who': dict([(k, n) for k, n, _, _ in S] + [('ibrahimi', 'الشيخ جعفر الإبراهيمي')] + [(k, n) for k, n, _, _ in NAI]), 'pwho': {k: n for k, n, _, _ in P}, 'tips': [], 'lect': [], 'lat': [], 'mad': [], 'sp': [], 'si': [], 'su': [], 'sb': [], 'mw': [], 'amr': [], 'nai': [], 'jum': []}
 for (sec, _), v in new.items(): res[sec].append(v)
 for sec in SECS:
     res[sec].sort(key=lambda v: (-v['at'], -v.get('v', 0)))
