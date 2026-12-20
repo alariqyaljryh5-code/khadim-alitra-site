@@ -1,31 +1,30 @@
 {
- "v": "6.15",
- "code": 65,
+ "v": "6.16",
+ "code": 66,
  "date": "2026-12-20",
  "notes": [
-  "الصفحة الأولى من جريدة خادم العترة في واجهة اليوم",
-  "تُفتح الجريدة تلقائياً عند أول دخول كل يوم، ويمكن إيقاف ذلك من داخلها"
+  "عودة قسم «رسائل التطبيق» (الأخبار وإعلانات الهلال)"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.15.apk",
-   "sha256": "bfdfbfeeee8c35bd8616c8009c2dca892ed607ff70c768387355083948336ba9",
-   "size": 88622249
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.16.apk",
+   "sha256": "c2129318bba6cc3298f7c208074d7402b670151d769a3e019d8589488c8ff373",
+   "size": 88622277
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.15.0.exe",
-   "sha256": "ff55c69b82dd9f0e13c43319f74ca104eb51178cfa6592394ce02bc40facb25b",
-   "size": 207894556
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.16.0.exe",
+   "sha256": "b06178033aaa37d7b0efcbfe6dfc61f9f2ec59fc62eeccb58667930aa60ab335",
+   "size": 207894498
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.15.0.AppImage",
-   "sha256": "5d8f7b3b7ea07173f135557b9574a9c20d1bc902b7ec38436ca7dde114ecaefd",
-   "size": 213925184
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.16.0.AppImage",
+   "sha256": "129f84b50cbd8ddbb8e2ee9862d69583828394e3db543cbbd91c1a89238b7f5e",
+   "size": 213925571
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.15.0.deb",
-   "sha256": "2f795c93cbae45bfee5cf124f6ea680d611bcf1af62a1f4f114ad697af472abb",
-   "size": 188335944
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.16.0.deb",
+   "sha256": "f421e88b871f11c653addbb5a03d2966da0941a78ed652036e2c42786cecdd48",
+   "size": 188336532
   }
  }
 }
