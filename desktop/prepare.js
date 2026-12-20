@@ -23,4 +23,4 @@ fs.cpSync(path.join(__dirname, '..', 'app', 'qsd'), path.join(__dirname, 'app', 
 fs.copyFileSync(path.join(__dirname, '..', 'app', 'qasaid.js'), path.join(__dirname, 'app', 'qasaid.js'));
 fs.cpSync(path.join(__dirname, '..', 'app', 'alarm'), path.join(__dirname, 'app', 'alarm'), { recursive: true });
 fs.cpSync(path.join(__dirname, '..', 'app', 'ai'), path.join(__dirname, 'app', 'ai'), { recursive: true });
-for (const f of ['nahj.js', 'sahifa.js', 'hikam.js', 'ahadith.js']) { const s2 = path.join(__dirname, '..', 'app', f); if (fs.existsSync(s2)) fs.copyFileSync(s2, path.join(__dirname, 'app', f)); }
+for (const f of ['nahj.js', 'sahifa.js', 'hikam.js', 'ahadith.js', 'news.js']) { const s2 = path.join(__dirname, '..', 'app', f); if (fs.existsSync(s2)) fs.copyFileSync(s2, path.join(__dirname, 'app', f)); }
