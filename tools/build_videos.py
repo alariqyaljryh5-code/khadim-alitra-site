@@ -126,13 +126,15 @@ for q in ('نعي حسيني', 'نعي الامام الحسين', 'نعي ال�
 print('generic nai', cnt, flush=True)
 # خطب الجمعة من كربلاء المقدسة: يُشترط «خطبة» و«الجمعة» في العنوان مع كربلاء أو الصحن الحسيني أو العتبة
 JUMQ = ['خطبة الجمعة الصحن الحسيني الشريف', 'خطبة صلاة الجمعة كربلاء المقدسة', 'الخطبة الأولى صلاة الجمعة الصحن الحسيني', 'خطبة الجمعة العتبة الحسينية المقدسة', 'خطبة الجمعة كربلاء اليوم', 'صلاة الجمعة الصحن الحسيني الشريف']
+def jumok(t):
+    return any(w in t for w in ['الصحن الحسيني', 'العتبة الحسينية', 'كربلاء المقدسة', 'الكربلائي', 'الصافي']) and not any(w in t for w in ['هصاوي', 'رزق', 'مسلسل'])
 def addj(e):
     global cnt
     vid, t, d = e.get('id'), (e.get('title') or '').strip(), e.get('duration') or 0
     if not vid or len(vid) != 11 or not (300 <= d <= 5400): return
     if 'خطبة' not in t and 'خطبه' not in t: return
     if 'الجمعة' not in t and 'الجمعه' not in t: return
-    if not any(w in t for w in ['كربلاء', 'الحسيني', 'الحسينية', 'العتبة']): return
+    if not jumok(t): return
     if ('jum', vid) in new: return
     new[('jum', vid)] = {'id': vid, 't': t[:140], 'd': int(d), 's': '', 'c': (e.get('channel') or e.get('uploader') or '')[:60], 'v': e.get('view_count') or 0, 'at': now}
     cnt += 1
@@ -183,6 +185,7 @@ for key in list(new):
     elif any(x in v['t'] for x in ('عدنان إبراهيم', 'عدنان ابراهيم')): del new[key]
     elif any(x in v['t'] for x in ('ردا على', 'رداً على', 'رد على', 'الرد على', 'اللا شيخ', 'يقلل أدبه', 'احذروا', 'أحذروا', 'فضيحة', 'كذب')): del new[key]
     elif key[0] == 'nai' and not naiok(v['t']): del new[key]
+    elif key[0] == 'jum' and not jumok(v['t']): del new[key]
     elif key[0] == 'amr' and not any(x in v['t'] for x in ('المنكر', 'الأمر بالمعروف', 'الامر بالمعروف', 'يأمرون بالمعروف', 'وأمر بالمعروف', 'وامر بالمعروف')): del new[key]
 # فحص التوفر: تُحذف المقاطع المحذوفة أو الخاصة أو الممنوع تضمينها (تفشل داخل التطبيق). يُفحص كل يوم جزء، الأقدم فحصاً أولاً.
 import urllib.request, urllib.error, concurrent.futures as cf
