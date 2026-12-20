@@ -1,31 +1,31 @@
 {
- "v": "6.13",
- "code": 63,
+ "v": "6.14",
+ "code": 64,
  "date": "2026-12-20",
  "notes": [
-  "تبقى الشاشة مضاءة طوال تشغيل الفيديو فلا ينقطع",
-  "توسيع المشغّل يدير الشاشة للعرض تلقائياً ويملأ الفيديو الشاشة"
+  "جريدة خادم العترة: أربع صفحات كل يوم، ٣٦٥ عدداً لا يتكرر فيها شيء خلال السنة",
+  "حديث وحكمة ومناسبة اليوم، ونهج البلاغة، والصحيفة السجادية والشعر، واستفتاءات"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.13.apk",
-   "sha256": "161dd3ffa378954e70664a541ee951431f25ecf07919e5bed7dbd3d4faeaf55e",
-   "size": 88425773
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.14.apk",
+   "sha256": "df763033d58435bf2b970686c021f41543e8b019be4b439d7bef58a6a9cc3fb7",
+   "size": 88617909
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.13.0.exe",
-   "sha256": "97a856eb2aa74cd5c7e2fc025384b941d45def7ed60587403915cf928145950d",
-   "size": 207755980
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.14.0.exe",
+   "sha256": "6fa266b9f607a6a4f7fb3ddf80e85406c39107ed1b97e92966b4b65b013d3712",
+   "size": 207893450
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.13.0.AppImage",
-   "sha256": "8c039822003b72e6fd22be95255a3e63ad20b3ceb596caa7a84d57b92a344c26",
-   "size": 213744901
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.14.0.AppImage",
+   "sha256": "484a55807c7c17a1e26c87076c75f09bfd379db9bb5852d6279ca7ba425c267e",
+   "size": 213920940
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.13.0.deb",
-   "sha256": "dd49e7af98485c08da33871a0deb503fed4aee4ed54c8d978c7c7114274cabe3",
-   "size": 188189396
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.14.0.deb",
+   "sha256": "4e2d10949cf16a1c518f0cb498efde67c50050fcf888773a3de062469da91a9e",
+   "size": 188334012
   }
  }
 }
