@@ -1,33 +1,34 @@
 {
- "v": "6.18",
- "code": 68,
+ "v": "6.19",
+ "code": 69,
  "date": "2026-12-20",
  "notes": [
-  "صفحة سهولة الوصول: وضوح عالٍ وخط كبير وتقليل الحركة",
-  "إشعار يومي اختياري بحديث اليوم من الجريدة",
-  "جولة تعريفية، وصفحة تقرير الأعطال",
-  "إصلاح نص دعاء أيام رمضان"
+  "صفحة المصحف بترتيب مصحف المدينة",
+  "البث المباشر من العتبات ودليل المراقد حسب قربها منك",
+  "أعمال أم داود، ووضع النوم، وألوان محرّم، والوضع الليلي التلقائي",
+  "بطاقات المناسبات، ومسابقة الجريدة، وحصاد العام، ودليل المجالس",
+  "أداة حديث اليوم وأوامر سريعة على الأيقونة"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.18.apk",
-   "sha256": "b7c878026c2a8e1e54ab55bec3fceceaa212a0f44a9489366423c0ef479888ef",
-   "size": 88682649
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.19.apk",
+   "sha256": "76462aa0af7bf12bdb1753a33c642bf543d7eaca3e913b1c774e775a8ea4a212",
+   "size": 88757009
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.18.0.exe",
-   "sha256": "8a62b1e146be296e5ff0e1d1c2213c94f1a1014d3fce2d43b3092d9b611194df",
-   "size": 207902273
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.19.0.exe",
+   "sha256": "962e02899b7e0000a4cc6b92e8b23be3762affd5689975945728c5a5c1004a9e",
+   "size": 207919664
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.18.0.AppImage",
-   "sha256": "c96b66ddc0866c9ef795df2adc184706d2b8161a844ae24fb18a068202287499",
-   "size": 213945965
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.19.0.AppImage",
+   "sha256": "a39281288b221dd6e249130f2cb2158bfe2128b7e152238cdc2d16a3a064a668",
+   "size": 213965831
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.18.0.deb",
-   "sha256": "039930f357277cffcfd4f7eea39c15dc422b4c5e947dcd897cf672857ec0bd7a",
-   "size": 187731388
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.19.0.deb",
+   "sha256": "89ab9c9a01b3397fd03ff0f7d164ab374dd61a77d02bb157e9ff322105061449",
+   "size": 188371712
   }
  }
 }
