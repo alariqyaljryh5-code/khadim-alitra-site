@@ -25,7 +25,29 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         w.rootViewController = WebVC()
         w.makeKeyAndVisible()
         window = w
+        application.shortcutItems = [
+            UIApplicationShortcutItem(type: "#x-qibla", localizedTitle: "القبلة", localizedSubtitle: nil, icon: UIApplicationShortcutIcon(systemImageName: "location.north.line"), userInfo: nil),
+            UIApplicationShortcutItem(type: "#x-misbaha", localizedTitle: "المسبحة", localizedSubtitle: nil, icon: UIApplicationShortcutIcon(systemImageName: "circle.dotted"), userInfo: nil),
+            UIApplicationShortcutItem(type: "#quran", localizedTitle: "القرآن الكريم", localizedSubtitle: nil, icon: UIApplicationShortcutIcon(systemImageName: "book"), userInfo: nil),
+            UIApplicationShortcutItem(type: "#x-jarida", localizedTitle: "جريدة اليوم", localizedSubtitle: nil, icon: UIApplicationShortcutIcon(systemImageName: "newspaper"), userInfo: nil)
+        ]
+        if let sc = launchOptions?[.shortcutItem] as? UIApplicationShortcutItem {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { self.go(sc.type) }
+            return false
+        }
         return true
+    }
+
+    // الأوامر السريعة عند الضغط المطوّل على أيقونة التطبيق
+    func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        go(shortcutItem.type)
+        completionHandler(true)
+    }
+
+    func go(_ hash: String) {
+        guard hash.hasPrefix("#"), hash.count < 40, hash.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "#" || $0 == "-" }),
+              let vc = window?.rootViewController as? WebVC else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (vc.web.isLoading ? 2.5 : 0.2)) { vc.web.evaluateJavaScript("location.hash='\(hash)'", completionHandler: nil) }
     }
 
     // عرض الإشعار مع صوته حتى لو كان التطبيق مفتوحاً
@@ -40,6 +62,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             WebVC.cancelAlarm(id)
             if let vc = window?.rootViewController as? WebVC {
                 DispatchQueue.main.asyncAfter(deadline: .now() + (vc.web.isLoading ? 2.5 : 0.3)) { vc.almTap(id) }
+            }
+        } else if let go = info["go"] as? String, go.hasPrefix("#"), go.count < 40, go.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "#" || $0 == "-" }) {
+            if let vc = window?.rootViewController as? WebVC {
+                DispatchQueue.main.asyncAfter(deadline: .now() + (vc.web.isLoading ? 2.5 : 0.3)) { vc.web.evaluateJavaScript("location.hash='\(go)'", completionHandler: nil) }
             }
         }
         completionHandler()
@@ -385,13 +411,13 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
                 let now = Date().timeIntervalSince1970
                 var n = 0
                 for it in items {
-                    guard n < 5, it.count >= 3, let at = (it[0] as? NSNumber)?.doubleValue, let title = it[1] as? String, let body = it[2] as? String, at > now + 30 else { continue }
+                    guard n < 16, it.count >= 3, let at = (it[0] as? NSNumber)?.doubleValue, let title = it[1] as? String, let body = it[2] as? String, at > now + 30 else { continue }
                     let ct = UNMutableNotificationContent()
                     ct.title = title
                     ct.body = body
                     ct.sound = .default
-                    ct.userInfo = ["go": "#x-jarida"]
-                    c.add(UNNotificationRequest(identifier: "dn-\(Int(at))", content: ct, trigger: WebVC.trig(at)), withCompletionHandler: nil)
+                    ct.userInfo = ["go": (it.count > 3 ? (it[3] as? String) : nil) ?? "#x-jarida"]
+                    c.add(UNNotificationRequest(identifier: "dn-\(Int(at))-\(n)", content: ct, trigger: WebVC.trig(at)), withCompletionHandler: nil)
                     n += 1
                 }
             }
