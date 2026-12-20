@@ -1,6 +1,6 @@
 """Builds leaderboard.json for «المنافسة العامة» from results players send to an ntfy topic.
 Runs hourly. ntfy keeps messages ~12h, so every run reads what arrived since the last run.
-Each result: {"v":1,"id":<random device id>,"n":<nickname>,"d":"YYYY-MM-DD","c":<correct 0..10>,"s":<score>,"t":<seconds>}"""
+Each result: {"v":1,"id":<random device id>,"n":<nickname>,"d":"YYYY-MM-DD","c":<correct 0..10>,"s":<score: 5,10,15,25,40 by level + up to half for speed>,"t":<seconds>}"""
 import json, os, re, time, urllib.request, datetime as dt
 TOPIC = 'khadim-alitra-lg-ff33e47403'
 ST = 'league/state.json'; BAN = 'league/ban.json'; OUT = 'leaderboard.json'
@@ -43,7 +43,7 @@ for m in msgs:
     if abs((day - sent).days) > 1: continue
     try: c = int(r.get('c')); s = int(r.get('s')); t = int(r.get('t'))
     except Exception: continue
-    if not (0 <= c <= 10) or s < 0 or s > c * 15 or s < c * 10 or t < max(15, c * 2) or t > 400: continue
+    if not (0 <= c <= 10) or s < 0 or s > min(285, c * 60) or s < c * 5 or t < max(15, c * 2) or t > 400: continue
     p = st['p'].setdefault(pid, {'n': 'مشارك', 'tot': 0, 'days': {}, 'wk': {}, 'cnt': 0})
     if d in p['days']: continue  # جولة واحدة في اليوم
     p['n'] = clean_name(r.get('n')); p['days'][d] = [s, c, t]; p['tot'] += s; p['cnt'] += 1
