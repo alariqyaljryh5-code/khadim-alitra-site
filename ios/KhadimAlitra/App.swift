@@ -229,6 +229,7 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
         case "alarms": alarms(m)
         case "orient": orient((m["v"] as? String) == "land")
         case "keepOn": UIApplication.shared.isIdleTimerDisabled = (m["on"] as? Bool) ?? false
+        case "dailyNote": dailyNote(m)
         case "alarmCancel": if let id = m["id"] as? String { WebVC.cancelAlarm(id) }
         case "share":
             if let s = m["text"] as? String {
@@ -366,6 +367,32 @@ final class WebVC: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
                         c.add(UNNotificationRequest(identifier: "alm-\(id)-\(Int(at))-\(i)", content: ct, trigger: WebVC.trig(at + Double(i) * 30)), withCompletionHandler: nil)
                     }
                     budget -= steps
+                }
+            }
+        }
+    }
+
+    /// حديث اليوم من الجريدة: إشعارات للأيام الخمسة القادمة، تتجدّد كلما فُتح التطبيق.
+    func dailyNote(_ m: [String: Any]) {
+        let on = (m["on"] as? Bool) ?? false
+        let items = (m["items"] as? [[Any]]) ?? []
+        let c = UNUserNotificationCenter.current()
+        c.getPendingNotificationRequests { reqs in
+            c.removePendingNotificationRequests(withIdentifiers: reqs.map { $0.identifier }.filter { $0.hasPrefix("dn-") })
+            guard on else { return }
+            c.requestAuthorization(options: [.alert, .sound]) { ok, _ in
+                guard ok else { return }
+                let now = Date().timeIntervalSince1970
+                var n = 0
+                for it in items {
+                    guard n < 5, it.count >= 3, let at = (it[0] as? NSNumber)?.doubleValue, let title = it[1] as? String, let body = it[2] as? String, at > now + 30 else { continue }
+                    let ct = UNMutableNotificationContent()
+                    ct.title = title
+                    ct.body = body
+                    ct.sound = .default
+                    ct.userInfo = ["go": "#x-jarida"]
+                    c.add(UNNotificationRequest(identifier: "dn-\(Int(at))", content: ct, trigger: WebVC.trig(at)), withCompletionHandler: nil)
+                    n += 1
                 }
             }
         }
