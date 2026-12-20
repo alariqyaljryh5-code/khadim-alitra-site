@@ -1801,7 +1801,7 @@ function vMore(){
   <p style="text-align:center">${num(Math.round(q))}° من الشمال باتجاه عقارب الساعة</p><p class="sm mut">وجّه أعلى هاتفك نحو الشمال ببوصلة الجهاز، ثم استقبل اتجاه السهم.</p></div>
   <div class="card"><h3>المواقيت</h3>${placeForm()}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">احفظ</button></div><p class="sm mut">تُحسب المواقيت على هاتفك وتظهر بتوقيت جهازك.</p></div>
    <div class="card" id="aboutcard">
-    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٦٫١٥</p>
+    <div class="about"><div class="emb">${EMB}</div><h2>خادم العترة</h2><p class="ver">الإصدار ٦٫١٦</p>
      <div class="designer"><small>تصميم وإعداد</small><p>المهندس مسلم هاني صادق</p></div>
      <div class="dedic"><small>الإهداء</small><p>أُهدي ثواب هذا العمل الصالح<br>إلى سيّدي رسول الله وأهل بيته الطاهرين<br>صلوات الله عليهم أجمعين،<br>وإلى صاحب العصر والزمان<br>عجّل الله تعالى فرجه الشريف،<br>وإلى أرواح الشهداء والصدّيقين،<br>وأرواح آبائنا وأمهاتنا وجميع المؤمنين والمؤمنات</p></div>
      <p class="fat">رحم الله من قرأ لأرواحهم سورة الفاتحة</p></div>
@@ -2854,7 +2854,7 @@ function cmpStop(){try{window.KA&&KA.compassStop&&KA.compassStop()}catch(e){}CMP
 window.addEventListener('hashchange',()=>{if(location.hash!=='#x-qibla')cmpStop()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CMP.on&&CMP.src==='native'){try{KA.compassStart(S.lat,S.lng)}catch(e){}}});
 /* ---------- المرحلة الثالثة: الاتصال بالإنترنت ---------- */
-const APPV='6.15';
+const APPV='6.16';
 const online=()=>navigator.onLine!==false;
 const KV={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('khadim-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
  async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}},
@@ -3067,7 +3067,7 @@ document.addEventListener('keydown',ev=>{const id=ev.target.id;if(ev.key!=='Ente
  if(id==='dqo'||id==='pq'||id==='pa'){ev.preventDefault();const b=document.querySelector(`[data-x=${id==='dqo'?'dqgo':id==='pq'?'pqgo':'pago'}]`);b&&b.click()}
  else if(id==='brt'&&!ev.shiftKey&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();const b=document.querySelector('[data-x=brsend]');b&&b.click()}},true);
 /* ===== التحديث من داخل التطبيق ===== */
-const APPC=65,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
+const APPC=66,LATEST_URL='https://alariqyaljryh5-code.github.io/khadim-alitra-site/latest.json';
 const UP={j:null,busy:false,err:'',st:null,p:0,msg:'',timer:null};
 const plat=()=>window.KA&&KA.updateStart?'android':/Electron/.test(navigator.userAgent)?'desktop':'web';
 async function fetchLatest(){let j;if(st().beta){try{j=await getJSON(LATEST_URL.replace('latest.json','latest-beta.json')+'?t='+Date.now(),15000)}catch(e){j=null}}if(!j||typeof j.code!=='number')j=await getJSON(LATEST_URL+'?t='+Date.now(),15000);if(!j||typeof j.code!=='number')throw new Error('bad');UP.j=j;return j}
@@ -7659,8 +7659,8 @@ function nwPoem(i){const [a,b]=nwSlice(JARIDA.qs,i);const out=[];let [j,k]=a,las
   if(end&&[j,k].join(',')===end)break;if(out.length>16)break}
  return out}
 const nwN=n=>A(n);
-function vNews(){
- if(!nwReady()){nwLoad().then(()=>{if(nwReady()&&location.hash.startsWith('#x-news'))zre()});return top('جريدة خادم العترة')+'<div class="card center mut">جارٍ تحميل عدد اليوم…</div>'}
+function vJarida(){
+ if(!nwReady()){nwLoad().then(()=>{if(nwReady()&&location.hash.startsWith('#x-jarida'))zre()});return top('جريدة خادم العترة')+'<div class="card center mut">جارٍ تحميل عدد اليوم…</div>'}
  const dt=nwDate(NW.off),i=nwIdx(dt),h=nwHij(NW.off);
  const hs=h?`${nwN(h.d)} ${(typeof HM!=='undefined'?HM[h.m-1]:'')} ${nwN(h.y)} هـ`:'';
  const gs=`${nwN(dt.getDate())} ${NWM[dt.getMonth()]} ${nwN(dt.getFullYear())} م`;
@@ -7696,10 +7696,10 @@ ZS.nwshare=e=>{const i=nwIdx(nwDate(NW.off));let t='';if(e.dataset.k==='hd'){con
 ZS.nwpoem=e=>{if(!e.dataset.id)return;QD.id=e.dataset.id;location.hash='#x-qsd'};
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='nwpick'&&e.target.value){const p=e.target.value.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2],12),t=nwDate(0);NW.off=Math.min(0,Math.round((d-t)/864e5));NW.pg=0;zre()}});
 document.addEventListener('scroll',e=>{const w=e.target;if(!w||w.id!=='nwpages')return;clearTimeout(NW.st);NW.st=setTimeout(()=>{const j=Math.round(Math.abs(w.scrollLeft)/w.clientWidth);if(j!==NW.pg&&j>=0&&j<4){NW.pg=j;document.querySelectorAll('.nwtabs button').forEach((b,k)=>{b.classList.toggle('on',k===j);b.setAttribute('aria-selected',k===j)})}},90)},true);
-Object.assign(XI,{news:'<rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5"/><path d="M7 8h7M7 12h7M7 16h4"/>'});
-Object.assign(ICX,{news:'news'});
-Object.assign(TINFO,{news:['جريدة خادم العترة','أربع صفحات كل يوم: حديث وحكمة، ونهج البلاغة، والصحيفة السجادية والشعر، واستفتاءات']});
-(function(){const c=CATS.find(z=>z.k==='ahl');if(c&&!c.items.includes('news')){c.items.splice(0,0,'news');CATMAP.news=c}})();
+Object.assign(XI,{jarida:'<rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5"/><path d="M7 8h7M7 12h7M7 16h4"/>'});
+Object.assign(ICX,{jarida:'jarida'});
+Object.assign(TINFO,{jarida:['جريدة خادم العترة','أربع صفحات كل يوم: حديث وحكمة، ونهج البلاغة، والصحيفة السجادية والشعر، واستفتاءات']});
+(function(){const c=CATS.find(z=>z.k==='ahl');if(c&&!c.items.includes('jarida')){c.items.splice(0,0,'jarida');CATMAP.jarida=c}})();
 window.__k614={NW,nwIdx,nwNahj,nwSahifa,nwPoem};
 /* ---------- 6.15 الجريدة في واجهة اليوم، وتُفتح عند أول دخول كل يوم ---------- */
 const nwDayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -7711,20 +7711,20 @@ function nwTdInner(){const dt=nwDate(0),i=nwIdx(dt),h=nwHij(0);const occ=h&&type
  <div class="nwtdin"><span>نهج البلاغة</span><span>الصحيفة والديوان</span><span>استفتاءات</span></div>
  <span class="nwtdgo">اقرأ الصفحات الأربع ‹</span>`}
 function nwTdCard(){if(!window.JARIDA)nwJS('news.js?v=1','JARIDA').then(()=>{const c=document.getElementById('nwtd');if(c)c.innerHTML=nwTdInner()});
- return `<a class="nwtd" id="nwtd" href="#x-news" aria-label="جريدة خادم العترة، عدد اليوم">${nwTdInner()}</a>`}
+ return `<a class="nwtd" id="nwtd" href="#x-jarida" aria-label="جريدة خادم العترة، عدد اليوم">${nwTdInner()}</a>`}
 {const _vt=vToday;vToday=function(){const h=_vt.apply(this,arguments);if(typeof h!=='string')return h;const k='<div class="tdsec"><h3>اختصاراتي';
  return h.indexOf(k)>=0?h.replace(k,nwTdCard()+k):h.replace('<div class="tdsec">',nwTdCard()+'<div class="tdsec">')}}
 /* خيار الفتح التلقائي داخل الجريدة */
-{const _vn=vNews;vNews=function(){const h=_vn.apply(this,arguments);if(!nwReady())return h;const on=st().nwAuto!==false;
+{const _vn=vJarida;vJarida=function(){const h=_vn.apply(this,arguments);if(!nwReady())return h;const on=st().nwAuto!==false;
  return h.replace('<div class="nwpages"',`<label class="nwauto"><input type="checkbox" id="nwautoc" ${on?'checked':''}> تفتح الجريدة تلقائياً عند أول دخول للتطبيق كل يوم</label><div class="nwpages"`)}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='nwautoc'){st().nwAuto=e.target.checked;save();toast(e.target.checked?'ستفتح الجريدة عند أول دخول كل يوم':'لن تفتح الجريدة تلقائياً')}});
 function nwAutoOpen(force){try{const x=st();if(!force&&(navigator.webdriver||x.nwAuto===false||!S.onb))return;const k=nwDayKey();if(!force&&x.nwSeen===k)return;
- const hs=location.hash||'#today';if(hs!=='#today'&&hs!=='#'&&!force)return;x.nwSeen=k;save();NW.off=0;NW.pg=0;location.hash='#x-news'}catch(e){}}
+ const hs=location.hash||'#today';if(hs!=='#today'&&hs!=='#'&&!force)return;x.nwSeen=k;save();NW.off=0;NW.pg=0;location.hash='#x-jarida'}catch(e){}}
 setTimeout(()=>nwAutoOpen(false),900);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>nwAutoOpen(false),400)});
 window.__k614.nwAutoOpen=nwAutoOpen;
 
-const VIEWS={news:vNews,kst:vKst,qsd:vQsd,nai:vNai,alm:vAlm,qsch:vQsch,qtut:vQtut,hab:vHab,hz:vHz,aih:vAih,sc:vSc,ai:vAi,sira:vSira,tt:vTt,exit:vExit,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
+const VIEWS={jarida:vJarida,kst:vKst,qsd:vQsd,nai:vNai,alm:vAlm,qsch:vQsch,qtut:vQtut,hab:vHab,hz:vHz,aih:vAih,sc:vSc,ai:vAi,sira:vSira,tt:vTt,exit:vExit,ahad:vAhad,huquq:vHuquq,tarbiya:vTarbiya,huqz:vHuqz,tajweed:vTajweed,zaman:vZaman,masira:vMasira,weekly:vWeekly,faq:vFaq,tahara:vTahara,maqadir:vMaqadir,zakat:vZakat,nahj:vNahj,sahifa:vSahifa,learn:vLearn,aqaed:vAqaed,zawaj:vZawaj,irth:vIrth,chal:vChal,psy:vPsy,maf:vMaf,abk:vAbk,aud:vAud,stories:vStories,mawiza:vMawiza,mwv:vMwv,kread:vKRead,kids:vKids2,pv:vPV,kbook:vKBook,vid:vVID,adhan:()=>top('الأذان')+adhanCard(),qp:vQP,misbaha:vMisbaha,surahg:vSG,tf:vTF,race:vRC,sujud:vSujud,settings:vSettings,feedback:vFeedback,hajj:vHajj,games:vGames,badges:vBadges,daily:vDaily,wala:vWala,cq:vCq,ch:()=>vCh(''),who:vWho,ayah:vAyah,order:vOrder,match:vMatch,words:vWords,memory:vMemory,hifz:vHifz,family:vFamily,dl:vDl,notes:vNotes,mosques:vMosques,news:vNews,fast:vFast,dhikr:vDhikr,harvest:vHarvest,gk:vGk,majalis:vMajalis,modes:vModes,klock:vKlock,update:vUpdate,mymaf:vMyMaf,log:vLog,month:vMonth,screen:vScreen,niyaba:vNiyaba,topics:vTopics,minbar:vMinbar,card:vCard,mood:vMood,paths:vPaths,muharram:vMuharram,kaff:vKaff,names:vNames,rem:vRem,sug:vSug,backup:vBackup,duaon:vDuaOn,poems:vPoems,brother:vBrother,hub:vHub2,hubOld:vHub,cal:vCal,qadr:vQadr,guides:vGuides,qada:vQada,calc:vCalc,travel:vTravel,masumin:vMasumin,shrines:vShrines,musht:vMusht,akh:vAkh,jr:vJr,toba:vToba,hifz:vHifz,khatma:vKhatma,kidsOld:vKids,quiz:vQuiz,arb:vArb,will:vWill,set:vSet,search:vSearch,ask:vAsk,women:vWomen,husain:vHusain,mahdi:vMahdi,taqib:vTaqib,sadaqa:vSadaqa,show:vShowList,qibla:vQibla,lib:vLib,live:vLive,marja:vMarja};
 function view(id){st();CURV=id;applyCat(id);if(id.startsWith('c-'))return vCat(id.slice(2));if(id.startsWith('mt-'))return vMafT(id.slice(3));if(id.startsWith('ch-'))return vCh(id.slice(3));if(id.startsWith('ws-'))return vWs(id.slice(3));if(id.startsWith('g-'))return vGuide(id.slice(2));if(id.startsWith('lib-'))return vLibBook(id.slice(4));return(VIEWS[id]||vHub2)()}
 /* ---------- المظهر ---------- */
 function applyLook(){applyAcc();const x=st(),r=document.documentElement;if(x.theme==='auto')delete r.dataset.theme;else r.dataset.theme=x.theme;r.classList.toggle('easy',x.easy||x.simple);r.classList.toggle('simple',!!x.simple);r.classList.toggle('lowp',!!x.lowp);if(x.lowp&&x.theme==='auto')r.dataset.theme='dark';{let b=document.getElementById('xread');const ok=(x.easy||x.tts||x.simple)&&'speechSynthesis' in window;if(ok&&!b){b=document.createElement('button');b.id='xread';b.dataset.x='xread';b.setAttribute('aria-label','اقرأ لي الصفحة');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';document.body.appendChild(b)}if(!ok&&b)b.remove()}
