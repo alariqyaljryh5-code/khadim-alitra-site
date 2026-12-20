@@ -1,30 +1,31 @@
 {
- "v": "6.16",
- "code": 66,
+ "v": "6.17",
+ "code": 67,
  "date": "2026-12-20",
  "notes": [
-  "عودة قسم «رسائل التطبيق» (الأخبار وإعلانات الهلال)"
+  "منبّه صلاة الليل، ووضع رمضان، وأعمال اليوم، والورد اليومي، وأسماء الله الحسنى",
+  "خطب الجمعة، ودفتر الخطيب، ومشاركة الحديث كصورة، وحفظ قصار السور للأطفال"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.16.apk",
-   "sha256": "c2129318bba6cc3298f7c208074d7402b670151d769a3e019d8589488c8ff373",
-   "size": 88622277
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.17.apk",
+   "sha256": "36b116693b682909ae7657e63abf5345ebd16e1e3aabebaf8db4aff2cdc7cd39",
+   "size": 88669577
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.16.0.exe",
-   "sha256": "b06178033aaa37d7b0efcbfe6dfc61f9f2ec59fc62eeccb58667930aa60ab335",
-   "size": 207894498
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.17.0.exe",
+   "sha256": "d7d9f97f99fe660f01734a30ffc97e4e7d5961cb8cba32df7a2474cc929e0cb3",
+   "size": 207899855
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.16.0.AppImage",
-   "sha256": "129f84b50cbd8ddbb8e2ee9862d69583828394e3db543cbbd91c1a89238b7f5e",
-   "size": 213925571
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.17.0.AppImage",
+   "sha256": "38e1dfd8ce4f8252f9e524dfd82c23e3bdcc88ee17491a93d7f53d0601b70531",
+   "size": 213945991
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.16.0.deb",
-   "sha256": "f421e88b871f11c653addbb5a03d2966da0941a78ed652036e2c42786cecdd48",
-   "size": 188336532
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.17.0.deb",
+   "sha256": "0c7aa7dc6dbe3bbb3850b92d16a72c7b56a1181d7cc448a9bfed76c13a5edb84",
+   "size": 188346004
   }
  }
 }
