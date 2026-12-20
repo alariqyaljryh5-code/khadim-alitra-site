@@ -1,0 +1,18 @@
+name: Update live streams
+on:
+  schedule: [{ cron: '41 */6 * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: live, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U yt-dlp
+      - run: python3 tools/build_live.py
+      - run: |
+          if [ -n "$(git status --porcelain live.json)" ]; then
+            git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+            git add live.json && git commit -qm "Update live streams" && git pull -q --rebase && git push -q
+          fi
