@@ -35,10 +35,10 @@ def parse(title, pub):
     if re.search(r'غداً|غدا|غدٍ', t): return m, pd + dt.timedelta(days=1)
     if 'اليوم' in t: return m, pd
     return None
-DAYS = int(os.environ.get('HJ_DAYS') or 6)
+LOOK = int(os.environ.get('HJ_DAYS') or 6)
 found = {}
 for q in Q:
-    u = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + f' when:{DAYS}d', 'hl': 'ar', 'gl': 'IQ', 'ceid': 'IQ:ar'})
+    u = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + f' when:{LOOK}d', 'hl': 'ar', 'gl': 'IQ', 'ceid': 'IQ:ar'})
     try:
         x = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=40).read()
         root = ET.fromstring(x)
@@ -48,7 +48,7 @@ for q in Q:
         title = (it.findtext('title') or '').strip(); src = (it.findtext('source') or '').strip() or title.rsplit(' - ', 1)[-1]
         try: pub = email.utils.parsedate_to_datetime(it.findtext('pubDate'))
         except Exception: continue
-        if (dt.datetime.now(dt.timezone.utc) - pub).days > DAYS: continue
+        if (dt.datetime.now(dt.timezone.utc) - pub).days > LOOK: continue
         r = parse(title.rsplit(' - ', 1)[0], pub)
         if r: found.setdefault(r, set()).add(src); print('candidate', r[0], r[1], '|', src, '|', title[:90])
 anchors = json.load(open('hijri.json', encoding='utf-8'))['anchors'] if os.path.exists('hijri.json') else []
