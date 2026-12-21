@@ -1,0 +1,17 @@
+name: Hijri date (Sistani office)
+on:
+  schedule: [{ cron: '23 */4 * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: hijri, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_hijri.py
+      - run: |
+          if [ -n "$(git status --porcelain hijri.json news.json)" ]; then
+            git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+            git add hijri.json news.json && git commit -qm "Hijri date per Sayyid al-Sistani's office" && git pull -q --rebase && git push -q
+          fi
