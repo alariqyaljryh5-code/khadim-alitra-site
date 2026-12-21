@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q hijridate==2.3.0
       - run: python3 tools/build_hijri.py
       - run: |
           if [ -n "$(git status --porcelain hijri.json news.json)" ]; then

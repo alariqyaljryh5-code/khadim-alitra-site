@@ -3,7 +3,6 @@ Daily: reads news reports of the office's month-start announcement (Google News 
 sources to agree, checks the date is within 2 days of the Umm al-Qura month start, then stores the anchor in hijri.json
 and sets news.json → hilal.adj, which every installed app applies automatically (unless the user adjusted by hand)."""
 import json, re, os, subprocess, urllib.request, urllib.parse, datetime as dt, email.utils, xml.etree.ElementTree as ET
-subprocess.run(['pip', 'install', '-q', 'hijridate==2.3.0'], check=False)
 from hijridate import Gregorian
 BAG = dt.timezone(dt.timedelta(hours=3))
 MONTHS = [(r'المحرّ?م|محرّ?م', 1), (r'صفر', 2), (r'ربيع ال?أول', 3), (r'ربيع ال?(آخر|ثاني)', 4), (r'جمادى ال?(أولى|اولى|أول)', 5),
