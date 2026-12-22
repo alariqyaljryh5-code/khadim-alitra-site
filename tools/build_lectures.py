@@ -91,7 +91,7 @@ for k in order[:LIMIT]:
         E = []
         for q in k['q']: E += search(q, 40)
         nb = lambda e: not re.search(BLOCK, norm((e.get('title') or '') + ' ' + (e.get('channel') or '')).lower())
-        res = pick(E, lambda t, m=k['m']: (2 + (1 if re.search('شرح|درس|دروس|محاضره|الحلقه|حديث', t) else 0)) if re.search(m, t) else 0, maxn=120 if k['k'] == 'k4:kafi' else 60, shia=nb)
+        res = pick(E, lambda t, m=k['m']: 0 if re.search(r'تنزيل|تحميل|pdf|📘|📕|📗', t, re.I) else (2 + (1 if re.search('شرح|درس|دروس|محاضره|الحلقه|حديث', t) else 0)) if re.search(m, t) else 0, maxn=120 if k['k'] == 'k4:kafi' else 60, shia=nb)
     elif k['t'] == 'njgen':
         E = []
         for q in k['q']: E += search(q, 30)
