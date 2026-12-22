@@ -1,30 +1,31 @@
 {
- "v": "6.26",
- "code": 76,
+ "v": "6.27",
+ "code": 77,
  "date": "2026-12-22",
  "notes": [
-  "تبويب «أسماء الله الحسنى» في المرئيات"
+  "تبويب «نهج البلاغة» في المرئيات",
+  "إصلاح ظهور محاضرات أسماء الله الحسنى"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.26.apk",
-   "sha256": "7c5d9098b8fcf538b2b80821d1150a6dc47bea1b3150d4d1af741c3389adc702",
-   "size": 89229167
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.27.apk",
+   "sha256": "258af2b4a82d13050a6d8d31d432539c7719adfc55e698346010fbbe6bd3de0c",
+   "size": 89234167
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.26.0.exe",
-   "sha256": "74fb30e02baa8965f1c88f39f12fc6d967579cbcd04d0830cf4efa6958786da8",
-   "size": 207954071
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.27.0.exe",
+   "sha256": "0985e1ab93a685b3e955284920e5df8244cd8dbfa95546e41630b9c044a272e0",
+   "size": 207953962
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.26.0.AppImage",
-   "sha256": "95346490e13d72abb6da579dd4ad29536faa9f7cda46da8a8e9d5f2866fe1761",
-   "size": 214019649
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.27.0.AppImage",
+   "sha256": "039cf2c76b7107941d543f3e5a390f792e8e3093ebc97555bcbf9c02a37f625f",
+   "size": 214023636
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.26.0.deb",
-   "sha256": "3c09562af3f97cf78db64bf71b014ab1214ada3ced58a72a876abf2a1744caed",
-   "size": 188411988
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.27.0.deb",
+   "sha256": "14d22f066de6f03625aa2a8f3e4beaa52f1f16ac1bcceb4eb77a723664572b60",
+   "size": 188411692
   }
  }
 }
