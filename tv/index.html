@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خادم العترة للتلفاز</title>
+<meta name="description" content="نسخة التلفاز من تطبيق خادم العترة: المواقيت والقرآن والبث المباشر من العتبات المقدسة بشاشة كبيرة وجهاز التحكم.">
+<link rel="icon" href="../img/icon.png">
+<style>
+@font-face{font-family:Amiri;src:url(amiri-arabic-400-normal.woff2)}@font-face{font-family:Amiri;font-weight:700;src:url(amiri-arabic-700-normal.woff2)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0c2a21;color:#f3ead2;font-family:Amiri,'Noto Naskh Arabic',serif}
+main{max-width:1180px;margin:0 auto;padding:4vh 4vw}
+header{display:flex;align-items:center;gap:28px;margin-bottom:4vh}
+header img{width:120px;height:120px;border-radius:28px}
+h1{font-size:56px;margin:0;line-height:1.1}h1 small{display:block;font-size:26px;color:#e2bb63;font-weight:400}
+.go{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:120px;border-radius:28px;background:linear-gradient(150deg,#1f6b52,#0f3b2e);border:2px solid #e2bb63;color:#fff;font:700 40px Amiri,serif;text-decoration:none}
+.go:focus,.card a:focus,.card:focus-within{outline:5px solid #e2bb63;outline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:4vh}
+.card{background:#123a2e;border-radius:24px;padding:24px 26px;border:1px solid #24584a}
+.card h2{margin:0 0 8px;font-size:30px;color:#f0cf7c}.card p,.card li{font-size:22px;line-height:1.8;margin:0}.card ol{padding-inline-start:26px;margin:6px 0 0}
+.card a{color:#fff;font-weight:700}
+.url{direction:ltr;display:inline-block;background:#0c2a21;border-radius:10px;padding:2px 10px;font-family:monospace;font-size:20px;color:#f0cf7c}
+.feat{display:flex;flex-wrap:wrap;gap:12px;margin-top:3vh}.feat span{background:#123a2e;border:1px solid #24584a;border-radius:99px;padding:8px 18px;font-size:22px}
+footer{margin-top:4vh;font-size:18px;opacity:.7;text-align:center}
+@media (max-width:900px){.grid{grid-template-columns:1fr}h1{font-size:40px}.go{font-size:30px}}
+</style>
+</head>
+<body>
+<main>
+ <header><img src="../img/icon.png" alt=""><h1>خادم العترة<small>نسخة التلفاز</small></h1></header>
+ <a class="go" id="go" href="../app/?tv=1#x-tv" autofocus>📺 افتح خادم العترة على التلفاز</a>
+ <div class="feat"><span>🕌 المواقيت والأذان بخط كبير</span><span>📖 القرآن والتلاوة</span><span>📡 البث المباشر من العتبات</span><span>🎬 المرئيات والنعي</span><span>🤲 الأدعية وعرضها للمجالس</span><span>🧸 قصص الأطفال</span></div>
+ <div class="grid">
+  <section class="card"><h2>تلفاز أندرويد</h2><p>Android TV و Google TV:</p><ol><li>ثبّت تطبيق <b>Downloader</b> من متجر التلفاز.</li><li>اكتب فيه العنوان:<br><span class="url">alariqyaljryh5-code.github.io/khadim-alitra-site/khadim-alitra.apk</span></li><li>ثبّت الملف، فيظهر «خادم العترة» بين تطبيقات التلفاز.</li></ol><p style="margin-top:10px"><a href="../khadim-alitra.apk">أو حمّل الملف من هنا</a></p></section>
+  <section class="card"><h2>سامسونغ وLG وغيرها</h2><ol><li>افتح متصفح الإنترنت في التلفاز.</li><li>اكتب العنوان:<br><span class="url">alariqyaljryh5-code.github.io/khadim-alitra-site/tv</span></li><li>اضغط الزر الأخضر أعلاه، وأضف الصفحة إلى المفضّلة.</li></ol></section>
+  <section class="card"><h2>جهاز التحكم</h2><ol><li>الأسهم للتنقّل بين الأزرار.</li><li>زر <b>موافق</b> للفتح.</li><li>زر <b>الرجوع</b> للعودة.</li><li>في المصحف: يمين ويسار لتقليب الصفحات.</li></ol></section>
+ </div>
+ <footer>تطبيق خادم العترة · مجاني وبلا إعلانات · <a href="../" style="color:#f0cf7c">الموقع</a></footer>
+</main>
+<script>
+document.addEventListener('keydown',e=>{const L=[...document.querySelectorAll('a')];const i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();(L[i+1]||L[0]).focus()}else if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();(L[i-1]||L[L.length-1]).focus()}});
+setTimeout(()=>document.getElementById('go').focus(),100);
+</script>
+</body>
+</html>
