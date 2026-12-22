@@ -38,12 +38,13 @@ def pick(entries, test, maxn=6):
     out.sort(key=lambda x: (-x[0], -x[1]))
     return [x[2] for x in out[:maxn]]
 def nj_test(s, n):
-    num = re.compile(r'(?<![0-9])' + str(n) + r'(?![0-9])')
+    num = re.compile('(?:' + WORD[s] + r')\s*(?:رقم|ر\.)?\s*[\(\[:#\-_]?\s*' + str(n) + r'(?![0-9])')
     def f(t):
         if 'نهج' not in t and not ((s, n) in NAMED and re.search(NAMED[(s, n)], t)):
             return 0
         sc = 0
-        if num.search(t) and re.search(WORD[s], t): sc = 3
+        if re.search('[پچژگ]|جلسه', t): return 0
+        if num.search(t): sc = 3
         elif n in ORD and re.search('(' + WORD[s] + r')\s+(' + ORD[n] + r')(?![\u0621-\u064A])', t): sc = 3
         elif (s, n) in NAMED and re.search(NAMED[(s, n)], t): sc = 3
         if not sc: return 0
