@@ -65,7 +65,7 @@ def topic_test(must):
     M = [norm(m) for m in must]
     return lambda t: sum(1 for m in M if m in t)
 now = int(time.time())
-order = sorted(K, key=lambda k: (k['k'] in seen, seen.get(k['k'], 0)))
+order = sorted(K, key=lambda k: (k['k'] in seen, seen.get(k['k'], 0)))  # stable: unseen first, in file order
 done = 0
 for k in order[:LIMIT]:
     key = k['k']
