@@ -15,6 +15,15 @@ ORD = {1: 'الاولي|الاول', 2: 'الثانيه|الثاني', 3: 'ال�
 NAMED = {(1, 3): 'الشقشقيه', (1, 193): 'المتقين|همام', (1, 192): 'القاصعه', (1, 91): 'الاشباح', (1, 83): 'الغراء', (1, 27): 'الجهاد', (2, 53): 'الاشتر|عهد الامام علي لمالك', (2, 31): 'لابنه الحسن|وصيه الامام علي لابنه', (2, 45): 'عثمان بن حنيف'}
 WORD = {1: 'خطب|خطبه|الخطبه', 2: 'كتاب|الكتاب|رساله|الرساله|عهد|وصيه|كتب', 3: 'حكمه|الحكمه|حكم|قصار'}
 WQ = {1: 'الخطبة', 2: 'الكتاب', 3: 'الحكمة'}
+# Shia sources only for the Names of Allah and the creed topics (Nahj al-Balagha is additionally screened by BLOCK)
+SCHOLARS = r'مهدي الطرف|حبيب الكاظمي|كمال الحيدري|علي الكوراني|باقر الحكيم|الوائلي|منير الخباز|ضياء الخباز|حسن الصفار|محمد صنقور|المهاجر|جعفر الابراهيمي|الطالقاني|حسين الخشن|احمد الصافي|عبد المهدي الكربلائي|المدرسي|صباح شبر|مهيمن|حيدر حب الله|الشيرازي|محمد الصدر|الحكيم|فضل الله|جواد مغنيه|السبحاني|مكارم|جوادي|الطباطبائي|المطهري|مصباح يزدي|الحائري|اليعقوبي|الغريفي|العاملي|القزويني|الموسوي|الحسيني الشيرازي|البحراني|الاحسائي|القطيفي|الكاظمي|النجفي|الكربلائي|الحيدري|الصافي|المرجع'
+MARK = r'عليه السلام|عليهم السلام|عليها السلام|\(ع\)|﴿ع﴾|\(عج\)|اهل البيت|ال البيت|امير المومنين|الامام علي|الامام الصادق|الامام الباقر|الامام الرضا|الامام الحسين|الامام زين العابدين|الجوشن|العتبه|حسينيه|الشيعه|شيعيه|النجف|كربلاء|سماحه|ايه الله|اية الله|الحوزه|الزهراء|فاطميه|العتره|الثقلين|المعصومين|الولايه|المنبر الحسيني|الكفيل|مسجد الكوفه|السيد [\u0621-\u064A]+ [\u0621-\u064A]+|الكافي للكليني|الصدوق'
+BLOCK = r'السبت|شومان|النابلسي|الخميس|المغامسي|عبد الرزاق البدر|عثيمين|ابن باز|محمد حسان|عبد الكافي|مصطفي حسني|القرني|الفوزان|عدنان ابراهيم|رشدي|العوضي|وسيم يوسف|السويدان|عمرو خالد|العريفي|خالد الراشد|الكملي|غنيم|الشنقيطي|الطريفي|الحويني|محمد حسين يعقوب|المنجد|الشعراوي|الدويش|المصلح|الشربيني|بخاري|نوال العيد|خوالده|فوائد وفرائد|التوحيد والسنه|السلفي|ابن تيميه|ابن القيم'
+def shia_ok(e, skip=''):
+    s = norm((e.get('title') or '') + ' ' + (e.get('channel') or e.get('uploader') or ''))
+    if re.search(BLOCK, s): return False
+    if skip: s = s.replace(norm(skip), ' ')
+    return bool(re.search(SCHOLARS, s) or re.search(MARK, s))
 def search(q, n=20):
     try:
         r = subprocess.run(['yt-dlp', '-J', '--flat-playlist', '--no-warnings', f'ytsearch{n}:{q}'], capture_output=True, text=True, timeout=180).stdout
@@ -24,10 +33,12 @@ def search(q, n=20):
 def good_len(e):
     d = e.get('duration') or 0
     return 150 <= d <= 4 * 3600 if d else True
-def pick(entries, test, maxn=6):
+def pick(entries, test, maxn=6, shia=None):
     out, ids = [], set()
     for e in entries:
         t = e.get('title') or ''
+        if shia is not None and not shia(e):
+            continue
         if not e.get('id') or e['id'] in ids or not good_len(e) or e.get('live_status') in ('is_live', 'is_upcoming'):
             continue
         sc = test(norm(t))
@@ -71,13 +82,15 @@ for k in order[:LIMIT]:
     key = k['k']
     if k['t'] == 'nj':
         q = f"شرح نهج البلاغة {WQ[k['s']]} {k['n']}"
-        res = pick(search(q), nj_test(k['s'], k['n']))
+        res = pick(search(q), nj_test(k['s'], k['n']), shia=lambda e: not re.search(BLOCK, norm((e.get('title') or '') + ' ' + (e.get('channel') or ''))))
     elif k['t'] == 'asma':
-        res = pick(search(f"شرح اسم الله {k['name']}") + search(f"{k['name']} من أسماء الله الحسنى", 12), asma_test(k['name']))
+        nm = k['name']
+        E = search(f"شرح اسم الله {nm} سماحة الشيخ", 25) + search(f"اسم الله {nm} أسماء الله الحسنى السيد", 20) + search(f"يا {nm.replace('ال', '', 1) if nm.startswith('ال') else nm} دعاء الجوشن الكبير شرح", 15)
+        res = pick(E, asma_test(nm), shia=lambda e, nm=nm: shia_ok(e, nm))
     else:
         E = []
         for q in k['q']: E += search(q, 15)
-        res = pick(E, topic_test(k['must']))
+        res = pick(E, topic_test(k['must']), shia=shia_ok)
     if res or key not in items:
         items[key] = res
     seen[key] = now; done += 1
