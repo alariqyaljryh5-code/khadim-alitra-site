@@ -1,31 +1,30 @@
 {
- "v": "6.29",
- "code": 79,
+ "v": "6.30",
+ "code": 80,
  "date": "2026-12-22",
  "notes": [
-  "المكتبة الحسينية: كتب المقتل كاملة والشعر في أهل البيت عبر العصور",
-  "قسم شعراء العصر الحديث"
+  "حذف مقاطع الصرخي والمقاطع المسيئة للمرجعية من المرئيات"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.29.apk",
-   "sha256": "836caf06af8a8dbde2382df0f5c1570d15b2ccb2516192b561a64415f678fbe7",
-   "size": 89819071
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.30.apk",
+   "sha256": "ca3db61bd8e3623d45c82f936b5c95087cd74b68af0865317b5965e0fb67d23a",
+   "size": 89820235
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.29.0.exe",
-   "sha256": "3114b63cde14d67b3b124cf2e02003e49fcc5294c94252b8fea5b30532bb6d4a",
-   "size": 207959472
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.30.0.exe",
+   "sha256": "435b3446c205512c8a17ec05a52eb55e39fa6eea600d22143bf2977cb22dbc5c",
+   "size": 207959171
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.29.0.AppImage",
-   "sha256": "3f72f3b53eaaaf586f4b1e73a819d3c898d0571103f39a48c2459d02e9f9c52c",
-   "size": 214031827
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.30.0.AppImage",
+   "sha256": "a81a54df88bafe5afe2a09216e0536e66e6565544ed0b302257ab42e38852f77",
+   "size": 214031270
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.29.0.deb",
-   "sha256": "9bac9fafd1a709962eb7fdb4d7dfa34d4f97a5b0c100e9daf871db81f5e3b362",
-   "size": 188420008
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.30.0.deb",
+   "sha256": "802cf85e094dd574c04c2ea3594d1ff1484d71631e58f8c64424b54ecf46ecdb",
+   "size": 188422644
   }
  }
 }
