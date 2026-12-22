@@ -1,31 +1,30 @@
 {
- "v": "6.27",
- "code": 77,
+ "v": "6.28",
+ "code": 78,
  "date": "2026-12-22",
  "notes": [
-  "تبويب «نهج البلاغة» في المرئيات",
-  "إصلاح ظهور محاضرات أسماء الله الحسنى"
+  "تبويب «الكتب الأربعة» في المرئيات: شروح الكافي والفقيه والتهذيب والاستبصار"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.27.apk",
-   "sha256": "258af2b4a82d13050a6d8d31d432539c7719adfc55e698346010fbbe6bd3de0c",
-   "size": 89234167
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.28.apk",
+   "sha256": "4ed62db19a6745b1d6c1ab12c5e6e2263f4b29eea6b7a36b86c4705c0c6c51a4",
+   "size": 89238463
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.27.0.exe",
-   "sha256": "0985e1ab93a685b3e955284920e5df8244cd8dbfa95546e41630b9c044a272e0",
-   "size": 207953962
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.28.0.exe",
+   "sha256": "a5da7e29da3c6b1b88ac2bf9b192257905d67faa55d444bdf8a8fc72ffe9652d",
+   "size": 207954149
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.27.0.AppImage",
-   "sha256": "039cf2c76b7107941d543f3e5a390f792e8e3093ebc97555bcbf9c02a37f625f",
-   "size": 214023636
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.28.0.AppImage",
+   "sha256": "5c5c4d437400d9027c44e3b697c6b1ac2271cfe9bee9172c7a7d330c9e07dfa7",
+   "size": 214027508
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.27.0.deb",
-   "sha256": "14d22f066de6f03625aa2a8f3e4beaa52f1f16ac1bcceb4eb77a723664572b60",
-   "size": 188411692
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.28.0.deb",
+   "sha256": "f36164cdaacdf7da250105a8daeffa608a76d428be03fda1ac54b3680c89c4a4",
+   "size": 188412316
   }
  }
 }
