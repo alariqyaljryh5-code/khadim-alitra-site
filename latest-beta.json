@@ -1,32 +1,30 @@
 {
- "v": "6.25",
- "code": 75,
+ "v": "6.26",
+ "code": 76,
  "date": "2026-12-22",
  "notes": [
-  "حديث كل يوم: حديث جديد يومياً لا يتكرر، مع إشعار اختياري",
-  "موسوعة أسماء الله الحسنى وبراهين وجود الله",
-  "شرح نهج البلاغة بالمحاضرات المرئية"
+  "تبويب «أسماء الله الحسنى» في المرئيات"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.25.apk",
-   "sha256": "8333e5e1ab2c1cacb822f412081a0bba9afa05ac57e7facdc28608fce885cde1",
-   "size": 89226323
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.26.apk",
+   "sha256": "7c5d9098b8fcf538b2b80821d1150a6dc47bea1b3150d4d1af741c3389adc702",
+   "size": 89229167
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.25.0.exe",
-   "sha256": "f4b31914d823210d3a7fd161f5e24623d629b51eb9c8feef32b215311cec5cfd",
-   "size": 207952369
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.26.0.exe",
+   "sha256": "74fb30e02baa8965f1c88f39f12fc6d967579cbcd04d0830cf4efa6958786da8",
+   "size": 207954071
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.25.0.AppImage",
-   "sha256": "4cc5fab46bf8077c89182b56073f861e9c310b0b3dc2d380a184d27b210aaeb2",
-   "size": 214019189
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.26.0.AppImage",
+   "sha256": "95346490e13d72abb6da579dd4ad29536faa9f7cda46da8a8e9d5f2866fe1761",
+   "size": 214019649
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.25.0.deb",
-   "sha256": "39676309a82636305139f14b39c3785f6560fe326546dc9baa1f449b50bceaed",
-   "size": 188409760
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.26.0.deb",
+   "sha256": "3c09562af3f97cf78db64bf71b014ab1214ada3ced58a72a876abf2a1744caed",
+   "size": 188411988
   }
  }
 }
