@@ -1,5 +1,6 @@
 """Builds videos.json (tips + lectures) from YouTube search results. Runs daily in GitHub Actions.
 Keeps earlier entries, so the catalogue grows over time."""
+import re as _re_b
 import json, subprocess, os, time, re
 S = [  # key, display name, words that must appear in the title, search names
  ('sistani', 'السيد علي السيستاني', ['السيستاني'], ['السيد السيستاني', 'المرجع السيستاني']),
@@ -21,6 +22,12 @@ S = [  # key, display name, words that must appear in the title, search names
 TIPS = ['نصيحة', 'نصائح', 'موعظة', 'مقطع مؤثر', 'shorts']
 LECT = ['محاضرة', 'محاضرات', 'مجلس', 'خطبة']
 N = int(os.environ.get('N', '120'))
+BANNED_RE=_re_b.compile(r'صرخي|صرخى|sarkhi|ما ?قبل المهد|اللهياري|allahyari|خيانة المرجع|يهاجم السيستاني|يهاجم المرجع|الشركية في منهج|تركت التشيع|وليد إسماعيل|وليد اسماعيل|مناظرة ونقاش مع السيستاني|اليماني احمد الحسن|أحمد الحسن اليماني',_re_b.I)
+def banned(x):
+    return isinstance(x,dict) and bool(BANNED_RE.search((x.get('t') or '')+' '+(x.get('c') or '')))
+def _clean_b(o):
+    if isinstance(o,dict):return {k:([x for x in v if not banned(x)] if isinstance(v,list) else v) for k,v in o.items()}
+    return o
 def search(q, n):
     try:
         out = subprocess.run(['yt-dlp', '--flat-playlist', '-J', '--no-warnings', f'ytsearch{n}:{q}'], capture_output=True, text=True, timeout=300).stdout
@@ -213,5 +220,5 @@ for (sec, _), v in new.items(): res[sec].append(v)
 for sec in SECS:
     res[sec].sort(key=lambda v: (-v['at'], -v.get('v', 0)))
     res[sec] = res[sec][:6000]
-json.dump(res, open('videos.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump(_clean_b(res), open('videos.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('total', {k: len(res[k]) for k in SECS}, 'new', cnt)
