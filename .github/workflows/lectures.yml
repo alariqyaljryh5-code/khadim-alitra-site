@@ -1,0 +1,21 @@
+name: Update lectures index
+on:
+  schedule: [{ cron: '17 */3 * * *' }]
+  workflow_dispatch:
+    inputs:
+      limit: { description: 'How many topics to refresh in this run', default: '140' }
+permissions: { contents: write }
+concurrency: { group: lectures, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U yt-dlp
+      - run: LIMIT="${{ github.event.inputs.limit || '140' }}" python3 tools/build_lectures.py
+      - run: |
+          if [ -n "$(git status --porcelain lectures.json)" ]; then
+            git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+            git add lectures.json && git commit -qm "Update lectures index" && git pull -q --rebase && git push -q
+          fi
