@@ -1,32 +1,32 @@
 {
- "v": "6.22",
- "code": 72,
- "date": "2026-12-21",
+ "v": "6.23",
+ "code": 73,
+ "date": "2026-12-22",
  "notes": [
-  "قسم العهد لصاحب الزمان (عج): ورقة عهد باسمك وتوقيعك",
-  "دعاء العهد مع عدّاد الأربعين صباحاً وتذكير بعد الفجر",
-  "التاريخ الهجري حسب إعلان مكتب السيد السيستاني المعتمد في العتبة الحسينية"
+  "نسخة التلفاز: شاشة كبيرة للمواقيت والقرآن والبث المباشر",
+  "التنقّل بجهاز التحكم في كل التطبيق",
+  "يظهر بين تطبيقات تلفاز أندرويد، وصفحة للتلفاز على الموقع"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.22.apk",
-   "sha256": "ec27976a20135ed5d246990aa116a82fc76c467be726897c8269d418c148168d",
-   "size": 88841905
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.23.apk",
+   "sha256": "c9a521173eb4cf5b27b7882fc8f0b1ae3294f4a3428a6bb5ea677dd04524601a",
+   "size": 88965553
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.22.0.exe",
-   "sha256": "777f0770c59dff50c3212e137d51ca37726df9b088f5bb4cd79e8b410d756186",
-   "size": 207933685
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.23.0.exe",
+   "sha256": "9e11ab2defab1a29ef7abcfa4168c429c88f759f9f921a3b6471dffe5ba40384",
+   "size": 207937635
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.22.0.AppImage",
-   "sha256": "6b49f1105366dcc3fb002ce3617f9f3e8f7739cf23aecd559f32a93d2aebf517",
-   "size": 213995104
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.23.0.AppImage",
+   "sha256": "14e42d36d2e74d6ed3de0dedfb97c8597e6e45c6e6a1c42bda77af4db9a7ae9d",
+   "size": 213998882
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.22.0.deb",
-   "sha256": "a6392663ae8c01fbb8815d2ad2b79df28b9ffd9111046aaa3d4da22fc4b43f41",
-   "size": 188394400
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.23.0.deb",
+   "sha256": "e76365a97581f76501cd1612c3560d7d277e077f335220a0e4a430c44a041492",
+   "size": 188395572
   }
  }
 }
