@@ -315,6 +315,11 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding
  footer .cols{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.dlnow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.dlb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(226,187,99,.45);color:inherit;text-decoration:none;text-align:center;transition:background .15s,transform .15s}
+.dlb:hover,.dlb:focus-visible{background:rgba(226,187,99,.18);transform:translateY(-1px)}.dlb b{font-size:15.5px}.dlb small{font-size:11.5px;opacity:.8}
+.dllink{font-size:13px;opacity:.9;margin:6px 0 10px;word-break:break-all}.dllink a{color:#f0cf7c}.dlcopy{font:inherit;font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid rgba(226,187,99,.6);background:transparent;color:inherit;cursor:pointer}
+@media (max-width:720px){.dlnow{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:420px){.dlnow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -333,13 +338,21 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding
  <div class="khatam" aria-hidden="true"></div>
  <div class="wrap">
   <div class="hero-copy">
-   <a class="ver" href="#changes"><i></i>الإصدار <span class="v">٦٫٨</span>&rlm;: منبّه الفجر المتدرّج</a>
+   <a class="ver" href="#changes"><i></i>الإصدار <span class="v">٦٫٢٣</span>&rlm;: نسخة التلفاز</a>
    <h1><small>تطبيق خادم العترة</small>رفيقك اليومي على نهج أهل البيت <span class="sal">(عليهم السلام)</span></h1>
    <p class="lead">مواقيت جعفرية وأذان بصوت مؤذنك، والقرآن الكريم بأصوات القرّاء مع معلّم يسمع تلاوتك ويصحّحها، ومفاتيح الجنان كاملاً، ومكتبة السيرة، ومساعد ذكي يجيبك في الدين والدراسة.</p>
    <div class="cta">
-    <a class="btn btn-gold dl auto" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.23.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>حمّل لأندرويد</span></a>
+    <a class="btn btn-gold dl auto" download="khadim-alitra.apk" href="khadim-alitra.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>حمّل لأندرويد</span></a>
     <a class="btn btn-ghost" href="app/">افتحه في المتصفح</a>
    </div>
+   <div class="dlnow" aria-label="تنزيل مباشر">
+    <a class="dlb dl" download="khadim-alitra.apk" href="khadim-alitra.apk"><b>⬇ أندرويد</b><small>ملف APK · بضغطة واحدة</small></a>
+    <a class="dlb dl" data-asset="exe" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.23.0.exe"><b>⬇ ويندوز</b><small>ملف التثبيت</small></a>
+    <a class="dlb dl" data-asset="deb" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.23.0.deb"><b>⬇ لينكس</b><small>حزمة deb</small></a>
+    <a class="dlb" href="app/"><b>📱 آيفون</b><small>يفتح فوراً بلا تحميل</small></a>
+    <a class="dlb" href="tv/"><b>📺 التلفاز</b><small>أندرويد TV وسامسونغ وLG</small></a>
+   </div>
+   <p class="dllink">الرابط المباشر لأندرويد (أحدث إصدار دائماً): <a href="khadim-alitra.apk" download dir="ltr">alariqyaljryh5-code.github.io/khadim-alitra-site/khadim-alitra.apk</a> <button type="button" class="dlcopy" id="dlcopy">نسخ</button></p>
    <div class="plat-line"><span>مجاني بلا إعلانات</span><span>أندرويد وآيفون وويندوز ولينكس</span><a href="#download">كل طرق التحميل</a></div>
   </div>
   <div class="mihrab" aria-hidden="true">
@@ -524,7 +537,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding
  <div class="head c"><h2>حمّله على جهازك</h2><p>كل النسخ مجانية وفيها المحتوى نفسه.</p><p class="cnt" id="dlSum" hidden></p></div>
  <div class="plats">
   <article class="plat" id="p-and"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M7 9a5 5 0 0 1 10 0M9 4l1.2 2M15 4l-1.2 2M5 10v5M19 10v5M10 18v3M14 18v3"/></svg></div><div><h3>أندرويد</h3><span class="sub">أندرويد ٧ فما فوق · نحو ٧٠ ميغابايت</span><br><small class="cnt" data-p="and"></small></div></div>
-   <div class="acts"><a class="btn btn-gold dl" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.23.apk">حمّل التطبيق</a></div>
+   <div class="acts"><a class="btn btn-gold dl" data-asset="apk" download="khadim-alitra.apk" href="khadim-alitra.apk">حمّل التطبيق</a></div>
    <details><summary>طريقة التثبيت</summary><ol><li>افتح الملف بعد اكتمال التنزيل.</li><li>إن ظهرت رسالة الحظر فاضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، ثم «تثبيت».</li><li>من «المزيد» ثم «الأذان» اختر المؤذن، واسمح بالإشعارات، واجعل البطارية «غير مقيّدة».</li></ol></details></article>
   <article class="plat" id="p-ios"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><div><h3>آيفون وآيباد</h3><span class="sub">ثلاث طرق للتثبيت</span></div></div>
    <div class="acts"><a class="btn btn-gold" href="app/">افتح نسخة الآيفون</a><a class="btn btn-line" href="ios.html">كل طرق التثبيت</a></div>
@@ -619,7 +632,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding
 <section class="final"><div class="wrap">
  <h2>ابدأ يومك مع خادم العترة</h2>
  <p>شاركه مع أهلك وأحبتك، فالدال على الخير كفاعله.</p>
- <div class="cta"><a class="btn btn-gold dl auto" data-asset="apk" href="https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.23.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>حمّل لأندرويد</span></a><button class="btn btn-line" id="share" type="button">انسخ رابط الموقع</button></div>
+ <div class="cta"><a class="btn btn-gold dl auto" download="khadim-alitra.apk" href="khadim-alitra.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>حمّل لأندرويد</span></a><button class="btn btn-line" id="share" type="button">انسخ رابط الموقع</button></div>
 </div></section>
 </main>
 
@@ -649,13 +662,14 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding
  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowDown'||k==='ArrowLeft')n=tabs[(i+1)%tabs.length];else if(k==='ArrowUp'||k==='ArrowRight')n=tabs[(i-1+tabs.length)%tabs.length];else if(k==='Home')n=tabs[0];else if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();sel(n,true)}})});
  $('#share').addEventListener('click',function(){var u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('نُسخ رابط الموقع؛ شاركه مع أحبتك')},function(){toast('انسخ الرابط من شريط العنوان')})});
  document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',function(){if(/\.(apk|exe|deb|AppImage)$/.test(a.href))toast('بدأ التنزيل. افتح الملف بعد اكتماله لتثبيته')})});
+ var dc=document.getElementById('dlcopy');if(dc)dc.addEventListener('click',function(){var u='https://alariqyaljryh5-code.github.io/khadim-alitra-site/khadim-alitra.apk';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('نُسخ رابط التحميل المباشر')},function(){toast('انسخ الرابط الظاهر')})});
  /* أحدث إصدار وروابطه */
  fetch('latest.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(!j||!j.v)return;document.querySelectorAll('.v').forEach(function(e){e.textContent=A(j.v)});
-  var f=j.files||{};document.querySelectorAll('[data-asset]').forEach(function(a){var k=a.dataset.asset;if(f[k]&&f[k].url&&!a.classList.contains('auto-set'))a.href=f[k].url});osPick(f)}).catch(function(){osPick({})});
+  var f=j.files||{};document.querySelectorAll('[data-asset]').forEach(function(a){var k=a.dataset.asset;if(f[k]&&f[k].url&&!a.classList.contains('auto-set')&&!a.hasAttribute('download'))a.href=f[k].url});osPick(f)}).catch(function(){osPick({})});
  function osPick(f){var ua=navigator.userAgent||'',os='and';if(/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))os='ios';else if(/Android/.test(ua))os='and';else if(/Windows/.test(ua))os='win';else if(/Linux|X11/.test(ua))os='lin';
   var c=document.getElementById('p-'+os);if(c)c.classList.add('hl');
   var M={ios:['app/','افتح نسخة الآيفون'],win:[(f.exe&&f.exe.url)||$('#p-win .btn').href,'حمّل لويندوز'],lin:['#p-lin','حمّل للينكس']};if(!M[os])return;
-  document.querySelectorAll('a.auto').forEach(function(a){a.classList.add('auto-set');a.href=M[os][0];a.querySelector('span').textContent=M[os][1]})}
+  document.querySelectorAll('a.auto').forEach(function(a){a.classList.add('auto-set');a.removeAttribute('download');a.href=M[os][0];a.querySelector('span').textContent=M[os][1]})}
  /* عدّاد التحميل */
  (function(){var API='https://api.github.com/repos/alariqyaljryh5-code/khadim-alitra-site/releases?per_page=20',KEY='ka-dl-v1';
   function show(c){var tot=c.and+c.win+c.lin;if(!tot)return;$('#dlTotal').textContent=A(tot);$('#dlLabel').textContent='تحميلاً حتى الآن';var sm=$('#dlSum');sm.textContent='حُمِّل '+A(tot)+' مرة حتى الآن';sm.hidden=false;document.querySelectorAll('.cnt[data-p]').forEach(function(e){var n=c[e.dataset.p];e.textContent=n?(A(n)+' تحميلاً'):''})}
