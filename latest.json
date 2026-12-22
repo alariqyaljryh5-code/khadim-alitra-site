@@ -1,30 +1,31 @@
 {
- "v": "6.28",
- "code": 78,
+ "v": "6.29",
+ "code": 79,
  "date": "2026-12-22",
  "notes": [
-  "تبويب «الكتب الأربعة» في المرئيات: شروح الكافي والفقيه والتهذيب والاستبصار"
+  "المكتبة الحسينية: كتب المقتل كاملة والشعر في أهل البيت عبر العصور",
+  "قسم شعراء العصر الحديث"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.28.apk",
-   "sha256": "4ed62db19a6745b1d6c1ab12c5e6e2263f4b29eea6b7a36b86c4705c0c6c51a4",
-   "size": 89238463
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.29.apk",
+   "sha256": "836caf06af8a8dbde2382df0f5c1570d15b2ccb2516192b561a64415f678fbe7",
+   "size": 89819071
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.28.0.exe",
-   "sha256": "a5da7e29da3c6b1b88ac2bf9b192257905d67faa55d444bdf8a8fc72ffe9652d",
-   "size": 207954149
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.29.0.exe",
+   "sha256": "3114b63cde14d67b3b124cf2e02003e49fcc5294c94252b8fea5b30532bb6d4a",
+   "size": 207959472
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.28.0.AppImage",
-   "sha256": "5c5c4d437400d9027c44e3b697c6b1ac2271cfe9bee9172c7a7d330c9e07dfa7",
-   "size": 214027508
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.29.0.AppImage",
+   "sha256": "3f72f3b53eaaaf586f4b1e73a819d3c898d0571103f39a48c2459d02e9f9c52c",
+   "size": 214031827
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.28.0.deb",
-   "sha256": "f36164cdaacdf7da250105a8daeffa608a76d428be03fda1ac54b3680c89c4a4",
-   "size": 188412316
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.29.0.deb",
+   "sha256": "9bac9fafd1a709962eb7fdb4d7dfa34d4f97a5b0c100e9daf871db81f5e3b362",
+   "size": 188420008
   }
  }
 }
