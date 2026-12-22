@@ -87,6 +87,11 @@ for k in order[:LIMIT]:
         nm = k['name']
         E = search(f"شرح اسم الله {nm} سماحة الشيخ", 25) + search(f"اسم الله {nm} أسماء الله الحسنى السيد", 20) + search(f"يا {nm.replace('ال', '', 1) if nm.startswith('ال') else nm} دعاء الجوشن الكبير شرح", 15)
         res = pick(E, asma_test(nm), shia=lambda e, nm=nm: shia_ok(e, nm))
+    elif k['t'] == 'k4':
+        E = []
+        for q in k['q']: E += search(q, 40)
+        nb = lambda e: not re.search(BLOCK, norm((e.get('title') or '') + ' ' + (e.get('channel') or '')).lower())
+        res = pick(E, lambda t, m=k['m']: (2 + (1 if re.search('شرح|درس|دروس|محاضره|الحلقه|حديث', t) else 0)) if re.search(m, t) else 0, maxn=120 if k['k'] == 'k4:kafi' else 60, shia=nb)
     elif k['t'] == 'njgen':
         E = []
         for q in k['q']: E += search(q, 30)
