@@ -114,10 +114,24 @@ def _meta(iid):
         try: return json.loads(get(f'https://archive.org/metadata/{iid}', 40))
         except Exception: time.sleep(3 * (attempt + 1))
     return None
+def _vars(w):
+    v = {w}
+    for x in list(v):
+        if x[:1] in 'اأإآ': v |= {c + x[1:] for c in 'اأإ'}
+        if x.startswith('ال') and len(x) > 3 and x[2:3] in 'اأإ': v |= {'ال' + c + x[3:] for c in 'اأإ'}
+    for x in list(v):
+        if x[-1:] in 'هة': v |= {x[:-1] + 'ه', x[:-1] + 'ة'}
+        if x[-1:] in 'يى': v |= {x[:-1] + 'ي', x[:-1] + 'ى'}
+    return '(' + ' OR '.join(sorted(v)) + ')'
+def _aq(t):
+    if re.search('[a-zA-Z]', t): body = '"' + t + '"'
+    else: body = ' AND '.join(_vars(w) for w in t.split() if len(w) > 1 and w not in ('الشيخ', 'السيد', 'الملا'))
+    body = body or '"' + t + '"'
+    return f'(title:({body}) OR creator:({body}) OR subject:({body})) AND mediatype:(audio)'
 def archive(key, terms, must, limit=ARCH_LIMIT, extra=()):
     """Internet Archive audio items whose title, creator or subject names the speaker/reciter; files are linked, not copied."""
     cands = []
-    qs = [f'(title:("{t}") OR creator:("{t}") OR subject:("{t}")) AND mediatype:(audio)' for t in terms] + list(extra)
+    qs = [_aq(t) for t in terms] + list(extra)
     for q in qs:
         page = 1
         while len(cands) < limit * 2 and page <= 4:
