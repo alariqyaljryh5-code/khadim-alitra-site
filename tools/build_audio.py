@@ -27,8 +27,8 @@ P = [
  R('sanqour','الشيخ محمد صنقور','lect',['محمد صنقور'],['صنقور','sanqoor','sanqour']),
  R('hakim','السيد محمد باقر الحكيم','lect',['محمد باقر الحكيم','شهيد المحراب'],['باقر الحكيم','شهيد المحراب']),
  R('safi','خطب الجمعة من كربلاء','lect',['خطبة الجمعة كربلاء','خطب الجمعة العتبة الحسينية','احمد الصافي','عبد المهدي الكربلائي','خطبة الجمعة الصحن الحسيني'],['خطبه الجمعه','خطب الجمعه','احمد الصافي','عبد المهدي الكربلائي','alkafeel','imamhussain']),
- R('english','محاضرات بالإنجليزية','lect',['Usama Al-Atar','Ammar Nakshawani','Sayed Mahdi Modarresi','Shia lectures','Shia Islam lectures','majlis lecture','Muharram majlis'],['al-atar','nakshawani','modarresi','shia','majlis','muharram','ahlulbayt','imam hussain']),
- R('lectgen','محاضرات ومجالس حسينية','lect',['محاضرات حسينية','مجالس حسينية','محاضرات اسلامية شيعية','مجلس حسيني','محاضرات عاشوراء','محاضرات محرم','حسينية','مجالس عزاء'],['حسيني','حسينيه','شيعه','اهل البيت','ahlulbayt','عاشوراء','محاضرات العلامه','عليه السلام','محرم']),
+ R('english','محاضرات بالإنجليزية','lect',['Usama Al-Atar','Ammar Nakshawani','Sayed Mahdi Modarresi','Shia lectures','Shia Islam lectures','majlis lecture','Muharram majlis'],['al-atar','nakshawani','modarresi','shia','majlis','muharram','ahlulbayt','imam hussain','karbala','husayn','hussain']),
+ R('lectgen','محاضرات ومجالس حسينية','lect',['محاضرات حسينية','مجالس حسينية','محاضرات اسلامية شيعية','مجلس حسيني','محاضرات عاشوراء','محاضرات محرم','حسينية','مجالس عزاء'],['حسيني','حسينيه','شيعه','اهل البيت','ahlulbayt','عاشوراء','محاضرات العلامه','عليه السلام','محرم','الحسين','الزهراء','المهدي','مقتل','الليله']),
  R('basim','باسم الكربلائي','qas',['باسم الكربلائي','Basim Karbalaei','Bassem Karbalaei','Basem al-Karbalayi'],['باسم الكربلائي','basim','bassem','basem','bassim']),
  R('jalil','جليل الكربلائي','qas',['جليل الكربلائي']),
  R('akraf','حسين الأكرف','qas',['حسين الاكرف','Hussain Akraf'],['الاكرف','akraf']),
@@ -83,7 +83,7 @@ seen_feed = set(); seen_ep = set(); log = []; spill = {'lect': [], 'qas': [], 'd
 def itunes(term, c):
     for attempt in range(4):
         try:
-            return json.loads(get('https://itunes.apple.com/search?' + urllib.parse.urlencode({'media': 'podcast', 'term': term, 'limit': 50, 'country': c})))
+            return json.loads(get('https://itunes.apple.com/search?' + urllib.parse.urlencode({'media': 'podcast', 'term': term, 'limit': 200, 'country': c})))
         except Exception as e:
             if '429' in str(e) or '403' in str(e): time.sleep(25 * (attempt + 1)); continue
             log.append(f'search fail {term} {c} {e}'); return None
@@ -102,55 +102,75 @@ def read_feed(key, f, cn, an, art):
         if not t or re.search(BLOCK, norm(t)) or u in seen_ep: continue
         seen_ep.add(u)
         eps.append([t[:160], u, dur(it.findtext('itunes:duration', default='', namespaces=NS)), (it.findtext('pubDate') or '')[:16]])
-        if len(eps) >= 300: break
+        if len(eps) >= 1000: break
     if eps:
         log.append(f'ok {key} | {cn} | {an} | {len(eps)}')
         return {'t': cn[:120], 'a': an[:80], 'img': art, 'feed': f, 'eps': eps}
     log.append(f'empty {key} | {cn}'); return None
-def archive(key, terms, must, limit=30):
-    """Internet Archive audio items whose title or creator names the speaker/reciter; files are linked, not copied."""
+from concurrent.futures import ThreadPoolExecutor
+ARCH_LIMIT = int(os.environ.get('ARCH_LIMIT', '160'))
+def _meta(iid):
+    for attempt in range(3):
+        try: return json.loads(get(f'https://archive.org/metadata/{iid}', 40))
+        except Exception: time.sleep(3 * (attempt + 1))
+    return None
+def archive(key, terms, must, limit=ARCH_LIMIT, extra=()):
+    """Internet Archive audio items whose title, creator or subject names the speaker/reciter; files are linked, not copied."""
+    cands = []
+    qs = [f'(title:("{t}") OR creator:("{t}") OR subject:("{t}")) AND mediatype:(audio)' for t in terms] + list(extra)
+    for q in qs:
+        page = 1
+        while len(cands) < limit * 2 and page <= 4:
+            try:
+                j = json.loads(get('https://archive.org/advancedsearch.php?' + urllib.parse.urlencode([('q', q), ('fl[]', 'identifier'), ('fl[]', 'title'), ('fl[]', 'creator'), ('sort[]', 'downloads desc'), ('rows', 250), ('page', page), ('output', 'json')]), 60))
+            except Exception as e: log.append(f'archive search fail {q[:60]} {e}'); break
+            docs = j.get('response', {}).get('docs', []); tot = j.get('response', {}).get('numFound', 0)
+            if page == 1: log.append(f'archive {key} {q[:70]}: {tot}')
+            for d in docs:
+                iid = d.get('identifier'); tt = d.get('title') or ''; cr = d.get('creator') or ''
+                if isinstance(tt, list): tt = ' '.join(tt)
+                if isinstance(cr, list): cr = ' '.join(cr)
+                if not iid or iid in seen_item: continue
+                n = norm(tt + ' ' + cr)
+                if re.search(BLOCK, n) or not any(norm(m) in n for m in must): continue
+                seen_item.add(iid); cands.append((iid, tt, cr))
+            if len(docs) < 250: break
+            page += 1
+    cands = cands[:limit]
+    with ThreadPoolExecutor(8) as ex: metas = list(ex.map(lambda c: _meta(c[0]), cands))
     pods = []
-    for term in terms:
-        q = f'(title:("{term}") OR creator:("{term}")) AND mediatype:(audio)'
-        try:
-            j = json.loads(get('https://archive.org/advancedsearch.php?' + urllib.parse.urlencode([('q', q), ('fl[]', 'identifier'), ('fl[]', 'title'), ('fl[]', 'creator'), ('fl[]', 'downloads'), ('sort[]', 'downloads desc'), ('rows', 100), ('output', 'json')]), 40))
-        except Exception as e: log.append(f'archive search fail {term} {e}'); continue
-        docs = j.get('response', {}).get('docs', [])
-        log.append(f'archive {term}: {len(docs)}')
-        for d in docs:
-            if len(pods) >= limit: break
-            iid = d.get('identifier'); tt = d.get('title') or ''; cr = d.get('creator') or ''
-            if isinstance(tt, list): tt = ' '.join(tt)
-            if isinstance(cr, list): cr = ' '.join(cr)
-            if not iid or iid in seen_item: continue
-            n = norm(tt + ' ' + cr)
-            if re.search(BLOCK, n) or not any(norm(m) in n for m in must): continue
-            seen_item.add(iid)
-            try: m = json.loads(get(f'https://archive.org/metadata/{iid}', 40))
-            except Exception as e: log.append(f'archive meta fail {iid} {e}'); continue
-            files = m.get('files', []); stems = {}
-            for fl in files:
-                nm = fl.get('name') or ''
-                if not re.search(r'\.mp3$', nm, re.I): continue
-                st_ = re.sub(r'(_64kb|_vbr)?\.mp3$', '', nm, flags=re.I)
-                if st_ in stems and fl.get('source') != 'original': continue
-                stems[st_] = fl
-            eps = []
-            for st_, fl in sorted(stems.items(), key=lambda kv: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', kv[0])]):
-                t = fix((fl.get('title') or os.path.basename(st_)).replace('_', ' '), fix(tt), len(eps))
-                if re.search(BLOCK, norm(t)): continue
-                u = f'https://archive.org/download/{iid}/' + urllib.parse.quote(fl['name'])
-                if u in seen_ep: continue
-                seen_ep.add(u)
-                try: ln = int(float(fl.get('length') or 0)) if ':' not in str(fl.get('length', '')) else dur(fl['length'])
-                except Exception: ln = 0
-                eps.append([t[:160], u, ln, ''])
-                if len(eps) >= 300: break
-            if eps:
-                pods.append({'t': fix(tt)[:120], 'a': cr[:80] or 'أرشيف الإنترنت', 'img': f'https://archive.org/services/img/{iid}', 'feed': f'https://archive.org/details/{iid}', 'eps': eps})
-                log.append(f'ok-archive {key} | {tt[:60]} | {len(eps)}')
-            time.sleep(0.6)
+    for (iid, tt, cr), m in zip(cands, metas):
+        if not m: log.append(f'archive meta fail {iid}'); continue
+        stems = {}
+        for fl in m.get('files', []):
+            nm = fl.get('name') or ''
+            if not re.search(r'\.(mp3|m4a|ogg)$', nm, re.I): continue
+            st_ = re.sub(r'(_64kb|_vbr)?\.(mp3|m4a|ogg)$', '', nm, flags=re.I)
+            if st_ in stems and (fl.get('source') != 'original' or not nm.lower().endswith('.mp3')): continue
+            if st_ in stems and stems[st_]['name'].lower().endswith('.mp3') and not nm.lower().endswith('.mp3'): continue
+            stems[st_] = fl
+        eps = []
+        for st_, fl in sorted(stems.items(), key=lambda kv: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', kv[0])]):
+            t = fix((fl.get('title') or os.path.basename(st_)).replace('_', ' '), fix(tt), len(eps))
+            if re.search(BLOCK, norm(t)): continue
+            u = f'https://archive.org/download/{iid}/' + urllib.parse.quote(fl['name'])
+            if u in seen_ep: continue
+            seen_ep.add(u)
+            try: ln = dur(fl['length']) if ':' in str(fl.get('length', '')) else int(float(fl.get('length') or 0))
+            except Exception: ln = 0
+            eps.append([t[:160], u, ln, ''])
+            if len(eps) >= 1500: break
+        if eps:
+            pods.append({'t': fix(tt)[:120], 'a': cr[:80] or 'أرشيف الإنترنت', 'img': f'https://archive.org/services/img/{iid}', 'feed': f'https://archive.org/details/{iid}', 'eps': eps})
+    log.append(f'ok-archive {key} | {len(pods)} items | {sum(len(p["eps"]) for p in pods)} eps')
     return pods
+EXTRA = {
+ 'latmiya': ['title:(لطمية OR لطميات OR لطمیه OR نعي OR نعاوي OR قصيدة حسينية OR قصائد حسينية OR رادود OR موكب) AND mediatype:(audio)', 'subject:(لطميات OR latmiyat OR noha OR nauha OR latmiya) AND mediatype:(audio)', 'title:(latmiya OR latmiyat OR latmya) AND mediatype:(audio)'],
+ 'lectgen': ['title:(محاضرة OR محاضرات OR مجلس OR مجالس) AND title:(الحسين OR حسينية OR عاشوراء OR محرم OR "عليه السلام" OR "أهل البيت" OR الزهراء OR المهدي) AND mediatype:(audio)', 'title:(خطيب حسيني OR "الليلة الأولى" OR "ليلة العاشر" OR "مقتل الحسين") AND mediatype:(audio)'],
+ 'english': ['title:(majlis OR lecture OR muharram) AND title:(hussain OR husayn OR ahlulbayt OR karbala OR imam) AND mediatype:(audio)'],
+ 'duas': ['title:(دعاء OR مناجاة) AND title:(الصباح OR "أبي حمزة" OR الافتتاح OR عرفة OR التوسل OR الجوشن OR السمات OR المجير OR العديلة OR يستشير OR الفرج OR "الامام زين العابدين" OR "علي بن الحسين") AND mediatype:(audio)'],
+ 'ziyarat': ['title:(زيارة) AND title:(الحسين OR العباس OR الجامعة OR وارث OR "أمين الله" OR الأربعين OR الناحية OR "الإمام" OR علي OR الكاظم OR الرضا OR العسكريين OR "آل ياسين") AND mediatype:(audio)'],
+}
 groups = {}
 for key, name, kind, terms, must in P:
     feeds = []
@@ -168,8 +188,8 @@ for key, name, kind, terms, must in P:
                 if any(norm(m) in n for m in must): seen_feed.add(f); feeds.append(info)
                 elif any(g in n for g in GEN[kind]): seen_feed.add(f); spill[kind].append(info); log.append('spill ' + nm)
             time.sleep(3.2)
-    pods = [p for p in (read_feed(key, *fd) for fd in feeds[:10]) if p]
-    pods += archive(key, terms, must)
+    pods = [p for p in (read_feed(key, *fd) for fd in feeds[:25]) if p]
+    pods += archive(key, terms, must, extra=EXTRA.get(key, ()))
     groups[key] = {'k': key, 'n': name, 'kind': kind, 'pods': pods}
 for kind, gk in (('lect', 'lectgen'), ('qas', 'latmiya'), ('dua', 'duas')):
     for fd in spill[kind][:20]:
@@ -183,6 +203,21 @@ for key, name, kind, terms, must in P:
         if p['eps']: keep.append(p)
     g['pods'] = sorted(keep, key=lambda p: -len(p['eps']))
     if g['pods']: out[kind].append({'k': g['k'], 'n': g['n'], 'pods': g['pods']})
+try: prev = json.load(open('audio.json', encoding='utf-8'))
+except Exception: prev = {}
+have = {e[1] for k in ('lect', 'qas', 'dua') for g in out[k] for p in g['pods'] for e in p['eps']}
+for k in ('lect', 'qas', 'dua'):
+    cur = {g['k']: g for g in out[k]}; valid = {x[0] for x in P if x[2] == k}
+    for g in prev.get(k, []):
+        if g['k'] not in valid: continue
+        for p in g['pods']:
+            if re.search(BLOCK, norm(p['t'] + ' ' + p['a'])): continue
+            eps = [e for e in p['eps'] if e[1] not in have and not re.search(BLOCK, norm(e[0]))]
+            if not eps: continue
+            have.update(e[1] for e in eps)
+            if g['k'] not in cur: cur[g['k']] = {'k': g['k'], 'n': next(x[1] for x in P if x[0] == g['k']), 'pods': []}; out[k].append(cur[g['k']])
+            cur[g['k']]['pods'].append(dict(p, eps=eps))
+    order = [x[0] for x in P]; out[k].sort(key=lambda g: order.index(g['k']))
 json.dump(out, open('audio.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 open('audio_log.txt', 'w', encoding='utf-8').write('\n'.join(log))
 print('\n'.join(l for l in log if l.startswith(('ok', 'empty', 'feed fail', 'archive'))))

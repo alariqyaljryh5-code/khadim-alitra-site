@@ -7,7 +7,7 @@ concurrency: { group: audio, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/build_audio.py
