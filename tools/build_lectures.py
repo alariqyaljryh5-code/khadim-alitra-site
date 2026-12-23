@@ -94,11 +94,11 @@ for k in order[:LIMIT]:
         nb = lambda e: not re.search(BLOCK, norm((e.get('title') or '') + ' ' + (e.get('channel') or '')).lower())
         def tjt(t, m=k['m']):
             if not re.search(m, t) or not re.search('تجويد|التجويد|احكام|حكم|شرح|درس|تعلم|قاعده|مخارج|صفات|الوقف|المد', t): return 0
-            if re.search('اغنيه|موسيقى|مسلسل|ضحك|مقلب', t): return 0
+            if re.search('اغنيه|موسيقى|مسلسل|ضحك|مقلب', t) or re.search(r'ورش|قالون|شعبه|الدوري|السوسي|البزي|قنبل|حمزه والكسائي|القراءات العشر|الخط المرجعي|المتصل بامام الزمان|[\U0001F300-\U0001FAFF]', t): return 0
             sc = 2 + (1 if re.search('شرح|درس|الحلقه', t) else 0)
             if re.search(MARK + '|العتبه|دار القران|المجمع العلمي للقران|الحسيني|العباسي', t): sc += 2
             return sc
-        res = pick(E, tjt, maxn=10, shia=nb)
+        res = pick(E, tjt, maxn=10, shia=lambda e: nb(e) and not re.search(r'ورش|قالون|شعبه|الدوري|السوسي|البزي|قنبل|حمزه والكسائي|القراءات العشر|الخط المرجعي|المتصل بامام الزمان|[\U0001F300-\U0001FAFF]', norm((e.get('title') or '') + ' ' + (e.get('channel') or ''))))
     elif k['t'] == 'poet':
         E = []
         for q in k['q']: E += search(q, 30)
