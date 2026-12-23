@@ -1,16 +1,18 @@
-name: Build audio library (review)
+name: Update audio index
 on:
-  workflow_dispatch: {}
-  push: { branches: [main], paths: [tools/build_audio.py] }
+  schedule: [{ cron: '41 3 * * *' }]
+  workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: audio, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/build_audio.py | tee audio-report.txt
+      - run: python3 tools/build_audio.py
       - run: |
-          git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
-          git checkout -q -B audio-review
-          git add -f audio.json audio-report.txt && git commit -qm "Audio library for review" && git push -qf origin audio-review
+          if [ -n "$(git status --porcelain audio.json audio_log.txt)" ]; then
+            git config user.name "Khadim Alitra"; git config user.email "noreply@anthropic.com"
+            git add audio.json audio_log.txt && git commit -qm "Update audio index" && git pull -q --rebase && git push -q
+          fi
