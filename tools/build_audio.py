@@ -42,11 +42,17 @@ seen_feed = set(); seen_ep = set(); log = []
 for key, name, kind, terms, must in P:
     feeds = []
     for term in terms:
-        for c in ('iq', 'us', 'bh', 'lb'):
-            try:
-                j = json.loads(get('https://itunes.apple.com/search?' + urllib.parse.urlencode({'media': 'podcast', 'term': term, 'limit': 50, 'country': c})))
-            except Exception as e:
-                log.append(f'search fail {term} {c} {e}'); continue
+        for c in ('us', 'iq'):
+            j = None
+            for attempt in range(4):
+                try:
+                    j = json.loads(get('https://itunes.apple.com/search?' + urllib.parse.urlencode({'media': 'podcast', 'term': term, 'limit': 50, 'country': c}))); break
+                except Exception as e:
+                    if '429' in str(e) or '403' in str(e): time.sleep(25 * (attempt + 1)); continue
+                    log.append(f'search fail {term} {c} {e}'); break
+            if j is None:
+                log.append(f'search gave up {term} {c}'); continue
+            log.append(f'search {term} {c}: {j.get("resultCount", 0)} results, names: ' + ' ; '.join(((r.get('collectionName') or '')[:40]) for r in j.get('results', [])[:6]))
             for r in j.get('results', []):
                 f = r.get('feedUrl'); nm = (r.get('collectionName') or '') + ' ' + (r.get('artistName') or '')
                 if not f or f in seen_feed: continue
@@ -54,7 +60,7 @@ for key, name, kind, terms, must in P:
                 if not any(norm(m) in n for m in must): continue
                 if re.search(BLOCK, n): log.append('blocked ' + nm); continue
                 seen_feed.add(f); feeds.append((f, r.get('collectionName') or '', r.get('artistName') or '', r.get('artworkUrl600') or r.get('artworkUrl100') or ''))
-            time.sleep(1.2)
+            time.sleep(4.5)
     group = {'k': key, 'n': name, 'pods': []}
     for f, cn, an, art in feeds[:8]:
         try:
