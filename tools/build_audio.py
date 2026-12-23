@@ -5,7 +5,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (KhadimAlitra audio index; +https://alariqyaljr
 DI = re.compile('[\u064B-\u0652\u0670\u0640]')
 def norm(t):
     t = DI.sub('', t or ''); t = re.sub('[أإآ]', 'ا', t); t = t.replace('ة', 'ه').replace('ى', 'ي'); return t.lower()
-BLOCK = r'عزام|الدوله الاسلاميه|دوله الاسلام|المجاهد|الجهاد|جهادي|فك الله اسره|مجموعه الانصار|ابو قدامه|ابي محمد الانصاري|اهل السنه والجماعه|القاعده|داعش|\bisis\b|خلافه|الحرم المكي|الحرم المدني|المسجد الحرام|ربيع الفردوس|مقاتلي|ابو بكر البغدادي|العدناني|الزرقاوي|بن لادن|الظواهري|منتديات الفلوجه|السلفيه|سلفي|رضي الله عنه|رضي الله عنها|رضي الله عنهم|الالباني|ابن عثيمين|الفوزان|الطريفي|المنجد|الشنقيطي|ابن القيم|صحيح البخاري|صحيح مسلم|khwab|madina|rauza|nabwi|tamilbayans|haram forum|taha momin|habeebiya|rasool|مهرجان|مزيكا|اغنيه|اغاني|mazika|mhrgn|دي جي|\bdj\b|شعبي|sha3by|متصوفه|القران الكريم كامل|القران كامل|القران الكريم كاملا|mp3 quran|الدوسري|العجمي|فارس عباد|الشاطري|ياسر الحبيب|yasser al-habib|فدك تي في|fadak tv|رسلان|الحوالي|بن حمود|ابن قدامه|بدايه المجتهد|ابن رجب|ابن رشد|فواز الكعبي|fawaz|اضواء البيان|سيف الكعبي|فتحي الصافي|حيدري|حيدرى|haidari|haydari|احمد الكاتب|alkatib|bukhari|بخاري|riyadul|kamani|deobandi|mufti|صرخي|صرخى|sarkhi|ما ?قبل المهد|اللهياري|allahyari|يهاجم|الخط المرجعي|اليماني|احمد الحسن|حسن فرحان|المالكي|السلفي|ابن تيميه|عثيمين|ابن باز|العريفي|الحويني|محمد حسان|موسيقى|music|remix|ريمكس'
+BLOCK = r'fawaidalqasim|عبد المحسن القاسم|العدني|مسجد الرشاد|العفاسي|afasy|alafasy|onlymp|السديس|الشريم|المعيقلي|ماهر المعيقلي|عزام|الدوله الاسلاميه|دوله الاسلام|المجاهد|الجهاد|جهادي|فك الله اسره|مجموعه الانصار|ابو قدامه|ابي محمد الانصاري|اهل السنه والجماعه|القاعده|داعش|\bisis\b|خلافه|الحرم المكي|الحرم المدني|المسجد الحرام|ربيع الفردوس|مقاتلي|ابو بكر البغدادي|العدناني|الزرقاوي|بن لادن|الظواهري|منتديات الفلوجه|السلفيه|سلفي|رضي الله عنه|رضي الله عنها|رضي الله عنهم|الالباني|ابن عثيمين|الفوزان|الطريفي|المنجد|الشنقيطي|ابن القيم|صحيح البخاري|صحيح مسلم|khwab|madina|rauza|nabwi|tamilbayans|haram forum|taha momin|habeebiya|rasool|مهرجان|مزيكا|اغنيه|اغاني|mazika|mhrgn|دي جي|\bdj\b|شعبي|sha3by|متصوفه|القران الكريم كامل|القران كامل|القران الكريم كاملا|mp3 quran|الدوسري|العجمي|فارس عباد|الشاطري|ياسر الحبيب|yasser al-habib|فدك تي في|fadak tv|رسلان|الحوالي|بن حمود|ابن قدامه|بدايه المجتهد|ابن رجب|ابن رشد|فواز الكعبي|fawaz|اضواء البيان|سيف الكعبي|فتحي الصافي|حيدري|حيدرى|haidari|haydari|احمد الكاتب|alkatib|bukhari|بخاري|riyadul|kamani|deobandi|mufti|صرخي|صرخى|sarkhi|ما ?قبل المهد|اللهياري|allahyari|يهاجم|الخط المرجعي|اليماني|احمد الحسن|حسن فرحان|المالكي|السلفي|ابن تيميه|عثيمين|ابن باز|العريفي|الحويني|محمد حسان|موسيقى|music|remix|ريمكس'
 # key, display name, kind (lect|qas), search terms, words that must appear in podcast/item title or artist (normalized, any)
 def R(key, name, kind, terms, must=None): return (key, name, kind, terms, must or terms)
 P = [
@@ -28,7 +28,7 @@ P = [
  R('hakim','السيد محمد باقر الحكيم','lect',['محمد باقر الحكيم','شهيد المحراب'],['باقر الحكيم','شهيد المحراب']),
  R('safi','خطب الجمعة من كربلاء','lect',['خطبة الجمعة كربلاء','خطب الجمعة العتبة الحسينية','احمد الصافي','عبد المهدي الكربلائي','خطبة الجمعة الصحن الحسيني'],['احمد الصافي','احمد الصاقي','عبد المهدي الكربلائي','كربلاء','العتبه الحسينيه','العتبه العباسيه','alkafeel','imamhussain']),
  R('english','محاضرات بالإنجليزية','lect',['Usama Al-Atar','Ammar Nakshawani','Sayed Mahdi Modarresi','Shia lectures','Shia Islam lectures','majlis lecture','Muharram majlis'],['al-atar','nakshawani','modarresi','shia','majlis','muharram','ahlulbayt','imam hussain','karbala','husayn','hussain']),
- R('lectgen','محاضرات ومجالس حسينية','lect',['محاضرات حسينية','مجالس حسينية','محاضرات اسلامية شيعية','مجلس حسيني','محاضرات عاشوراء','محاضرات محرم','حسينية','مجالس عزاء'],['حسيني','حسينيه','شيعه','اهل البيت','ahlulbayt','عاشوراء','محاضرات العلامه','عليه السلام','محرم','الحسين','الزهراء','المهدي','مقتل','الليله']),
+ R('lectgen','محاضرات ومجالس حسينية','lect',['محاضرات حسينية','مجالس حسينية','محاضرات اسلامية شيعية','مجلس حسيني','محاضرات عاشوراء','محاضرات محرم','حسينية','مجالس عزاء'],['حسيني','حسينيه','شيعه','اهل البيت','ahlulbayt','عاشوراء','محاضرات العلامه','عليهم السلام','الامام الحسين','الزهراء','مقتل الحسين']),
  R('basim','باسم الكربلائي','qas',['باسم الكربلائي','Basim Karbalaei','Bassem Karbalaei','Basem al-Karbalayi'],['باسم الكربلائي','basim','bassem','basem','bassim']),
  R('jalil','جليل الكربلائي','qas',['جليل الكربلائي']),
  R('akraf','حسين الأكرف','qas',['حسين الاكرف','Hussain Akraf'],['حسين الاكرف','akraf']),
@@ -58,7 +58,7 @@ P = [
  R('duas','أدعية متنوعة','dua',['دعاء الصباح','دعاء ابي حمزة الثمالي','دعاء الافتتاح','دعاء عرفة','دعاء التوسل','دعاء الجوشن الكبير','دعاء السمات','مناجاة امير المؤمنين','المناجاة الخمس عشرة','ادعية شيعية'],['دعاء الصباح','ابي حمزه','ابو حمزه','الافتتاح','عرفه','التوسل','الجوشن','السمات','مناجاه','المناجاه','ادعيه شيعيه','munajat','ادعيه اهل البيت']),
  R('sahifa','الصحيفة السجادية','dua',['الصحيفة السجادية','Sahifa Sajjadiya'],['الصحيفه السجاديه','sahifa','sajjad']),
 ]
-GEN = {'dua': ['زياره','زيارات','مناجاه','كميل','الندبه','ziyarat','ادعيه شيعيه','اهل البيت'], 'lect': ['حسيني','حسينيه','شيعه','اهل البيت','عاشوراء','عليه السلام','ahlulbayt','majlis'], 'qas': ['لطمي','نعي','نوحه','رواديد','رادود','عزاء','ya hussain','يا حسين','latmi','حسينيات']}
+GEN = {'dua': ['زياره','زيارات','كميل','الندبه','ziyarat','ادعيه شيعيه','اهل البيت'], 'lect': ['حسيني','حسينيه','شيعه','اهل البيت','عاشوراء','عليهم السلام','ahlulbayt'], 'qas': ['لطمي','نعي','نوحه','رواديد','رادود','عزاء','ya hussain','يا حسين','latmi','حسينيات']}
 MOJI = re.compile('[ÃÇÈÉÊÌÍÎÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþ]{3,}')
 def fix(t, pt='', i=0):
     t = (t or '').strip()
@@ -68,6 +68,13 @@ def fix(t, pt='', i=0):
     t = re.sub(r'(www\.)?[\w.-]+\.(com|net|org)\S*', '', t).replace('()', '').strip(' -|_(')
     bad = len(t) < 5 or re.fullmatch(r'(track)?[\s\d_.-]*(track\s*\d+)?', t, re.I) or (re.search('[\u0600-\u06FF]', pt) and not re.search('[\u0600-\u06FF]', t) and not re.search(r'[a-z]{3,}\s+[a-z]{3,}', t, re.I))
     return (f'{pt} — {i + 1}' if bad and pt else t)[:160]
+
+GENERIC = {'lectgen', 'latmiya', 'english', 'duas', 'ziyarat', 'kumayl', 'ashura_z', 'nudba', 'sahifa'}
+SHIA_AR = r'لطمي|زيارات|ادعيه وزيارات|دعاء الصباح كامل|علي الكعبي|ميثم التمار|الحلواجي|اباذر|حسين|الزهراء|فاطمه|زينب|العباس|كربلاء|عاشوراء|اهل البيت|موكب|رادود|الرادود|ماتم|ماتم|حسيني|حسينيه|عليهم السلام|عليها السلام|ام البنين|المعصوم|الائمه|امير المؤمنين|علي بن ابي طالب|ال محمد|الحجه|المهدي عج|عجل الله|الكاظم|الرضا|الجواد|الهادي|العسكري|السجاد|الصادق|الباقر|كميل|الندبه|العهد|السمات|الجوشن|ابي حمزه|الافتتاح|الصحيفه|زياره عاشوراء|زياره الاربعين|زياره وارث|الجامعه الكبيره|ملا |الملا|الشيخ احمد الساعي|الدمستاني|ahlulbayt|ahl al-bayt|hussain|husayn|husain|karbala|shia|nakshawani|modarresi|qazwini|al-atar|zainab|zahra|abbas|sakina|thaqlain|hujjah|kumayl|kumail|nudba|ziyarat|ziarat|latmiy|ya ali|imam ali|imam reza|imam jawad|imam mahdi|baqi|masumah|ummul|bint asad|hakima'
+SUNNI = r'رضي|صلى الله عليه وسلم|ﷺ|\bra\b|r\.a|sayyiduna|sayyidina|tariq jameel|abdal hakim|limbada|kekir|bayan|المدخلي|ابي شجاع|المشايخ|يصام|مجلس ذكر وعلم|الشعال|عبد الرزاق البدر|الحبيشي|البوري|korea|كوريا|متحف|differential|geometry|tensor|rfe/rl|markets|morning majlis|نعيمه|بلكبير|علينا ان نعي|الجنازه|بماذا ندعو|الجواب|مجلس سماع|عقد اللول|الموقع الرسمي للشيخ عب|محمد كمال|اهل الحديث|المنذري'
+def gen_ok(key, txt):
+    if key not in GENERIC: return True
+    return bool(re.search(SHIA_AR, txt)) and not re.search(SUNNI, txt)
 def get(url, t=25):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=t) as r: return r.read()
@@ -180,7 +187,7 @@ def archive(key, terms, must, limit=ARCH_LIMIT, extra=()):
     return pods
 EXTRA = {
  'latmiya': ['title:(لطمية OR لطميات OR لطمیه OR نعي OR نعاوي OR قصيدة حسينية OR قصائد حسينية OR رادود OR موكب) AND mediatype:(audio)', 'subject:(لطميات OR latmiyat OR noha OR nauha OR latmiya) AND mediatype:(audio)', 'title:(latmiya OR latmiyat OR latmya) AND mediatype:(audio)'],
- 'lectgen': ['title:(محاضرة OR محاضرات OR مجلس OR مجالس) AND title:(الحسين OR حسينية OR عاشوراء OR محرم OR "عليه السلام" OR "أهل البيت" OR الزهراء OR المهدي) AND mediatype:(audio)', 'title:(خطيب حسيني OR "الليلة الأولى" OR "ليلة العاشر" OR "مقتل الحسين") AND mediatype:(audio)'],
+ 'lectgen': ['title:(محاضرة OR محاضرات OR مجلس OR مجالس) AND title:(حسينية OR عاشوراء OR "الإمام الحسين" OR "أهل البيت" OR الزهراء OR "عليهم السلام") AND mediatype:(audio)', 'title:(خطيب حسيني OR "الليلة الأولى" OR "ليلة العاشر" OR "مقتل الحسين") AND mediatype:(audio)'],
  'english': ['title:(majlis OR lecture OR muharram) AND title:(hussain OR husayn OR ahlulbayt OR karbala OR imam) AND mediatype:(audio)'],
  'duas': ['title:(دعاء OR مناجاة) AND title:(الصباح OR "أبي حمزة" OR الافتتاح OR عرفة OR التوسل OR الجوشن OR السمات OR المجير OR العديلة OR يستشير OR الفرج OR "الامام زين العابدين" OR "علي بن الحسين") AND mediatype:(audio)'],
  'ziyarat': ['title:(زيارة) AND title:(الحسين OR العباس OR الجامعة OR وارث OR "أمين الله" OR الأربعين OR الناحية OR "الإمام" OR علي OR الكاظم OR الرضا OR العسكريين OR "آل ياسين") AND mediatype:(audio)'],
@@ -212,6 +219,7 @@ for kind, gk in (('lect', 'lectgen'), ('qas', 'latmiya'), ('dua', 'duas')):
 for key, name, kind, terms, must in P:
     g = groups[key]; seen_g = set(); keep = []
     for p in g['pods']:
+        if not gen_ok(key, norm(p['t'] + ' ' + p['a'] + ' ' + ' '.join(e[0] for e in p['eps'][:3]))): continue
         if kind == 'lect' and re.search('لطمي|رادود|قصيد|الملا ', norm(p['t'])): continue
         p['eps'] = [e for e in p['eps'] if not (re.sub(r'\W+', '', norm(e[0])) in seen_g or seen_g.add(re.sub(r'\W+', '', norm(e[0]))))]
         if p['eps']: keep.append(p)
