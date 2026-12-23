@@ -5,7 +5,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (KhadimAlitra audio index; +https://alariqyaljr
 DI = re.compile('[\u064B-\u0652\u0670\u0640]')
 def norm(t):
     t = DI.sub('', t or ''); t = re.sub('[أإآ]', 'ا', t); t = t.replace('ة', 'ه').replace('ى', 'ي'); return t.lower()
-BLOCK = r'ياسر الحبيب|yasser al-habib|فدك تي في|fadak tv|رسلان|الحوالي|بن حمود|ابن قدامه|بدايه المجتهد|ابن رجب|ابن رشد|فواز الكعبي|fawaz|اضواء البيان|سيف الكعبي|فتحي الصافي|حيدري|حيدرى|haidari|haydari|احمد الكاتب|alkatib|bukhari|بخاري|riyadul|kamani|deobandi|mufti|صرخي|صرخى|sarkhi|ما ?قبل المهد|اللهياري|allahyari|يهاجم|الخط المرجعي|اليماني|احمد الحسن|حسن فرحان|المالكي|السلفي|ابن تيميه|عثيمين|ابن باز|العريفي|الحويني|محمد حسان|موسيقى|music|remix|ريمكس'
+BLOCK = r'khwab|madina|rauza|nabwi|tamilbayans|haram forum|taha momin|habeebiya|rasool|مهرجان|مزيكا|اغنيه|اغاني|mazika|mhrgn|دي جي|\bdj\b|شعبي|sha3by|متصوفه|القران الكريم كامل|القران كامل|القران الكريم كاملا|mp3 quran|الدوسري|العجمي|فارس عباد|الشاطري|ياسر الحبيب|yasser al-habib|فدك تي في|fadak tv|رسلان|الحوالي|بن حمود|ابن قدامه|بدايه المجتهد|ابن رجب|ابن رشد|فواز الكعبي|fawaz|اضواء البيان|سيف الكعبي|فتحي الصافي|حيدري|حيدرى|haidari|haydari|احمد الكاتب|alkatib|bukhari|بخاري|riyadul|kamani|deobandi|mufti|صرخي|صرخى|sarkhi|ما ?قبل المهد|اللهياري|allahyari|يهاجم|الخط المرجعي|اليماني|احمد الحسن|حسن فرحان|المالكي|السلفي|ابن تيميه|عثيمين|ابن باز|العريفي|الحويني|محمد حسان|موسيقى|music|remix|ريمكس'
 # key, display name, kind (lect|qas), search terms, words that must appear in podcast/item title or artist (normalized, any)
 def R(key, name, kind, terms, must=None): return (key, name, kind, terms, must or terms)
 P = [
@@ -178,6 +178,7 @@ for kind, gk in (('lect', 'lectgen'), ('qas', 'latmiya'), ('dua', 'duas')):
 for key, name, kind, terms, must in P:
     g = groups[key]; seen_g = set(); keep = []
     for p in g['pods']:
+        if kind == 'lect' and re.search('لطمي|رادود|قصيد|الملا ', norm(p['t'])): continue
         p['eps'] = [e for e in p['eps'] if not (re.sub(r'\W+', '', norm(e[0])) in seen_g or seen_g.add(re.sub(r'\W+', '', norm(e[0]))))]
         if p['eps']: keep.append(p)
     g['pods'] = sorted(keep, key=lambda p: -len(p['eps']))
