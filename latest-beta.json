@@ -1,30 +1,30 @@
 {
- "v": "6.30",
- "code": 80,
- "date": "2026-12-22",
+ "v": "6.31",
+ "code": 81,
+ "date": "2026-12-23",
  "notes": [
-  "حذف مقاطع الصرخي والمقاطع المسيئة للمرجعية من المرئيات"
+  "تبويب «أحكام التلاوة» في المرئيات: دروس التجويد مرتبة كمنهج"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.30.apk",
-   "sha256": "ca3db61bd8e3623d45c82f936b5c95087cd74b68af0865317b5965e0fb67d23a",
-   "size": 89820235
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.31.apk",
+   "sha256": "3aae5adc9a164f0388b9ba6ca9c2984e690ca8162d8a53d25d7dc641a3c9e271",
+   "size": 89823727
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.30.0.exe",
-   "sha256": "435b3446c205512c8a17ec05a52eb55e39fa6eea600d22143bf2977cb22dbc5c",
-   "size": 207959171
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.31.0.exe",
+   "sha256": "76b6a5d49c8a6572bcef3af8492de019de203ade720cea3f25881febc4f038eb",
+   "size": 207960023
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.30.0.AppImage",
-   "sha256": "a81a54df88bafe5afe2a09216e0536e66e6565544ed0b302257ab42e38852f77",
-   "size": 214031270
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.31.0.AppImage",
+   "sha256": "b1b966a31a0b18e18a69c6b0d2c568bbffea76ca09c8af2cfea4c6d4fe68e59e",
+   "size": 214031163
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.30.0.deb",
-   "sha256": "802cf85e094dd574c04c2ea3594d1ff1484d71631e58f8c64424b54ecf46ecdb",
-   "size": 188422644
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.31.0.deb",
+   "sha256": "e351359db0e620267972d188d31ad9b48a6263f641fe9ba3189f5bec0ee5caaf",
+   "size": 188422780
   }
  }
 }
