@@ -5,11 +5,11 @@ UA = {'User-Agent': 'Mozilla/5.0 (KhadimAlitra audio index; +https://alariqyaljr
 DI = re.compile('[\u064B-\u0652\u0670\u0640]')
 def norm(t):
     t = DI.sub('', t or ''); t = re.sub('[أإآ]', 'ا', t); t = t.replace('ة', 'ه').replace('ى', 'ي'); return t.lower()
-BLOCK = r'حيدري|حيدرى|haidari|haydari|احمد الكاتب|alkatib|bukhari|بخاري|riyadul|kamani|deobandi|mufti|صرخي|صرخى|sarkhi|ما ?قبل المهد|اللهياري|allahyari|يهاجم|الخط المرجعي|اليماني|احمد الحسن|حسن فرحان|المالكي|السلفي|ابن تيميه|عثيمين|ابن باز|العريفي|الحويني|محمد حسان|موسيقى|music|remix|ريمكس'
+BLOCK = r'رسلان|الحوالي|بن حمود|ابن قدامه|بدايه المجتهد|ابن رجب|ابن رشد|فواز الكعبي|fawaz|اضواء البيان|سيف الكعبي|فتحي الصافي|حيدري|حيدرى|haidari|haydari|احمد الكاتب|alkatib|bukhari|بخاري|riyadul|kamani|deobandi|mufti|صرخي|صرخى|sarkhi|ما ?قبل المهد|اللهياري|allahyari|يهاجم|الخط المرجعي|اليماني|احمد الحسن|حسن فرحان|المالكي|السلفي|ابن تيميه|عثيمين|ابن باز|العريفي|الحويني|محمد حسان|موسيقى|music|remix|ريمكس'
 # key, display name, kind (lect|qas), search terms, words that must appear in podcast/item title or artist (normalized, any)
 P = [
- ('waili','الشيخ أحمد الوائلي','lect',['الشيخ احمد الوائلي','الوائلي محاضرات','Ahmad al-Waeli','الوائلي'],['الوائلي','waeli','waili','wa2ili']),
- ('kaabi','الشيخ عبد الزهراء الكعبي','lect',['عبد الزهراء الكعبي','مقتل الكعبي','الكعبي'],['الكعبي','kaabi']),
+ ('waili','الشيخ أحمد الوائلي','lect',['الشيخ احمد الوائلي','الوائلي محاضرات','Ahmad al-Waeli','احمد الوائلي'],['احمد الوائلي','al-waeli','waeli archive','للوائلي','al-waeli.com']),
+ ('kaabi','الشيخ عبد الزهراء الكعبي','lect',['عبد الزهراء الكعبي','مقتل الكعبي','عبدالزهراء الكعبي'],['عبد الزهراء الكعبي','عبدالزهراء','مقتل الحسين','مقتل الامام الحسين','abdul zahra']),
  ('muhajir','الشيخ عبد الحميد المهاجر','lect',['عبد الحميد المهاجر','المهاجر محاضرات'],['المهاجر','muhajir']),
  ('ibrahimi','الشيخ جعفر الإبراهيمي','lect',['جعفر الابراهيمي','الابراهيمي محاضرات'],['الابراهيمي','ibrahimi']),
  ('khabbaz','السيد منير الخباز','lect',['منير الخباز','Munir al-Khabbaz','محاضرات العلامة المنير'],['الخباز','khabbaz','المنير']),
@@ -18,18 +18,27 @@ P = [
  ('kourani','الشيخ علي الكوراني','lect',['علي الكوراني','الكوراني العاملي'],['الكوراني','kourani','korani']),
  ('sanqour','الشيخ محمد صنقور','lect',['محمد صنقور'],['صنقور','sanqoor','sanqour']),
  ('hakim','السيد محمد باقر الحكيم','lect',['محمد باقر الحكيم'],['باقر الحكيم']),
- ('safi','خطب الجمعة من كربلاء','lect',['خطبة الجمعة كربلاء','خطب الجمعة العتبة الحسينية','احمد الصافي','عبد المهدي الكربلائي'],['خطبه الجمعه','خطب الجمعه','الصافي','عبد المهدي الكربلائي','alkafeel','imamhussain']),
+ ('safi','خطب الجمعة من كربلاء','lect',['خطبة الجمعة كربلاء','خطب الجمعة العتبة الحسينية','احمد الصافي','عبد المهدي الكربلائي'],['خطبه الجمعه','خطب الجمعه','احمد الصافي','عبد المهدي الكربلائي','alkafeel','imamhussain']),
  ('english','محاضرات بالإنجليزية','lect',['Usama Al-Atar','Shia lectures','Ammar Nakshawani','Sayed Mahdi Modarresi'],['al-atar','nakshawani','modarresi']),
- ('lectgen','محاضرات ومجالس حسينية','lect',['محاضرات حسينية','مجالس حسينية','محاضرات اسلامية شيعية','مجلس حسيني','محاضرات عاشوراء'],['حسيني','حسينيه','شيعه','اهل البيت','ahlulbayt','عاشوراء','محاضرات العلامه']),
+ ('lectgen','محاضرات ومجالس حسينية','lect',['محاضرات حسينية','مجالس حسينية','محاضرات اسلامية شيعية','مجلس حسيني','محاضرات عاشوراء'],['حسيني','حسينيه','شيعه','اهل البيت','ahlulbayt','عاشوراء','محاضرات العلامه','عليه السلام']),
  ('basim','باسم الكربلائي','qas',['باسم الكربلائي','Basim Karbalaei','Bassem Karbalaei'],['باسم','basim','bassem']),
  ('jalil','جليل الكربلائي','qas',['جليل الكربلائي'],['جليل']),
  ('akraf','حسين الأكرف','qas',['حسين الاكرف','Hussain Akraf'],['الاكرف','akraf']),
  ('jamri','الملا عطية الجمري','qas',['عطية الجمري','الملا عطية'],['الجمري','عطيه']),
  ('wataniya','رواديد الزمن الجميل','qas',['ياسين الرميثي','وطن النجفي','عبد الرضا النجفي','حمزة الزغير','رواديد التسعينات','رواديد قدامى'],['الرميثي','وطن','النجفي','الزغير','رواديد التسعينات','قديم']),
  ('bahrain','العزاء البحراني','qas',['عزاء بحراني','صالح الدرازي','مهدي سهوان'],['بحراني','الدرازي','سهوان','ba7rani']),
- ('latmiya','لطميات وقصائد حسينية','qas',['لطميات حسينية','قصائد حسينية','نعي حسيني','لطميات','صوتيات الشيعة','latmiyat','noha'],['لطميات','لطميه','قصائد','نعي','نوحه','رواديد','عزاء','صوتيات الشيعه','ya hussain','يا حسين','latmiya','noha','nauha']),
+ ('latmiya','لطميات وقصائد حسينية','qas',['لطميات حسينية','قصائد حسينية','نعي حسيني','لطميات','صوتيات الشيعة','latmiyat','حسينيات','رادود حسيني'],['لطميات','لطميه','قصائد حسينيه','نعي','نوحه','رواديد','رادود','عزاء','صوتيات الشيعه','ya hussain','يا حسين','latmiya','latmiyat','حسينيات']),
 ]
-GEN = {'lect': ['محاضر','مجالس','مجلس','حسيني','شيعه','اهل البيت','عاشوراء','lecture','majlis'], 'qas': ['لطمي','قصائد','قصيد','نعي','نوحه','رواديد','رادود','عزاء','ya hussain','يا حسين','noha','nauha','latmi']}
+GEN = {'lect': ['حسيني','حسينيه','شيعه','اهل البيت','عاشوراء','عليه السلام','ahlulbayt','majlis'], 'qas': ['لطمي','نعي','نوحه','رواديد','رادود','عزاء','ya hussain','يا حسين','latmi','حسينيات']}
+MOJI = re.compile('[ÃÇÈÉÊÌÍÎÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþ]{3,}')
+def fix(t, pt='', i=0):
+    t = (t or '').strip()
+    if MOJI.search(t):
+        try: t = t.encode('latin-1').decode('cp1256')
+        except Exception: t = re.sub(r'\S*' + MOJI.pattern + r'\S*', '', t).strip()
+    t = re.sub(r'(www\.)?[\w.-]+\.(com|net|org)\S*', '', t).replace('()', '').strip(' -|_(')
+    bad = len(t) < 5 or re.fullmatch(r'(track)?[\s\d_.-]*(track\s*\d+)?', t, re.I) or (re.search('[\u0600-\u06FF]', pt) and not re.search('[\u0600-\u06FF]', t) and not re.search(r'[a-z]{3,}\s+[a-z]{3,}', t, re.I))
+    return (f'{pt} — {i + 1}' if bad and pt else t)[:160]
 def get(url, t=25):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=t) as r: return r.read()
@@ -60,7 +69,7 @@ def read_feed(key, f, cn, an, art):
         u = (enc.get('url') or '').strip(); ty = enc.get('type') or ''
         if u.startswith('http://'): u = 'https://' + u[7:]
         if not u.startswith('https://') or not (ty.startswith('audio') or re.search(r'\.(mp3|m4a|aac)(\?|$)', u, re.I)): continue
-        t = (it.findtext('title') or '').strip()
+        t = fix(it.findtext('title'), cn, len(eps))
         if not t or re.search(BLOCK, norm(t)) or u in seen_ep: continue
         seen_ep.add(u)
         eps.append([t[:160], u, dur(it.findtext('itunes:duration', default='', namespaces=NS)), (it.findtext('pubDate') or '')[:16]])
@@ -99,7 +108,7 @@ def archive(key, terms, must, limit=12):
                 stems[st_] = fl
             eps = []
             for st_, fl in sorted(stems.items(), key=lambda kv: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', kv[0])]):
-                t = (fl.get('title') or os.path.basename(st_)).replace('_', ' ').strip()
+                t = fix((fl.get('title') or os.path.basename(st_)).replace('_', ' '), fix(tt), len(eps))
                 if re.search(BLOCK, norm(t)): continue
                 u = f'https://archive.org/download/{iid}/' + urllib.parse.quote(fl['name'])
                 if u in seen_ep: continue
@@ -109,7 +118,7 @@ def archive(key, terms, must, limit=12):
                 eps.append([t[:160], u, ln, ''])
                 if len(eps) >= 150: break
             if eps:
-                pods.append({'t': tt[:120], 'a': cr[:80] or 'أرشيف الإنترنت', 'img': f'https://archive.org/services/img/{iid}', 'feed': f'https://archive.org/details/{iid}', 'eps': eps})
+                pods.append({'t': fix(tt)[:120], 'a': cr[:80] or 'أرشيف الإنترنت', 'img': f'https://archive.org/services/img/{iid}', 'feed': f'https://archive.org/details/{iid}', 'eps': eps})
                 log.append(f'ok-archive {key} | {tt[:60]} | {len(eps)}')
             time.sleep(0.6)
     return pods
