@@ -20,12 +20,12 @@ search محاضرات الوائلي sa: 1, محاضرات الدكتور احم
 search محاضرات الوائلي kw: 1, محاضرات الدكتور احمد الوائلي
 ok waili | منبر الشيخ الدكتور أحمد الوائلي | Sheikh Ahmad al-Waeli Lecture Archive | Al Waeli Archive | 107
 ok waili | محاضرات الدكتور احمد الوائلي | Unknown | 332
-archive waili (title:("الشيخ احمد الوائلي") OR creator:("الشيخ احمد الوائلي") OR sub: 2
-archive waili (title:("الوائلي محاضرات") OR creator:("الوائلي محاضرات") OR subject:(: 0
+archive waili (title:((أحمد OR إحمد OR احمد) AND (ألوائلى OR ألوائلي OR إلوائلى OR إ: 8
+archive waili (title:((ألوائلى OR ألوائلي OR إلوائلى OR إلوائلي OR الوائلى OR الوائل: 2
 archive waili (title:("Ahmad al-Waeli") OR creator:("Ahmad al-Waeli") OR subject:("A: 0
-archive waili (title:("احمد الوائلي") OR creator:("احمد الوائلي") OR subject:("احمد : 3
-archive waili (title:("محاضرات الوائلي") OR creator:("محاضرات الوائلي") OR subject:(: 0
-ok-archive waili | 3 items | 3 eps
+archive waili (title:((أحمد OR إحمد OR احمد) AND (ألوائلى OR ألوائلي OR إلوائلى OR إ: 8
+archive waili (title:((محاضرات) AND (ألوائلى OR ألوائلي OR إلوائلى OR إلوائلي OR الو: 2
+ok-archive waili | 6 items | 1045 eps
 search عبد الزهراء الكعبي iq: 1, ادعية, زيارات, نعي, قرآن كريم
 search عبد الزهراء الكعبي us: 1, ادعية, زيارات, نعي, قرآن كريم
 search عبد الزهراء الكعبي sa: 1, ادعية, زيارات, نعي, قرآن كريم
@@ -42,10 +42,10 @@ search مقتل الحسين الكعبي iq: 1, ادعية, زيارات, نع�
 search مقتل الحسين الكعبي us: 1, ادعية, زيارات, نعي, قرآن كريم
 search مقتل الحسين الكعبي sa: 1, ادعية, زيارات, نعي, قرآن كريم
 search مقتل الحسين الكعبي kw: 1, ادعية, زيارات, نعي, قرآن كريم
-archive kaabi (title:("عبد الزهراء الكعبي") OR creator:("عبد الزهراء الكعبي") OR sub: 2
-archive kaabi (title:("مقتل الكعبي") OR creator:("مقتل الكعبي") OR subject:("مقتل ال: 0
-archive kaabi (title:("عبدالزهراء الكعبي") OR creator:("عبدالزهراء الكعبي") OR subje: 0
-archive kaabi (title:("مقتل الحسين الكعبي") OR creator:("مقتل الحسين الكعبي") OR sub: 0
+archive kaabi (title:((عبد) AND (ألزهراء OR إلزهراء OR الزهراء) AND (ألكعبى OR ألكعب: 2
+archive kaabi (title:((مقتل) AND (ألكعبى OR ألكعبي OR إلكعبى OR إلكعبي OR الكعبى OR : 2
+archive kaabi (title:((عبدالزهراء) AND (ألكعبى OR ألكعبي OR إلكعبى OR إلكعبي OR الكع: 0
+archive kaabi (title:((مقتل) AND (ألحسين OR إلحسين OR الحسين) AND (ألكعبى OR ألكعبي : 2
 ok-archive kaabi | 1 items | 1 eps
 search عبد الحميد المهاجر iq: 2, m-mahdi ; ahmad alkatib احمد الكاتب
 spill m-mahdi مركز الدراسات التخصصية في الامام المهدي عليه السلام
@@ -72,10 +72,10 @@ blocked ahmad alkatib احمد الكاتب احمد الكاتب
 search الشيخ المهاجر kw: 7, مجلس الشيخ أبو إسحاق الحويني ; m-mahdi ; ahmad alkatib احمد الكاتب ; Explanation of Islamic Creed - Sharh us- ; Ilmstitute ; Muhammad Alshareef
 blocked مجلس الشيخ أبو إسحاق الحويني الإصلاح ما استطعت
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
-archive muhajir (title:("عبد الحميد المهاجر") OR creator:("عبد الحميد المهاجر") OR sub: 1
-archive muhajir (title:("عبدالحميد المهاجر") OR creator:("عبدالحميد المهاجر") OR subje: 0
-archive muhajir (title:("الشيخ المهاجر") OR creator:("الشيخ المهاجر") OR subject:("الش: 3
-ok-archive muhajir | 2 items | 8 eps
+archive muhajir (title:((عبد) AND (ألحميد OR إلحميد OR الحميد) AND (ألمهاجر OR إلمهاجر: 1
+archive muhajir (title:((عبدالحميد) AND (ألمهاجر OR إلمهاجر OR المهاجر)) OR creator:((: 0
+archive muhajir (title:((ألمهاجر OR إلمهاجر OR المهاجر)) OR creator:((ألمهاجر OR إلمها: 276
+ok-archive muhajir | 150 items | 679 eps
 search جعفر الابراهيمي iq: 4, muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi ; Sahih Bukhari The Book Of The Characteri
 spill muslimbnaqil's  حسينية مسلم بن عقيل muslimbnaqil
 blocked Sahih Bukhari The Book Of The Characteristics Of The Prayer Taimiyyah Zubair
@@ -93,9 +93,9 @@ search الشيخ الابراهيمي sa: 4, جميع محاضرات وسلاس
 blocked جميع محاضرات وسلاسل الشيخ رسلان الشيخ محمد بن سعيد رسلان
 search الشيخ الابراهيمي kw: 4, جميع محاضرات وسلاسل الشيخ رسلان ; muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi
 blocked جميع محاضرات وسلاسل الشيخ رسلان الشيخ محمد بن سعيد رسلان
-archive ibrahimi (title:("جعفر الابراهيمي") OR creator:("جعفر الابراهيمي") OR subject:(: 1
-archive ibrahimi (title:("الشيخ الابراهيمي") OR creator:("الشيخ الابراهيمي") OR subject: 0
-ok-archive ibrahimi | 1 items | 1 eps
+archive ibrahimi (title:((جعفر) AND (ألابراهيمى OR ألابراهيمي OR إلابراهيمى OR إلابراهي: 1
+archive ibrahimi (title:((ألابراهيمى OR ألابراهيمي OR إلابراهيمى OR إلابراهيمي OR الأبر: 117
+ok-archive ibrahimi | 2 items | 115 eps
 search منير الخباز iq: 5, محاضرات العلامة المنير ; m-mahdi ; ahmad alkatib احمد الكاتب ; ألمشكاة ; [ المدرسة القرآنية ]
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 search منير الخباز us: 5, محاضرات العلامة المنير ; m-mahdi ; ahmad alkatib احمد الكاتب ; ألمشكاة ; [ المدرسة القرآنية ]
@@ -113,9 +113,9 @@ search محاضرات العلامة المنير us: 1, محاضرات العل
 search محاضرات العلامة المنير sa: 1, محاضرات العلامة المنير
 search محاضرات العلامة المنير kw: 1, محاضرات العلامة المنير
 ok khabbaz | محاضرات العلامة المنير | Almoneer.org | السيد المنير | 100
-archive khabbaz (title:("منير الخباز") OR creator:("منير الخباز") OR subject:("منير ال: 0
+archive khabbaz (title:((منير) AND (ألخباز OR إلخباز OR الخباز)) OR creator:((منير) AN: 0
 archive khabbaz (title:("Munir al-Khabbaz") OR creator:("Munir al-Khabbaz") OR subject: 0
-archive khabbaz (title:("محاضرات العلامة المنير") OR creator:("محاضرات العلامة المنير": 0
+archive khabbaz (title:((محاضرات) AND (ألعلامة OR ألعلامه OR إلعلامة OR إلعلامه OR الع: 0
 ok-archive khabbaz | 0 items | 0 eps
 search ضياء الخباز iq: 2, السيد ضياء الخباز ; محاضرات الضياء
 search ضياء الخباز us: 2, السيد ضياء الخباز ; محاضرات الضياء
@@ -127,8 +127,8 @@ search محاضرات الضياء sa: 1, محاضرات الضياء
 search محاضرات الضياء kw: 1, محاضرات الضياء
 ok dhiya | السيد ضياء الخباز | Unknown | 8
 ok dhiya | محاضرات الضياء | العلامة السيد ضياء الخباز | 18
-archive dhiya (title:("ضياء الخباز") OR creator:("ضياء الخباز") OR subject:("ضياء ال: 0
-archive dhiya (title:("محاضرات الضياء") OR creator:("محاضرات الضياء") OR subject:("م: 0
+archive dhiya (title:((ضياء) AND (ألخباز OR إلخباز OR الخباز)) OR creator:((ضياء) AN: 0
+archive dhiya (title:((محاضرات) AND (ألضياء OR إلضياء OR الضياء)) OR creator:((محاضر: 0
 ok-archive dhiya | 0 items | 0 eps
 search حبيب الكاظمي iq: 1, m-mahdi
 search حبيب الكاظمي us: 1, m-mahdi
@@ -138,27 +138,27 @@ search m-mahdi iq: 2, m-mahdi ; I,M Podcast
 search m-mahdi us: 2, m-mahdi ; I,M Podcast
 search m-mahdi sa: 2, m-mahdi ; I,M Podcast
 search m-mahdi kw: 2, m-mahdi ; I,M Podcast
-archive kadhimi (title:("حبيب الكاظمي") OR creator:("حبيب الكاظمي") OR subject:("حبيب : 0
+archive kadhimi (title:((حبيب) AND (ألكاظمى OR ألكاظمي OR إلكاظمى OR إلكاظمي OR الكاظم: 0
 archive kadhimi (title:("m-mahdi") OR creator:("m-mahdi") OR subject:("m-mahdi")) AND : 2
 ok-archive kadhimi | 0 items | 0 eps
 search زمان الحسناوي iq: 4, تحت الإنشاء ; ادعية, زيارات, نعي, قرآن كريم ; yaletharathussein ; m-mahdi
 search زمان الحسناوي us: 4, تحت الإنشاء ; ادعية, زيارات, نعي, قرآن كريم ; yaletharathussein ; m-mahdi
 search زمان الحسناوي sa: 4, ادعية, زيارات, نعي, قرآن كريم ; تحت الإنشاء ; yaletharathussein ; m-mahdi
 search زمان الحسناوي kw: 4, تحت الإنشاء ; ادعية, زيارات, نعي, قرآن كريم ; yaletharathussein ; m-mahdi
-archive hasnawi (title:("زمان الحسناوي") OR creator:("زمان الحسناوي") OR subject:("زما: 0
+archive hasnawi (title:((زمان) AND (ألحسناوى OR ألحسناوي OR إلحسناوى OR إلحسناوي OR ال: 0
 ok-archive hasnawi | 0 items | 0 eps
 search باقر المقدسي iq: 1, m-mahdi
 search باقر المقدسي us: 1, m-mahdi
 search باقر المقدسي sa: 1, m-mahdi
 search باقر المقدسي kw: 1, m-mahdi
-archive maqdisi (title:("باقر المقدسي") OR creator:("باقر المقدسي") OR subject:("باقر : 3
+archive maqdisi (title:((باقر) AND (ألمقدسى OR ألمقدسي OR إلمقدسى OR إلمقدسي OR المقدس: 3
 ok-archive maqdisi | 3 items | 5 eps
 search حسين العايش iq: 1, محاضرات العلامة الشيخ حسين العايش
 search حسين العايش us: 1, محاضرات العلامة الشيخ حسين العايش
 search حسين العايش sa: 1, محاضرات العلامة الشيخ حسين العايش
 search حسين العايش kw: 1, محاضرات العلامة الشيخ حسين العايش
 ok aish | محاضرات العلامة الشيخ حسين العايش | تسجيلات جامع الامام علي عليه السلام | 500
-archive aish (title:("حسين العايش") OR creator:("حسين العايش") OR subject:("حسين ال: 0
+archive aish (title:((حسين) AND (ألعايش OR إلعايش OR العايش)) OR creator:((حسين) AN: 0
 ok-archive aish | 0 items | 0 eps
 search عبدالله دشتي iq: 1, m-mahdi
 search عبدالله دشتي us: 1, m-mahdi
@@ -168,8 +168,8 @@ search عبد الله دشتي iq: 1, m-mahdi
 search عبد الله دشتي us: 1, m-mahdi
 search عبد الله دشتي sa: 1, m-mahdi
 search عبد الله دشتي kw: 1, m-mahdi
-archive dashti (title:("عبدالله دشتي") OR creator:("عبدالله دشتي") OR subject:("عبدال: 0
-archive dashti (title:("عبد الله دشتي") OR creator:("عبد الله دشتي") OR subject:("عبد: 0
+archive dashti (title:((عبداللة OR عبدالله) AND (دشتى OR دشتي)) OR creator:((عبداللة : 0
+archive dashti (title:((عبد) AND (أللة OR ألله OR إللة OR إلله OR اللة OR الله) AND (: 0
 ok-archive dashti | 0 items | 0 eps
 search عبدالله الغريفي iq: 1, m-mahdi
 search عبدالله الغريفي us: 1, m-mahdi
@@ -179,8 +179,8 @@ search عبد الله الغريفي iq: 1, m-mahdi
 search عبد الله الغريفي us: 1, m-mahdi
 search عبد الله الغريفي sa: 1, m-mahdi
 search عبد الله الغريفي kw: 1, m-mahdi
-archive ghuraifi (title:("عبدالله الغريفي") OR creator:("عبدالله الغريفي") OR subject:(: 0
-archive ghuraifi (title:("عبد الله الغريفي") OR creator:("عبد الله الغريفي") OR subject: 0
+archive ghuraifi (title:((عبداللة OR عبدالله) AND (ألغريفى OR ألغريفي OR إلغريفى OR إلغ: 0
+archive ghuraifi (title:((عبد) AND (أللة OR ألله OR إللة OR إلله OR اللة OR الله) AND (: 0
 ok-archive ghuraifi | 0 items | 0 eps
 search محمد مهدي الاصفي iq: 1, m-mahdi
 search محمد مهدي الاصفي us: 1, m-mahdi
@@ -194,8 +194,8 @@ search الشيخ الاصفي sa: 2, ahmad alkatib احمد الكاتب ; m-ma
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 search الشيخ الاصفي kw: 2, ahmad alkatib احمد الكاتب ; m-mahdi
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
-archive asifi (title:("محمد مهدي الاصفي") OR creator:("محمد مهدي الاصفي") OR subject: 0
-archive asifi (title:("الشيخ الاصفي") OR creator:("الشيخ الاصفي") OR subject:("الشيخ: 0
+archive asifi (title:((محمد) AND (مهدى OR مهدي) AND (ألاصفى OR ألاصفي OR إلاصفى OR إ: 0
+archive asifi (title:((ألاصفى OR ألاصفي OR إلاصفى OR إلاصفي OR الأصفى OR الأصفي OR ا: 0
 ok-archive asifi | 0 items | 0 eps
 search الشيخ احمد سلمان iq: 8, Jim Sen / جيم سين ; ahmad alkatib احمد الكاتب ; أُمَّةً وَسَطًا ; Murtaza Khan ; Bilal Ismail ; Abdul Nasir Jangda
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
@@ -205,7 +205,7 @@ search الشيخ احمد سلمان sa: 8, Jim Sen / جيم سين ; ahmad alk
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 search الشيخ احمد سلمان kw: 8, Jim Sen / جيم سين ; ahmad alkatib احمد الكاتب ; أُمَّةً وَسَطًا ; Murtaza Khan ; Bilal Ismail ; Abdul Nasir Jangda
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
-archive salman (title:("الشيخ احمد سلمان") OR creator:("الشيخ احمد سلمان") OR subject: 0
+archive salman (title:((أحمد OR إحمد OR احمد) AND (سلمان)) OR creator:((أحمد OR إحمد : 1065
 ok-archive salman | 0 items | 0 eps
 search علي الكوراني iq: 1, m-mahdi
 search علي الكوراني us: 1, m-mahdi
@@ -215,14 +215,14 @@ search الكوراني العاملي iq: 0,
 search الكوراني العاملي us: 0, 
 search الكوراني العاملي sa: 0, 
 search الكوراني العاملي kw: 0, 
-archive kourani (title:("علي الكوراني") OR creator:("علي الكوراني") OR subject:("علي ا: 0
-archive kourani (title:("الكوراني العاملي") OR creator:("الكوراني العاملي") OR subject: 0
+archive kourani (title:((على OR علي) AND (ألكورانى OR ألكوراني OR إلكورانى OR إلكوراني: 0
+archive kourani (title:((ألكورانى OR ألكوراني OR إلكورانى OR إلكوراني OR الكورانى OR ا: 0
 ok-archive kourani | 0 items | 0 eps
 search محمد صنقور iq: 0, 
 search محمد صنقور us: 0, 
 search محمد صنقور sa: 0, 
 search محمد صنقور kw: 0, 
-archive sanqour (title:("محمد صنقور") OR creator:("محمد صنقور") OR subject:("محمد صنقو: 0
+archive sanqour (title:((محمد) AND (صنقور)) OR creator:((محمد) AND (صنقور)) OR subject: 0
 ok-archive sanqour | 0 items | 0 eps
 search محمد باقر الحكيم iq: 1, m-mahdi
 search محمد باقر الحكيم us: 1, m-mahdi
@@ -232,8 +232,8 @@ search شهيد المحراب iq: 4, Kokni Muslim Association Birmingham / Ma ;
 search شهيد المحراب us: 4, Kokni Muslim Association Birmingham / Ma ; Yahya Ibrahim ; Sulaiman Moola ; Nouman Ali Khan: Bayyinah Podcast
 search شهيد المحراب sa: 4, Kokni Muslim Association Birmingham / Ma ; Yahya Ibrahim ; Sulaiman Moola ; Nouman Ali Khan: Bayyinah Podcast
 search شهيد المحراب kw: 4, Kokni Muslim Association Birmingham / Ma ; Yahya Ibrahim ; Sulaiman Moola ; Nouman Ali Khan: Bayyinah Podcast
-archive hakim (title:("محمد باقر الحكيم") OR creator:("محمد باقر الحكيم") OR subject: 0
-archive hakim (title:("شهيد المحراب") OR creator:("شهيد المحراب") OR subject:("شهيد : 4
+archive hakim (title:((محمد) AND (باقر) AND (ألحكيم OR إلحكيم OR الحكيم)) OR creator: 0
+archive hakim (title:((شهيد) AND (ألمحراب OR إلمحراب OR المحراب)) OR creator:((شهيد): 4
 ok-archive hakim | 4 items | 4 eps
 search خطبة الجمعة كربلاء iq: 0, 
 search خطبة الجمعة كربلاء us: 0, 
@@ -263,12 +263,12 @@ search خطبة الجمعة الصحن الحسيني iq: 0,
 search خطبة الجمعة الصحن الحسيني us: 0, 
 search خطبة الجمعة الصحن الحسيني sa: 0, 
 search خطبة الجمعة الصحن الحسيني kw: 0, 
-archive safi (title:("خطبة الجمعة كربلاء") OR creator:("خطبة الجمعة كربلاء") OR sub: 0
-archive safi (title:("خطب الجمعة العتبة الحسينية") OR creator:("خطب الجمعة العتبة ا: 0
-archive safi (title:("احمد الصافي") OR creator:("احمد الصافي") OR subject:("احمد ال: 2
-archive safi (title:("عبد المهدي الكربلائي") OR creator:("عبد المهدي الكربلائي") OR: 2
-archive safi (title:("خطبة الجمعة الصحن الحسيني") OR creator:("خطبة الجمعة الصحن ال: 0
-ok-archive safi | 4 items | 4 eps
+archive safi (title:((خطبة OR خطبه) AND (ألجمعة OR ألجمعه OR إلجمعة OR إلجمعه OR ال: 1
+archive safi (title:((خطب) AND (ألجمعة OR ألجمعه OR إلجمعة OR إلجمعه OR الجمعة OR ا: 0
+archive safi (title:((أحمد OR إحمد OR احمد) AND (ألصافى OR ألصافي OR إلصافى OR إلصا: 1068
+archive safi (title:((عبد) AND (ألمهدى OR ألمهدي OR إلمهدى OR إلمهدي OR المهدى OR ا: 2
+archive safi (title:((خطبة OR خطبه) AND (ألجمعة OR ألجمعه OR إلجمعة OR إلجمعه OR ال: 0
+ok-archive safi | 7 items | 131 eps
 search Usama Al-Atar iq: 1, Dr. Usama Al-Atar Lectures
 search Usama Al-Atar us: 1, Dr. Usama Al-Atar Lectures
 search Usama Al-Atar sa: 1, Dr. Usama Al-Atar Lectures
@@ -396,17 +396,17 @@ search مجالس عزاء sa: 0,
 search مجالس عزاء kw: 0, 
 ok lectgen | اهل البيت {رَحْمَتُ اللَّهِ وَ بَرَكاتُهُ عَلَیكُمْ أَهْلَ الْبَیتِ | Malik Al-Musawi | 1000
 ok lectgen | تسجيلات حسينية الامام الحجة | تسجيلات حسينية الامام الحجة | 5
-archive lectgen (title:("محاضرات حسينية") OR creator:("محاضرات حسينية") OR subject:("م: 0
-archive lectgen (title:("مجالس حسينية") OR creator:("مجالس حسينية") OR subject:("مجالس: 1
-archive lectgen (title:("محاضرات اسلامية شيعية") OR creator:("محاضرات اسلامية شيعية") : 0
-archive lectgen (title:("مجلس حسيني") OR creator:("مجلس حسيني") OR subject:("مجلس حسين: 0
-archive lectgen (title:("محاضرات عاشوراء") OR creator:("محاضرات عاشوراء") OR subject:(: 0
-archive lectgen (title:("محاضرات محرم") OR creator:("محاضرات محرم") OR subject:("محاضر: 0
-archive lectgen (title:("حسينية") OR creator:("حسينية") OR subject:("حسينية")) AND med: 56
-archive lectgen (title:("مجالس عزاء") OR creator:("مجالس عزاء") OR subject:("مجالس عزا: 0
+archive lectgen (title:((محاضرات) AND (حسينية OR حسينيه)) OR creator:((محاضرات) AND (ح: 1
+archive lectgen (title:((مجالس) AND (حسينية OR حسينيه)) OR creator:((مجالس) AND (حسيني: 1
+archive lectgen (title:((محاضرات) AND (أسلامية OR أسلاميه OR إسلامية OR إسلاميه OR اسل: 0
+archive lectgen (title:((مجلس) AND (حسينى OR حسيني)) OR creator:((مجلس) AND (حسينى OR : 0
+archive lectgen (title:((محاضرات) AND (عاشوراء)) OR creator:((محاضرات) AND (عاشوراء)) : 0
+archive lectgen (title:((محاضرات) AND (محرم)) OR creator:((محاضرات) AND (محرم)) OR sub: 3
+archive lectgen (title:((حسينية OR حسينيه)) OR creator:((حسينية OR حسينيه)) OR subject: 73
+archive lectgen (title:((مجالس) AND (عزاء)) OR creator:((مجالس) AND (عزاء)) OR subject: 0
 archive lectgen title:(محاضرة OR محاضرات OR مجلس OR مجالس) AND title:(الحسين OR حسينية: 42
 archive lectgen title:(خطيب حسيني OR "الليلة الأولى" OR "ليلة العاشر" OR "مقتل الحسين": 26
-ok-archive lectgen | 83 items | 301 eps
+ok-archive lectgen | 97 items | 315 eps
 search باسم الكربلائي iq: 2, باسم الكربلائي ; Hussain Yusuf
 search باسم الكربلائي us: 2, باسم الكربلائي ; Hussain Yusuf
 search باسم الكربلائي sa: 1, باسم الكربلائي
@@ -424,7 +424,7 @@ search Basem al-Karbalayi us: 0,
 search Basem al-Karbalayi sa: 0, 
 search Basem al-Karbalayi kw: 0, 
 empty basim | باسم الكربلائي
-archive basim (title:("باسم الكربلائي") OR creator:("باسم الكربلائي") OR subject:("ب: 47
+archive basim (title:((باسم) AND (ألكربلائى OR ألكربلائي OR إلكربلائى OR إلكربلائي O: 47
 archive basim (title:("Basim Karbalaei") OR creator:("Basim Karbalaei") OR subject:(: 6
 archive basim (title:("Bassem Karbalaei") OR creator:("Bassem Karbalaei") OR subject: 0
 archive basim (title:("Basem al-Karbalayi") OR creator:("Basem al-Karbalayi") OR sub: 1
@@ -433,7 +433,7 @@ search جليل الكربلائي iq: 2, [ معـــراج الـــروح ] 
 search جليل الكربلائي us: 2, [ معـــراج الـــروح ] ; صوت الشيعة
 search جليل الكربلائي sa: 2, صوت الشيعة ; [ معـــراج الـــروح ]
 search جليل الكربلائي kw: 2, [ معـــراج الـــروح ] ; صوت الشيعة
-archive jalil (title:("جليل الكربلائي") OR creator:("جليل الكربلائي") OR subject:("ج: 3
+archive jalil (title:((جليل) AND (ألكربلائى OR ألكربلائي OR إلكربلائى OR إلكربلائي O: 3
 ok-archive jalil | 3 items | 19 eps
 search حسين الاكرف iq: 9, صوتيات الشيعة ; رواديد التسعينات ; عزاء بحراني ; alfadheelah ; ernestoba7rani ; الموالي
 spill رواديد التسعينات Mohd Jawad Mearaj
@@ -445,9 +445,9 @@ search Hussain Akraf iq: 0,
 search Hussain Akraf us: 0, 
 search Hussain Akraf sa: 0, 
 search Hussain Akraf kw: 0, 
-archive akraf (title:("حسين الاكرف") OR creator:("حسين الاكرف") OR subject:("حسين ال: 17
+archive akraf (title:((حسين) AND (ألاكرف OR إلاكرف OR الأكرف OR الإكرف OR الاكرف)) O: 26
 archive akraf (title:("Hussain Akraf") OR creator:("Hussain Akraf") OR subject:("Hus: 1
-ok-archive akraf | 2 items | 2 eps
+ok-archive akraf | 9 items | 39 eps
 search عطية الجمري iq: 0, 
 search عطية الجمري us: 0, 
 search عطية الجمري sa: 0, 
@@ -460,8 +460,8 @@ search الملا عطية sa: 2, الحسينية الإثني عشرية ; م�
 blocked مأتم آل الرسول (ص) - بني جمرة Matam Al Alrasool
 search الملا عطية kw: 2, الحسينية الإثني عشرية ; مأتم آل الرسول (ص) - بني جمرة
 blocked مأتم آل الرسول (ص) - بني جمرة Matam Al Alrasool
-archive jamri (title:("عطية الجمري") OR creator:("عطية الجمري") OR subject:("عطية ال: 1
-archive jamri (title:("الملا عطية") OR creator:("الملا عطية") OR subject:("الملا عطي: 0
+archive jamri (title:((عطية OR عطيه) AND (ألجمرى OR ألجمري OR إلجمرى OR إلجمري OR ال: 1
+archive jamri (title:((عطية OR عطيه)) OR creator:((عطية OR عطيه)) OR subject:((عطية : 1756
 ok-archive jamri | 0 items | 0 eps
 search ياسين الرميثي iq: 1, ya hussain
 spill ya hussain ali
@@ -497,15 +497,15 @@ search كاظم المنظور iq: 0,
 search كاظم المنظور us: 0, 
 search كاظم المنظور sa: 0, 
 search كاظم المنظور kw: 0, 
-archive wataniya (title:("ياسين الرميثي") OR creator:("ياسين الرميثي") OR subject:("ياس: 3
-archive wataniya (title:("وطن النجفي") OR creator:("وطن النجفي") OR subject:("وطن النجف: 0
-archive wataniya (title:("عبد الرضا النجفي") OR creator:("عبد الرضا النجفي") OR subject: 0
-archive wataniya (title:("حمزة الزغير") OR creator:("حمزة الزغير") OR subject:("حمزة ال: 0
-archive wataniya (title:("حمزة الصغير") OR creator:("حمزة الصغير") OR subject:("حمزة ال: 9
-archive wataniya (title:("رواديد التسعينات") OR creator:("رواديد التسعينات") OR subject: 0
-archive wataniya (title:("رواديد قدامى") OR creator:("رواديد قدامى") OR subject:("روادي: 0
-archive wataniya (title:("كاظم المنظور") OR creator:("كاظم المنظور") OR subject:("كاظم : 0
-ok-archive wataniya | 8 items | 53 eps
+archive wataniya (title:((ياسين) AND (ألرميثى OR ألرميثي OR إلرميثى OR إلرميثي OR الرمي: 3
+archive wataniya (title:((وطن) AND (ألنجفى OR ألنجفي OR إلنجفى OR إلنجفي OR النجفى OR ا: 0
+archive wataniya (title:((عبد) AND (ألرضا OR إلرضا OR الرضا) AND (ألنجفى OR ألنجفي OR إ: 0
+archive wataniya (title:((حمزة OR حمزه) AND (ألزغير OR إلزغير OR الزغير)) OR creator:((: 0
+archive wataniya (title:((حمزة OR حمزه) AND (ألصغير OR إلصغير OR الصغير)) OR creator:((: 18
+archive wataniya (title:((رواديد) AND (ألتسعينات OR إلتسعينات OR التسعينات)) OR creator: 0
+archive wataniya (title:((رواديد) AND (قدامى OR قدامي)) OR creator:((رواديد) AND (قدامى: 0
+archive wataniya (title:((كاظم) AND (ألمنظور OR إلمنظور OR المنظور)) OR creator:((كاظم): 0
+ok-archive wataniya | 13 items | 60 eps
 search سلام الحسيني iq: 0, 
 search سلام الحسيني us: 0, 
 search سلام الحسيني sa: 0, 
@@ -514,62 +514,62 @@ search سيد سلام iq: 11, Nouman Ali Khan ; Nouman Ali Khan: Bayyinah Podca
 search سيد سلام us: 11, Nouman Ali Khan ; Nouman Ali Khan: Bayyinah Podcast ; موقع فضيلة الشيخ سيد عبد العاطيِِ Al She ; TEDTalks فنون ; The Safina Society Podcast ; The Sīrah Podcast - Life of the Prophet
 search سيد سلام sa: 11, موقع فضيلة الشيخ سيد عبد العاطيِِ Al She ; TEDTalks فنون ; Nouman Ali Khan: Bayyinah Podcast ; Nouman Ali Khan ; The Safina Society Podcast ; The Sīrah Podcast - Life of the Prophet
 search سيد سلام kw: 11, Nouman Ali Khan ; Nouman Ali Khan: Bayyinah Podcast ; موقع فضيلة الشيخ سيد عبد العاطيِِ Al She ; TEDTalks فنون ; The Safina Society Podcast ; The Sīrah Podcast - Life of the Prophet
-archive salam (title:("سلام الحسيني") OR creator:("سلام الحسيني") OR subject:("سلام : 6
-archive salam (title:("سيد سلام") OR creator:("سيد سلام") OR subject:("سيد سلام")) A: 6
+archive salam (title:((سلام) AND (ألحسينى OR ألحسيني OR إلحسينى OR إلحسيني OR الحسين: 6
+archive salam (title:((سيد) AND (سلام)) OR creator:((سيد) AND (سلام)) OR subject:((س: 33
 ok-archive salam | 6 items | 16 eps
 search مهدي العذاري iq: 0, 
 search مهدي العذاري us: 0, 
 search مهدي العذاري sa: 0, 
 search مهدي العذاري kw: 0, 
-archive mahdi (title:("مهدي العذاري") OR creator:("مهدي العذاري") OR subject:("مهدي : 0
+archive mahdi (title:((مهدى OR مهدي) AND (ألعذارى OR ألعذاري OR إلعذارى OR إلعذاري O: 0
 ok-archive mahdi | 0 items | 0 eps
 search علي الدلفي iq: 0, 
 search علي الدلفي us: 0, 
 search علي الدلفي sa: 0, 
 search علي الدلفي kw: 0, 
-archive dulfi (title:("علي الدلفي") OR creator:("علي الدلفي") OR subject:("علي الدلف: 2
+archive dulfi (title:((على OR علي) AND (ألدلفى OR ألدلفي OR إلدلفى OR إلدلفي OR الدل: 2
 ok-archive dulfi | 1 items | 1 eps
 search حسين فيصل iq: 3, حسين يفكر ; بدون ورق ; Bilal Ismail
 search حسين فيصل us: 3, حسين يفكر ; بدون ورق ; Bilal Ismail
 search حسين فيصل sa: 3, بدون ورق ; حسين يفكر ; Bilal Ismail
 search حسين فيصل kw: 3, حسين يفكر ; بدون ورق ; Bilal Ismail
-archive faisal (title:("حسين فيصل") OR creator:("حسين فيصل") OR subject:("حسين فيصل"): 3
+archive faisal (title:((حسين) AND (فيصل)) OR creator:((حسين) AND (فيصل)) OR subject:(: 222
 ok-archive faisal | 3 items | 3 eps
 search محمد الجنامي iq: 1, zalfoor Podcast
 search محمد الجنامي us: 1, zalfoor Podcast
 search محمد الجنامي sa: 1, zalfoor Podcast
 search محمد الجنامي kw: 1, zalfoor Podcast
-archive janami (title:("محمد الجنامي") OR creator:("محمد الجنامي") OR subject:("محمد : 0
+archive janami (title:((محمد) AND (ألجنامى OR ألجنامي OR إلجنامى OR إلجنامي OR الجنام: 0
 ok-archive janami | 0 items | 0 eps
 search محمد الحلفي iq: 1, بودكاست شي منسي
 search محمد الحلفي us: 1, بودكاست شي منسي
 search محمد الحلفي sa: 1, بودكاست شي منسي
 search محمد الحلفي kw: 1, بودكاست شي منسي
-archive halfi (title:("محمد الحلفي") OR creator:("محمد الحلفي") OR subject:("محمد ال: 3
+archive halfi (title:((محمد) AND (ألحلفى OR ألحلفي OR إلحلفى OR إلحلفي OR الحلفى OR : 3
 ok-archive halfi | 2 items | 2 eps
 search حيدر البياتي iq: 0, 
 search حيدر البياتي us: 0, 
 search حيدر البياتي sa: 0, 
 search حيدر البياتي kw: 0, 
-archive bayati (title:("حيدر البياتي") OR creator:("حيدر البياتي") OR subject:("حيدر : 1
+archive bayati (title:((حيدر) AND (ألبياتى OR ألبياتي OR إلبياتى OR إلبياتي OR البيات: 1
 ok-archive bayati | 1 items | 1 eps
 search عمار الكناني iq: 0, 
 search عمار الكناني us: 0, 
 search عمار الكناني sa: 0, 
 search عمار الكناني kw: 0, 
-archive kinani (title:("عمار الكناني") OR creator:("عمار الكناني") OR subject:("عمار : 4
+archive kinani (title:((عمار) AND (ألكنانى OR ألكناني OR إلكنانى OR إلكناني OR الكنان: 4
 ok-archive kinani | 3 items | 3 eps
 search مسلم الوائلي iq: 4, محاضرات الدكتور احمد الوائلي ; عوالم ; Riyadul Haqq ; Taimiyyah Zubair
 search مسلم الوائلي us: 4, محاضرات الدكتور احمد الوائلي ; عوالم ; Riyadul Haqq ; Taimiyyah Zubair
 search مسلم الوائلي sa: 4, محاضرات الدكتور احمد الوائلي ; عوالم ; Riyadul Haqq ; Taimiyyah Zubair
 search مسلم الوائلي kw: 4, محاضرات الدكتور احمد الوائلي ; عوالم ; Riyadul Haqq ; Taimiyyah Zubair
-archive muslimw (title:("مسلم الوائلي") OR creator:("مسلم الوائلي") OR subject:("مسلم : 2
+archive muslimw (title:((مسلم) AND (ألوائلى OR ألوائلي OR إلوائلى OR إلوائلي OR الوائل: 4
 ok-archive muslimw | 1 items | 9 eps
 search باقر الخاقاني iq: 0, 
 search باقر الخاقاني us: 0, 
 search باقر الخاقاني sa: 0, 
 search باقر الخاقاني kw: 0, 
-archive khaqani (title:("باقر الخاقاني") OR creator:("باقر الخاقاني") OR subject:("باق: 31
+archive khaqani (title:((باقر) AND (ألخاقانى OR ألخاقاني OR إلخاقانى OR إلخاقاني OR ال: 31
 ok-archive khaqani | 28 items | 42 eps
 search اباذر الحلواجي iq: 3, أفراح آل محمد عليهم السلام ; [ معـــراج الـــروح ] ; [بلسم الروح]
 search اباذر الحلواجي us: 3, أفراح آل محمد عليهم السلام ; [ معـــراج الـــروح ] ; [بلسم الروح]
@@ -579,20 +579,20 @@ search ابا ذر الحلواجي iq: 2, صوتيات الشيعة ; صوت ا
 search ابا ذر الحلواجي us: 2, صوتيات الشيعة ; صوت الشيعة
 search ابا ذر الحلواجي sa: 2, صوتيات الشيعة ; صوت الشيعة
 search ابا ذر الحلواجي kw: 2, صوتيات الشيعة ; صوت الشيعة
-archive halwaji (title:("اباذر الحلواجي") OR creator:("اباذر الحلواجي") OR subject:("ا: 9
-archive halwaji (title:("ابا ذر الحلواجي") OR creator:("ابا ذر الحلواجي") OR subject:(: 2
-ok-archive halwaji | 3 items | 3 eps
+archive halwaji (title:((أباذر OR إباذر OR اباذر) AND (ألحلواجى OR ألحلواجي OR إلحلواج: 20
+archive halwaji (title:((أبا OR إبا OR ابا) AND (ذر) AND (ألحلواجى OR ألحلواجي OR إلحل: 2
+ok-archive halwaji | 7 items | 71 eps
 search علي بوحمد iq: 3, أفراح آل محمد عليهم السلام ; alhojairat productions ; Taimiyyah Zubair
 search علي بوحمد us: 3, أفراح آل محمد عليهم السلام ; alhojairat productions ; Taimiyyah Zubair
 search علي بوحمد sa: 3, أفراح آل محمد عليهم السلام ; alhojairat productions ; Taimiyyah Zubair
 search علي بوحمد kw: 3, أفراح آل محمد عليهم السلام ; alhojairat productions ; Taimiyyah Zubair
-archive buhamad (title:("علي بوحمد") OR creator:("علي بوحمد") OR subject:("علي بوحمد"): 1
+archive buhamad (title:((على OR علي) AND (بوحمد)) OR creator:((على OR علي) AND (بوحمد): 1
 ok-archive buhamad | 1 items | 1 eps
 search نزار القطري iq: 2, أفراح آل محمد عليهم السلام ; صوت الشيعة
 search نزار القطري us: 2, أفراح آل محمد عليهم السلام ; صوت الشيعة
 search نزار القطري sa: 2, أفراح آل محمد عليهم السلام ; صوت الشيعة
 search نزار القطري kw: 2, أفراح آل محمد عليهم السلام ; صوت الشيعة
-archive qatari (title:("نزار القطري") OR creator:("نزار القطري") OR subject:("نزار ال: 6
+archive qatari (title:((نزار) AND (ألقطرى OR ألقطري OR إلقطرى OR إلقطري OR القطرى OR : 6
 ok-archive qatari | 6 items | 69 eps
 search عبدالحي ال قمبر iq: 0, 
 search عبدالحي ال قمبر us: 0, 
@@ -602,8 +602,8 @@ search عبد الحي قمبر iq: 1, موكب الشهداء
 search عبد الحي قمبر us: 1, موكب الشهداء
 search عبد الحي قمبر sa: 1, موكب الشهداء
 search عبد الحي قمبر kw: 1, موكب الشهداء
-archive qambar (title:("عبدالحي ال قمبر") OR creator:("عبدالحي ال قمبر") OR subject:(: 0
-archive qambar (title:("عبد الحي قمبر") OR creator:("عبد الحي قمبر") OR subject:("عبد: 0
+archive qambar (title:((عبدالحى OR عبدالحي) AND (أل OR إل OR ال) AND (قمبر)) OR creat: 0
+archive qambar (title:((عبد) AND (ألحى OR ألحي OR إلحى OR إلحي OR الحى OR الحي) AND (: 0
 ok-archive qambar | 0 items | 0 eps
 search عزاء بحراني iq: 1, عزاء بحراني
 search عزاء بحراني us: 1, عزاء بحراني
@@ -626,17 +626,17 @@ search فوزي الدرازي us: 2, رواديد التسعينات ; عزاء
 search فوزي الدرازي sa: 2, عزاء بحراني ; رواديد التسعينات
 search فوزي الدرازي kw: 2, رواديد التسعينات ; عزاء بحراني
 ok bahrain | الرادود الحاج فاضل البلادي | الرادود الحاج فاضل البلادي | 5
-archive bahrain (title:("عزاء بحراني") OR creator:("عزاء بحراني") OR subject:("عزاء بح: 0
-archive bahrain (title:("صالح الدرازي") OR creator:("صالح الدرازي") OR subject:("صالح : 15
-archive bahrain (title:("مهدي سهوان") OR creator:("مهدي سهوان") OR subject:("مهدي سهوا: 4
-archive bahrain (title:("فاضل البلادي") OR creator:("فاضل البلادي") OR subject:("فاضل : 1
-archive bahrain (title:("فوزي الدرازي") OR creator:("فوزي الدرازي") OR subject:("فوزي : 0
+archive bahrain (title:((عزاء) AND (بحرانى OR بحراني)) OR creator:((عزاء) AND (بحرانى : 0
+archive bahrain (title:((صالح) AND (ألدرازى OR ألدرازي OR إلدرازى OR إلدرازي OR الدراز: 15
+archive bahrain (title:((مهدى OR مهدي) AND (سهوان)) OR creator:((مهدى OR مهدي) AND (سه: 4
+archive bahrain (title:((فاضل) AND (ألبلادى OR ألبلادي OR إلبلادى OR إلبلادي OR البلاد: 1
+archive bahrain (title:((فوزى OR فوزي) AND (ألدرازى OR ألدرازي OR إلدرازى OR إلدرازي O: 0
 ok-archive bahrain | 15 items | 112 eps
 search مرتضى السندي iq: 0, 
 search مرتضى السندي us: 0, 
 search مرتضى السندي sa: 0, 
 search مرتضى السندي kw: 0, 
-archive sindi (title:("مرتضى السندي") OR creator:("مرتضى السندي") OR subject:("مرتضى: 13
+archive sindi (title:((مرتضى OR مرتضي) AND (ألسندى OR ألسندي OR إلسندى OR إلسندي OR : 13
 ok-archive sindi | 10 items | 204 eps
 search لطميات حسينية iq: 0, 
 search لطميات حسينية us: 0, 
@@ -707,18 +707,18 @@ search مواليد اهل البيت us: 0,
 search مواليد اهل البيت sa: 0, 
 search مواليد اهل البيت kw: 0, 
 feed fail صوتيات الشيعة HTTP Error 404: Not Found
-archive latmiya (title:("لطميات حسينية") OR creator:("لطميات حسينية") OR subject:("لطم: 2
-archive latmiya (title:("قصائد حسينية") OR creator:("قصائد حسينية") OR subject:("قصائد: 2
-archive latmiya (title:("نعي حسيني") OR creator:("نعي حسيني") OR subject:("نعي حسيني"): 1
-archive latmiya (title:("لطميات") OR creator:("لطميات") OR subject:("لطميات")) AND med: 20
-archive latmiya (title:("صوتيات الشيعة") OR creator:("صوتيات الشيعة") OR subject:("صوت: 0
+archive latmiya (title:((لطميات) AND (حسينية OR حسينيه)) OR creator:((لطميات) AND (حسي: 2
+archive latmiya (title:((قصائد) AND (حسينية OR حسينيه)) OR creator:((قصائد) AND (حسيني: 2
+archive latmiya (title:((نعى OR نعي) AND (حسينى OR حسيني)) OR creator:((نعى OR نعي) AN: 1
+archive latmiya (title:((لطميات)) OR creator:((لطميات)) OR subject:((لطميات))) AND med: 20
+archive latmiya (title:((صوتيات) AND (ألشيعة OR ألشيعه OR إلشيعة OR إلشيعه OR الشيعة O: 2
 archive latmiya (title:("latmiyat") OR creator:("latmiyat") OR subject:("latmiyat")) A: 4
-archive latmiya (title:("حسينيات") OR creator:("حسينيات") OR subject:("حسينيات")) AND : 2
-archive latmiya (title:("رادود حسيني") OR creator:("رادود حسيني") OR subject:("رادود ح: 0
-archive latmiya (title:("قصائد اهل البيت") OR creator:("قصائد اهل البيت") OR subject:(: 0
-archive latmiya (title:("موكب عزاء") OR creator:("موكب عزاء") OR subject:("موكب عزاء"): 5
-archive latmiya (title:("قصائد فاطمية") OR creator:("قصائد فاطمية") OR subject:("قصائد: 0
-archive latmiya (title:("مواليد اهل البيت") OR creator:("مواليد اهل البيت") OR subject: 0
+archive latmiya (title:((حسينيات)) OR creator:((حسينيات)) OR subject:((حسينيات))) AND : 2
+archive latmiya (title:((رادود) AND (حسينى OR حسيني)) OR creator:((رادود) AND (حسينى O: 0
+archive latmiya (title:((قصائد) AND (أهل OR إهل OR اهل) AND (ألبيت OR إلبيت OR البيت)): 1
+archive latmiya (title:((موكب) AND (عزاء)) OR creator:((موكب) AND (عزاء)) OR subject:(: 5
+archive latmiya (title:((قصائد) AND (فاطمية OR فاطميه)) OR creator:((قصائد) AND (فاطمي: 0
+archive latmiya (title:((مواليد) AND (أهل OR إهل OR اهل) AND (ألبيت OR إلبيت OR البيت): 1
 archive latmiya title:(لطمية OR لطميات OR لطمیه OR نعي OR نعاوي OR قصيدة حسينية OR قصا: 738
 archive latmiya subject:(لطميات OR latmiyat OR noha OR nauha OR latmiya) AND mediatype: 251
 archive latmiya title:(latmiya OR latmiyat OR latmya) AND mediatype:(audio): 5
@@ -739,7 +739,7 @@ search Dua Kumail us: 92, Islamisches Zentrum Imam Mahdi ; Jaffari Community Cen
 search Dua Kumail sa: 92, Islamisches Zentrum Imam Mahdi ; Jaffari Community Centre ; Universal Restart ; Left On Read - Guided Instead ; Mindful Meeting ; Tafsir Treasures - Mizãn Institute
 search Dua Kumail kw: 92, Islamisches Zentrum Imam Mahdi ; Jaffari Community Centre ; Universal Restart ; Left On Read - Guided Instead ; Mindful Meeting ; Tafsir Treasures - Mizãn Institute
 ok kumayl | Dua Kumayl: A Deeper Look - Mizan Institute | Mizan Institute | 45
-archive kumayl (title:("دعاء كميل") OR creator:("دعاء كميل") OR subject:("دعاء كميل"): 12
+archive kumayl (title:((دعاء) AND (كميل)) OR creator:((دعاء) AND (كميل)) OR subject:(: 12
 archive kumayl (title:("Dua Kumayl") OR creator:("Dua Kumayl") OR subject:("Dua Kumay: 1
 archive kumayl (title:("Dua Kumail") OR creator:("Dua Kumail") OR subject:("Dua Kumai: 1
 ok-archive kumayl | 12 items | 16 eps
@@ -756,7 +756,7 @@ search Ziyarat Ashura us: 1, Reflections on Ziyarat Ashura - Mizan In
 search Ziyarat Ashura sa: 1, Reflections on Ziyarat Ashura - Mizan In
 search Ziyarat Ashura kw: 1, Reflections on Ziyarat Ashura - Mizan In
 ok ashura_z | Reflections on Ziyarat Ashura - Mizan Institute | Shaykh Amin Rastani | 30
-archive ashura_z (title:("زيارة عاشوراء") OR creator:("زيارة عاشوراء") OR subject:("زيا: 5
+archive ashura_z (title:((زيارة OR زياره) AND (عاشوراء)) OR creator:((زيارة OR زياره) A: 6
 archive ashura_z (title:("Ziyarat Ashura") OR creator:("Ziyarat Ashura") OR subject:("Z: 0
 ok-archive ashura_z | 2 items | 2 eps
 search زيارة الجامعة الكبيرة iq: 0, 
@@ -787,11 +787,11 @@ search Ziyarat iq: 1, Reflections on Ziyarat Ashura - Mizan In
 search Ziyarat us: 1, Reflections on Ziyarat Ashura - Mizan In
 search Ziyarat sa: 1, Reflections on Ziyarat Ashura - Mizan In
 search Ziyarat kw: 1, Reflections on Ziyarat Ashura - Mizan In
-archive ziyarat (title:("زيارة الجامعة الكبيرة") OR creator:("زيارة الجامعة الكبيرة") : 0
-archive ziyarat (title:("زيارة وارث") OR creator:("زيارة وارث") OR subject:("زيارة وار: 2
-archive ziyarat (title:("زيارة امين الله") OR creator:("زيارة امين الله") OR subject:(: 0
-archive ziyarat (title:("زيارة الامام الحسين") OR creator:("زيارة الامام الحسين") OR s: 0
-archive ziyarat (title:("زيارات المعصومين") OR creator:("زيارات المعصومين") OR subject: 0
+archive ziyarat (title:((زيارة OR زياره) AND (ألجامعة OR ألجامعه OR إلجامعة OR إلجامعه: 0
+archive ziyarat (title:((زيارة OR زياره) AND (وارث)) OR creator:((زيارة OR زياره) AND : 2
+archive ziyarat (title:((زيارة OR زياره) AND (أمين OR إمين OR امين) AND (أللة OR ألله : 0
+archive ziyarat (title:((زيارة OR زياره) AND (ألامام OR إلامام OR الأمام OR الإمام OR : 0
+archive ziyarat (title:((زيارات) AND (ألمعصومين OR إلمعصومين OR المعصومين)) OR creator: 0
 archive ziyarat (title:("Ziyarat") OR creator:("Ziyarat") OR subject:("Ziyarat")) AND : 34
 archive ziyarat title:(زيارة) AND title:(الحسين OR العباس OR الجامعة OR وارث OR "أمين : 12
 ok-archive ziyarat | 26 items | 26 eps
@@ -807,8 +807,8 @@ search Dua Nudba iq: 21, Sayyed Haydar Al-Musawie ; The Insight Interviews ; Shi
 search Dua Nudba us: 21, Sayyed Haydar Al-Musawie ; The Insight Interviews ; Shia Islamic Belief System - Mizãn Insti ; Dr. Usama Al-Atar Lectures ; The Dream Physique Builder ; The Life of Prophet Muhammad - by Sheikh
 search Dua Nudba sa: 21, Sayyed Haydar Al-Musawie ; The Insight Interviews ; Shia Islamic Belief System - Mizãn Insti ; Dr. Usama Al-Atar Lectures ; The Dream Physique Builder ; The Life of Prophet Muhammad - by Sheikh
 search Dua Nudba kw: 21, Sayyed Haydar Al-Musawie ; The Insight Interviews ; Shia Islamic Belief System - Mizãn Insti ; Dr. Usama Al-Atar Lectures ; The Dream Physique Builder ; The Life of Prophet Muhammad - by Sheikh
-archive nudba (title:("دعاء الندبة") OR creator:("دعاء الندبة") OR subject:("دعاء ال: 8
-archive nudba (title:("دعاء العهد") OR creator:("دعاء العهد") OR subject:("دعاء العه: 3
+archive nudba (title:((دعاء) AND (ألندبة OR ألندبه OR إلندبة OR إلندبه OR الندبة OR : 8
+archive nudba (title:((دعاء) AND (ألعهد OR إلعهد OR العهد)) OR creator:((دعاء) AND (: 3
 archive nudba (title:("Dua Nudba") OR creator:("Dua Nudba") OR subject:("Dua Nudba"): 1
 ok-archive nudba | 5 items | 19 eps
 search دعاء الصباح iq: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
@@ -859,18 +859,18 @@ search ادعية شيعية iq: 0,
 search ادعية شيعية us: 0, 
 search ادعية شيعية sa: 0, 
 search ادعية شيعية kw: 0, 
-archive duas (title:("دعاء الصباح") OR creator:("دعاء الصباح") OR subject:("دعاء ال: 15
-archive duas (title:("دعاء ابي حمزة الثمالي") OR creator:("دعاء ابي حمزة الثمالي") : 2
-archive duas (title:("دعاء الافتتاح") OR creator:("دعاء الافتتاح") OR subject:("دعا: 5
-archive duas (title:("دعاء عرفة") OR creator:("دعاء عرفة") OR subject:("دعاء عرفة"): 3
-archive duas (title:("دعاء التوسل") OR creator:("دعاء التوسل") OR subject:("دعاء ال: 1
-archive duas (title:("دعاء الجوشن الكبير") OR creator:("دعاء الجوشن الكبير") OR sub: 2
-archive duas (title:("دعاء السمات") OR creator:("دعاء السمات") OR subject:("دعاء ال: 0
-archive duas (title:("مناجاة امير المؤمنين") OR creator:("مناجاة امير المؤمنين") OR: 0
-archive duas (title:("المناجاة الخمس عشرة") OR creator:("المناجاة الخمس عشرة") OR s: 0
-archive duas (title:("ادعية شيعية") OR creator:("ادعية شيعية") OR subject:("ادعية ش: 0
+archive duas (title:((دعاء) AND (ألصباح OR إلصباح OR الصباح)) OR creator:((دعاء) AN: 2778
+archive duas (title:((دعاء) AND (أبى OR أبي OR إبى OR إبي OR ابى OR ابي) AND (حمزة : 2
+archive duas (title:((دعاء) AND (ألافتتاح OR إلافتتاح OR الأفتتاح OR الإفتتاح OR ال: 5
+archive duas (title:((دعاء) AND (عرفة OR عرفه)) OR creator:((دعاء) AND (عرفة OR عرف: 7
+archive duas (title:((دعاء) AND (ألتوسل OR إلتوسل OR التوسل)) OR creator:((دعاء) AN: 1
+archive duas (title:((دعاء) AND (ألجوشن OR إلجوشن OR الجوشن) AND (ألكبير OR إلكبير : 2
+archive duas (title:((دعاء) AND (ألسمات OR إلسمات OR السمات)) OR creator:((دعاء) AN: 0
+archive duas (title:((مناجاة OR مناجاه) AND (أمير OR إمير OR امير) AND (ألمؤمنين OR: 1
+archive duas (title:((ألمناجاة OR ألمناجاه OR إلمناجاة OR إلمناجاه OR المناجاة OR ا: 0
+archive duas (title:((أدعية OR أدعيه OR إدعية OR إدعيه OR ادعية OR ادعيه) AND (شيعي: 0
 archive duas title:(دعاء OR مناجاة) AND title:(الصباح OR "أبي حمزة" OR الافتتاح OR : 21
-ok-archive duas | 14 items | 20 eps
+ok-archive duas | 16 items | 31 eps
 search الصحيفة السجادية iq: 1, بودكاست رواق
 search الصحيفة السجادية us: 1, بودكاست رواق
 search الصحيفة السجادية sa: 1, بودكاست رواق
@@ -879,7 +879,7 @@ search Sahifa Sajjadiya iq: 17, NYU Islamic Center Podcasts ; Standwithdignity: 
 search Sahifa Sajjadiya us: 17, NYU Islamic Center Podcasts ; Standwithdignity: Hussain Podcast ; Jaffari Community Centre ; A Commentary on Nahj Al-Balaghah - Mizan ; Live in London with Dr. Sayed Ammar Naks ; Stages of Akhlaaq in the Quran - Mizãn I
 search Sahifa Sajjadiya sa: 17, NYU Islamic Center Podcasts ; Standwithdignity: Hussain Podcast ; Jaffari Community Centre ; A Commentary on Nahj Al-Balaghah - Mizan ; Live in London with Dr. Sayed Ammar Naks ; Stages of Akhlaaq in the Quran - Mizãn I
 search Sahifa Sajjadiya kw: 17, NYU Islamic Center Podcasts ; Standwithdignity: Hussain Podcast ; Jaffari Community Centre ; A Commentary on Nahj Al-Balaghah - Mizan ; Live in London with Dr. Sayed Ammar Naks ; Stages of Akhlaaq in the Quran - Mizãn I
-archive sahifa (title:("الصحيفة السجادية") OR creator:("الصحيفة السجادية") OR subject: 1
+archive sahifa (title:((ألصحيفة OR ألصحيفه OR إلصحيفة OR إلصحيفه OR الصحيفة OR الصحيف: 1
 archive sahifa (title:("Sahifa Sajjadiya") OR creator:("Sahifa Sajjadiya") OR subject: 0
 ok-archive sahifa | 1 items | 15 eps
 ok lectgen | m-mahdi | مركز الدراسات التخصصية في الامام المهدي عليه السلام | 539
