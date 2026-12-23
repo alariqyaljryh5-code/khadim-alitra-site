@@ -1,30 +1,30 @@
 {
- "v": "6.34",
- "code": 84,
+ "v": "6.35",
+ "code": 85,
  "date": "2026-12-23",
  "notes": [
-  "الصوتيات تتحدث تلقائياً، وصارت أكثر من ستة آلاف مقطع"
+  "مشغّل صوتيات احترافي، ونافذة مرئيات عائمة تُسحب وتُكبَّر وتُصغَّر"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.34.apk",
-   "sha256": "ef18661d7ff6f34cc2c91d3c4a7ff731a6e0699c7230493796086195306ca28e",
-   "size": 89838935
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.35.apk",
+   "sha256": "d37893f1eff3552f2672e0c0f4ece04b7622753cb491ae8ec78080a71fb01ee9",
+   "size": 89873371
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.34.0.exe",
-   "sha256": "1f820b9d01856e28b63874ef45d1d936b76762ae1c34b849d419d092666fe09a",
-   "size": 207963636
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.35.0.exe",
+   "sha256": "371b74a58d1d9dd9a3a61464216e7e61f20a526d45e00e61ad141aa2dc08669c",
+   "size": 207968246
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.34.0.AppImage",
-   "sha256": "53219682aefa0dce90db52ffdb4ddd34d911040a61955c33b13c724d6a192e05",
-   "size": 214039546
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.35.0.AppImage",
+   "sha256": "feea15c94e730177e3a7f4348fffdd2bcbf52b10672cec11f79e007e900c74c8",
+   "size": 214043877
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.34.0.deb",
-   "sha256": "3d3279ec59329bfb8a372ed18d0bb86e5deb2b58c00ee01110903a4515eb4ef0",
-   "size": 188425188
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.35.0.deb",
+   "sha256": "fb6234bc86277c8056dc8bae80f164364f2eb6f0389163beaa58cc56de61da1b",
+   "size": 188434984
   }
  }
 }
