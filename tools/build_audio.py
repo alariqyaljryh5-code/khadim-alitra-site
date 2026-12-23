@@ -241,6 +241,10 @@ for k in ('lect', 'qas', 'dua'):
             if g['k'] not in cur: cur[g['k']] = {'k': g['k'], 'n': next(x[1] for x in P if x[0] == g['k']), 'pods': []}; out[k].append(cur[g['k']])
             cur[g['k']]['pods'].append(dict(p, eps=eps))
     order = [x[0] for x in P]; out[k].sort(key=lambda g: order.index(g['k']))
+# the hand-reviewed library (duas, ziyarat, poems, nai, books) used by the app's original audio section
+try:
+    lib = json.load(open('audio_library.json', encoding='utf-8')); out['names'] = lib['names']; out['items'] = lib['items']; out['v'] = 3
+except Exception as e: log.append(f'library missing {e}')
 json.dump(out, open('audio.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 open('audio_log.txt', 'w', encoding='utf-8').write('\n'.join(log))
 print('\n'.join(l for l in log if l.startswith(('ok', 'empty', 'feed fail', 'archive'))))
