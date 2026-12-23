@@ -233,7 +233,8 @@ for k in ('lect', 'qas', 'dua'):
     for g in prev.get(k, []):
         if g['k'] not in valid: continue
         for p in g['pods']:
-            if re.search(BLOCK, norm(p['t'] + ' ' + p['a'])): continue
+            _tx = norm(p['t'] + ' ' + p['a'] + ' ' + ' '.join(e[0] for e in p['eps'][:3]))
+            if re.search(BLOCK, _tx) or not gen_ok(g['k'], _tx): continue
             eps = [e for e in p['eps'] if e[1] not in have and not re.search(BLOCK, norm(e[0]))]
             if not eps: continue
             have.update(e[1] for e in eps)
