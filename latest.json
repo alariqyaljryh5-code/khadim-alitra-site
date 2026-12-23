@@ -1,30 +1,30 @@
 {
- "v": "6.33",
- "code": 83,
+ "v": "6.34",
+ "code": 84,
  "date": "2026-12-23",
  "notes": [
-  "الصوتيات: نحو أربعة آلاف مقطع وتبويب الأدعية والزيارات"
+  "الصوتيات تتحدث تلقائياً، وصارت أكثر من ستة آلاف مقطع"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.33.apk",
-   "sha256": "9e8e283139953f37f032a7a14c8af7253970d25e4e349dd4256eb9c4ed715c01",
-   "size": 89837975
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.34.apk",
+   "sha256": "ef18661d7ff6f34cc2c91d3c4a7ff731a6e0699c7230493796086195306ca28e",
+   "size": 89838935
   },
   "exe": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.33.0.exe",
-   "sha256": "328a1afa094e0e20de6072ac4e989ff0f067299a3f12693e727457bd932a06ef",
-   "size": 207963930
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.34.0.exe",
+   "sha256": "1f820b9d01856e28b63874ef45d1d936b76762ae1c34b849d419d092666fe09a",
+   "size": 207963636
   },
   "appimage": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.33.0.AppImage",
-   "sha256": "f6a82c454cbfcac562b84f99a6d9c7fe33e012833d108b76aa228703fe001617",
-   "size": 214035522
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.34.0.AppImage",
+   "sha256": "53219682aefa0dce90db52ffdb4ddd34d911040a61955c33b13c724d6a192e05",
+   "size": 214039546
   },
   "deb": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.33.0.deb",
-   "sha256": "b0d1f7416ee2d66a034c27c2e0d30e99e50dea28e38dbf9d008813b22884e359",
-   "size": 188424924
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-6.34.0.deb",
+   "sha256": "3d3279ec59329bfb8a372ed18d0bb86e5deb2b58c00ee01110903a4515eb4ef0",
+   "size": 188425188
   }
  }
 }
