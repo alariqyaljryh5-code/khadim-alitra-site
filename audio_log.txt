@@ -19,13 +19,13 @@ search محاضرات الوائلي us: 1, محاضرات الدكتور احم
 search محاضرات الوائلي sa: 1, محاضرات الدكتور احمد الوائلي
 search محاضرات الوائلي kw: 1, محاضرات الدكتور احمد الوائلي
 ok waili | منبر الشيخ الدكتور أحمد الوائلي | Sheikh Ahmad al-Waeli Lecture Archive | Al Waeli Archive | 107
-ok waili | محاضرات الدكتور احمد الوائلي | Unknown | 332
+ok waili | محاضرات الدكتور احمد الوائلي | Unknown | 329
 archive waili (title:((أحمد OR إحمد OR احمد) AND (ألوائلى OR ألوائلي OR إلوائلى OR إ: 8
 archive waili (title:((ألوائلى OR ألوائلي OR إلوائلى OR إلوائلي OR الوائلى OR الوائل: 2
 archive waili (title:("Ahmad al-Waeli") OR creator:("Ahmad al-Waeli") OR subject:("A: 0
 archive waili (title:((أحمد OR إحمد OR احمد) AND (ألوائلى OR ألوائلي OR إلوائلى OR إ: 8
 archive waili (title:((محاضرات) AND (ألوائلى OR ألوائلي OR إلوائلى OR إلوائلي OR الو: 2
-ok-archive waili | 6 items | 1045 eps
+ok-archive waili | 6 items | 1044 eps
 search عبد الزهراء الكعبي iq: 1, ادعية, زيارات, نعي, قرآن كريم
 search عبد الزهراء الكعبي us: 1, ادعية, زيارات, نعي, قرآن كريم
 search عبد الزهراء الكعبي sa: 1, ادعية, زيارات, نعي, قرآن كريم
@@ -48,7 +48,6 @@ archive kaabi (title:((عبدالزهراء) AND (ألكعبى OR ألكعبي O
 archive kaabi (title:((مقتل) AND (ألحسين OR إلحسين OR الحسين) AND (ألكعبى OR ألكعبي : 2
 ok-archive kaabi | 1 items | 1 eps
 search عبد الحميد المهاجر iq: 2, m-mahdi ; ahmad alkatib احمد الكاتب
-spill m-mahdi مركز الدراسات التخصصية في الامام المهدي عليه السلام
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 search عبد الحميد المهاجر us: 2, m-mahdi ; ahmad alkatib احمد الكاتب
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
@@ -60,22 +59,9 @@ search عبدالحميد المهاجر iq: 0,
 search عبدالحميد المهاجر us: 0, 
 search عبدالحميد المهاجر sa: 0, 
 search عبدالحميد المهاجر kw: 0, 
-search الشيخ المهاجر iq: 7, مجلس الشيخ أبو إسحاق الحويني ; m-mahdi ; ahmad alkatib احمد الكاتب ; Explanation of Islamic Creed - Sharh us- ; Ilmstitute ; Muhammad Alshareef
-blocked مجلس الشيخ أبو إسحاق الحويني الإصلاح ما استطعت
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
-search الشيخ المهاجر us: 7, مجلس الشيخ أبو إسحاق الحويني ; m-mahdi ; ahmad alkatib احمد الكاتب ; Explanation of Islamic Creed - Sharh us- ; Ilmstitute ; Muhammad Alshareef
-blocked مجلس الشيخ أبو إسحاق الحويني الإصلاح ما استطعت
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
-search الشيخ المهاجر sa: 7, مجلس الشيخ أبو إسحاق الحويني ; ahmad alkatib احمد الكاتب ; m-mahdi ; Explanation of Islamic Creed - Sharh us- ; Ilmstitute ; Muhammad Alshareef
-blocked مجلس الشيخ أبو إسحاق الحويني الإصلاح ما استطعت
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
-search الشيخ المهاجر kw: 7, مجلس الشيخ أبو إسحاق الحويني ; m-mahdi ; ahmad alkatib احمد الكاتب ; Explanation of Islamic Creed - Sharh us- ; Ilmstitute ; Muhammad Alshareef
-blocked مجلس الشيخ أبو إسحاق الحويني الإصلاح ما استطعت
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
 archive muhajir (title:((عبد) AND (ألحميد OR إلحميد OR الحميد) AND (ألمهاجر OR إلمهاجر: 1
 archive muhajir (title:((عبدالحميد) AND (ألمهاجر OR إلمهاجر OR المهاجر)) OR creator:((: 0
-archive muhajir (title:((ألمهاجر OR إلمهاجر OR المهاجر)) OR creator:((ألمهاجر OR إلمها: 276
-ok-archive muhajir | 150 items | 679 eps
+ok-archive muhajir | 1 items | 7 eps
 search جعفر الابراهيمي iq: 4, muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi ; Sahih Bukhari The Book Of The Characteri
 spill muslimbnaqil's  حسينية مسلم بن عقيل muslimbnaqil
 blocked Sahih Bukhari The Book Of The Characteristics Of The Prayer Taimiyyah Zubair
@@ -85,17 +71,8 @@ search جعفر الابراهيمي sa: 4, muslimbnaqil's  حسينية مسل�
 blocked Sahih Bukhari The Book Of The Characteristics Of The Prayer Taimiyyah Zubair
 search جعفر الابراهيمي kw: 4, muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi ; Sahih Bukhari The Book Of The Characteri
 blocked Sahih Bukhari The Book Of The Characteristics Of The Prayer Taimiyyah Zubair
-search الشيخ الابراهيمي iq: 4, جميع محاضرات وسلاسل الشيخ رسلان ; muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi
-blocked جميع محاضرات وسلاسل الشيخ رسلان الشيخ محمد بن سعيد رسلان
-search الشيخ الابراهيمي us: 4, جميع محاضرات وسلاسل الشيخ رسلان ; muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi
-blocked جميع محاضرات وسلاسل الشيخ رسلان الشيخ محمد بن سعيد رسلان
-search الشيخ الابراهيمي sa: 4, جميع محاضرات وسلاسل الشيخ رسلان ; muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi
-blocked جميع محاضرات وسلاسل الشيخ رسلان الشيخ محمد بن سعيد رسلان
-search الشيخ الابراهيمي kw: 4, جميع محاضرات وسلاسل الشيخ رسلان ; muslimbnaqil's  حسينية مسلم بن عقيل ; yaletharathussein ; m-mahdi
-blocked جميع محاضرات وسلاسل الشيخ رسلان الشيخ محمد بن سعيد رسلان
 archive ibrahimi (title:((جعفر) AND (ألابراهيمى OR ألابراهيمي OR إلابراهيمى OR إلابراهي: 1
-archive ibrahimi (title:((ألابراهيمى OR ألابراهيمي OR إلابراهيمى OR إلابراهيمي OR الأبر: 117
-ok-archive ibrahimi | 2 items | 115 eps
+ok-archive ibrahimi | 1 items | 1 eps
 search منير الخباز iq: 5, محاضرات العلامة المنير ; m-mahdi ; ahmad alkatib احمد الكاتب ; ألمشكاة ; [ المدرسة القرآنية ]
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 search منير الخباز us: 5, محاضرات العلامة المنير ; m-mahdi ; ahmad alkatib احمد الكاتب ; ألمشكاة ; [ المدرسة القرآنية ]
@@ -138,6 +115,7 @@ search m-mahdi iq: 2, m-mahdi ; I,M Podcast
 search m-mahdi us: 2, m-mahdi ; I,M Podcast
 search m-mahdi sa: 2, m-mahdi ; I,M Podcast
 search m-mahdi kw: 2, m-mahdi ; I,M Podcast
+ok kadhimi | m-mahdi | مركز الدراسات التخصصية في الامام المهدي عليه السلام | 537
 archive kadhimi (title:((حبيب) AND (ألكاظمى OR ألكاظمي OR إلكاظمى OR إلكاظمي OR الكاظم: 0
 archive kadhimi (title:("m-mahdi") OR creator:("m-mahdi") OR subject:("m-mahdi")) AND : 2
 ok-archive kadhimi | 0 items | 0 eps
@@ -186,16 +164,7 @@ search محمد مهدي الاصفي iq: 1, m-mahdi
 search محمد مهدي الاصفي us: 1, m-mahdi
 search محمد مهدي الاصفي sa: 1, m-mahdi
 search محمد مهدي الاصفي kw: 1, m-mahdi
-search الشيخ الاصفي iq: 2, ahmad alkatib احمد الكاتب ; m-mahdi
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
-search الشيخ الاصفي us: 2, ahmad alkatib احمد الكاتب ; m-mahdi
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
-search الشيخ الاصفي sa: 2, ahmad alkatib احمد الكاتب ; m-mahdi
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
-search الشيخ الاصفي kw: 2, ahmad alkatib احمد الكاتب ; m-mahdi
-blocked ahmad alkatib احمد الكاتب احمد الكاتب
 archive asifi (title:((محمد) AND (مهدى OR مهدي) AND (ألاصفى OR ألاصفي OR إلاصفى OR إ: 0
-archive asifi (title:((ألاصفى OR ألاصفي OR إلاصفى OR إلاصفي OR الأصفى OR الأصفي OR ا: 0
 ok-archive asifi | 0 items | 0 eps
 search الشيخ احمد سلمان iq: 8, Jim Sen / جيم سين ; ahmad alkatib احمد الكاتب ; أُمَّةً وَسَطًا ; Murtaza Khan ; Bilal Ismail ; Abdul Nasir Jangda
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
@@ -268,7 +237,7 @@ archive safi (title:((خطب) AND (ألجمعة OR ألجمعه OR إلجمعة 
 archive safi (title:((أحمد OR إحمد OR احمد) AND (ألصافى OR ألصافي OR إلصافى OR إلصا: 1068
 archive safi (title:((عبد) AND (ألمهدى OR ألمهدي OR إلمهدى OR إلمهدي OR المهدى OR ا: 2
 archive safi (title:((خطبة OR خطبه) AND (ألجمعة OR ألجمعه OR إلجمعة OR إلجمعه OR ال: 0
-ok-archive safi | 7 items | 131 eps
+ok-archive safi | 3 items | 3 eps
 search Usama Al-Atar iq: 1, Dr. Usama Al-Atar Lectures
 search Usama Al-Atar us: 1, Dr. Usama Al-Atar Lectures
 search Usama Al-Atar sa: 1, Dr. Usama Al-Atar Lectures
@@ -335,7 +304,7 @@ ok english | Live in London with Dr. Sayed Ammar Nakshawani | Imam Hussein 3 TV 
 ok english | Sayed Modarresi Lectures | Sayed Mahdi Modarresi | 28
 ok english | The Majlis | The Majlis | 325
 ok english | Umm Aaminah's Majlis List | Umm Aaminah | 174
-ok english | The Majlis | The Majlis | 27
+ok english | The Majlis | The Majlis | 25
 ok english | Majlis | RFE/RL | 250
 ok english | Majlis & Markets | Hassan Jivraj | 97
 ok english | Morning Majlis | Abdul Karim, Rania Saadi, Louis Denham | 1000
@@ -388,7 +357,7 @@ search محاضرات محرم sa: 3, محاضرات العلامة الشيخ �
 search محاضرات محرم kw: 3, محاضرات العلامة الشيخ حسين العايش ; محاضرات ; محاضرات الدكتور احمد الوائلي
 search حسينية iq: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; رحلة الخلود | الشيخ - محمد حسين يعقوب
 search حسينية us: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; رحلة الخلود | الشيخ - محمد حسين يعقوب
-search حسينية sa: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; هندسة البرمجيات مع حسين ناصر ; كتاب مع حسين سعدون ; القارئ  حسين آل الشيخ - رواية حفص عن عاص
+search حسينية sa: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; هندسة البرمجيات مع حسين ناصر ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب
 search حسينية kw: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; رحلة الخلود | الشيخ - محمد حسين يعقوب
 search مجالس عزاء iq: 0, 
 search مجالس عزاء us: 0, 
@@ -404,13 +373,13 @@ archive lectgen (title:((محاضرات) AND (عاشوراء)) OR creator:((مح
 archive lectgen (title:((محاضرات) AND (محرم)) OR creator:((محاضرات) AND (محرم)) OR sub: 3
 archive lectgen (title:((حسينية OR حسينيه)) OR creator:((حسينية OR حسينيه)) OR subject: 73
 archive lectgen (title:((مجالس) AND (عزاء)) OR creator:((مجالس) AND (عزاء)) OR subject: 0
-archive lectgen title:(محاضرة OR محاضرات OR مجلس OR مجالس) AND title:(الحسين OR حسينية: 42
+archive lectgen title:(محاضرة OR محاضرات OR مجلس OR مجالس) AND title:(حسينية OR عاشورا: 5
 archive lectgen title:(خطيب حسيني OR "الليلة الأولى" OR "ليلة العاشر" OR "مقتل الحسين": 26
-ok-archive lectgen | 97 items | 315 eps
-search باسم الكربلائي iq: 2, باسم الكربلائي ; Hussain Yusuf
-search باسم الكربلائي us: 2, باسم الكربلائي ; Hussain Yusuf
-search باسم الكربلائي sa: 1, باسم الكربلائي
-search باسم الكربلائي kw: 2, باسم الكربلائي ; Hussain Yusuf
+ok-archive lectgen | 60 items | 157 eps
+search باسم الكربلائي iq: 1, باسم الكربلائي
+search باسم الكربلائي us: 1, باسم الكربلائي
+search باسم الكربلائي sa: 2, باسم الكربلائي ; أفراح آل محمد عليهم السلام
+search باسم الكربلائي kw: 1, باسم الكربلائي
 search Basim Karbalaei iq: 0, 
 search Basim Karbalaei us: 0, 
 search Basim Karbalaei sa: 0, 
@@ -452,16 +421,7 @@ search عطية الجمري iq: 0,
 search عطية الجمري us: 0, 
 search عطية الجمري sa: 0, 
 search عطية الجمري kw: 0, 
-search الملا عطية iq: 2, الحسينية الإثني عشرية ; مأتم آل الرسول (ص) - بني جمرة
-blocked مأتم آل الرسول (ص) - بني جمرة Matam Al Alrasool
-search الملا عطية us: 2, الحسينية الإثني عشرية ; مأتم آل الرسول (ص) - بني جمرة
-blocked مأتم آل الرسول (ص) - بني جمرة Matam Al Alrasool
-search الملا عطية sa: 2, الحسينية الإثني عشرية ; مأتم آل الرسول (ص) - بني جمرة
-blocked مأتم آل الرسول (ص) - بني جمرة Matam Al Alrasool
-search الملا عطية kw: 2, الحسينية الإثني عشرية ; مأتم آل الرسول (ص) - بني جمرة
-blocked مأتم آل الرسول (ص) - بني جمرة Matam Al Alrasool
 archive jamri (title:((عطية OR عطيه) AND (ألجمرى OR ألجمري OR إلجمرى OR إلجمري OR ال: 1
-archive jamri (title:((عطية OR عطيه)) OR creator:((عطية OR عطيه)) OR subject:((عطية : 1756
 ok-archive jamri | 0 items | 0 eps
 search ياسين الرميثي iq: 1, ya hussain
 spill ya hussain ali
@@ -570,7 +530,7 @@ search باقر الخاقاني us: 0,
 search باقر الخاقاني sa: 0, 
 search باقر الخاقاني kw: 0, 
 archive khaqani (title:((باقر) AND (ألخاقانى OR ألخاقاني OR إلخاقانى OR إلخاقاني OR ال: 31
-ok-archive khaqani | 28 items | 42 eps
+ok-archive khaqani | 29 items | 43 eps
 search اباذر الحلواجي iq: 3, أفراح آل محمد عليهم السلام ; [ معـــراج الـــروح ] ; [بلسم الروح]
 search اباذر الحلواجي us: 3, أفراح آل محمد عليهم السلام ; [ معـــراج الـــروح ] ; [بلسم الروح]
 search اباذر الحلواجي sa: 3, أفراح آل محمد عليهم السلام ; [ معـــراج الـــروح ] ; [بلسم الروح]
@@ -651,11 +611,13 @@ search نعي حسيني us: 0,
 search نعي حسيني sa: 0, 
 search نعي حسيني kw: 0, 
 search لطميات iq: 27, Muhammad James Sutton ; Le Chiisme - Seyed Ali Mousavi ; A Commentary on Nahj Al-Balaghah - Mizan ; SICM Qur'an Tafsir by Shaykh Bahmanpour ; صحيح مسلم ; ahmad alkatib احمد الكاتب
+blocked صحيح مسلم صحيح مسلم
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 blocked صحيح البخاري صحيح مسلم
 blocked شرح الأدب المفرد - لفضيلة الشيخ محمد بن سعيد رسلان العلم النافع
 blocked Sahih Bukhari The Book Of Funerals Taimiyyah Zubair
 search لطميات us: 27, Muhammad James Sutton ; Le Chiisme - Seyed Ali Mousavi ; A Commentary on Nahj Al-Balaghah - Mizan ; SICM Qur'an Tafsir by Shaykh Bahmanpour ; صحيح مسلم ; ahmad alkatib احمد الكاتب
+blocked صحيح مسلم صحيح مسلم
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 blocked صحيح البخاري صحيح مسلم
 blocked شرح الأدب المفرد - لفضيلة الشيخ محمد بن سعيد رسلان العلم النافع
@@ -664,8 +626,10 @@ search لطميات sa: 27, شرح الأدب المفرد (في قناة الس
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 blocked صحيح البخاري صحيح مسلم
 blocked شرح الأدب المفرد - لفضيلة الشيخ محمد بن سعيد رسلان العلم النافع
+blocked صحيح مسلم صحيح مسلم
 blocked Sahih Bukhari The Book Of Funerals Taimiyyah Zubair
 search لطميات kw: 27, Muhammad James Sutton ; Le Chiisme - Seyed Ali Mousavi ; A Commentary on Nahj Al-Balaghah - Mizan ; SICM Qur'an Tafsir by Shaykh Bahmanpour ; صحيح مسلم ; ahmad alkatib احمد الكاتب
+blocked صحيح مسلم صحيح مسلم
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 blocked صحيح البخاري صحيح مسلم
 blocked شرح الأدب المفرد - لفضيلة الشيخ محمد بن سعيد رسلان العلم النافع
@@ -684,7 +648,7 @@ search latmiyat kw: 12, Dr. Usama Al-Atar Lectures ; Progeny Podcast ; Behind th
 blocked Behind the Minbar 🎙️ Al-Rasool Media
 search حسينيات iq: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; رحلة الخلود | الشيخ - محمد حسين يعقوب ; محاضرات العلامة الشيخ حسين العايش ; القارئ  حسين آل الشيخ - رواية حفص عن عاص
 search حسينيات us: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; رحلة الخلود | الشيخ - محمد حسين يعقوب ; محاضرات العلامة الشيخ حسين العايش ; القارئ  حسين آل الشيخ - رواية حفص عن عاص
-search حسينيات sa: 38, مجلس الفكرة · د. أحمد حسين الفيلكاوي ; هندسة البرمجيات مع حسين ناصر ; كتاب مع حسين سعدون ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; أسرار الكهف | الشيخ - محمد حسين يعقوب ; The Secrets of Weight Loss with Dr. Dina
+search حسينيات sa: 38, مجلس الفكرة · د. أحمد حسين الفيلكاوي ; هندسة البرمجيات مع حسين ناصر ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; The Secrets of Weight Loss with Dr. Dina
 search حسينيات kw: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; رحلة الخلود | الشيخ - محمد حسين يعقوب ; محاضرات العلامة الشيخ حسين العايش ; القارئ  حسين آل الشيخ - رواية حفص عن عاص
 search رادود حسيني iq: 0, 
 search رادود حسيني us: 0, 
@@ -795,10 +759,10 @@ archive ziyarat (title:((زيارات) AND (ألمعصومين OR إلمعصوم
 archive ziyarat (title:("Ziyarat") OR creator:("Ziyarat") OR subject:("Ziyarat")) AND : 34
 archive ziyarat title:(زيارة) AND title:(الحسين OR العباس OR الجامعة OR وارث OR "أمين : 12
 ok-archive ziyarat | 26 items | 26 eps
-search دعاء الندبة iq: 2, دعاء الندبة ; [ معـــراج الـــروح ]
-search دعاء الندبة us: 2, دعاء الندبة ; [ معـــراج الـــروح ]
+search دعاء الندبة iq: 1, دعاء الندبة
+search دعاء الندبة us: 1, دعاء الندبة
 search دعاء الندبة sa: 3, دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم ; [ معـــراج الـــروح ]
-search دعاء الندبة kw: 2, دعاء الندبة ; [ معـــراج الـــروح ]
+search دعاء الندبة kw: 1, دعاء الندبة
 search دعاء العهد iq: 15, alfadheelah ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; بودكاست اذكار ; ادعية وزيارات Duaa ; Nouman Ali Khan: Bayyinah Podcast
 search دعاء العهد us: 15, alfadheelah ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; بودكاست اذكار ; ادعية وزيارات Duaa ; Nouman Ali Khan: Bayyinah Podcast
 search دعاء العهد sa: 15, ادعية, زيارات, نعي, قرآن كريم ; بودكاست اذكار ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; alfadheelah ; Nouman Ali Khan: Bayyinah Podcast
@@ -813,7 +777,7 @@ archive nudba (title:("Dua Nudba") OR creator:("Dua Nudba") OR subject:("Dua Nud
 ok-archive nudba | 5 items | 19 eps
 search دعاء الصباح iq: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
 search دعاء الصباح us: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
-search دعاء الصباح sa: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
+search دعاء الصباح sa: 18, rashdan's Podcast ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; ادعية, زيارات, نعي, قرآن كريم ; تلاوات من الجنة
 search دعاء الصباح kw: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
 search دعاء ابي حمزة الثمالي iq: 9, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
 search دعاء ابي حمزة الثمالي us: 9, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
@@ -870,7 +834,7 @@ archive duas (title:((مناجاة OR مناجاه) AND (أمير OR إمير OR
 archive duas (title:((ألمناجاة OR ألمناجاه OR إلمناجاة OR إلمناجاه OR المناجاة OR ا: 0
 archive duas (title:((أدعية OR أدعيه OR إدعية OR إدعيه OR ادعية OR ادعيه) AND (شيعي: 0
 archive duas title:(دعاء OR مناجاة) AND title:(الصباح OR "أبي حمزة" OR الافتتاح OR : 21
-ok-archive duas | 16 items | 31 eps
+ok-archive duas | 15 items | 21 eps
 search الصحيفة السجادية iq: 1, بودكاست رواق
 search الصحيفة السجادية us: 1, بودكاست رواق
 search الصحيفة السجادية sa: 1, بودكاست رواق
@@ -882,10 +846,9 @@ search Sahifa Sajjadiya kw: 17, NYU Islamic Center Podcasts ; Standwithdignity: 
 archive sahifa (title:((ألصحيفة OR ألصحيفه OR إلصحيفة OR إلصحيفه OR الصحيفة OR الصحيف: 1
 archive sahifa (title:("Sahifa Sajjadiya") OR creator:("Sahifa Sajjadiya") OR subject: 0
 ok-archive sahifa | 1 items | 15 eps
-ok lectgen | m-mahdi | مركز الدراسات التخصصية في الامام المهدي عليه السلام | 539
 ok lectgen | muslimbnaqil's  حسينية مسلم بن عقيل | muslimbnaqil | 30
 ok latmiya | رواديد التسعينات | Mohd Jawad Mearaj | 55
-ok latmiya | عزاء بحراني | محمد جواد معراج | 27
+ok latmiya | عزاء بحراني | محمد جواد معراج | 26
 ok latmiya | ya hussain | ali | 11
 ok latmiya | ya hussain 2 | ali | 12
 ok duas | ادعية, زيارات, نعي, قرآن كريم | Almahdi | 236
