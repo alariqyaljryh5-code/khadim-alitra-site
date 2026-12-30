@@ -1,15 +1,17 @@
 {
- "v": "6.35",
- "code": 85,
- "date": "2026-12-23",
+ "v": "6.37",
+ "code": 87,
+ "date": "2026-12-30",
  "notes": [
-  "مشغّل صوتيات احترافي، ونافذة مرئيات عائمة تُسحب وتُكبَّر وتُصغَّر"
+  "الأقضية والنواحي لضبط وقت الأذان",
+  "قسما تفادي الأخطاء أثناء الصلاة، والوسواس",
+  "إشعار ثابت بمواقيت الصلاة"
  ],
  "files": {
   "apk": {
-   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.35.apk",
-   "sha256": "d37893f1eff3552f2672e0c0f4ece04b7622753cb491ae8ec78080a71fb01ee9",
-   "size": 89873371
+   "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/android/khadim-alitra-6.37.apk",
+   "sha256": "b583d865b47ed9e0a9f4d369b9e83ba2f6ace6659a1297df9b73b8eb6658f042",
+   "size": 89894503
   },
   "exe": {
    "url": "https://github.com/alariqyaljryh5-code/khadim-alitra-site/releases/download/desktop/KhadimAlitra-Setup-6.35.0.exe",
