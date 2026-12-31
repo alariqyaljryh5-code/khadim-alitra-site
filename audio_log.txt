@@ -18,7 +18,7 @@ search محاضرات الوائلي iq: 1, محاضرات الدكتور احم
 search محاضرات الوائلي us: 1, محاضرات الدكتور احمد الوائلي
 search محاضرات الوائلي sa: 1, محاضرات الدكتور احمد الوائلي
 search محاضرات الوائلي kw: 1, محاضرات الدكتور احمد الوائلي
-ok waili | منبر الشيخ الدكتور أحمد الوائلي | Sheikh Ahmad al-Waeli Lecture Archive | Al Waeli Archive | 107
+ok waili | منبر الشيخ الدكتور أحمد الوائلي | Sheikh Ahmad al-Waeli Lecture Archive | Al Waeli Archive | 108
 ok waili | محاضرات الدكتور احمد الوائلي | Unknown | 329
 archive waili (title:((أحمد OR إحمد OR احمد) AND (ألوائلى OR ألوائلي OR إلوائلى OR إ: 8
 archive waili (title:((ألوائلى OR ألوائلي OR إلوائلى OR إلوائلي OR الوائلى OR الوائل: 2
@@ -355,10 +355,10 @@ search محاضرات محرم iq: 3, محاضرات العلامة الشيخ �
 search محاضرات محرم us: 3, محاضرات العلامة الشيخ حسين العايش ; محاضرات ; محاضرات الدكتور احمد الوائلي
 search محاضرات محرم sa: 3, محاضرات العلامة الشيخ حسين العايش ; محاضرات ; محاضرات الدكتور احمد الوائلي
 search محاضرات محرم kw: 3, محاضرات العلامة الشيخ حسين العايش ; محاضرات ; محاضرات الدكتور احمد الوائلي
-search حسينية iq: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب
-search حسينية us: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب
+search حسينية iq: 40, تسجيلات حسينية الامام الحجة ; muslimbnaqil's  حسينية مسلم بن عقيل ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; كتاب مع حسين سعدون
+search حسينية us: 40, تسجيلات حسينية الامام الحجة ; muslimbnaqil's  حسينية مسلم بن عقيل ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; كتاب مع حسين سعدون
 search حسينية sa: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; هندسة البرمجيات مع حسين ناصر ; همس الأقلام ; كتاب مع حسين سعدون
-search حسينية kw: 40, muslimbnaqil's  حسينية مسلم بن عقيل ; تسجيلات حسينية الامام الحجة ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب
+search حسينية kw: 40, تسجيلات حسينية الامام الحجة ; muslimbnaqil's  حسينية مسلم بن عقيل ; هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; كتاب مع حسين سعدون
 search مجالس عزاء iq: 0, 
 search مجالس عزاء us: 0, 
 search مجالس عزاء sa: 0, 
@@ -408,7 +408,7 @@ search حسين الاكرف iq: 9, صوتيات الشيعة ; رواديد ا�
 spill رواديد التسعينات Mohd Jawad Mearaj
 spill عزاء بحراني محمد جواد معراج
 search حسين الاكرف us: 9, صوتيات الشيعة ; رواديد التسعينات ; عزاء بحراني ; alfadheelah ; ernestoba7rani ; الموالي
-search حسين الاكرف sa: 9, صوتيات الشيعة ; alfadheelah ; عزاء بحراني ; رواديد التسعينات ; ernestoba7rani ; الموالي
+search حسين الاكرف sa: 9, alfadheelah ; صوتيات الشيعة ; عزاء بحراني ; رواديد التسعينات ; ernestoba7rani ; الموالي
 search حسين الاكرف kw: 9, صوتيات الشيعة ; رواديد التسعينات ; عزاء بحراني ; alfadheelah ; ernestoba7rani ; الموالي
 search Hussain Akraf iq: 0, 
 search Hussain Akraf us: 0, 
@@ -440,11 +440,11 @@ search حمزة الزغير iq: 1, ya hussain
 search حمزة الزغير us: 1, ya hussain
 search حمزة الزغير sa: 1, ya hussain
 search حمزة الزغير kw: 1, ya hussain
-search حمزة الصغير iq: 4, P0dca5t ; ya hussain 2 ; ya hussain ; Bilal Ismail
+search حمزة الصغير iq: 4, ya hussain 2 ; P0dca5t ; ya hussain ; Bilal Ismail
 spill ya hussain 2 ali
-search حمزة الصغير us: 4, P0dca5t ; ya hussain 2 ; ya hussain ; Bilal Ismail
-search حمزة الصغير sa: 4, P0dca5t ; ya hussain ; ya hussain 2 ; Bilal Ismail
-search حمزة الصغير kw: 4, P0dca5t ; ya hussain 2 ; ya hussain ; Bilal Ismail
+search حمزة الصغير us: 4, ya hussain 2 ; P0dca5t ; ya hussain ; Bilal Ismail
+search حمزة الصغير sa: 4, ya hussain ; P0dca5t ; ya hussain 2 ; Bilal Ismail
+search حمزة الصغير kw: 4, ya hussain 2 ; P0dca5t ; ya hussain ; Bilal Ismail
 search رواديد التسعينات iq: 1, رواديد التسعينات
 search رواديد التسعينات us: 1, رواديد التسعينات
 search رواديد التسعينات sa: 1, رواديد التسعينات
@@ -646,10 +646,10 @@ search latmiyat sa: 12, Dr. Usama Al-Atar Lectures ; Progeny Podcast ; Behind th
 blocked Behind the Minbar 🎙️ Al-Rasool Media
 search latmiyat kw: 12, Dr. Usama Al-Atar Lectures ; Progeny Podcast ; Behind the Minbar 🎙️ ; Standwithdignity: Hussain Podcast ; Not From Here ; After Maghrib 🌙
 blocked Behind the Minbar 🎙️ Al-Rasool Media
-search حسينيات iq: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب ; محاضرات العلامة الشيخ حسين العايش ; رحلة الخلود | الشيخ - محمد حسين يعقوب
-search حسينيات us: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب ; محاضرات العلامة الشيخ حسين العايش ; رحلة الخلود | الشيخ - محمد حسين يعقوب
-search حسينيات sa: 38, مجلس الفكرة · د. أحمد حسين الفيلكاوي ; هندسة البرمجيات مع حسين ناصر ; همس الأقلام ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب ; محاضرات العلامة الشيخ حسين العايش
-search حسينيات kw: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; كتاب مع حسين سعدون ; أسرار الكهف | الشيخ - محمد حسين يعقوب ; رحلة الخلود | الشيخ - محمد حسين يعقوب ; محاضرات العلامة الشيخ حسين العايش
+search حسينيات iq: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; كتاب مع حسين سعدون ; محاضرات العلامة الشيخ حسين العايش ; أسرار الكهف | الشيخ - محمد حسين يعقوب
+search حسينيات us: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; كتاب مع حسين سعدون ; محاضرات العلامة الشيخ حسين العايش ; أسرار الكهف | الشيخ - محمد حسين يعقوب
+search حسينيات sa: 38, مجلس الفكرة · د. أحمد حسين الفيلكاوي ; هندسة البرمجيات مع حسين ناصر ; همس الأقلام ; كتاب مع حسين سعدون ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; أسرار الكهف | الشيخ - محمد حسين يعقوب
+search حسينيات kw: 38, هندسة البرمجيات مع حسين ناصر ; مجلس الفكرة · د. أحمد حسين الفيلكاوي ; القارئ  حسين آل الشيخ - رواية حفص عن عاص ; كتاب مع حسين سعدون ; محاضرات العلامة الشيخ حسين العايش ; أسرار الكهف | الشيخ - محمد حسين يعقوب
 search رادود حسيني iq: 0, 
 search رادود حسيني us: 0, 
 search رادود حسيني sa: 0, 
@@ -692,7 +692,7 @@ spill ادعية, زيارات, نعي, قرآن كريم Almahdi
 spill ادعية وزيارات Duaa Unknown
 spill دعاء الندبة Sayed Fadhul Al Durazi
 search دعاء كميل us: 18, rashdan's Podcast ; بودكاست اذكار ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; فضل الله ; amin911
-search دعاء كميل sa: 18, بودكاست اذكار ; rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; binkhamispodcast ; ادعية وزيارات Duaa ; بودكاست الأحســاء
+search دعاء كميل sa: 18, بودكاست اذكار ; binkhamispodcast ; rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; ادعية وزيارات Duaa ; بودكاست الأحســاء
 search دعاء كميل kw: 18, rashdan's Podcast ; بودكاست اذكار ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; فضل الله ; amin911
 search Dua Kumayl iq: 1, Dua Kumayl: A Deeper Look - Mizan Instit
 search Dua Kumayl us: 1, Dua Kumayl: A Deeper Look - Mizan Instit
@@ -759,10 +759,10 @@ archive ziyarat (title:((زيارات) AND (ألمعصومين OR إلمعصوم
 archive ziyarat (title:("Ziyarat") OR creator:("Ziyarat") OR subject:("Ziyarat")) AND : 34
 archive ziyarat title:(زيارة) AND title:(الحسين OR العباس OR الجامعة OR وارث OR "أمين : 12
 ok-archive ziyarat | 26 items | 26 eps
-search دعاء الندبة iq: 2, دعاء الندبة ; [ معـــراج الـــروح ]
-search دعاء الندبة us: 2, دعاء الندبة ; [ معـــراج الـــروح ]
-search دعاء الندبة sa: 1, دعاء الندبة
-search دعاء الندبة kw: 2, دعاء الندبة ; [ معـــراج الـــروح ]
+search دعاء الندبة iq: 3, دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم ; [ معـــراج الـــروح ]
+search دعاء الندبة us: 3, دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم ; [ معـــراج الـــروح ]
+search دعاء الندبة sa: 3, دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم ; [ معـــراج الـــروح ]
+search دعاء الندبة kw: 3, دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم ; [ معـــراج الـــروح ]
 search دعاء العهد iq: 15, alfadheelah ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; بودكاست اذكار ; ادعية وزيارات Duaa ; Nouman Ali Khan: Bayyinah Podcast
 search دعاء العهد us: 15, alfadheelah ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; بودكاست اذكار ; ادعية وزيارات Duaa ; Nouman Ali Khan: Bayyinah Podcast
 search دعاء العهد sa: 15, بودكاست اذكار ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; alfadheelah ; Nouman Ali Khan: Bayyinah Podcast
@@ -779,15 +779,15 @@ search دعاء الصباح iq: 18, rashdan's Podcast ; ادعية, زيارا�
 search دعاء الصباح us: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
 search دعاء الصباح sa: 18, rashdan's Podcast ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; ادعية, زيارات, نعي, قرآن كريم ; تلاوات من الجنة
 search دعاء الصباح kw: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
-search دعاء ابي حمزة الثمالي iq: 9, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
-search دعاء ابي حمزة الثمالي us: 9, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
+search دعاء ابي حمزة الثمالي iq: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
+search دعاء ابي حمزة الثمالي us: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
 search دعاء ابي حمزة الثمالي sa: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
-search دعاء ابي حمزة الثمالي kw: 9, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
+search دعاء ابي حمزة الثمالي kw: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
 search دعاء الافتتاح iq: 15, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; binkhamispodcast ; بودكاست الأحســاء ; فضل الله ; amin911
 search دعاء الافتتاح us: 15, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; binkhamispodcast ; بودكاست الأحســاء ; فضل الله ; amin911
 search دعاء الافتتاح sa: 15, rashdan's Podcast ; binkhamispodcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; فضل الله ; amin911
 search دعاء الافتتاح kw: 15, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; binkhamispodcast ; بودكاست الأحســاء ; فضل الله ; amin911
-search دعاء عرفة iq: 61, بودكاست الأحســاء ; ادعية وزيارات Duaa ; Read Alfurqan | Dua, Quran & Reflection ; ادعية, زيارات, نعي, قرآن كريم ; Al-Ansaar Podcast ; Yasir Qadhi
+search دعاء عرفة iq: 62, بودكاست الأحســاء ; ادعية وزيارات Duaa ; Read Alfurqan | Dua, Quran & Reflection ; ادعية, زيارات, نعي, قرآن كريم ; Al-Ansaar Podcast ; Yasir Qadhi
 blocked ahmad alkatib احمد الكاتب احمد الكاتب
 blocked جميع محاضرات وسلاسل الشيخ رسلان الشيخ محمد بن سعيد رسلان
 search دعاء عرفة us: 62, بودكاست الأحســاء ; ادعية وزيارات Duaa ; Read Alfurqan | Dua, Quran & Reflection ; ادعية, زيارات, نعي, قرآن كريم ; Al-Ansaar Podcast ; Yasir Qadhi
@@ -844,8 +844,8 @@ search Sahifa Sajjadiya us: 17, NYU Islamic Center Podcasts ; Standwithdignity: 
 search Sahifa Sajjadiya sa: 17, NYU Islamic Center Podcasts ; Standwithdignity: Hussain Podcast ; Jaffari Community Centre ; A Commentary on Nahj Al-Balaghah - Mizan ; Live in London with Dr. Sayed Ammar Naks ; Stages of Akhlaaq in the Quran - Mizãn I
 search Sahifa Sajjadiya kw: 17, NYU Islamic Center Podcasts ; Standwithdignity: Hussain Podcast ; Jaffari Community Centre ; A Commentary on Nahj Al-Balaghah - Mizan ; Live in London with Dr. Sayed Ammar Naks ; Stages of Akhlaaq in the Quran - Mizãn I
 archive sahifa (title:((ألصحيفة OR ألصحيفه OR إلصحيفة OR إلصحيفه OR الصحيفة OR الصحيف: 1
-archive sahifa (title:("Sahifa Sajjadiya") OR creator:("Sahifa Sajjadiya") OR subject: 0
-ok-archive sahifa | 1 items | 15 eps
+archive sahifa (title:("Sahifa Sajjadiya") OR creator:("Sahifa Sajjadiya") OR subject: 1
+ok-archive sahifa | 2 items | 116 eps
 ok lectgen | muslimbnaqil's  حسينية مسلم بن عقيل | muslimbnaqil | 30
 ok latmiya | رواديد التسعينات | Mohd Jawad Mearaj | 55
 ok latmiya | عزاء بحراني | محمد جواد معراج | 26
