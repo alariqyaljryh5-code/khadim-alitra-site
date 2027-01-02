@@ -10,10 +10,10 @@ search Ahmad al-Waeli iq: 1, منبر الشيخ الدكتور أحمد الو�
 search Ahmad al-Waeli us: 1, منبر الشيخ الدكتور أحمد الوائلي | Sheikh
 search Ahmad al-Waeli sa: 1, منبر الشيخ الدكتور أحمد الوائلي | Sheikh
 search Ahmad al-Waeli kw: 1, منبر الشيخ الدكتور أحمد الوائلي | Sheikh
-search احمد الوائلي iq: 2, محاضرات الدكتور احمد الوائلي ; منبر الشيخ الدكتور أحمد الوائلي | Sheikh
-search احمد الوائلي us: 2, محاضرات الدكتور احمد الوائلي ; منبر الشيخ الدكتور أحمد الوائلي | Sheikh
+search احمد الوائلي iq: 2, منبر الشيخ الدكتور أحمد الوائلي | Sheikh ; محاضرات الدكتور احمد الوائلي
+search احمد الوائلي us: 2, منبر الشيخ الدكتور أحمد الوائلي | Sheikh ; محاضرات الدكتور احمد الوائلي
 search احمد الوائلي sa: 2, منبر الشيخ الدكتور أحمد الوائلي | Sheikh ; محاضرات الدكتور احمد الوائلي
-search احمد الوائلي kw: 2, محاضرات الدكتور احمد الوائلي ; منبر الشيخ الدكتور أحمد الوائلي | Sheikh
+search احمد الوائلي kw: 2, منبر الشيخ الدكتور أحمد الوائلي | Sheikh ; محاضرات الدكتور احمد الوائلي
 search محاضرات الوائلي iq: 1, محاضرات الدكتور احمد الوائلي
 search محاضرات الوائلي us: 1, محاضرات الدكتور احمد الوائلي
 search محاضرات الوائلي sa: 1, محاضرات الدكتور احمد الوائلي
@@ -89,7 +89,7 @@ search محاضرات العلامة المنير iq: 1, محاضرات العل
 search محاضرات العلامة المنير us: 1, محاضرات العلامة المنير
 search محاضرات العلامة المنير sa: 1, محاضرات العلامة المنير
 search محاضرات العلامة المنير kw: 1, محاضرات العلامة المنير
-ok khabbaz | محاضرات العلامة المنير | Almoneer.org | السيد المنير | 100
+ok khabbaz | محاضرات العلامة المنير | Almoneer.org | السيد المنير | 141
 archive khabbaz (title:((منير) AND (ألخباز OR إلخباز OR الخباز)) OR creator:((منير) AN: 0
 archive khabbaz (title:("Munir al-Khabbaz") OR creator:("Munir al-Khabbaz") OR subject: 0
 archive khabbaz (title:((محاضرات) AND (ألعلامة OR ألعلامه OR إلعلامة OR إلعلامه OR الع: 0
@@ -369,8 +369,8 @@ archive lectgen (title:((محاضرات) AND (حسينية OR حسينيه)) OR 
 archive lectgen (title:((مجالس) AND (حسينية OR حسينيه)) OR creator:((مجالس) AND (حسيني: 1
 archive lectgen (title:((محاضرات) AND (أسلامية OR أسلاميه OR إسلامية OR إسلاميه OR اسل: 0
 archive lectgen (title:((مجلس) AND (حسينى OR حسيني)) OR creator:((مجلس) AND (حسينى OR : 0
-archive lectgen (title:((محاضرات) AND (عاشوراء)) OR creator:((محاضرات) AND (عاشوراء)) : 0
-archive lectgen (title:((محاضرات) AND (محرم)) OR creator:((محاضرات) AND (محرم)) OR sub: 3
+archive lectgen (title:((محاضرات) AND (عاشوراء)) OR creator:((محاضرات) AND (عاشوراء)) : 1
+archive lectgen (title:((محاضرات) AND (محرم)) OR creator:((محاضرات) AND (محرم)) OR sub: 4
 archive lectgen (title:((حسينية OR حسينيه)) OR creator:((حسينية OR حسينيه)) OR subject: 73
 archive lectgen (title:((مجالس) AND (عزاء)) OR creator:((مجالس) AND (عزاء)) OR subject: 0
 archive lectgen title:(محاضرة OR محاضرات OR مجلس OR مجالس) AND title:(حسينية OR عاشورا: 5
@@ -408,7 +408,7 @@ search حسين الاكرف iq: 9, صوتيات الشيعة ; رواديد ا�
 spill رواديد التسعينات Mohd Jawad Mearaj
 spill عزاء بحراني محمد جواد معراج
 search حسين الاكرف us: 9, صوتيات الشيعة ; رواديد التسعينات ; عزاء بحراني ; alfadheelah ; ernestoba7rani ; الموالي
-search حسين الاكرف sa: 9, alfadheelah ; صوتيات الشيعة ; عزاء بحراني ; رواديد التسعينات ; ernestoba7rani ; الموالي
+search حسين الاكرف sa: 9, صوتيات الشيعة ; alfadheelah ; عزاء بحراني ; رواديد التسعينات ; ernestoba7rani ; الموالي
 search حسين الاكرف kw: 9, صوتيات الشيعة ; رواديد التسعينات ; عزاء بحراني ; alfadheelah ; ernestoba7rani ; الموالي
 search Hussain Akraf iq: 0, 
 search Hussain Akraf us: 0, 
@@ -687,13 +687,13 @@ archive latmiya title:(لطمية OR لطميات OR لطمیه OR نعي OR ن�
 archive latmiya subject:(لطميات OR latmiyat OR noha OR nauha OR latmiya) AND mediatype: 251
 archive latmiya title:(latmiya OR latmiyat OR latmya) AND mediatype:(audio): 5
 ok-archive latmiya | 47 items | 257 eps
-search دعاء كميل iq: 18, rashdan's Podcast ; بودكاست اذكار ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; فضل الله ; amin911
+search دعاء كميل iq: 19, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست اذكار ; بودكاست الأحســاء ; فضل الله ; amin911
 spill ادعية, زيارات, نعي, قرآن كريم Almahdi
 spill ادعية وزيارات Duaa Unknown
 spill دعاء الندبة Sayed Fadhul Al Durazi
-search دعاء كميل us: 18, rashdan's Podcast ; بودكاست اذكار ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; فضل الله ; amin911
-search دعاء كميل sa: 18, ادعية, زيارات, نعي, قرآن كريم ; بودكاست اذكار ; binkhamispodcast ; rashdan's Podcast ; ادعية وزيارات Duaa ; بودكاست الأحســاء
-search دعاء كميل kw: 18, rashdan's Podcast ; بودكاست اذكار ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست الأحســاء ; فضل الله ; amin911
+search دعاء كميل us: 19, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست اذكار ; بودكاست الأحســاء ; فضل الله ; amin911
+search دعاء كميل sa: 19, ادعية, زيارات, نعي, قرآن كريم ; بودكاست اذكار ; rashdan's Podcast ; binkhamispodcast ; ادعية وزيارات Duaa ; بودكاست الأحســاء
+search دعاء كميل kw: 19, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; بودكاست اذكار ; بودكاست الأحســاء ; فضل الله ; amin911
 search Dua Kumayl iq: 1, Dua Kumayl: A Deeper Look - Mizan Instit
 search Dua Kumayl us: 1, Dua Kumayl: A Deeper Look - Mizan Instit
 search Dua Kumayl sa: 1, Dua Kumayl: A Deeper Look - Mizan Instit
@@ -720,7 +720,7 @@ search Ziyarat Ashura us: 1, Reflections on Ziyarat Ashura - Mizan In
 search Ziyarat Ashura sa: 1, Reflections on Ziyarat Ashura - Mizan In
 search Ziyarat Ashura kw: 1, Reflections on Ziyarat Ashura - Mizan In
 ok ashura_z | Reflections on Ziyarat Ashura - Mizan Institute | Shaykh Amin Rastani | 30
-archive ashura_z (title:((زيارة OR زياره) AND (عاشوراء)) OR creator:((زيارة OR زياره) A: 6
+archive ashura_z (title:((زيارة OR زياره) AND (عاشوراء)) OR creator:((زيارة OR زياره) A: 7
 archive ashura_z (title:("Ziyarat Ashura") OR creator:("Ziyarat Ashura") OR subject:("Z: 0
 ok-archive ashura_z | 2 items | 2 eps
 search زيارة الجامعة الكبيرة iq: 0, 
@@ -754,7 +754,7 @@ search Ziyarat kw: 1, Reflections on Ziyarat Ashura - Mizan In
 archive ziyarat (title:((زيارة OR زياره) AND (ألجامعة OR ألجامعه OR إلجامعة OR إلجامعه: 0
 archive ziyarat (title:((زيارة OR زياره) AND (وارث)) OR creator:((زيارة OR زياره) AND : 2
 archive ziyarat (title:((زيارة OR زياره) AND (أمين OR إمين OR امين) AND (أللة OR ألله : 0
-archive ziyarat (title:((زيارة OR زياره) AND (ألامام OR إلامام OR الأمام OR الإمام OR : 0
+archive ziyarat (title:((زيارة OR زياره) AND (ألامام OR إلامام OR الأمام OR الإمام OR : 1
 archive ziyarat (title:((زيارات) AND (ألمعصومين OR إلمعصومين OR المعصومين)) OR creator: 0
 archive ziyarat (title:("Ziyarat") OR creator:("Ziyarat") OR subject:("Ziyarat")) AND : 34
 archive ziyarat title:(زيارة) AND title:(الحسين OR العباس OR الجامعة OR وارث OR "أمين : 12
@@ -779,10 +779,10 @@ search دعاء الصباح iq: 18, rashdan's Podcast ; ادعية, زيارا�
 search دعاء الصباح us: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
 search دعاء الصباح sa: 18, rashdan's Podcast ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; ادعية, زيارات, نعي, قرآن كريم ; تلاوات من الجنة
 search دعاء الصباح kw: 18, rashdan's Podcast ; ادعية, زيارات, نعي, قرآن كريم ; Minhaj Hayat منهاج الحياة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; تلاوات من الجنة
-search دعاء ابي حمزة الثمالي iq: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
-search دعاء ابي حمزة الثمالي us: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
-search دعاء ابي حمزة الثمالي sa: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
-search دعاء ابي حمزة الثمالي kw: 9, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
+search دعاء ابي حمزة الثمالي iq: 10, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
+search دعاء ابي حمزة الثمالي us: 10, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
+search دعاء ابي حمزة الثمالي sa: 10, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
+search دعاء ابي حمزة الثمالي kw: 10, rashdan's Podcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; ادعية وزيارات Duaa ; دعاء الندبة ; ادعية, زيارات, نعي, قرآن كريم
 search دعاء الافتتاح iq: 15, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; binkhamispodcast ; بودكاست الأحســاء ; فضل الله ; amin911
 search دعاء الافتتاح us: 15, مجلس المرحوم الحاج حسن عبدالله بوحليقة ; rashdan's Podcast ; binkhamispodcast ; بودكاست الأحســاء ; فضل الله ; amin911
 search دعاء الافتتاح sa: 15, rashdan's Podcast ; binkhamispodcast ; مجلس المرحوم الحاج حسن عبدالله بوحليقة ; بودكاست الأحســاء ; فضل الله ; amin911
